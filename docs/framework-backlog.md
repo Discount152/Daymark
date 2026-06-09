@@ -201,8 +201,8 @@ Implementation **candidates** for upcoming sprints (select via sprint decision c
 | Public route model planning | done | Sprint 189 | `/sites/[siteSlug]` blueprint | [`public-route-model-planning.md`](public-route-model-planning.md) | Sprint 189 |
 | Site slug data model scaffold | done | Sprint 190 | `Site.slug` migration + backfill + create flow | [`site-slug-data-model-scaffold-report.md`](site-slug-data-model-scaffold-report.md) | Sprint 190 |
 | Public route scaffold planning | done (Daymark) | Daymark Sprint 2 | Combined surface + route strategy | [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) | Daymark Sprint 2 |
-| Public route scaffold | planned | Daymark Sprint 4 | `/sites/[siteSlug]` implementation | Product surface planning + slug scaffold | Daymark Sprint 4 |
-| Public route review | planned | Daymark Sprint 8 (proposed) | Runtime QA + copy boundary | Public route scaffold | Daymark Sprint 8 |
+| Public route scaffold | done | Daymark Sprint 4 | `/sites/[siteSlug]` implementation | Product surface planning + slug scaffold | Daymark Sprint 4 |
+| Public route review | planned | Daymark Sprint 5 (proposed) | Customer journey QA + public route verification | Public route scaffold | Daymark Sprint 5 |
 | Contact provider contract in source (optional seam) | deferred | After Outcome 3 + fork decision | Not main default provider | Gated |
 | Second real client intake | planned | Strengthen repave triggers | Business decision | Business decision |
 | Asset / visual / contact docs refinement | planned | Tighten Lane 3 + contact gates from evidence | — | Backlog |
@@ -337,4 +337,4 @@ See [`feature-module-maturity-audit.md`](feature-module-maturity-audit.md) for p
 
 ---
 
-*Framework backlog version: Sprint 190 (AtlasFront platform era). **Daymark forward work** uses Daymark Sprint numbers — see [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) and [`start-here.md`](start-here.md). Daymark Sprint 3 — product website shell complete. Next recommended: **Daymark Sprint 4 — Public Route Scaffold** (Track B).*
+*Framework backlog version: Sprint 190 (AtlasFront platform era). **Daymark forward work** uses Daymark Sprint numbers. Daymark Sprint 4 — public route scaffold complete. Next recommended: **Daymark Sprint 5 — Customer Journey QA** (Review).*

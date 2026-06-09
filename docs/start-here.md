@@ -25,12 +25,13 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 **Daymark Sprint 2 — product surface + public route strategy planning (done).** See [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md).
 
-**Daymark Sprint 3 — product website shell (done).** `/` is Daymark product marketing; legacy framework routes (`/about`, `/services`, etc.) remain but are not in primary nav.
+**Daymark Sprint 3 — product website shell (done).** `/` is Daymark product marketing.
 
-**Publish chain in place:** save draft → publish snapshot → `PublishedSnapshot` → private owner preview.
-**`Site.slug`** exists for future public routes; **public `/sites/[siteSlug]` rendering is not implemented**.
+**Daymark Sprint 4 — public route scaffold (done).** Anonymous routes at `/sites/[siteSlug]` and `/sites/[siteSlug]/[pageSlug]` render latest `PublishedSnapshot` when `Site.status = PUBLISHED`.
 
-**Next recommended:** **Daymark Sprint 4 — Public Route Scaffold** (Track B).
+**Publish chain in place:** save draft → publish snapshot → `PublishedSnapshot` → private owner preview → **public view (when published)**.
+
+**Next recommended:** **Daymark Sprint 5 — Customer Journey QA** (Review).
 
 > Legacy docs referencing AtlasFront platform **Sprint 110–190** or pivot-draft **191–196** are background only — not Daymark sprint numbers.
 
@@ -49,7 +50,9 @@ Daymark is the **self-service website builder product**. It is built on the **At
 | `/api/sites/[siteId]/pages/[pageId]/draft` | Draft save API |
 | `/api/auth/[...nextauth]` | Auth.js handler |
 | `/platform/editor`, `/platform/schema-demo` | Local dev scaffolds (no auth/persistence) |
-| `/`, marketing routes | **Daymark product homepage** at `/`; legacy AtlasFront reference routes still exist at `/about`, `/services`, etc. (not in primary nav) |
+| `/`, marketing routes | **Daymark product homepage** at `/`; legacy framework routes at `/about`, `/services`, etc. |
+| `/sites/[siteSlug]` | Public tenant home — latest published snapshot (anonymous) |
+| `/sites/[siteSlug]/[pageSlug]` | Public tenant page by `PageSchema.slug` |
 
 ---
 
@@ -66,10 +69,10 @@ Daymark is the **self-service website builder product**. It is built on the **At
 - [`sprint-003-product-website-shell-report.md`](sprint-003-product-website-shell-report.md) — Sprint 3 evidence
 - Product homepage: `src/app/page.tsx`, `src/content/pages/product-home.content.ts`
 
-### Working on public routes (future)
+### Working on public routes
 - [`public-route-model-planning.md`](public-route-model-planning.md) — `/sites/[siteSlug]` blueprint
-- [`site-slug-data-model-scaffold-report.md`](site-slug-data-model-scaffold-report.md) — `Site.slug` foundation
-- **Next:** Daymark Sprint 4 — public route scaffold
+- [`sprint-004-public-route-scaffold-report.md`](sprint-004-public-route-scaffold-report.md) — Sprint 4 evidence
+- `src/app/sites/[siteSlug]/`, `src/platform/publishing/resolve-public-published-route.ts`
 
 ### Working on auth / data
 - `auth.ts`, `src/lib/prisma.ts`, `prisma/schema.prisma`

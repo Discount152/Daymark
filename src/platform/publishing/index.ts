@@ -8,6 +8,7 @@ export {
   getPublishedHomePage,
   getPublishedNavigationPages,
   getPublishedPageById,
+  getPublishedPageBySlug,
 } from "@/platform/publishing/published-snapshot-payload";
 export {
   listPublishedPagesInSiteOrder,
