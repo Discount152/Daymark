@@ -1,4 +1,4 @@
-import type { ContactPageModel } from "@/features/contact/types/contact.types";
+import type { ContactPageModel } from "@atlasfront/core/features/contact/types/contact.types";
 
 /**
  * Framework starter contact page — Outcome 1 (honest 501 stub).

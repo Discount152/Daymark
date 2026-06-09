@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@atlasfront/core/components/layout/site-footer";
+import { SiteHeader } from "@atlasfront/core/components/layout/site-header";
 import {
   footerExploreLinks,
   footerLegalLinks,

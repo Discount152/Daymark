@@ -1,4 +1,4 @@
-import type { LocalBusinessHomeContent } from "@/components/recipes/homepage/local-business-homepage.types";
+import type { LocalBusinessHomeContent } from "@atlasfront/core/components/recipes/homepage/local-business-homepage.types";
 
 /** Recipe: localBusiness — rhythm: visit info → offerings → location CTA (recipe-variation.ts).
  *  Generic starter only — fill quickInfo with real address/hours. Omit optional keys to hide sections. */

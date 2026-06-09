@@ -1,4 +1,4 @@
-import type { GalleryItem } from "@/features/gallery/types/gallery.types";
+import type { GalleryItem } from "@atlasfront/core/features/gallery/types/gallery.types";
 
 export const galleryPageContent = {
   eyebrow: "Visuals",

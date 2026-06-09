@@ -1,7 +1,7 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@atlasfront/core/components/ui/input";
+import { Textarea } from "@atlasfront/core/components/ui/textarea";
 import {
   EDITABLE_DRAFT_BANNER,
   EDITABLE_PAGE_HERO_PANEL_NOTICE,

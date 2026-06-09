@@ -1,4 +1,4 @@
-import { Container } from "@/components/layout/container";
+import { Container } from "@atlasfront/core/components/layout/container";
 import { buildPageMetadata } from "@/lib/metadata";
 import { ReadOnlyEditorShell } from "@/platform/editor/read-only-editor-shell";
 import { resolvePersistedEditorPagePreview } from "@/platform/editor/persisted-editor/persisted-editor-page-preview";

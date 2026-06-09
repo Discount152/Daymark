@@ -1,4 +1,4 @@
-import type { ServiceBusinessHomeContent } from "@/components/recipes/homepage/service-business-homepage.types";
+import type { ServiceBusinessHomeContent } from "@atlasfront/core/components/recipes/homepage/service-business-homepage.types";
 
 /** Recipe: serviceBusiness — rhythm: services → process → trust (see recipe-variation.ts).
  *  Generic starter only — not a client site. Omit optional keys to hide sections. */

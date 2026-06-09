@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@atlasfront/core/components/ui/button";
 import type { PublishValidationIssue } from "@/platform/publishing";
 
 export type EditorPublishControlProps = {
