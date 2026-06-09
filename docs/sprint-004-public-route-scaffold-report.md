@@ -181,6 +181,7 @@ Tenant routes still inherit the **Daymark product** root layout (`SiteHeader` / 
 Dev server at `http://localhost:3001/`.
 
 - **`/sites/unknown-slug-test`** → Next.js 404 (expected).
+- **`/sites/not-a-real-site-slug`** → 404 with title "Site not found | Daymark"; generic "Page not found" copy; no private site details leaked.
 - Full published-site browser QA with sign-in → publish flow **not completed** in this session (Google OAuth requires manual sign-in). Source + build verification used instead.
 - Recommended manual check after sign-in: publish a site, visit `/sites/{Site.slug}`, confirm snapshot render without owner banner.
 
@@ -191,8 +192,8 @@ Dev server at `http://localhost:3001/`.
 | Field | Value |
 | ----- | ----- |
 | **Repo** | Daymark only |
-| **Commit** | *(filled after commit)* |
-| **Pushed to origin/main** | *(filled after push)* |
+| **Commit** | `2504c49` — `feat(platform): scaffold public routes` |
+| **Pushed to origin/main** | Yes |
 | **AtlasFront inspected HEAD** | `62434a7` |
 | **AtlasFront changed** | No |
 
