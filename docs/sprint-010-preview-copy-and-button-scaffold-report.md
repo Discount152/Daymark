@@ -4,7 +4,7 @@
 **Type:** Focused implementation  
 **Repo:** `F:\Frameworks\Daymark`  
 **Base HEAD:** `5d205f9`  
-**Sprint commit:** _(filled after commit)_  
+**Sprint commit:** `b5b32f6` — `fix(product): reframe site preview copy`  
 
 ---
 
@@ -159,8 +159,8 @@ Runtime browser QA not executed in this sprint session (OAuth may block authenti
 ## 13. Commit And Recommended Next Sprint
 
 **Commit message:** `fix(product): reframe site preview copy`  
-**Commit hash:** _(filled after commit)_  
-**Pushed to origin/main:** _(filled after push)_  
+**Commit hash:** `b5b32f6`  
+**Pushed to origin/main:** Yes — `5d205f9..b5b32f6`  
 
 **Recommended next sprint:** **Daymark Sprint 11 — Preview Route Source Planning** (Track B, planning) — design owner preview at `/sites/*` from saved draft vs published snapshot, without implementation until planned.
 
@@ -170,4 +170,9 @@ Runtime browser QA not executed in this sprint session (OAuth may block authenti
 
 ## Commit section (post-push)
 
-_(Updated after git push.)_
+| Field | Value |
+| ----- | ----- |
+| Commit | `b5b32f6` |
+| Message | `fix(product): reframe site preview copy` |
+| AtlasFront | Unchanged (`62434a7`) |
+| Pushed | Yes — `origin/main` at `b5b32f6` |
