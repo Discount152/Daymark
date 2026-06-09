@@ -1,0 +1,126 @@
+// AtlasFront platform schema scaffold (Sprint 150+).
+// Auth.js adapter-compatible models + Site + PageDraft + PublishedSnapshot (Sprint 176).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SiteStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts           Account[]
+  sessions           Session[]
+  sites              Site[]
+  updatedDrafts      PageDraft[]         @relation("PageDraftUpdatedBy")
+  publishedSnapshots PublishedSnapshot[] @relation("PublishedSnapshotBy")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Site {
+  id          String     @id @default(cuid())
+  ownerUserId String
+  name        String
+  /// Globally unique public-route identifier for future `/sites/[siteSlug]` (Sprint 190).
+  slug        String     @unique
+  description String?
+  homePageId  String
+  status      SiteStatus @default(DRAFT)
+  siteSchema  Json
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  owner              User                @relation(fields: [ownerUserId], references: [id], onDelete: Restrict)
+  pageDrafts         PageDraft[]
+  publishedSnapshots PublishedSnapshot[]
+
+  @@index([ownerUserId])
+}
+
+/// Frozen public-ready site bundle written by a future publish API (Sprint 176 scaffold).
+model PublishedSnapshot {
+  id                   String    @id @default(cuid())
+  siteId               String
+  siteSchema           Json
+  pageSchemas          Json
+  publishedAt          DateTime  @default(now())
+  publishedByUserId    String
+  sourceDraftUpdatedAt DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  site        Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  publishedBy User @relation("PublishedSnapshotBy", fields: [publishedByUserId], references: [id], onDelete: Restrict)
+
+  @@index([siteId, publishedAt])
+  @@index([publishedByUserId])
+}
+
+model PageDraft {
+  id              String    @id @default(cuid())
+  siteId          String
+  pageId          String
+  pageSchema      Json
+  lastSavedAt     DateTime?
+  updatedByUserId String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  site      Site  @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  updatedBy User? @relation("PageDraftUpdatedBy", fields: [updatedByUserId], references: [id], onDelete: SetNull)
+
+  @@unique([siteId, pageId])
+  @@index([siteId])
+  @@index([updatedByUserId])
+}

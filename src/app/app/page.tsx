@@ -1,0 +1,132 @@
+import { auth, signOut } from "@/auth";
+import { Container } from "@/components/layout/container";
+import { Button } from "@/components/ui/button";
+import { prisma } from "@/lib/prisma";
+import { buildPageMetadata } from "@/lib/metadata";
+import { redirect } from "next/navigation";
+
+export const metadata = buildPageMetadata({
+  title: "Atlas app",
+  description: "Signed-in app landing for Atlas.",
+  pathname: "/app",
+});
+
+function formatSiteUpdatedAt(date: Date): string {
+  return new Intl.DateTimeFormat("en", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(date);
+}
+
+export default async function AppLandingPage() {
+  const session = await auth();
+
+  if (!session?.user?.id) {
+    redirect("/sign-in?callbackUrl=/app");
+  }
+
+  async function signOutAction() {
+    "use server";
+    await signOut({ redirectTo: "/sign-in" });
+  }
+
+  const sites = await prisma.site.findMany({
+    where: {
+      ownerUserId: session.user.id,
+    },
+    select: {
+      id: true,
+      name: true,
+      description: true,
+      status: true,
+      homePageId: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+    orderBy: {
+      updatedAt: "desc",
+    },
+  });
+
+  const signedInLabel =
+    session.user.email ?? session.user.name ?? "your account";
+  const hasSites = sites.length > 0;
+
+  return (
+    <Container size="narrow" className="py-16 sm:py-24">
+      <div className="mx-auto max-w-md space-y-8">
+        <div className="space-y-3 text-center">
+          <h1 className="text-2xl font-semibold tracking-tight">Atlas app</h1>
+          <p className="text-muted-foreground">
+            You are signed in as {signedInLabel}.
+          </p>
+        </div>
+
+        {hasSites ? (
+          <div className="space-y-4">
+            <p className="text-center text-sm text-muted-foreground">
+              Your sites. Open the persisted editor to load saved drafts — edits
+              are not saved to the database yet.
+            </p>
+
+            <ul className="space-y-3" aria-label="Your sites">
+              {sites.map((site) => (
+                <li
+                  key={site.id}
+                  className="rounded-md border border-border bg-surface-muted/20 px-4 py-3"
+                >
+                  <div className="space-y-2">
+                    <div className="space-y-1">
+                      <p className="font-medium text-foreground">{site.name}</p>
+                      {site.description ? (
+                        <p className="text-xs text-muted-foreground">
+                          {site.description}
+                        </p>
+                      ) : null}
+                      <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                        {site.status} · Updated {formatSiteUpdatedAt(site.updatedAt)}
+                      </p>
+                    </div>
+                    <Button
+                      href={`/app/sites/${site.id}/editor`}
+                      variant="outline"
+                      className="w-full sm:w-auto"
+                    >
+                      Open editor
+                    </Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex justify-center">
+              <Button href="/app/sites/new" variant="ghost">
+                Create another site
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-4 text-center">
+            <p className="text-sm text-muted-foreground">
+              No sites are connected here yet.
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Start your first site to create real saved drafts. The persisted
+              editor loads them read-only — edits are not saved to the database
+              yet.
+            </p>
+            <div className="flex justify-center">
+              <Button href="/app/sites/new">Start a first site</Button>
+            </div>
+          </div>
+        )}
+
+        <form action={signOutAction} className="flex justify-center">
+          <Button type="submit" variant="outline">
+            Sign out
+          </Button>
+        </form>
+      </div>
+    </Container>
+  );
+}

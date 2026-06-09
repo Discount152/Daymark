@@ -1,2 +1,77 @@
 # Daymark
-Daymark self-service visual build
+
+Daymark is a **self-service website builder** — sign in, create a site, edit it in a visual editor, and publish a snapshot you can privately preview. It is built on the **AtlasFront** framework (reusable Next.js components, sections, and feature modules).
+
+> **Naming:** *Atlas* = umbrella/platform identity · *AtlasFront* = the reusable framework layer ([repo](https://github.com/Discount152/AtlasFront)) · *Daymark* = this product (placeholder name, not final branding).
+
+## What works today
+
+- **Google sign-in** (`/sign-in`) via Auth.js + Prisma adapter
+- **App shell** at `/app` — lists the signed-in owner's sites
+- **Create site** at `/app/sites/new` — seeds a Site + PageDraft rows; auto-generates a unique `Site.slug`
+- **Persisted editor** at `/app/sites/[siteId]/editor` — edit hero/page-hero drafts, Save draft, dirty-state guard
+- **Publish snapshot** — `POST /api/sites/[siteId]/publish` writes an immutable `PublishedSnapshot`
+- **Private owner preview** at `/app/sites/[siteId]/published-preview` — renders the latest snapshot (not public)
+- **Dev tooling** at `/platform/editor` and `/platform/schema-demo` — local-only schema/editor scaffolds
+
+**Not yet built:** public visitor routes (`/sites/[siteSlug]`), public site rendering, custom domains, contact-provider delivery (the contact API is a 501 stub).
+
+## Quick start
+
+```bash
+pnpm install
+
+# Database (Docker) — Daymark uses host port 5434
+docker compose up -d
+
+cp .env.example .env   # set AUTH_SECRET, AUTH_GOOGLE_ID/SECRET, DATABASE_URL
+pnpm prisma migrate deploy
+pnpm prisma generate
+
+pnpm dev               # http://localhost:3001
+```
+
+Then open **http://localhost:3001/sign-in** and continue with Google. After sign-in you land on `/app`.
+
+> Google OAuth: add the redirect URI `http://localhost:3001/api/auth/callback/google` to your Google Cloud OAuth client.
+
+## Stack
+
+- [Next.js](https://nextjs.org/) 16 (App Router, `src/`) + React 19 + React Compiler
+- TypeScript (strict)
+- Tailwind CSS v4
+- Prisma 6 + PostgreSQL
+- Auth.js (`next-auth` v5 beta) with the Prisma adapter
+- Vitest
+- pnpm
+
+## Scripts
+
+| Command          | Purpose                                  |
+| ---------------- | ---------------------------------------- |
+| `pnpm dev`       | Dev server on port **3001**              |
+| `pnpm build`     | Production build                         |
+| `pnpm start`     | Serve production build on port 3001      |
+| `pnpm lint`      | ESLint                                   |
+| `pnpm typecheck` | `tsc --noEmit`                           |
+| `pnpm test`      | Vitest — publish validation + slug tests |
+| `pnpm db:migrate`| `prisma migrate dev`                     |
+
+## Project layout
+
+- `src/app` — routes: marketing, `sign-in`, `app/*` (product), `platform/*` (dev tools), `api/*`
+- `src/platform` — schema, render registry, editor, builder panels, publishing, sites (slug)
+- `src/components`, `src/features`, `src/lib`, `src/styles` — AtlasFront framework code (currently copied; see migration note)
+- `prisma` — schema + migrations (`Site`, `PageDraft`, `PublishedSnapshot`, auth models)
+- `docs` — product planning, architecture, and sprint reports
+
+## Documentation
+
+- [`docs/start-here.md`](docs/start-here.md) — orientation and task routing
+- [`docs/MIGRATION.md`](docs/MIGRATION.md) — how Daymark was split out of AtlasFront
+- [`docs/public-route-model-planning.md`](docs/public-route-model-planning.md) — planned public `/sites/[siteSlug]` model
+- [`docs/site-slug-data-model-scaffold-report.md`](docs/site-slug-data-model-scaffold-report.md) — `Site.slug` foundation
+
+## Status
+
+**Sprint 1 (repo bootstrap).** Daymark was forked from the AtlasFront monorepo so the product (auth, editor, publish) lives in its own repo. Framework code is currently copied in; a later step links Daymark to AtlasFront as a dependency (workspace, then npm package). See [`docs/MIGRATION.md`](docs/MIGRATION.md).
