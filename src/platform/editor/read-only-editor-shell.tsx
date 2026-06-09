@@ -97,8 +97,8 @@ function EditorShellTopBar({
         <div className="space-y-1">
           <p className="text-xs font-medium uppercase tracking-wide text-primary">
             {loadedFromDatabase
-              ? "Atlas persisted editor"
-              : "Atlas editor shell scaffold"}
+              ? "Daymark site editor"
+              : "Daymark editor shell scaffold"}
           </p>
           <h1 className="text-lg font-semibold text-foreground">
             {site.name} — {page.title}

@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: PersistedEditorPageProps) {
     ...buildPageMetadata({
       title: "Site editor",
       description:
-        "Authenticated persisted editor — load, save, and publish snapshots privately; not a public website.",
+        "Daymark site editor — load, save drafts, and publish snapshots.",
       pathname: `/app/sites/${siteId}/editor`,
     }),
     robots: { index: false, follow: false },
@@ -82,11 +82,10 @@ export default async function PersistedEditorPage({
   return (
     <Container className="py-8 sm:py-12">
       <p className="mb-4 text-xs text-muted-foreground">
-        Persisted editor at{" "}
+        Site editor at{" "}
         <code className="rounded bg-surface-muted px-1">{editorBasePath}</code>{" "}
-        — loads your saved Site and PageDraft records. Use Save draft in the builder
-        panel to persist hero/page-hero edits. Manual save only — no autosave or
-        publish.
+        — loads your saved site and page drafts. Use Save draft in the builder
+        panel, then Publish snapshot when your draft is saved.
       </p>
       <ReadOnlyEditorShell preview={preview} editorBasePath={editorBasePath} />
     </Container>

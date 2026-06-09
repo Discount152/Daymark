@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: OwnerPublishedPreviewPageProp
     ...buildPageMetadata({
       title: "Published preview",
       description:
-        "Private owner preview of the latest published snapshot — not a public website.",
+        "Private owner preview of the latest published snapshot and Daymark public route.",
       pathname: `/app/sites/${siteId}/published-preview`,
     }),
     robots: { index: false, follow: false },
@@ -61,7 +61,7 @@ export default async function OwnerPublishedPreviewPage({
 
   const callbackUrl = buildPublishedPreviewCallbackPath(siteId, pageParam);
 
-  await requireSiteOwner(siteId, callbackUrl);
+  const { site: siteRow } = await requireSiteOwner(siteId, callbackUrl);
 
   const snapshot = await prisma.publishedSnapshot.findFirst({
     where: { siteId },
@@ -97,6 +97,7 @@ export default async function OwnerPublishedPreviewPage({
       previewContent = (
         <OwnerPublishedPreviewShell
           siteId={siteId}
+          siteSlug={siteRow.slug}
           site={resolved.payload.siteSchema}
           selectedPage={resolved.selectedPage}
           selectedPageId={resolved.selectedPageId}
@@ -116,8 +117,10 @@ export default async function OwnerPublishedPreviewPage({
       <p className="mb-4 text-xs text-muted-foreground">
         Owner published preview at{" "}
         <code className="rounded bg-surface-muted px-1">{previewBasePath}</code>{" "}
-        — renders the latest <code className="text-foreground">PublishedSnapshot</code>{" "}
-        only. Does not read drafts or expose a public URL.
+        — renders the latest published snapshot. Also available at your Daymark
+        public route{" "}
+        <code className="text-foreground">/sites/{siteRow.slug}</code> when
+        published.
       </p>
       {previewContent}
     </Container>

@@ -8,6 +8,7 @@ import type { PublishValidationIssue } from "@/platform/publishing";
 
 export type EditorPublishControlProps = {
   siteId: string;
+  siteSlug: string;
   isDirty: boolean;
   isSaving: boolean;
 };
@@ -38,6 +39,10 @@ function buildPublishApiPath(siteId: string): string {
   return `/api/sites/${siteId}/publish`;
 }
 
+function buildPublicSitePath(siteSlug: string): string {
+  return `/sites/${encodeURIComponent(siteSlug)}`;
+}
+
 function formatPublishedAt(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) {
@@ -66,6 +71,7 @@ function formatIssueContext(issue: PublishValidationIssue): string {
  */
 export function EditorPublishControl({
   siteId,
+  siteSlug,
   isDirty,
   isSaving,
 }: EditorPublishControlProps) {
@@ -78,6 +84,7 @@ export function EditorPublishControl({
     useState<PublishSuccessResponse | null>(null);
 
   const previewPath = `/app/sites/${siteId}/published-preview`;
+  const publicSitePath = buildPublicSitePath(siteSlug);
   const publishDisabled = isDirty || isSaving || isPublishing;
   const showValidationIssues = !isDirty && validationIssues.length > 0;
   const showPublishSuccess = !isDirty && publishSuccess !== null;
@@ -153,9 +160,9 @@ export function EditorPublishControl({
     if (showPublishSuccess && publishSuccess) {
       const warningCount = publishSuccess.warnings.length;
       if (warningCount > 0) {
-        return "Published snapshot created with warnings. This is a private snapshot, not a public website.";
+        return "Published snapshot created with warnings. View your private preview or Daymark public route below.";
       }
-      return "Published snapshot created. This is a private snapshot, not a public website.";
+      return "Published snapshot created. View your private preview or Daymark public route below.";
     }
     return "Creates a new published snapshot from your saved drafts.";
   })();
@@ -233,6 +240,13 @@ export function EditorPublishControl({
               className="font-medium text-primary hover:underline"
             >
               View private published preview
+            </Link>
+            {" · "}
+            <Link
+              href={publicSitePath}
+              className="font-medium text-primary hover:underline"
+            >
+              View public site
             </Link>
           </p>
         </div>

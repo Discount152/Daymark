@@ -7,6 +7,7 @@ import type { SiteSchema } from "@/platform/schema/site-schema";
 
 export type OwnerPublishedPreviewShellProps = {
   siteId: string;
+  siteSlug: string;
   site: SiteSchema;
   selectedPage: PageSchema;
   selectedPageId: string;
@@ -29,6 +30,7 @@ function formatPublishedAt(date: Date): string {
  */
 export function OwnerPublishedPreviewShell({
   siteId,
+  siteSlug,
   site,
   selectedPage,
   selectedPageId,
@@ -39,6 +41,7 @@ export function OwnerPublishedPreviewShell({
   children,
 }: OwnerPublishedPreviewShellProps) {
   const editorPath = `/app/sites/${siteId}/editor`;
+  const publicSitePath = `/sites/${encodeURIComponent(siteSlug)}`;
 
   return (
     <div data-owner-published-preview-shell="true" className="space-y-4">
@@ -48,8 +51,8 @@ export function OwnerPublishedPreviewShell({
       >
         <p>
           <span className="font-medium text-foreground">Private owner preview.</span>{" "}
-          This shows your latest published snapshot. It is not publicly accessible
-          yet.
+          This shows your latest published snapshot. Your site is also available at
+          its Daymark public route.
         </p>
         <p className="mt-1 text-xs">
           Last published: {formatPublishedAt(publishedAt)} · Snapshot{" "}
@@ -58,6 +61,13 @@ export function OwnerPublishedPreviewShell({
         <p className="mt-2 text-xs">
           <Link href={editorPath} className="font-medium text-primary hover:underline">
             Back to editor
+          </Link>
+          {" · "}
+          <Link
+            href={publicSitePath}
+            className="font-medium text-primary hover:underline"
+          >
+            View public site
           </Link>
         </p>
       </div>
@@ -70,7 +80,7 @@ export function OwnerPublishedPreviewShell({
         pageNavBasePath={previewBasePath}
         showPageNav
         chromeLabel="Published preview · Owner preview"
-        chromeDescription="Read-only render from your latest published snapshot. No editor controls, draft saves, or public routes."
+        chromeDescription="Read-only render from your latest published snapshot. No editor controls or draft saves."
       >
         {children}
       </SchemaPreviewShell>
@@ -96,8 +106,8 @@ export function OwnerPublishedPreviewEmptyState({
         No published snapshot yet
       </h2>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-        This private preview will appear after the site has been published. This
-        is not a public website.
+        Publish a snapshot in the editor to see your private preview and Daymark
+        public route here.
       </p>
       <p className="mt-4 text-sm">
         <Link href={editorPath} className="font-medium text-primary hover:underline">

@@ -134,6 +134,7 @@ export async function resolvePersistedEditorPagePreview(
       siteId: input.siteId,
       pageId: selectedPageId,
       lastSavedAt: pageDraft.lastSavedAt?.toISOString() ?? null,
+      siteSlug: input.siteRow.slug,
     },
   };
 }

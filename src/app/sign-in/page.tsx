@@ -5,8 +5,8 @@ import { FormMessage } from "@atlasfront/core/components/ui/form-message";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Sign in to Atlas",
-  description: "Use Google to continue to Atlas.",
+  title: "Sign in to Daymark",
+  description: "Use Google to continue to Daymark.",
   pathname: "/sign-in",
 });
 
@@ -52,7 +52,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
       <div className="mx-auto max-w-md space-y-8 text-center">
         <div className="space-y-3">
           <h1 className="text-2xl font-semibold tracking-tight">
-            Sign in to Atlas
+            Sign in to Daymark
           </h1>
           <p className="text-muted-foreground">Use Google to continue.</p>
         </div>
@@ -84,8 +84,8 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
         )}
 
         <p className="text-xs text-muted-foreground">
-          Atlas is building the account foundation for future site editing and
-          saved drafts.
+          Daymark uses Google sign-in to save your sites, drafts, and published
+          snapshots.
         </p>
       </div>
     </Container>
