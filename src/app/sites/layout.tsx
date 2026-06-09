@@ -1,4 +1,4 @@
-/** Tenant public routes — no Daymark product header/footer (see root + `(daymark)` layouts). */
+/** Tenant site preview routes — no Daymark product header/footer (see root + `(daymark)` layouts). */
 export default function PublicSitesLayout({
   children,
 }: Readonly<{

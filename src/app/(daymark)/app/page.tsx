@@ -80,7 +80,7 @@ export default async function AppLandingPage() {
           <div className="space-y-4">
             <p className="text-center text-sm text-muted-foreground">
               Your sites. Open the editor to save drafts, publish snapshots, and
-              view your Daymark public route when published.
+              preview your site inside Daymark when published.
             </p>
 
             <ul className="space-y-3" aria-label="Your sites">
@@ -116,7 +116,7 @@ export default async function AppLandingPage() {
                           variant="ghost"
                           className="w-full sm:w-auto"
                         >
-                          View public site
+                          Preview site
                         </Button>
                       ) : null}
                     </div>
