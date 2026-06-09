@@ -20,6 +20,7 @@ import { getBuilderPanelModelsForPage } from "@/platform/builder/panel/get-build
 import type { EditableTextPropPath } from "@/platform/editor/editing/update-section-prop-path";
 import { updateSectionPropPath } from "@/platform/editor/editing/update-section-prop-path";
 import { EditorPublishControl } from "@/platform/editor/editing/editor-publish-control";
+import { EditorSitePreviewControl } from "@/platform/editor/editing/editor-site-preview-control";
 import type { EditorSaveTarget } from "@/platform/editor/editor-shell-page-preview";
 import type { EditorSectionSelectionResult } from "@/platform/editor/section-selection/editor-section-selection";
 import { SchemaPageRenderer } from "@/platform/rendering/schema-page-renderer";
@@ -317,6 +318,9 @@ export function EditorDraftWorkspace({
                 saveWarnings={saveWarnings}
                 onSave={handleSaveDraft}
               />
+              {saveTarget.siteSlug ? (
+                <EditorSitePreviewControl siteSlug={saveTarget.siteSlug} />
+              ) : null}
               <EditorPublishControl
                 siteId={saveTarget.siteId}
                 siteSlug={saveTarget.siteSlug}

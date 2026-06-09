@@ -11,7 +11,7 @@ type DaymarkProductShellProps = {
   children: React.ReactNode;
 };
 
-/** Daymark product marketing + signed-in app chrome — not used on tenant public routes. */
+/** Daymark product marketing + signed-in app chrome — not used on tenant site preview routes. */
 export function DaymarkProductShell({ children }: DaymarkProductShellProps) {
   return (
     <>

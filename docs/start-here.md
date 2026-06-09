@@ -27,7 +27,9 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 **Daymark Sprint 3 — product website shell (done).** `/` is Daymark product marketing.
 
-**Daymark Sprint 4 — public route scaffold (done).** Anonymous routes at `/sites/[siteSlug]` and `/sites/[siteSlug]/[pageSlug]` render latest `PublishedSnapshot` when `Site.status = PUBLISHED`.
+**Daymark Sprint 9 — preview and export model reframe (done).** `/sites/*` = in-Daymark site preview, not final hosting. See [`preview-export-model-reframe-planning.md`](preview-export-model-reframe-planning.md).
+
+**Daymark Sprint 10 — preview copy and button scaffold (done).** Customer-facing copy reframed; **Preview site** action in editor. See [`sprint-010-preview-copy-and-button-scaffold-report.md`](sprint-010-preview-copy-and-button-scaffold-report.md).
 
 **Daymark Sprint 5 — customer journey QA (done).** Vertical slice reviewed — see [`sprint-005-customer-journey-qa-report.md`](sprint-005-customer-journey-qa-report.md).
 
@@ -86,7 +88,9 @@ Daymark is the **self-service website builder product**. It is built on the **At
 - [`sprint-009-preview-export-model-reframe-planning-report.md`](sprint-009-preview-export-model-reframe-planning-report.md) — Sprint 9 evidence
 
 ### Working on public routes / site preview
-- [`public-route-model-planning.md`](public-route-model-planning.md) — `/sites/[siteSlug]` blueprint
+- [`preview-export-model-reframe-planning.md`](preview-export-model-reframe-planning.md) — delivery model: preview inside Daymark, export for hosting (Sprint 9)
+- [`sprint-010-preview-copy-and-button-scaffold-report.md`](sprint-010-preview-copy-and-button-scaffold-report.md) — Sprint 10 copy + Preview site button
+- [`public-route-model-planning.md`](public-route-model-planning.md) — `/sites/[siteSlug]` blueprint (historical “public route” naming)
 - [`sprint-004-public-route-scaffold-report.md`](sprint-004-public-route-scaffold-report.md) — Sprint 4 evidence
 - `src/app/sites/[siteSlug]/`, `src/platform/publishing/resolve-public-published-route.ts`
 

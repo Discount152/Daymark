@@ -50,7 +50,7 @@ Sprint 8 layout isolation **remains correct:** preview pages should not show Day
 | **Publish API** | Creates snapshot; sets `PUBLISHED` |
 | **Owner preview** | `/app/sites/[siteId]/published-preview` — private, snapshot-only |
 
-Code and routes are **unchanged** in Sprint 9. Copy in `src/` still reflects the pre-reframe “public route / View public site” model (see §10).
+Code and routes are **unchanged** in Sprint 9. Customer copy in `src/` was reframed in **Daymark Sprint 10** (see [`sprint-010-preview-copy-and-button-scaffold-report.md`](sprint-010-preview-copy-and-button-scaffold-report.md)).
 
 ---
 
@@ -298,12 +298,12 @@ team accounts
 
 ## 15. Recommended next sprint
 
-**Daymark Sprint 10 — Preview Copy And Button Scaffold**
+**Daymark Sprint 11 — Preview Route Source Planning** (recommended)
 
-- **Track:** A+B  
-- **Type:** focused implementation  
-- **Scope:** Replace “View public site” / “Daymark public route” in customer `src/`; add **Preview site** editor button; homepage how-it-works step 7 reframe; **no** resolver or export yet.
+- **Track:** B  
+- **Type:** planning  
+- **Scope:** Design switching `/sites/*` preview from published snapshot only to saved-draft preview for owners; **no** implementation until planned.
 
-**Alternate if product wants draft preview before copy:** Sprint 10 — Preview Route Source Planning (Option B design only).
+**Alternate:** **Daymark Sprint 11 — Export Package Architecture Planning** if preview language feels stable enough and export architecture is the bigger gap.
 
-**Do not** jump to Export Package Architecture before customer-facing preview language is corrected.
+**Do not** jump to export package implementation before architecture is documented.

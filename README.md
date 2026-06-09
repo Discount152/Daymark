@@ -11,10 +11,11 @@ Daymark is a **self-service website builder** — sign in, create a site, edit i
 - **Create site** at `/app/sites/new` — seeds a Site + PageDraft rows; auto-generates a unique `Site.slug`
 - **Persisted editor** at `/app/sites/[siteId]/editor` — edit hero/page-hero drafts, Save draft, dirty-state guard
 - **Publish snapshot** — `POST /api/sites/[siteId]/publish` writes an immutable `PublishedSnapshot`
-- **Private owner preview** at `/app/sites/[siteId]/published-preview` — renders the latest snapshot (not public)
+- **Private owner preview** at `/app/sites/[siteId]/published-preview` — renders the latest snapshot (owner-only)
+- **Site preview inside Daymark** at `/sites/[siteSlug]` — preview route after publish (not final hosting; export coming later)
 - **Dev tooling** at `/platform/editor` and `/platform/schema-demo` — local-only schema/editor scaffolds
 
-**Not yet built:** custom domains, contact-provider delivery (contact API is 501 stub). **Public routes:** `/sites/[siteSlug]` and `/sites/[siteSlug]/[pageSlug]` when site is published.
+**Not yet built:** website export packages, custom domains, contact-provider delivery (contact API is 501 stub).
 
 ## Quick start
 
@@ -75,6 +76,7 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 - [`docs/sprint-005-customer-journey-qa-report.md`](docs/sprint-005-customer-journey-qa-report.md) — Sprint 5 customer journey QA
 - [`docs/sprint-006-customer-journey-repair-pass-report.md`](docs/sprint-006-customer-journey-repair-pass-report.md) — Sprint 6 copy/branding repair
 - [`docs/sprint-009-preview-export-model-reframe-planning-report.md`](docs/sprint-009-preview-export-model-reframe-planning-report.md) — Sprint 9 preview/export planning
+- [`docs/sprint-010-preview-copy-and-button-scaffold-report.md`](docs/sprint-010-preview-copy-and-button-scaffold-report.md) — Sprint 10 preview copy + editor button
 - [`docs/preview-export-model-reframe-planning.md`](docs/preview-export-model-reframe-planning.md) — delivery model (preview + export handoff)
 - [`docs/public-route-model-planning.md`](docs/public-route-model-planning.md) — planned public `/sites/[siteSlug]` model
 - [`docs/site-slug-data-model-scaffold-report.md`](docs/site-slug-data-model-scaffold-report.md) — `Site.slug` foundation (legacy platform Sprint 190)

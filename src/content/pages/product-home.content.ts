@@ -1,10 +1,10 @@
-/** Daymark product marketing homepage — customer-facing copy (Sprint 3, repaired Sprint 6). */
+/** Daymark product marketing homepage — customer-facing copy (Sprint 3, preview reframe Sprint 10). */
 export const productHomeContent = {
   hero: {
     eyebrow: "Self-service website builder",
     title: "Build a website you can edit, save, and publish with confidence.",
     description:
-      "Daymark helps small businesses create a professional site, update content in a visual editor, publish a snapshot, and view it on a Daymark public route—without developer jargon or fake launch promises.",
+      "Daymark helps small businesses create a professional site, update content in a visual editor, publish an export-ready snapshot, and preview it inside Daymark—without developer jargon or fake hosting promises.",
     primaryCta: { label: "Start building", href: "/sign-in" },
     secondaryCta: { label: "See how it works", href: "#how-it-works" },
   },
@@ -17,27 +17,27 @@ export const productHomeContent = {
       },
       {
         title: "Honest publishing",
-        body: "Publishing creates a snapshot of your saved content. Review it in private owner preview, then open your Daymark public route when you are ready to share.",
+        body: "Publishing creates an export-ready snapshot of your saved content. Review it in private owner preview, then open your site preview inside Daymark.",
       },
       {
         title: "Room to grow",
-        body: "Start with essential editing and Daymark-hosted public routes today. Templates, custom domains, and pricing plans will arrive as the product matures.",
+        body: "Start with essential editing and in-Daymark site preview today. Website export packages, templates, and custom domains will arrive as the product matures.",
       },
     ],
   },
   howItWorks: {
     title: "How it works",
-    description: "The current Daymark workflow—from first sign-in through your public route.",
+    description: "The current Daymark workflow—from first sign-in through site preview and export planning.",
     steps: [
       { title: "Sign in", body: "Use Google sign-in to open your workspace." },
       { title: "Create a site", body: "Daymark seeds your first site and pages automatically." },
       { title: "Edit content", body: "Update headlines and page content in the visual editor." },
       { title: "Save your draft", body: "Changes stay private until you save." },
-      { title: "Publish a snapshot", body: "Publishing freezes a version you can preview—separate from everyday editing." },
+      { title: "Publish a snapshot", body: "Publishing freezes an export-ready version you can preview—separate from everyday editing." },
       { title: "Private preview", body: "Review the published snapshot in an owner-only preview." },
       {
-        title: "Daymark public route",
-        body: "After publishing, visitors can view your site at /sites/your-slug on Daymark. Custom domains are not available yet.",
+        title: "Site preview",
+        body: "After publishing, preview your site inside Daymark at /sites/your-slug. This is not your final hosted website—export and host elsewhere when ready.",
       },
     ],
   },
@@ -50,12 +50,12 @@ export const productHomeContent = {
       "Visual editor with save draft and unsaved-change protection",
       "Publish snapshot with validation feedback",
       "Private owner preview of the latest published snapshot",
-      "Daymark public route at /sites/your-slug for published sites",
+      "In-Daymark site preview at /sites/your-slug after you publish a snapshot",
     ],
   },
   publishNote: {
     title: "Publish snapshot on Daymark",
-    body: "When you publish, Daymark stores an immutable snapshot of your saved content and opens a Daymark public route at /sites/your-slug. Use private preview to check your work first. This is not a custom domain or full launch platform yet.",
+    body: "When you publish, Daymark stores an immutable export-ready snapshot of your saved content. Use private preview and site preview inside Daymark to check your work. Website export packages and hosting with your chosen provider are coming later.",
   },
   templatesTeaser: {
     title: "Templates & styles",
@@ -67,8 +67,8 @@ export const productHomeContent = {
     ],
   },
   publicRoutesNote: {
-    title: "Daymark public route",
-    body: "Published sites are available at /sites/your-site-slug for visitors on Daymark. Custom domains and advanced sharing are not available yet—Daymark will not overclaim what is shipped.",
+    title: "Site preview inside Daymark",
+    body: "After you publish a snapshot, you can preview your site at /sites/your-site-slug inside Daymark. Daymark does not host your finished website—export and deploy with the provider you choose when that is available.",
   },
   finalCta: {
     title: "Ready to try Daymark?",

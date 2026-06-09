@@ -39,7 +39,7 @@ function buildPublishApiPath(siteId: string): string {
   return `/api/sites/${siteId}/publish`;
 }
 
-function buildPublicSitePath(siteSlug: string): string {
+function buildSitePreviewPath(siteSlug: string): string {
   return `/sites/${encodeURIComponent(siteSlug)}`;
 }
 
@@ -84,7 +84,7 @@ export function EditorPublishControl({
     useState<PublishSuccessResponse | null>(null);
 
   const previewPath = `/app/sites/${siteId}/published-preview`;
-  const publicSitePath = buildPublicSitePath(siteSlug);
+  const publicSitePath = buildSitePreviewPath(siteSlug);
   const publishDisabled = isDirty || isSaving || isPublishing;
   const showValidationIssues = !isDirty && validationIssues.length > 0;
   const showPublishSuccess = !isDirty && publishSuccess !== null;
@@ -160,9 +160,9 @@ export function EditorPublishControl({
     if (showPublishSuccess && publishSuccess) {
       const warningCount = publishSuccess.warnings.length;
       if (warningCount > 0) {
-        return "Published snapshot created with warnings. View your private preview or Daymark public route below.";
+        return "Published snapshot created with warnings. View your private preview or site preview below.";
       }
-      return "Published snapshot created. View your private preview or Daymark public route below.";
+      return "Published snapshot created. View your private preview or site preview below.";
     }
     return "Creates a new published snapshot from your saved drafts.";
   })();
@@ -246,7 +246,7 @@ export function EditorPublishControl({
               href={publicSitePath}
               className="font-medium text-primary hover:underline"
             >
-              View public site
+              Preview site
             </Link>
           </p>
         </div>

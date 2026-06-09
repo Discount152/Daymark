@@ -41,7 +41,7 @@ export function OwnerPublishedPreviewShell({
   children,
 }: OwnerPublishedPreviewShellProps) {
   const editorPath = `/app/sites/${siteId}/editor`;
-  const publicSitePath = `/sites/${encodeURIComponent(siteSlug)}`;
+  const sitePreviewPath = `/sites/${encodeURIComponent(siteSlug)}`;
 
   return (
     <div data-owner-published-preview-shell="true" className="space-y-4">
@@ -51,8 +51,8 @@ export function OwnerPublishedPreviewShell({
       >
         <p>
           <span className="font-medium text-foreground">Private owner preview.</span>{" "}
-          This shows your latest published snapshot. Your site is also available at
-          its Daymark public route.
+          This shows your latest published snapshot. You can also open your site
+          preview inside Daymark.
         </p>
         <p className="mt-1 text-xs">
           Last published: {formatPublishedAt(publishedAt)} · Snapshot{" "}
@@ -64,10 +64,10 @@ export function OwnerPublishedPreviewShell({
           </Link>
           {" · "}
           <Link
-            href={publicSitePath}
+            href={sitePreviewPath}
             className="font-medium text-primary hover:underline"
           >
-            View public site
+            Preview site
           </Link>
         </p>
       </div>
@@ -106,8 +106,8 @@ export function OwnerPublishedPreviewEmptyState({
         No published snapshot yet
       </h2>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-        Publish a snapshot in the editor to see your private preview and Daymark
-        public route here.
+        Publish a snapshot in the editor to see your private preview and site
+        preview inside Daymark here.
       </p>
       <p className="mt-4 text-sm">
         <Link href={editorPath} className="font-medium text-primary hover:underline">

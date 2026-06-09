@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: OwnerPublishedPreviewPageProp
     ...buildPageMetadata({
       title: "Published preview",
       description:
-        "Private owner preview of the latest published snapshot and Daymark public route.",
+        "Private owner preview of the latest published snapshot and site preview inside Daymark.",
       pathname: `/app/sites/${siteId}/published-preview`,
     }),
     robots: { index: false, follow: false },
@@ -117,8 +117,8 @@ export default async function OwnerPublishedPreviewPage({
       <p className="mb-4 text-xs text-muted-foreground">
         Owner published preview at{" "}
         <code className="rounded bg-surface-muted px-1">{previewBasePath}</code>{" "}
-        — renders the latest published snapshot. Also available at your Daymark
-        public route{" "}
+        — renders the latest published snapshot. Also available as site preview
+        inside Daymark at{" "}
         <code className="text-foreground">/sites/{siteRow.slug}</code> when
         published.
       </p>
