@@ -26,7 +26,7 @@ Related: [`persisted-editor-route-architecture-planning.md`](persisted-editor-ro
 | **Public/live copy transition?** | Only after public routes + slug + public route review pass |
 | **Sprint 189 implements?** | **No** — planning only |
 | **Sprint 190 slug scaffold?** | **Yes** — [`site-slug-data-model-scaffold-report.md`](site-slug-data-model-scaffold-report.md) |
-| **Recommended Sprint 191** | **Public Route Scaffold Planning** |
+| **Recommended Sprint 191** | **Superseded for Daymark** — see [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md); **Daymark Sprint 4** — Public Route Scaffold |
 
 ---
 
@@ -420,13 +420,12 @@ Recommended implementation order after Sprint 189:
    - Backfill existing dev sites from Site.name
    - Update /app/sites/new to generate slug
 
-2. Sprint 191 — Public Route Scaffold Planning
-   - File layout, resolver module, PublicSiteShell API, error matrix tests
+2. ~~Sprint 191 — Public Route Scaffold Planning~~ — **Superseded for Daymark** (Sprint 2 combined planning done). See [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md).
 
-3. Sprint 192 — Public Route Scaffold
+3. **Daymark Sprint 4 — Public Route Scaffold** (was legacy Sprint 192)
    - Implement /sites/[siteSlug] routes (no custom domains)
 
-4. Sprint 193 — Public Route Review
+4. **Daymark Sprint 8 (proposed) — Public Route Review** (was legacy Sprint 193)
    - Runtime QA, copy boundary, 404 matrix
 
 5. Later — Publish UI public link, app list status, unpublish, slug edit, redirects

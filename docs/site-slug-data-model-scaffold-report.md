@@ -145,8 +145,9 @@
 
 ## 13. Recommended Next Sprint
 
-**Sprint 191 — Public Route Scaffold Planning**
+**Superseded for Daymark forward work.** See [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md):
 
-- Plan route files, `PublicSiteShell`, snapshot resolver by slug, 404 matrix — **no implementation**.
+- **Daymark Sprint 3** — Product Website Shell (Track A)
+- **Daymark Sprint 4** — Public Route Scaffold (Track B)
 
-Do **not** implement public routes until planning sprint completes.
+Legacy note: this report’s original next step was “Sprint 191 — Public Route Scaffold Planning” (AtlasFront platform era). Combined planning is complete in Daymark Sprint 2.

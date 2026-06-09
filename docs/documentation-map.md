@@ -1,6 +1,8 @@
 # Documentation Map
 
-Grouped index of AtlasFront documentation. **Start with** [`start-here.md`](start-here.md).
+Grouped index of Daymark documentation (includes legacy AtlasFront-era docs). **Start with** [`start-here.md`](start-here.md).
+
+**Daymark sprint numbering:** Sprints 1+ are Daymark product sprints. Legacy Sprint 110–190 entries below are **AtlasFront platform-era background** — not current Daymark sprint order. Forward work: [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md).
 
 **Navigation source-of-truth roles:** [`start-here.md`](start-here.md) = entry routing; this doc = **documentation catalog**; [`client-delivery-workflow-index.md`](client-delivery-workflow-index.md) = canonical ordered client workflow path.
 
@@ -20,6 +22,9 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | --- | ---- |
 | [`start-here.md`](start-here.md) | **Primary entry** — task routing |
 | [`../README.md`](../README.md) | Repo status, install, commands |
+| [`MIGRATION.md`](MIGRATION.md) | Repo split + `@atlasfront/core` consumption |
+| [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) | **Daymark Sprint 2** — Track A+B product surface + public route strategy |
+| [`sprint-002-product-surface-public-route-strategy-planning-report.md`](sprint-002-product-surface-public-route-strategy-planning-report.md) | Daymark Sprint 2 evidence |
 | [`project-direction.md`](project-direction.md) | Strategic direction |
 | [`framework-roadmap.md`](framework-roadmap.md) | Phases and tracks |
 | [`phase-2-product-priorities.md`](phase-2-product-priorities.md) | Lane priorities |
@@ -379,4 +384,4 @@ Ephemeral sprint reports in client forks do not require map updates unless promo
 
 ---
 
-*Sprint 056 — documentation map. Updated Sprint 190 — site slug scaffold.*
+*Sprint 056 — documentation map. Updated Daymark Sprint 2 — product surface + public route strategy planning.*

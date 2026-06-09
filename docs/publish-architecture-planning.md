@@ -39,7 +39,7 @@ Related: [`persisted-editor-route-architecture-planning.md`](persisted-editor-ro
 | **Sprint 188** | **Publish UI Review** — shipped ([`publish-ui-review-report.md`](publish-ui-review-report.md)) |
 | **Sprint 189** | **Public Route Model Planning** — shipped ([`public-route-model-planning.md`](public-route-model-planning.md)) |
 | **Sprint 190** | **Site Slug Data Model Scaffold** — shipped ([`site-slug-data-model-scaffold-report.md`](site-slug-data-model-scaffold-report.md)) |
-| **Recommended Sprint 191** | **Public Route Scaffold Planning** |
+| **Recommended Sprint 191** | **Superseded for Daymark** — [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md); **Daymark Sprint 4** — Public Route Scaffold |
 
 ---
 
