@@ -13,7 +13,7 @@ import { redirect } from "next/navigation";
 
 export const metadata = buildPageMetadata({
   title: "Create site",
-  description: "Create your first Atlas site from the basic business starter template.",
+  description: "Create a new Daymark site from the basic business starter template.",
   pathname: "/app/sites/new",
 });
 
@@ -86,15 +86,11 @@ export default async function NewSitePage({ searchParams }: NewSitePageProps) {
       <div className="mx-auto max-w-md space-y-8">
         <div className="space-y-3 text-center">
           <h1 className="text-2xl font-semibold tracking-tight">
-            Create your first Atlas site
+            Create a Daymark site
           </h1>
           <p className="text-sm text-muted-foreground">
-            Give this site a working name. Atlas will create a starter site draft
-            from the basic business template.
-          </p>
-          <p className="text-xs text-muted-foreground">
-            No template picker, publish, or save-to-database editing yet — creation
-            only.
+            Give this site a name. Daymark will create a starter site with saved
+            drafts you can edit and publish.
           </p>
         </div>
 

@@ -16,6 +16,8 @@ export type EditorSaveTarget = {
   siteId: string;
   pageId: string;
   lastSavedAt: string | null;
+  /** URL slug for Daymark public route discovery after publish. */
+  siteSlug: string;
 };
 
 export type EditorShellPagePreviewResult = {

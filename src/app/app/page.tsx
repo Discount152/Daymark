@@ -6,10 +6,23 @@ import { buildPageMetadata } from "@/lib/metadata";
 import { redirect } from "next/navigation";
 
 export const metadata = buildPageMetadata({
-  title: "Atlas app",
-  description: "Signed-in app landing for Atlas.",
+  title: "Daymark app",
+  description: "Signed-in workspace for your Daymark sites.",
   pathname: "/app",
 });
+
+function formatSiteStatus(status: string): string {
+  switch (status) {
+    case "PUBLISHED":
+      return "Published";
+    case "DRAFT":
+      return "Draft";
+    case "ARCHIVED":
+      return "Archived";
+    default:
+      return status;
+  }
+}
 
 function formatSiteUpdatedAt(date: Date): string {
   return new Intl.DateTimeFormat("en", {
@@ -39,6 +52,7 @@ export default async function AppLandingPage() {
       name: true,
       description: true,
       status: true,
+      slug: true,
       homePageId: true,
       createdAt: true,
       updatedAt: true,
@@ -56,7 +70,7 @@ export default async function AppLandingPage() {
     <Container size="narrow" className="py-16 sm:py-24">
       <div className="mx-auto max-w-md space-y-8">
         <div className="space-y-3 text-center">
-          <h1 className="text-2xl font-semibold tracking-tight">Atlas app</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Daymark app</h1>
           <p className="text-muted-foreground">
             You are signed in as {signedInLabel}.
           </p>
@@ -65,8 +79,8 @@ export default async function AppLandingPage() {
         {hasSites ? (
           <div className="space-y-4">
             <p className="text-center text-sm text-muted-foreground">
-              Your sites. Open the persisted editor to load saved drafts — edits
-              are not saved to the database yet.
+              Your sites. Open the editor to save drafts, publish snapshots, and
+              view your Daymark public route when published.
             </p>
 
             <ul className="space-y-3" aria-label="Your sites">
@@ -84,16 +98,28 @@ export default async function AppLandingPage() {
                         </p>
                       ) : null}
                       <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                        {site.status} · Updated {formatSiteUpdatedAt(site.updatedAt)}
+                        {formatSiteStatus(site.status)} · Updated{" "}
+                        {formatSiteUpdatedAt(site.updatedAt)}
                       </p>
                     </div>
-                    <Button
-                      href={`/app/sites/${site.id}/editor`}
-                      variant="outline"
-                      className="w-full sm:w-auto"
-                    >
-                      Open editor
-                    </Button>
+                    <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                      <Button
+                        href={`/app/sites/${site.id}/editor`}
+                        variant="outline"
+                        className="w-full sm:w-auto"
+                      >
+                        Open editor
+                      </Button>
+                      {site.status === "PUBLISHED" && site.slug ? (
+                        <Button
+                          href={`/sites/${encodeURIComponent(site.slug)}`}
+                          variant="ghost"
+                          className="w-full sm:w-auto"
+                        >
+                          View public site
+                        </Button>
+                      ) : null}
+                    </div>
                   </div>
                 </li>
               ))}
@@ -111,9 +137,8 @@ export default async function AppLandingPage() {
               No sites are connected here yet.
             </p>
             <p className="text-xs text-muted-foreground">
-              Start your first site to create real saved drafts. The persisted
-              editor loads them read-only — edits are not saved to the database
-              yet.
+              Start your first site to create saved drafts you can edit and
+              publish.
             </p>
             <div className="flex justify-center">
               <Button href="/app/sites/new">Start a first site</Button>

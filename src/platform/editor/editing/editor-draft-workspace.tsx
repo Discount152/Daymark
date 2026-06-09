@@ -319,6 +319,7 @@ export function EditorDraftWorkspace({
               />
               <EditorPublishControl
                 siteId={saveTarget.siteId}
+                siteSlug={saveTarget.siteSlug}
                 isDirty={isDirty}
                 isSaving={isSaving}
               />
