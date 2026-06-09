@@ -154,8 +154,8 @@ No export, preview button, resolver changes, schema changes, or AtlasFront chang
 
 | Field | Value |
 | ----- | ----- |
-| **Commit** | *(filled after commit)* |
-| **Pushed to origin/main** | *(filled after push)* |
+| **Commit** | `4c4afe2` — `docs(product): reframe preview and export model` |
+| **Pushed to origin/main** | Yes |
 | **AtlasFront inspected HEAD** | `62434a7` |
 | **AtlasFront changed** | No |
 
