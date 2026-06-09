@@ -1,0 +1,289 @@
+import type {
+  OnboardingAnswers,
+  SiteArchetypeId,
+} from "@/platform/onboarding/onboarding-types";
+import { createSectionDefault } from "@/platform/schema/defaults/create-section-defaults";
+import { createMainStackPageLayout } from "@/platform/schema/layout-helpers";
+import type { PageSchema, PageSectionSchema } from "@/platform/schema/page-schema";
+import type { SiteSchema } from "@/platform/schema/site-schema";
+
+export const ONBOARDING_HOME_PAGE_ID = "page-home";
+/** Section the editor opens to first after generation (deep-linked via `?section=`). */
+export const ONBOARDING_FIRST_SECTION_ID = "hero-main";
+
+type ArchetypeCopy = {
+  heroEyebrow: string;
+  heroTitle: (name: string) => string;
+  heroDescription: string;
+  faqTitle: string;
+  faqItems: readonly { question: string; answer: string }[];
+  ctaTitle: string;
+  ctaBody: string;
+  ctaLabel: string;
+  testimonialsTitle: string;
+};
+
+const PLACEHOLDER_QUOTE_A =
+  "Add a short, real quote from a customer or collaborator once you have permission to share it.";
+const PLACEHOLDER_QUOTE_B =
+  "A second quote adds variety. Remove this block until you have real feedback to show.";
+const PLACEHOLDER_ATTRIBUTION = "Placeholder — replace with a real name before publishing";
+
+const ARCHETYPE_COPY: Record<SiteArchetypeId, ArchetypeCopy> = {
+  "service-business": {
+    heroEyebrow: "Services",
+    heroTitle: (name) => `${name} — services people can trust`,
+    heroDescription:
+      "Introduce the services you offer, who they are for, and the first step a customer should take. Replace this placeholder with your own words.",
+    faqTitle: "Common questions",
+    faqItems: [
+      {
+        question: "What services do you offer?",
+        answer:
+          "List your main services in plain language. Keep the first answer short and welcoming.",
+      },
+      {
+        question: "How do customers get started?",
+        answer:
+          "Explain the first step — a call, a form, or a quote request — without promising anything you have not set up yet.",
+      },
+    ],
+    ctaTitle: "Ready to get started?",
+    ctaBody:
+      "Point this button to how customers actually reach you — a phone number, email, or external form. Update the label to match.",
+    ctaLabel: "Contact us",
+    testimonialsTitle: "Customer feedback",
+  },
+  "local-business": {
+    heroEyebrow: "Visit us",
+    heroTitle: (name) => `${name} — find us and stop by`,
+    heroDescription:
+      "Tell visitors where you are, when you are open, and what to expect. Replace this placeholder with your own location and welcome.",
+    faqTitle: "Before you visit",
+    faqItems: [
+      {
+        question: "Where are you located and what are your hours?",
+        answer:
+          "Add your address or service area and your opening hours. Note if visits are by appointment only.",
+      },
+      {
+        question: "What should visitors know before coming?",
+        answer:
+          "Mention parking, walk-ins, or anything that helps a first-time visitor feel prepared.",
+      },
+    ],
+    ctaTitle: "Plan your visit",
+    ctaBody:
+      "Point this button to directions, a phone number, or how visitors reach you. Update the label to match your primary action.",
+    ctaLabel: "Get directions",
+    testimonialsTitle: "What locals say",
+  },
+  "studio-portfolio": {
+    heroEyebrow: "Portfolio",
+    heroTitle: (name) => `${name} — selected work`,
+    heroDescription:
+      "Lead with the work you want more of. Add your best pieces in the editor, then describe your focus in a sentence or two.",
+    faqTitle: "About the work",
+    faqItems: [
+      {
+        question: "What kind of work do you take on?",
+        answer:
+          "Describe your specialties and the projects you want more of. Avoid claims you cannot back up.",
+      },
+      {
+        question: "How do people inquire?",
+        answer:
+          "Explain how to start a project — email, a form, or an external booking link you already use.",
+      },
+    ],
+    ctaTitle: "Like what you see?",
+    ctaBody:
+      "Point this button to how people should inquire about your work. Update the label and link to match.",
+    ctaLabel: "Start an inquiry",
+    testimonialsTitle: "Client praise",
+  },
+  "product-brand": {
+    heroEyebrow: "Products",
+    heroTitle: (name) => `${name} — see what we make`,
+    heroDescription:
+      "Showcase your products and what makes them worth a look. This site drives inquiries — it does not include a cart or checkout.",
+    faqTitle: "About our products",
+    faqItems: [
+      {
+        question: "What do you make or sell?",
+        answer:
+          "Describe your product range in plain language. Group items by category if that helps visitors.",
+      },
+      {
+        question: "How do people order or inquire?",
+        answer:
+          "Explain how to buy or ask — an email, a form, or an external shop link. Daymark does not process payments yet.",
+      },
+    ],
+    ctaTitle: "Interested?",
+    ctaBody:
+      "Point this button to how people inquire or buy elsewhere. Update the label and link to match.",
+    ctaLabel: "Make an inquiry",
+    testimonialsTitle: "Customer love",
+  },
+  "landing-page": {
+    heroEyebrow: "One offer",
+    heroTitle: (name) => `${name}`,
+    heroDescription:
+      "State one clear offer and who it is for. A focused page works best with a single action — swap this copy when your offer changes.",
+    faqTitle: "Questions about this offer",
+    faqItems: [
+      {
+        question: "Who is this for?",
+        answer:
+          "Describe your ideal customer in everyday language. Avoid claims you cannot support yet.",
+      },
+      {
+        question: "What happens after someone responds?",
+        answer:
+          "Set expectations for follow-up so visitors know the next step before they act.",
+      },
+    ],
+    ctaTitle: "Take the next step",
+    ctaBody:
+      "Use one primary action for this page. Point the button to how people respond, and update the label to match.",
+    ctaLabel: "Get started",
+    testimonialsTitle: "Social proof",
+  },
+  "personal-brand": {
+    heroEyebrow: "Hello",
+    heroTitle: (name) => `${name}`,
+    heroDescription:
+      "Introduce who you are, what you offer, and why people should trust you. Replace this placeholder with your own short introduction.",
+    faqTitle: "About me",
+    faqItems: [
+      {
+        question: "What do you do?",
+        answer:
+          "Describe your work and who you help in a couple of plain sentences.",
+      },
+      {
+        question: "How do people work with you?",
+        answer:
+          "Explain the first step to working together — a message, a call, or an external booking link.",
+      },
+    ],
+    ctaTitle: "Let's connect",
+    ctaBody:
+      "Point this button to how people reach you. Update the label and link to match your preferred channel.",
+    ctaLabel: "Get in touch",
+    testimonialsTitle: "Recommendations",
+  },
+};
+
+/** Landing pages read best with a single stacked CTA; everything else uses a row. */
+function ctaVariantFor(archetypeId: SiteArchetypeId): "stack" | "row" {
+  return archetypeId === "landing-page" ? "stack" : "row";
+}
+
+function buildHomeSections(answers: OnboardingAnswers): PageSectionSchema[] {
+  const copy = ARCHETYPE_COPY[answers.archetypeId];
+  const name = answers.businessName;
+
+  const sections: PageSectionSchema[] = [
+    createSectionDefault({
+      id: ONBOARDING_FIRST_SECTION_ID,
+      type: "hero",
+      variant: "elevated-band",
+      presentation: { spacing: "spacious", tone: "accent" },
+      props: {
+        eyebrow: copy.heroEyebrow,
+        title: copy.heroTitle(name),
+        description: copy.heroDescription,
+      },
+    }),
+    createSectionDefault({
+      id: "highlights-faq",
+      type: "faq-preview",
+      presentation: { spacing: "normal", tone: "muted" },
+      props: {
+        title: copy.faqTitle,
+        description:
+          "Replace these starter questions with the ones your visitors actually ask.",
+        items: copy.faqItems.map((item) => ({ ...item })),
+      },
+    }),
+    createSectionDefault({
+      id: "cta-primary",
+      type: "marketing-cta",
+      variant: ctaVariantFor(answers.archetypeId),
+      presentation: { spacing: "compact", tone: "muted" },
+      props: {
+        title: copy.ctaTitle,
+        body: copy.ctaBody,
+        ctaHref: "/contact",
+        ctaLabel: copy.ctaLabel,
+      },
+    }),
+  ];
+
+  // Honesty rule: only include a testimonials section when the user says they have real proof.
+  // Never auto-generate fake testimonials (user-stories.md, Validation Rules).
+  if (answers.proof === "yes") {
+    sections.push(
+      createSectionDefault({
+        id: "proof-testimonials",
+        type: "testimonials-preview",
+        presentation: { spacing: "normal", tone: "default" },
+        props: {
+          title: copy.testimonialsTitle,
+          description:
+            "Add your real customer quotes here. These placeholders are not real and must be replaced before publishing.",
+          idPrefix: `onboarding-${answers.archetypeId}`,
+          items: [
+            { quote: PLACEHOLDER_QUOTE_A, attribution: PLACEHOLDER_ATTRIBUTION },
+            { quote: PLACEHOLDER_QUOTE_B, attribution: PLACEHOLDER_ATTRIBUTION },
+          ],
+        },
+      }),
+    );
+  }
+
+  return sections;
+}
+
+export type OnboardingDraft = {
+  site: SiteSchema;
+  pages: readonly PageSchema[];
+};
+
+/**
+ * Builds a personalized, honest single-page draft from wizard answers.
+ * Uses only registered section types; testimonials appear only when real proof is claimed.
+ */
+export function buildOnboardingDraft(answers: OnboardingAnswers): OnboardingDraft {
+  const sections = buildHomeSections(answers);
+  const homePage: PageSchema = {
+    id: ONBOARDING_HOME_PAGE_ID,
+    title: "Home",
+    slug: "home",
+    sections,
+    layout: createMainStackPageLayout(sections),
+  };
+
+  const site: SiteSchema = {
+    id: "site-onboarding",
+    name: answers.businessName,
+    description: undefined,
+    homePageId: homePage.id,
+    pages: [homePage],
+    navigation: [
+      {
+        id: "nav-home",
+        label: "Home",
+        pageId: homePage.id,
+        href: "#page-home",
+      },
+    ],
+    metadata: {
+      title: answers.businessName,
+    },
+  };
+
+  return { site, pages: [homePage] };
+}

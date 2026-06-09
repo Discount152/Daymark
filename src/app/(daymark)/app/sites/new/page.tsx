@@ -1,131 +1,58 @@
 import { auth } from "@/auth";
 import { Container } from "@atlasfront/core/components/layout/container";
-import { Button } from "@atlasfront/core/components/ui/button";
-import { FormMessage } from "@atlasfront/core/components/ui/form-message";
-import { Input } from "@atlasfront/core/components/ui/input";
-import { Label } from "@atlasfront/core/components/ui/label";
 import { buildPageMetadata } from "@/lib/metadata";
-import {
-  createFirstSite,
-  validateSiteName,
-} from "@/platform/onboarding/create-first-site";
+import { createSiteFromOnboarding } from "@/platform/onboarding/create-site-from-onboarding";
+import { ONBOARDING_FIRST_SECTION_ID } from "@/platform/onboarding/build-onboarding-draft";
+import { validateOnboardingAnswers } from "@/platform/onboarding/validate-onboarding-answers";
+import type { OnboardingAnswers } from "@/platform/onboarding/onboarding-types";
+import { OnboardingWizard } from "@/platform/onboarding/wizard/onboarding-wizard";
 import { redirect } from "next/navigation";
 
 export const metadata = buildPageMetadata({
   title: "Create site",
-  description: "Create a new Daymark site from the basic business starter template.",
+  description:
+    "Answer a few questions and Daymark builds a starter site you can edit and preview.",
   pathname: "/app/sites/new",
 });
 
-type NewSitePageProps = {
-  searchParams: Promise<{ error?: string | string[] }>;
-};
-
-function firstQueryParam(
-  value: string | string[] | undefined,
-): string | undefined {
-  if (Array.isArray(value)) {
-    return value[0];
-  }
-  return value;
-}
-
-const ERROR_MESSAGES: Record<string, string> = {
-  "name-required": "Site name is required.",
-  "name-too-long": "Site name must be 80 characters or fewer.",
-  "create-failed": "Could not create the site. Try again.",
-};
-
-export default async function NewSitePage({ searchParams }: NewSitePageProps) {
+export default async function NewSitePage() {
   const session = await auth();
 
   if (!session?.user?.id) {
     redirect("/sign-in?callbackUrl=/app/sites/new");
   }
 
-  const params = await searchParams;
-  const errorKey = firstQueryParam(params.error);
-  const errorMessage = errorKey ? ERROR_MESSAGES[errorKey] : undefined;
-
-  async function createSiteAction(formData: FormData) {
+  async function createSiteAction(payload: OnboardingAnswers) {
     "use server";
 
     const actionSession = await auth();
     if (!actionSession?.user?.id) {
-      redirect("/sign-in?callbackUrl=/app/sites/new");
+      return { error: "Your session expired. Please sign in again." };
     }
 
-    const rawName = formData.get("siteName");
-    const validation = validateSiteName(
-      typeof rawName === "string" ? rawName : "",
-    );
-
+    const validation = validateOnboardingAnswers(payload);
     if (!validation.ok) {
-      const errorParam =
-        validation.error === ERROR_MESSAGES["name-required"]
-          ? "name-required"
-          : "name-too-long";
-      redirect(`/app/sites/new?error=${errorParam}`);
+      return { error: validation.error };
     }
 
     let site;
     try {
-      site = await createFirstSite({
+      site = await createSiteFromOnboarding({
         ownerUserId: actionSession.user.id,
-        siteName: validation.name,
+        answers: validation.answers,
       });
     } catch {
-      redirect("/app/sites/new?error=create-failed");
+      return { error: "Could not create the site. Try again." };
     }
 
-    redirect(`/app/sites/${site.id}/editor`);
+    redirect(
+      `/app/sites/${site.id}/editor?section=${ONBOARDING_FIRST_SECTION_ID}&onboarded=1`,
+    );
   }
 
   return (
-    <Container size="narrow" className="py-16 sm:py-24">
-      <div className="mx-auto max-w-md space-y-8">
-        <div className="space-y-3 text-center">
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Create a Daymark site
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Give this site a name. Daymark will create a starter site with saved
-            drafts you can edit and publish.
-          </p>
-        </div>
-
-        <form action={createSiteAction} className="space-y-6">
-          <div className="space-y-2">
-            <Label htmlFor="siteName">Site name</Label>
-            <Input
-              id="siteName"
-              name="siteName"
-              type="text"
-              required
-              maxLength={80}
-              autoComplete="off"
-              placeholder="e.g. Harbor & Pine"
-            />
-          </div>
-
-          {errorMessage ? (
-            <FormMessage tone="error">{errorMessage}</FormMessage>
-          ) : null}
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:justify-between">
-            <Button type="submit" className="w-full sm:w-auto">
-              Create site
-            </Button>
-            <Button
-              href="/app"
-              variant="outline"
-              className="w-full sm:w-auto"
-            >
-              Back to app
-            </Button>
-          </div>
-        </form>
-      </div>
+    <Container size="narrow" className="py-12 sm:py-16">
+      <OnboardingWizard onCreateSite={createSiteAction} />
     </Container>
   );
 }

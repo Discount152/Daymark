@@ -3,11 +3,16 @@ import { buildPageMetadata } from "@/lib/metadata";
 import { ReadOnlyEditorShell } from "@/platform/editor/read-only-editor-shell";
 import { resolvePersistedEditorPagePreview } from "@/platform/editor/persisted-editor/persisted-editor-page-preview";
 import { requireSiteOwner } from "@/platform/editor/persisted-editor/require-site-owner";
+import { OnboardingSetupChecklist } from "@/platform/onboarding/onboarding-setup-checklist";
 import { notFound } from "next/navigation";
 
 type PersistedEditorPageProps = {
   params: Promise<{ siteId: string }>;
-  searchParams: Promise<{ page?: string | string[]; section?: string | string[] }>;
+  searchParams: Promise<{
+    page?: string | string[];
+    section?: string | string[];
+    onboarded?: string | string[];
+  }>;
 };
 
 function firstQueryParam(
@@ -57,6 +62,7 @@ export default async function PersistedEditorPage({
   const query = await searchParams;
   const pageParam = firstQueryParam(query.page);
   const sectionParam = firstQueryParam(query.section);
+  const justOnboarded = firstQueryParam(query.onboarded) === "1";
 
   const callbackUrl = buildPersistedEditorCallbackPath(
     siteId,
@@ -81,6 +87,7 @@ export default async function PersistedEditorPage({
 
   return (
     <Container className="py-8 sm:py-12">
+      {justOnboarded ? <OnboardingSetupChecklist /> : null}
       <p className="mb-4 text-xs text-muted-foreground">
         Site editor at{" "}
         <code className="rounded bg-surface-muted px-1">{editorBasePath}</code>{" "}

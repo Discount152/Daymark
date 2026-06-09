@@ -1,0 +1,108 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  buildOnboardingDraft,
+  ONBOARDING_FIRST_SECTION_ID,
+} from "@/platform/onboarding/build-onboarding-draft";
+import { SITE_ARCHETYPE_IDS } from "@/platform/onboarding/onboarding-types";
+import type {
+  OnboardingAnswers,
+  SiteArchetypeId,
+} from "@/platform/onboarding/onboarding-types";
+import { getRenderModule } from "@/platform/registry/render-registry";
+import {
+  parseFaqPreviewSectionProps,
+  parseHeroSectionProps,
+  parseMarketingCtaSectionProps,
+  parseTestimonialsPreviewSectionProps,
+} from "@/platform/registry/parse-section-props";
+
+function answersFor(
+  archetypeId: SiteArchetypeId,
+  overrides: Partial<OnboardingAnswers> = {},
+): OnboardingAnswers {
+  return {
+    businessName: "Harbor & Pine",
+    siteType: "services",
+    visitorGoal: "contact",
+    archetypeId,
+    proof: "later",
+    ...overrides,
+  };
+}
+
+describe("buildOnboardingDraft", () => {
+  it("produces a single home page whose layout matches its sections", () => {
+    const { site, pages } = buildOnboardingDraft(answersFor("service-business"));
+    expect(pages).toHaveLength(1);
+    expect(site.homePageId).toBe(pages[0].id);
+
+    const home = pages[0];
+    const sectionIds = home.sections.map((section) => section.id);
+    const layoutIds = home.layout?.zones
+      .flatMap((zone) => zone.containers)
+      .flatMap((container) => container.sectionIds);
+    expect(layoutIds).toEqual(sectionIds);
+    expect(sectionIds[0]).toBe(ONBOARDING_FIRST_SECTION_ID);
+  });
+
+  it("personalizes the hero with the business name for every archetype", () => {
+    for (const id of SITE_ARCHETYPE_IDS) {
+      const { pages } = buildOnboardingDraft(
+        answersFor(id, { businessName: "Acme Co" }),
+      );
+      const hero = pages[0].sections.find(
+        (section) => section.id === ONBOARDING_FIRST_SECTION_ID,
+      );
+      expect(hero).toBeDefined();
+      expect(String(hero?.props.title)).toContain("Acme Co");
+    }
+  });
+
+  it("only includes a testimonials section when real proof is claimed", () => {
+    const without = buildOnboardingDraft(answersFor("service-business", { proof: "later" }));
+    expect(
+      without.pages[0].sections.some((s) => s.type === "testimonials-preview"),
+    ).toBe(false);
+
+    const declined = buildOnboardingDraft(answersFor("service-business", { proof: "no" }));
+    expect(
+      declined.pages[0].sections.some((s) => s.type === "testimonials-preview"),
+    ).toBe(false);
+
+    const withProof = buildOnboardingDraft(answersFor("service-business", { proof: "yes" }));
+    expect(
+      withProof.pages[0].sections.some((s) => s.type === "testimonials-preview"),
+    ).toBe(true);
+  });
+
+  it("generates only registered section types with valid props for every archetype", () => {
+    for (const id of SITE_ARCHETYPE_IDS) {
+      const { pages } = buildOnboardingDraft(answersFor(id, { proof: "yes" }));
+      for (const section of pages[0].sections) {
+        expect(getRenderModule(section.type)).toBeDefined();
+
+        switch (section.type) {
+          case "hero":
+            expect(parseHeroSectionProps(section.props)).not.toBeNull();
+            break;
+          case "faq-preview":
+            expect(parseFaqPreviewSectionProps(section.props)).not.toBeNull();
+            break;
+          case "marketing-cta":
+            expect(
+              parseMarketingCtaSectionProps(section.props, section.variant),
+            ).not.toBeNull();
+            break;
+          case "testimonials-preview":
+            expect(
+              parseTestimonialsPreviewSectionProps(section.props),
+            ).not.toBeNull();
+            break;
+          default:
+            throw new Error(`Unexpected section type: ${section.type}`);
+        }
+      }
+    }
+  });
+});

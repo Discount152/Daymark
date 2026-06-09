@@ -60,6 +60,63 @@ export function buildPersistedSiteShell(
   };
 }
 
+export type PersistGeneratedSiteInput = {
+  ownerUserId: string;
+  siteName: string;
+  /** Full site schema (pages carry sections) used to derive the persisted shell. */
+  templateSite: SiteSchema;
+  /** Full pages persisted as editable PageDraft rows. */
+  pages: readonly PageSchema[];
+};
+
+/**
+ * Persists an owned Site plus PageDraft rows atomically.
+ * Shared by the basic template path and the get-started wizard. Seeds are read-only copies.
+ */
+export async function persistGeneratedSite(
+  input: PersistGeneratedSiteInput,
+): Promise<Site> {
+  const persistedShell = buildPersistedSiteShell(
+    input.templateSite,
+    input.siteName,
+  );
+  const createdAt = new Date();
+
+  return prisma.$transaction(async (tx) => {
+    const slug = await generateUniqueSiteSlug(input.siteName, async (candidate) => {
+      const existing = await tx.site.findUnique({
+        where: { slug: candidate },
+        select: { id: true },
+      });
+      return existing !== null;
+    });
+
+    const site = await tx.site.create({
+      data: {
+        ownerUserId: input.ownerUserId,
+        name: input.siteName,
+        slug,
+        description: input.templateSite.description ?? null,
+        homePageId: input.templateSite.homePageId,
+        status: "DRAFT",
+        siteSchema: persistedShell as unknown as Prisma.InputJsonValue,
+      },
+    });
+
+    await tx.pageDraft.createMany({
+      data: input.pages.map((page) => ({
+        siteId: site.id,
+        pageId: page.id,
+        pageSchema: page as unknown as Prisma.InputJsonValue,
+        updatedByUserId: input.ownerUserId,
+        lastSavedAt: createdAt,
+      })),
+    });
+
+    return site;
+  });
+}
+
 export type CreateFirstSiteInput = {
   ownerUserId: string;
   siteName: string;
@@ -79,40 +136,11 @@ export async function createFirstSite(
 
   const templateSite = siteDefault.site;
   const fullPages = templateSite.pages.map((page) => clonePageSchema(page));
-  const persistedShell = buildPersistedSiteShell(templateSite, input.siteName);
-  const createdAt = new Date();
 
-  return prisma.$transaction(async (tx) => {
-    const slug = await generateUniqueSiteSlug(input.siteName, async (candidate) => {
-      const existing = await tx.site.findUnique({
-        where: { slug: candidate },
-        select: { id: true },
-      });
-      return existing !== null;
-    });
-
-    const site = await tx.site.create({
-      data: {
-        ownerUserId: input.ownerUserId,
-        name: input.siteName,
-        slug,
-        description: templateSite.description ?? null,
-        homePageId: templateSite.homePageId,
-        status: "DRAFT",
-        siteSchema: persistedShell as unknown as Prisma.InputJsonValue,
-      },
-    });
-
-    await tx.pageDraft.createMany({
-      data: fullPages.map((page) => ({
-        siteId: site.id,
-        pageId: page.id,
-        pageSchema: page as unknown as Prisma.InputJsonValue,
-        updatedByUserId: input.ownerUserId,
-        lastSavedAt: createdAt,
-      })),
-    });
-
-    return site;
+  return persistGeneratedSite({
+    ownerUserId: input.ownerUserId,
+    siteName: input.siteName,
+    templateSite,
+    pages: fullPages,
   });
 }
