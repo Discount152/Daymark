@@ -174,11 +174,10 @@ Full matrix: planning doc §8.
 
 | Field | Value |
 | ----- | ----- |
+| **Commit** | `cce98ce` — `docs(product): plan surface and public route strategy` |
 | **Repo** | Daymark only |
-| **Suggested message** | `docs(product): plan surface and public route strategy` |
+| **Pushed to origin/main** | Yes — `07818e9..cce98ce` |
 | **AtlasFront** | Inspected at `62434a7`; unchanged |
-
-*(Commit hash and push status filled after commit.)*
 
 ---
 
