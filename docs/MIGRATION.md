@@ -19,14 +19,43 @@ Sprint numbering **resets at Sprint 1** for Daymark. The Sprint 110–190 histor
 
 ## Migration phases
 
-1. **Phase 1 — Bootstrap (this commit).** Copy the working tree into the Daymark repo, reconfigure identity (package name, port 3001, env, README/start-here), and get gates green: `lint`, `typecheck`, `test`, `build`. AtlasFront is left untouched.
-2. **Phase 2 — Workspace link.** Link Daymark to a local AtlasFront checkout via a pnpm workspace so framework code is imported rather than duplicated.
-3. **Phase 3 — Strip AtlasFront.** Once Daymark passes gates and a manual sign-in works, remove platform/product code (`src/platform`, `src/app/app`, `src/app/platform`, `src/app/sign-in`, site/auth APIs, `auth.ts`, `prisma/`) and platform docs from AtlasFront; rewrite AtlasFront as framework-only.
-4. **Phase 4 — Package.** Extract AtlasFront as an installable package (`@atlasfront/core`).
+1. **Phase 1 — Bootstrap. _(done)_** Copy the working tree into the Daymark repo, reconfigure identity (package name, port 3001, env, README/start-here), and get gates green: `lint`, `typecheck`, `test`, `build`. AtlasFront is left untouched.
+2. **Phase 3 — Strip AtlasFront. _(done)_** Remove platform/product code (`src/platform`, `src/app/app`, `src/app/platform`, `src/app/sign-in`, site/auth APIs, `auth.ts`, `prisma/`) and platform docs from AtlasFront; rewrite AtlasFront as framework-only. _(Run before Phase 2 to make the package boundary clean.)_
+3. **Phase 2/4 — Consume the package. _(done)_** Daymark imports the framework from `@atlasfront/core` via a local `link:` to a sibling AtlasFront checkout, with `transpilePackages` compiling its raw TypeScript source. The duplicated framework code was deleted from Daymark. See **Consuming the framework locally** below.
 
-## Temporary duplication
+## Consuming the framework locally
 
-Phase 1 deliberately copies AtlasFront framework code (`src/components`, `src/features`, `src/lib`, `src/styles`, `src/config`, `src/content`) plus the marketing routes so Daymark builds standalone. This duplication is removed in Phase 2/4. The inherited marketing site and AtlasFront branding in `src/config`/`src/content` are placeholders until Daymark ships its own marketing site.
+Daymark imports the presentational framework layer from **`@atlasfront/core`** (AtlasFront's package name). It links to a local checkout rather than a published package, so framework edits are picked up live.
+
+**Required layout** — the two repos must sit side by side under a shared parent:
+
+```
+F:\Frameworks\
+├─ AtlasFront\   # the @atlasfront/core package
+└─ Daymark\      # this app (link: ../AtlasFront)
+```
+
+This co-location is **not optional**: Turbopack sandboxes module resolution to `turbopack.root`. Daymark sets `turbopack.root` to the shared parent (`next.config.ts`) so Turbopack can resolve the linked sibling. A checkout outside this layout will fail to build with `Module not found: @atlasfront/core/...`.
+
+**Setup after clone/pull:**
+
+```powershell
+cd F:\Frameworks\Daymark
+pnpm install      # recreates the link: junction to ../AtlasFront
+pnpm db:generate  # regenerate the Prisma client
+```
+
+**What comes from the package vs. stays local:**
+
+| From `@atlasfront/core` | Local to Daymark |
+| ----------------------- | ---------------- |
+| `components/*` | `config/*`, `content/*` |
+| `features/*/components`, `features/*/types`, `features/*/lib` | `features/*/data` (content loaders) |
+| `lib/cn`, `styles/globals.css` | `lib/metadata`, `lib/prisma`, `platform/*`, `app/*`, `types/*` |
+
+**Tailwind v4:** `src/styles/globals.css` is a shim that re-imports the package theme and adds an `@source` pointing at the package so Tailwind scans the linked component classes (auto-detection is rooted at the consumer, which would otherwise miss them).
+
+**Adding framework files:** when AtlasFront gains/removes/renames a file in its public surface (`components`, `features`, `lib`), run `pnpm generate-exports` **in the AtlasFront repo** to refresh its `exports` map, otherwise Daymark can't import the new subpath. Explicit per-file exports are required because no `exports` wildcard form resolves under TypeScript, Turbopack, and Node simultaneously.
 
 ## Local differences from AtlasFront
 
