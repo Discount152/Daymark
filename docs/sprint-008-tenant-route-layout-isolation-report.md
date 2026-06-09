@@ -176,8 +176,8 @@ Dev server restarted after route moves (stale instance returned 500 until restar
 
 | Field | Value |
 | ----- | ----- |
-| **Commit** | *(filled after commit)* |
-| **Pushed to origin/main** | *(filled after push)* |
+| **Commit** | `b39373a` — `fix(platform): isolate tenant route layout` |
+| **Pushed to origin/main** | Yes |
 | **AtlasFront inspected HEAD** | `62434a7` |
 | **AtlasFront changed** | No |
 
