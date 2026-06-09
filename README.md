@@ -61,17 +61,19 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 
 - `src/app` — routes: marketing, `sign-in`, `app/*` (product), `platform/*` (dev tools), `api/*`
 - `src/platform` — schema, render registry, editor, builder panels, publishing, sites (slug)
-- `src/components`, `src/features`, `src/lib`, `src/styles` — AtlasFront framework code (currently copied; see migration note)
+- `src/config`, `src/content`, `src/features/*/data`, `src/lib/metadata` — Daymark-local content and config
+- Presentational UI — imported from `@atlasfront/core` (see [`MIGRATION.md`](docs/MIGRATION.md))
 - `prisma` — schema + migrations (`Site`, `PageDraft`, `PublishedSnapshot`, auth models)
 - `docs` — product planning, architecture, and sprint reports
 
 ## Documentation
 
 - [`docs/start-here.md`](docs/start-here.md) — orientation and task routing
-- [`docs/MIGRATION.md`](docs/MIGRATION.md) — how Daymark was split out of AtlasFront
+- [`docs/MIGRATION.md`](docs/MIGRATION.md) — split from AtlasFront and `@atlasfront/core` consumption
+- [`docs/product-surface-public-route-strategy-planning.md`](docs/product-surface-public-route-strategy-planning.md) — Track A+B strategy (Sprint 2)
 - [`docs/public-route-model-planning.md`](docs/public-route-model-planning.md) — planned public `/sites/[siteSlug]` model
-- [`docs/site-slug-data-model-scaffold-report.md`](docs/site-slug-data-model-scaffold-report.md) — `Site.slug` foundation
+- [`docs/site-slug-data-model-scaffold-report.md`](docs/site-slug-data-model-scaffold-report.md) — `Site.slug` foundation (legacy platform Sprint 190)
 
 ## Status
 
-**Sprint 1 (repo bootstrap).** Daymark was forked from the AtlasFront monorepo so the product (auth, editor, publish) lives in its own repo. Framework code is currently copied in; a later step links Daymark to AtlasFront as a dependency (workspace, then npm package). See [`docs/MIGRATION.md`](docs/MIGRATION.md).
+**Daymark Sprint 1 (repo bootstrap) and Sprint 2 (surface + public route planning) complete.** Daymark consumes `@atlasfront/core` from a sibling AtlasFront checkout under `F:\Frameworks\`. **Next:** Sprint 3 — Product Website Shell. See [`docs/start-here.md`](docs/start-here.md) and [`docs/MIGRATION.md`](docs/MIGRATION.md).

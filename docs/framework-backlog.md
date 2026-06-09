@@ -200,9 +200,9 @@ Implementation **candidates** for upcoming sprints (select via sprint decision c
 | Publish UI review | done | Sprint 188 | Runtime + source review; healthy enough | [`publish-ui-review-report.md`](publish-ui-review-report.md) | Sprint 188 |
 | Public route model planning | done | Sprint 189 | `/sites/[siteSlug]` blueprint | [`public-route-model-planning.md`](public-route-model-planning.md) | Sprint 189 |
 | Site slug data model scaffold | done | Sprint 190 | `Site.slug` migration + backfill + create flow | [`site-slug-data-model-scaffold-report.md`](site-slug-data-model-scaffold-report.md) | Sprint 190 |
-| Public route scaffold planning | planned | Sprint 191 | Route files + PublicSiteShell API | Site slug scaffold | Sprint 191 |
-| Public route scaffold | planned | Sprint 192 | `/sites/[siteSlug]` implementation | Route scaffold planning | Sprint 192 |
-| Public route review | planned | Sprint 193 | Runtime QA + copy boundary | Public route scaffold | Sprint 193 |
+| Public route scaffold planning | done (Daymark) | Daymark Sprint 2 | Combined surface + route strategy | [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) | Daymark Sprint 2 |
+| Public route scaffold | planned | Daymark Sprint 4 | `/sites/[siteSlug]` implementation | Product surface planning + slug scaffold | Daymark Sprint 4 |
+| Public route review | planned | Daymark Sprint 8 (proposed) | Runtime QA + copy boundary | Public route scaffold | Daymark Sprint 8 |
 | Contact provider contract in source (optional seam) | deferred | After Outcome 3 + fork decision | Not main default provider | Gated |
 | Second real client intake | planned | Strengthen repave triggers | Business decision | Business decision |
 | Asset / visual / contact docs refinement | planned | Tighten Lane 3 + contact gates from evidence | — | Backlog |
@@ -337,4 +337,4 @@ See [`feature-module-maturity-audit.md`](feature-module-maturity-audit.md) for p
 
 ---
 
-*Framework backlog version: Sprint 190. Active platform track: auth → create → list → editor → save → navigation warning → safety review → publish stack → owner preview → publish UI → public route planning → site slug. Last completed: Sprint 190 — site slug scaffold ([`site-slug-data-model-scaffold-report.md`](site-slug-data-model-scaffold-report.md)). Next recommended: Sprint 191 — Public Route Scaffold Planning. (Historical framework-era item: Sprint 074 — Client Preview Feedback Workflow Polish.)*
+*Framework backlog version: Sprint 190 (AtlasFront platform era). **Daymark forward work** uses Daymark Sprint numbers — see [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) and [`start-here.md`](start-here.md). Last platform-era item: Sprint 190 — site slug scaffold. Daymark Sprint 2 — surface + public route strategy planning complete. Next recommended: **Daymark Sprint 3 — Product Website Shell** (Track A), then **Sprint 4 — Public Route Scaffold** (Track B).*

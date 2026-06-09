@@ -11,7 +11,7 @@ Daymark is the **self-service website builder product**. It is built on the **At
 | Fact | Detail |
 | ---- | ------ |
 | **Product** | Daymark — sign in → create site → edit drafts → publish snapshot → private owner preview |
-| **Framework dependency** | AtlasFront (components, sections, feature modules) — currently copied in; later a package |
+| **Framework dependency** | `@atlasfront/core` from local [AtlasFront](https://github.com/Discount152/AtlasFront) (`link:../AtlasFront`) — see [`MIGRATION.md`](MIGRATION.md) |
 | **Dev URL** | http://localhost:3001 |
 | **Database** | PostgreSQL via Prisma — one DB per deploy |
 | **Auth** | Auth.js (Google) + Prisma adapter |
@@ -21,10 +21,16 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 ## Current status
 
-**Sprint 1 — repo bootstrap.** Product code imported from AtlasFront (commit `61b0e31`) into its own repo. Gates green; manual sign-in is the bootstrap acceptance check.
+**Daymark Sprint 1 — repo bootstrap (done).** Product code imported from AtlasFront (commit `61b0e31`); consumes `@atlasfront/core` via local link (see [`MIGRATION.md`](MIGRATION.md)).
+
+**Daymark Sprint 2 — product surface + public route strategy planning (done).** See [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md).
 
 **Publish chain in place:** save draft → publish snapshot → `PublishedSnapshot` → private owner preview.
 **`Site.slug`** exists for future public routes; **public `/sites/[siteSlug]` rendering is not implemented**.
+
+**Next recommended:** **Daymark Sprint 3 — Product Website Shell** (Track A). Then Sprint 4 — Public Route Scaffold (Track B).
+
+> Legacy docs referencing AtlasFront platform **Sprint 110–190** or pivot-draft **191–196** are background only — not Daymark sprint numbers.
 
 ---
 
@@ -53,10 +59,14 @@ Daymark is the **self-service website builder product**. It is built on the **At
 - `src/platform/schema/` — Site/Page schema + layout
 - [`publish-architecture-planning.md`](publish-architecture-planning.md), [`publish-ui-planning.md`](publish-ui-planning.md)
 
+### Working on product surface / marketing
+- [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) — Track A+B strategy (Sprint 2)
+- **Next:** Daymark Sprint 3 — product website shell at `/`
+
 ### Working on public routes (future)
 - [`public-route-model-planning.md`](public-route-model-planning.md) — `/sites/[siteSlug]` blueprint
 - [`site-slug-data-model-scaffold-report.md`](site-slug-data-model-scaffold-report.md) — `Site.slug` foundation
-- **Next:** public route scaffold planning
+- **Next:** Daymark Sprint 4 — public route scaffold
 
 ### Working on auth / data
 - `auth.ts`, `src/lib/prisma.ts`, `prisma/schema.prisma`
