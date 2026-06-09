@@ -71,9 +71,10 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 - [`docs/start-here.md`](docs/start-here.md) — orientation and task routing
 - [`docs/MIGRATION.md`](docs/MIGRATION.md) — split from AtlasFront and `@atlasfront/core` consumption
 - [`docs/product-surface-public-route-strategy-planning.md`](docs/product-surface-public-route-strategy-planning.md) — Track A+B strategy (Sprint 2)
+- [`docs/sprint-003-product-website-shell-report.md`](docs/sprint-003-product-website-shell-report.md) — Sprint 3 product homepage
 - [`docs/public-route-model-planning.md`](docs/public-route-model-planning.md) — planned public `/sites/[siteSlug]` model
 - [`docs/site-slug-data-model-scaffold-report.md`](docs/site-slug-data-model-scaffold-report.md) — `Site.slug` foundation (legacy platform Sprint 190)
 
 ## Status
 
-**Daymark Sprint 1 (repo bootstrap) and Sprint 2 (surface + public route planning) complete.** Daymark consumes `@atlasfront/core` from a sibling AtlasFront checkout under `F:\Frameworks\`. **Next:** Sprint 3 — Product Website Shell. See [`docs/start-here.md`](docs/start-here.md) and [`docs/MIGRATION.md`](docs/MIGRATION.md).
+**Daymark Sprint 1 (repo bootstrap), Sprint 2 (planning), and Sprint 3 (product homepage shell) complete.** Daymark consumes `@atlasfront/core` from a sibling AtlasFront checkout under `F:\Frameworks\`. **Next:** Sprint 4 — Public Route Scaffold. See [`docs/start-here.md`](docs/start-here.md) and [`docs/MIGRATION.md`](docs/MIGRATION.md).
