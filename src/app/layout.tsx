@@ -1,13 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { SiteFooter } from "@atlasfront/core/components/layout/site-footer";
-import { SiteHeader } from "@atlasfront/core/components/layout/site-header";
-import {
-  footerExploreLinks,
-  footerLegalLinks,
-} from "@/config/footer.config";
-import { navigationItems } from "@/config/navigation.config";
-import { siteConfig } from "@/config/site.config";
 import { buildRootMetadata } from "@/lib/metadata";
 import "@/styles/globals.css";
 
@@ -34,18 +26,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground antialiased">
-        <SiteHeader
-          siteName={siteConfig.name}
-          navigationItems={navigationItems}
-        />
-        <main className="flex-1">{children}</main>
-        <SiteFooter
-          siteName={siteConfig.name}
-          legalName={siteConfig.business.legalName}
-          email={siteConfig.business.email}
-          footerExploreLinks={footerExploreLinks}
-          footerLegalLinks={footerLegalLinks}
-        />
+        {children}
       </body>
     </html>
   );

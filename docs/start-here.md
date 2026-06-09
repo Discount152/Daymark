@@ -33,11 +33,13 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 **Daymark Sprint 6 — customer journey repair pass (done).** Copy, branding, and public URL discovery aligned with shipped behavior — see [`sprint-006-customer-journey-repair-pass-report.md`](sprint-006-customer-journey-repair-pass-report.md).
 
-**Daymark Sprint 7 — customer journey repair review (done).** Sprint 6 repairs verified; tenant layout isolation is next — see [`sprint-007-customer-journey-repair-review-report.md`](sprint-007-customer-journey-repair-review-report.md).
+**Daymark Sprint 7 — customer journey repair review (done).** Sprint 6 repairs verified — see [`sprint-007-customer-journey-repair-review-report.md`](sprint-007-customer-journey-repair-review-report.md).
 
-**Publish chain in place:** save draft → publish snapshot → `PublishedSnapshot` → private owner preview → **public view (when published)**.
+**Daymark Sprint 8 — tenant route layout isolation (done).** `/sites/*` no longer inherits Daymark product header/footer — see [`sprint-008-tenant-route-layout-isolation-report.md`](sprint-008-tenant-route-layout-isolation-report.md).
 
-**Next recommended:** **Daymark Sprint 8 — Tenant Route Layout Isolation** (repair/polish).
+**Publish chain in place:** save draft → publish snapshot → `PublishedSnapshot` → private owner preview → **public view (when published)** on tenant-only chrome.
+
+**Next recommended:** **Daymark Sprint 9 — Tenant Route Layout Review** (Review).
 
 > Legacy docs referencing AtlasFront platform **Sprint 110–190** or pivot-draft **191–196** are background only — not Daymark sprint numbers.
 
@@ -57,8 +59,8 @@ Daymark is the **self-service website builder product**. It is built on the **At
 | `/api/auth/[...nextauth]` | Auth.js handler |
 | `/platform/editor`, `/platform/schema-demo` | Local dev scaffolds (no auth/persistence) |
 | `/`, marketing routes | **Daymark product homepage** at `/`; legacy framework routes at `/about`, `/services`, etc. |
-| `/sites/[siteSlug]` | Public tenant home — latest published snapshot (anonymous) |
-| `/sites/[siteSlug]/[pageSlug]` | Public tenant page by `PageSchema.slug` |
+| `/sites/[siteSlug]` | Public tenant home — latest published snapshot (anonymous; **tenant chrome only**) |
+| `/sites/[siteSlug]/[pageSlug]` | Public tenant page by `PageSchema.slug` (no Daymark product header/footer) |
 
 ---
 
@@ -73,7 +75,7 @@ Daymark is the **self-service website builder product**. It is built on the **At
 ### Working on product surface / marketing
 - [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) — Track A+B strategy (Sprint 2)
 - [`sprint-003-product-website-shell-report.md`](sprint-003-product-website-shell-report.md) — Sprint 3 evidence
-- Product homepage: `src/app/page.tsx`, `src/content/pages/product-home.content.ts`
+- Product homepage: `src/app/(daymark)/page.tsx`, `src/content/pages/product-home.content.ts`
 
 ### Working on public routes
 - [`public-route-model-planning.md`](public-route-model-planning.md) — `/sites/[siteSlug]` blueprint
