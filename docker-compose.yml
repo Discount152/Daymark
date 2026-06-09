@@ -1,0 +1,20 @@
+# Local PostgreSQL for Daymark Prisma migrations.
+# Host port 5434 avoids conflict with AtlasFront's local Postgres (5433) when both run.
+# Copy .env.example to .env and set DATABASE_URL to match this service.
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: daymark-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: daymark
+      POSTGRES_PASSWORD: daymark
+      POSTGRES_DB: daymark
+    ports:
+      - "5434:5432"
+    volumes:
+      - daymark-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  daymark-postgres-data:
