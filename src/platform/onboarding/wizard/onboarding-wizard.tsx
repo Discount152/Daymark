@@ -12,12 +12,15 @@ import {
   SITE_ARCHETYPE_LIST,
 } from "@/platform/onboarding/site-archetypes";
 import { recommendArchetype } from "@/platform/onboarding/recommend-archetype";
-import type {
-  OnboardingAnswers,
-  OnboardingProofAvailability,
-  OnboardingSiteType,
-  OnboardingVisitorGoal,
-  SiteArchetypeId,
+import {
+  archetypeSupportsOfferings,
+  MAX_OFFERINGS,
+  MAX_OFFERING_LENGTH,
+  type OnboardingAnswers,
+  type OnboardingProofAvailability,
+  type OnboardingSiteType,
+  type OnboardingVisitorGoal,
+  type SiteArchetypeId,
 } from "@/platform/onboarding/onboarding-types";
 import {
   labelForOption,
@@ -35,16 +38,24 @@ export type OnboardingWizardProps = {
   onCreateSite: CreateSiteAction;
 };
 
-const STEP_LABELS = [
-  "Name",
-  "Type",
-  "Goal",
-  "Structure",
-  "Proof",
-  "Review",
-] as const;
+type StepKey =
+  | "name"
+  | "type"
+  | "goal"
+  | "structure"
+  | "offerings"
+  | "proof"
+  | "review";
 
-const TOTAL_STEPS = STEP_LABELS.length;
+const STEP_TITLES: Record<StepKey, string> = {
+  name: "Name",
+  type: "Type",
+  goal: "Goal",
+  structure: "Structure",
+  offerings: "Offerings",
+  proof: "Proof",
+  review: "Review",
+};
 
 function OptionCard<T extends string>({
   option,
@@ -77,18 +88,22 @@ function OptionCard<T extends string>({
 }
 
 function StepHeader({
-  step,
+  position,
+  total,
+  stepKey,
   title,
   description,
 }: {
-  step: number;
+  position: number;
+  total: number;
+  stepKey: StepKey;
   title: string;
   description: string;
 }) {
   return (
     <div className="space-y-2">
       <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-        Step {step + 1} of {TOTAL_STEPS} · {STEP_LABELS[step]}
+        Step {position + 1} of {total} · {STEP_TITLES[stepKey]}
       </p>
       <h1 className="text-2xl font-semibold tracking-tight text-foreground">
         {title}
@@ -107,6 +122,8 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
   );
   const [chosenArchetype, setChosenArchetype] =
     useState<SiteArchetypeId | null>(null);
+  const [offerings, setOfferings] = useState<string[]>([]);
+  const [offeringDraft, setOfferingDraft] = useState("");
   const [proof, setProof] = useState<OnboardingProofAvailability | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -121,16 +138,40 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
   const selectedArchetype: SiteArchetypeId | null =
     chosenArchetype ?? recommendation?.recommendedId ?? null;
 
+  const showOfferings =
+    selectedArchetype !== null && archetypeSupportsOfferings(selectedArchetype);
+
+  // Steps are dynamic: the offerings branch only appears for offering-led structures.
+  const steps = useMemo<StepKey[]>(() => {
+    const base: StepKey[] = ["name", "type", "goal", "structure"];
+    if (showOfferings) {
+      base.push("offerings");
+    }
+    base.push("proof", "review");
+    return base;
+  }, [showOfferings]);
+
+  const total = steps.length;
+  const safeIndex = Math.min(stepIndex, total - 1);
+  const currentStep = steps[safeIndex];
   const trimmedName = businessName.trim();
 
   function goNext() {
     setError(null);
-    setStepIndex((index) => Math.min(index + 1, TOTAL_STEPS - 1));
+    setStepIndex(Math.min(safeIndex + 1, total - 1));
   }
 
   function goBack() {
     setError(null);
-    setStepIndex((index) => Math.max(index - 1, 0));
+    setStepIndex(Math.max(safeIndex - 1, 0));
+  }
+
+  function jumpTo(key: StepKey) {
+    const index = steps.indexOf(key);
+    if (index >= 0) {
+      setError(null);
+      setStepIndex(index);
+    }
   }
 
   function handleSiteType(value: OnboardingSiteType) {
@@ -143,17 +184,36 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
     setChosenArchetype(null);
   }
 
+  function addOffering() {
+    const trimmed = offeringDraft.trim().slice(0, MAX_OFFERING_LENGTH);
+    if (trimmed.length === 0 || offerings.length >= MAX_OFFERINGS) {
+      return;
+    }
+    if (offerings.some((item) => item.toLowerCase() === trimmed.toLowerCase())) {
+      setOfferingDraft("");
+      return;
+    }
+    setOfferings((current) => [...current, trimmed]);
+    setOfferingDraft("");
+  }
+
+  function removeOffering(value: string) {
+    setOfferings((current) => current.filter((item) => item !== value));
+  }
+
   const canContinue = (() => {
-    switch (stepIndex) {
-      case 0:
+    switch (currentStep) {
+      case "name":
         return trimmedName.length > 0;
-      case 1:
+      case "type":
         return siteType !== null;
-      case 2:
+      case "goal":
         return visitorGoal !== null;
-      case 3:
+      case "structure":
         return selectedArchetype !== null;
-      case 4:
+      case "offerings":
+        return true; // optional — users can skip
+      case "proof":
         return proof !== null;
       default:
         return true;
@@ -181,6 +241,7 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
         visitorGoal,
         archetypeId: selectedArchetype,
         proof,
+        offerings: showOfferings ? offerings : [],
       });
       if (result?.error) {
         setError(result.error);
@@ -199,19 +260,21 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
         className="h-1.5 w-full overflow-hidden rounded-full bg-surface-muted"
         role="progressbar"
         aria-valuemin={1}
-        aria-valuemax={TOTAL_STEPS}
-        aria-valuenow={stepIndex + 1}
+        aria-valuemax={total}
+        aria-valuenow={safeIndex + 1}
       >
         <div
           className="h-full rounded-full bg-primary transition-all"
-          style={{ width: `${((stepIndex + 1) / TOTAL_STEPS) * 100}%` }}
+          style={{ width: `${((safeIndex + 1) / total) * 100}%` }}
         />
       </div>
 
-      {stepIndex === 0 ? (
+      {currentStep === "name" ? (
         <div className="space-y-6">
           <StepHeader
-            step={0}
+            position={safeIndex}
+            total={total}
+            stepKey="name"
             title="What's your business or project called?"
             description="This becomes your site name and the first headline. You can change it anytime."
           />
@@ -229,10 +292,12 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
         </div>
       ) : null}
 
-      {stepIndex === 1 ? (
+      {currentStep === "type" ? (
         <div className="space-y-6">
           <StepHeader
-            step={1}
+            position={safeIndex}
+            total={total}
+            stepKey="type"
             title="What are you making?"
             description="Pick the closest match. We use this to recommend a starting structure — you can switch later."
           />
@@ -249,10 +314,12 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
         </div>
       ) : null}
 
-      {stepIndex === 2 ? (
+      {currentStep === "goal" ? (
         <div className="space-y-6">
           <StepHeader
-            step={2}
+            position={safeIndex}
+            total={total}
+            stepKey="goal"
             title="What should visitors do first?"
             description="Your most important visitor action shapes the whole homepage."
           />
@@ -269,10 +336,12 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
         </div>
       ) : null}
 
-      {stepIndex === 3 && recommendation ? (
+      {currentStep === "structure" && recommendation ? (
         <div className="space-y-6">
           <StepHeader
-            step={3}
+            position={safeIndex}
+            total={total}
+            stepKey="structure"
             title="Here's the structure we recommend"
             description={recommendation.reason}
           />
@@ -313,10 +382,74 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
         </div>
       ) : null}
 
-      {stepIndex === 4 ? (
+      {currentStep === "offerings" ? (
         <div className="space-y-6">
           <StepHeader
-            step={4}
+            position={safeIndex}
+            total={total}
+            stepKey="offerings"
+            title="What do you offer?"
+            description="Add a few of your main services or products. We'll put them on your homepage. This is optional — you can skip and add them later."
+          />
+          <div className="space-y-3">
+            <div className="flex gap-2">
+              <Input
+                value={offeringDraft}
+                maxLength={MAX_OFFERING_LENGTH}
+                placeholder="e.g. Kitchen remodels"
+                aria-label="Add an offering"
+                onChange={(event) => setOfferingDraft(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    addOffering();
+                  }
+                }}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                onClick={addOffering}
+                disabled={
+                  offeringDraft.trim().length === 0 ||
+                  offerings.length >= MAX_OFFERINGS
+                }
+              >
+                Add
+              </Button>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {offerings.length} of {MAX_OFFERINGS} added.
+            </p>
+            {offerings.length > 0 ? (
+              <ul className="flex flex-wrap gap-2">
+                {offerings.map((item) => (
+                  <li key={item}>
+                    <button
+                      type="button"
+                      onClick={() => removeOffering(item)}
+                      className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted/30 px-3 py-1 text-xs text-foreground hover:border-primary/50"
+                      aria-label={`Remove ${item}`}
+                    >
+                      {item}
+                      <span aria-hidden="true" className="text-muted-foreground">
+                        ×
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
+      {currentStep === "proof" ? (
+        <div className="space-y-6">
+          <StepHeader
+            position={safeIndex}
+            total={total}
+            stepKey="proof"
             title="Do you have real customer testimonials?"
             description="We never invent reviews. We only add a testimonials section if you have real ones to use."
           />
@@ -333,10 +466,12 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
         </div>
       ) : null}
 
-      {stepIndex === 5 && selectedArchetype ? (
+      {currentStep === "review" && selectedArchetype ? (
         <div className="space-y-6">
           <StepHeader
-            step={5}
+            position={safeIndex}
+            total={total}
+            stepKey="review"
             title="Check your answers"
             description="Review your choices, then create your editable draft. Nothing is published yet."
           />
@@ -344,27 +479,36 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
             <ReviewRow
               label="Name"
               value={trimmedName || "Not chosen"}
-              onEdit={() => setStepIndex(0)}
+              onEdit={() => jumpTo("name")}
             />
             <ReviewRow
               label="Making"
               value={labelForOption(SITE_TYPE_OPTIONS, siteType)}
-              onEdit={() => setStepIndex(1)}
+              onEdit={() => jumpTo("type")}
             />
             <ReviewRow
               label="Visitor goal"
               value={labelForOption(VISITOR_GOAL_OPTIONS, visitorGoal)}
-              onEdit={() => setStepIndex(2)}
+              onEdit={() => jumpTo("goal")}
             />
             <ReviewRow
               label="Structure"
               value={getSiteArchetype(selectedArchetype).label}
-              onEdit={() => setStepIndex(3)}
+              onEdit={() => jumpTo("structure")}
             />
+            {showOfferings ? (
+              <ReviewRow
+                label="Offerings"
+                value={
+                  offerings.length > 0 ? offerings.join(", ") : "None added"
+                }
+                onEdit={() => jumpTo("offerings")}
+              />
+            ) : null}
             <ReviewRow
               label="Testimonials"
               value={labelForOption(PROOF_OPTIONS, proof)}
-              onEdit={() => setStepIndex(4)}
+              onEdit={() => jumpTo("proof")}
             />
           </dl>
 
@@ -384,7 +528,7 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
       {error ? <FormMessage tone="error">{error}</FormMessage> : null}
 
       <div className="flex items-center justify-between gap-3">
-        {stepIndex > 0 ? (
+        {safeIndex > 0 ? (
           <Button
             type="button"
             variant="outline"
@@ -399,7 +543,7 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
           </Button>
         )}
 
-        {stepIndex < TOTAL_STEPS - 1 ? (
+        {currentStep !== "review" ? (
           <Button type="button" onClick={goNext} disabled={!canContinue}>
             Continue
           </Button>

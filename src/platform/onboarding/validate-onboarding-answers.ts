@@ -1,10 +1,14 @@
 import { validateSiteName } from "@/platform/onboarding/create-first-site";
 import {
+  archetypeSupportsOfferings,
   isSiteArchetypeId,
+  MAX_OFFERING_LENGTH,
+  MAX_OFFERINGS,
   type OnboardingAnswers,
   type OnboardingProofAvailability,
   type OnboardingSiteType,
   type OnboardingVisitorGoal,
+  type SiteArchetypeId,
 } from "@/platform/onboarding/onboarding-types";
 
 const SITE_TYPES: readonly OnboardingSiteType[] = [
@@ -29,6 +33,30 @@ const PROOF_VALUES: readonly OnboardingProofAvailability[] = ["yes", "no", "late
 
 function inSet<T extends string>(set: readonly T[], value: unknown): value is T {
   return typeof value === "string" && (set as readonly string[]).includes(value);
+}
+
+/** Sanitizes offerings: trims, drops empties, caps length and count. Empty unless archetype supports it. */
+function sanitizeOfferings(
+  raw: unknown,
+  archetypeId: SiteArchetypeId,
+): string[] {
+  if (!archetypeSupportsOfferings(archetypeId) || !Array.isArray(raw)) {
+    return [];
+  }
+  const cleaned: string[] = [];
+  for (const entry of raw) {
+    if (typeof entry !== "string") {
+      continue;
+    }
+    const trimmed = entry.trim().slice(0, MAX_OFFERING_LENGTH);
+    if (trimmed.length > 0) {
+      cleaned.push(trimmed);
+    }
+    if (cleaned.length >= MAX_OFFERINGS) {
+      break;
+    }
+  }
+  return cleaned;
 }
 
 export type ValidateOnboardingAnswersResult =
@@ -73,6 +101,7 @@ export function validateOnboardingAnswers(
       visitorGoal: record.visitorGoal,
       archetypeId: record.archetypeId,
       proof: record.proof,
+      offerings: sanitizeOfferings(record.offerings, record.archetypeId),
     },
   };
 }

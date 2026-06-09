@@ -27,8 +27,15 @@ function answersFor(
     visitorGoal: "contact",
     archetypeId,
     proof: "later",
+    offerings: [],
     ...overrides,
   };
+}
+
+function findHero(
+  sections: readonly { id: string; props: Record<string, unknown> }[],
+) {
+  return sections.find((section) => section.id === ONBOARDING_FIRST_SECTION_ID);
 }
 
 describe("buildOnboardingDraft", () => {
@@ -74,6 +81,32 @@ describe("buildOnboardingDraft", () => {
     expect(
       withProof.pages[0].sections.some((s) => s.type === "testimonials-preview"),
     ).toBe(true);
+  });
+
+  it("uses offerings in the hero and first FAQ for offering-led archetypes", () => {
+    const { pages } = buildOnboardingDraft(
+      answersFor("service-business", {
+        offerings: ["Kitchen remodels", "Bathroom remodels"],
+      }),
+    );
+    const sections = pages[0].sections;
+    const hero = findHero(sections);
+    expect(String(hero?.props.description)).toContain(
+      "We offer Kitchen remodels and Bathroom remodels.",
+    );
+
+    const faq = sections.find((s) => s.type === "faq-preview");
+    const firstItem = (faq?.props.items as { question: string; answer: string }[])[0];
+    expect(firstItem.question).toBe("What do you offer?");
+    expect(firstItem.answer).toContain("Kitchen remodels");
+  });
+
+  it("ignores offerings for archetypes that do not support them", () => {
+    const { pages } = buildOnboardingDraft(
+      answersFor("landing-page", { offerings: ["Should not appear"] }),
+    );
+    const hero = findHero(pages[0].sections);
+    expect(String(hero?.props.description)).not.toContain("Should not appear");
   });
 
   it("generates only registered section types with valid props for every archetype", () => {
