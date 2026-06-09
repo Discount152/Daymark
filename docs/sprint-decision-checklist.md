@@ -2,7 +2,7 @@
 
 Use **before writing or starting** a future AtlasFront Cursor sprint prompt.
 
-**Unsure where to start?** Read [`start-here.md`](start-here.md) and [`documentation-map.md`](documentation-map.md) first. **Choosing next work?** See [`core-backlog-review.md`](core-backlog-review.md).
+**Unsure where to start?** Read [`start-here.md`](start-here.md) and [`documentation-map.md`](documentation-map.md) first. **Choosing next work?** See [`core-backlog-review.md`](core-backlog-review.md). **After a Daymark sprint?** Fill a report per [`daymark-sprint-report-template.md`](daymark-sprint-report-template.md).
 
 Related: [`module-governance.md`](module-governance.md), [`implementation-rules.md`](implementation-rules.md), [`framework-backlog.md`](framework-backlog.md), [`documentation-pruning-report.md`](documentation-pruning-report.md), [`road-repave-audit-plan.md`](road-repave-audit-plan.md), [`first-real-client-readiness-gate.md`](first-real-client-readiness-gate.md), [`starter-freeze-policy.md`](starter-freeze-policy.md), [`gated-work-registry.md`](gated-work-registry.md), [`phase-3-maintenance-systems-planning.md`](phase-3-maintenance-systems-planning.md).
 

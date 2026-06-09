@@ -2,6 +2,10 @@
 
 **Track:** A — Product Surface  
 **Type:** implementation  
+**Repo:** `F:\Frameworks\Daymark`  
+**GitHub:** `https://github.com/Discount152/Daymark`
+
+Format: [`daymark-sprint-report-template.md`](daymark-sprint-report-template.md) — Format B (implementation).
 
 ---
 
@@ -13,8 +17,10 @@
 | **Branch** | `main` |
 | **Working tree before edits** | Clean |
 | **Daymark remote** | `https://github.com/Discount152/Daymark.git` |
-| **AtlasFront HEAD (inspected)** | `62434a7` — unchanged |
-| **Baseline gates before edits** | lint / typecheck / test / build — pass |
+| **AtlasFront remote** | `https://github.com/Discount152/AtlasFront.git` (inspected only) |
+| **AtlasFront HEAD (inspected)** | `62434a7` — Merge pull request #3 from Discount152/feat/package-exports |
+| **Docs inspected** | `product-surface-public-route-strategy-planning.md`, `sprint-002-product-surface-public-route-strategy-planning-report.md`, `start-here.md`, `MIGRATION.md`, `public-usage-matrix.md`, `gated-work-registry.md`, `implementation-rules.md`, `sprint-decision-checklist.md`, `public-route-model-planning.md`, `publish-ui-planning.md`, `publish-architecture-planning.md` |
+| **Baseline gates before edits** | lint / typecheck / test / build / prisma validate — pass |
 
 ---
 
@@ -36,11 +42,13 @@
 
 | Check | Result |
 | ----- | ------ |
-| Daymark only | Yes |
-| AtlasFront unchanged | Yes |
+| Daymark = product target | Yes — `F:\Frameworks\Daymark` |
+| AtlasFront modified this sprint | **No** |
 | No `/sites/[siteSlug]` routes | Yes |
 | No prisma migrations | Yes |
 | No publish/editor/platform publishing changes | Yes |
+| Co-location / `@atlasfront/core` link | Unchanged |
+| `docs/agent-handoff.md` recreated | **No** |
 
 ---
 
@@ -100,6 +108,17 @@
 
 Removed primary use of AtlasFront framework hero (“modular frontend framework…”), planned modules, and developer next-steps from `/`.
 
+### CTAs added
+
+| CTA | Target |
+| --- | ------ |
+| Start building (primary) | `/sign-in` |
+| See how it works (secondary) | `#how-it-works` |
+
+### Claims intentionally avoided
+
+No “your site is live,” “go live,” public URL promises, billing, AI builder, template marketplace, or custom-domain claims.
+
 ### Routes not added
 
 No `/sites/*`, no new marketing subpages in this sprint.
@@ -128,19 +147,21 @@ No `/sites/*`, no new marketing subpages in this sprint.
 | `pnpm test` | Pass — 19/19 |
 | `pnpm build` | Pass — no `/sites/*` routes |
 | `pnpm prisma validate` | Pass |
-| Forbidden phrase grep | Pass (no false claims in `src/`) |
+| Forbidden phrase grep (`src/`) | Pass — no false claims |
+| `git diff -- prisma src/app/sites src/app/app/sites src/app/api/sites src/platform/publishing src/platform/editor` | No changes |
 
 ---
 
 ## 11. Runtime / Manual QA Notes
 
-Dev server: `pnpm dev` at `http://localhost:3001/`.
+Dev server already running at `http://localhost:3001/` (new `pnpm dev` attempt hit EADDRINUSE — existing instance used).
 
 Verified:
 
-- `/` renders Daymark product homepage (header shows **Daymark**).
+- `/` renders Daymark product homepage; page title **Daymark — Build and publish your website**.
+- Header site name **Daymark**; nav: Home, How it works, Sign in.
 - Primary CTA links to `/sign-in`.
-- `#how-it-works` anchor section present.
+- `#how-it-works` section present (7 steps).
 - `/sign-in` loads.
 - Legacy routes (`/about`, `/services`) still exist but removed from primary nav.
 
@@ -150,10 +171,11 @@ Verified:
 
 | Field | Value |
 | ----- | ----- |
+| **Repo** | Daymark only |
 | **Commit** | `ce8779a` — `feat(product): scaffold Daymark homepage` |
-| **Message** | `feat(product): scaffold Daymark homepage` |
-| **Pushed to origin/main** | Yes |
-| **AtlasFront** | Unchanged at `62434a7` |
+| **Pushed to origin/main** | Yes — `9caaa9a..e6e3ffc` (includes `e6e3ffc` report sync) |
+| **AtlasFront inspected HEAD** | `62434a7` — Merge pull request #3 from Discount152/feat/package-exports |
+| **AtlasFront changed** | No |
 
 ---
 
@@ -164,6 +186,8 @@ Verified:
 - **Track:** B  
 - **Type:** scaffold  
 - **Repo:** `F:\Frameworks\Daymark`  
-- **Purpose:** `/sites/[siteSlug]` + `[pageSlug]` per `public-route-model-planning.md`
+- **Purpose:** `/sites/[siteSlug]` + `[pageSlug]` per `public-route-model-planning.md`  
 
-Completes vertical slice step 7 (public view) after implementation + review.
+Completes vertical slice step 7 (public view) after implementation and review.
+
+Do **not** recommend another Track A implementation unless Sprint 4 reveals immediate product-surface repair.

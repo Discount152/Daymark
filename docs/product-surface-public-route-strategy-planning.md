@@ -362,7 +362,8 @@ AI builds your site · Marketplace templates · Custom domain ready · SEO autom
 | -------- | ------- | ------- |
 | Durable planning | `docs/<topic>-planning.md` | `product-surface-public-route-strategy-planning.md` |
 | Planning evidence | `docs/sprint-<NNN>-<slug>-report.md` | `sprint-002-product-surface-public-route-strategy-planning-report.md` |
-| Implementation/review evidence | `docs/sprint-<NNN>-<slug>-report.md` | `sprint-003-product-website-shell-report.md` (future) |
+| Implementation/review evidence | `docs/sprint-<NNN>-<slug>-report.md` | `sprint-003-product-website-shell-report.md` |
+| Report template (blank) | `docs/daymark-sprint-report-template.md` | Format A (planning) and Format B (implementation) |
 
 `<NNN>` = 3-digit Daymark sprint number.
 

@@ -83,4 +83,4 @@ Daymark is the **self-service website builder product**. It is built on the **At
 pnpm lint && pnpm typecheck && pnpm test && pnpm build
 ```
 
-> Background docs from the AtlasFront platform era (Sprints 110–190) are retained in this `docs/` folder as reference. Daymark's own sprint history starts at Sprint 1.
+> Background docs from the AtlasFront platform era (Sprints 110–190) are retained in this `docs/` folder as reference. Daymark's own sprint history starts at Sprint 1. **Report format:** [`daymark-sprint-report-template.md`](daymark-sprint-report-template.md).
