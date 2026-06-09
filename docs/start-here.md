@@ -33,9 +33,11 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 **Daymark Sprint 6 — customer journey repair pass (done).** Copy, branding, and public URL discovery aligned with shipped behavior — see [`sprint-006-customer-journey-repair-pass-report.md`](sprint-006-customer-journey-repair-pass-report.md).
 
+**Daymark Sprint 7 — customer journey repair review (done).** Sprint 6 repairs verified; tenant layout isolation is next — see [`sprint-007-customer-journey-repair-review-report.md`](sprint-007-customer-journey-repair-review-report.md).
+
 **Publish chain in place:** save draft → publish snapshot → `PublishedSnapshot` → private owner preview → **public view (when published)**.
 
-**Next recommended:** **Daymark Sprint 7 — Customer Journey Repair Review** (Review).
+**Next recommended:** **Daymark Sprint 8 — Tenant Route Layout Isolation** (repair/polish).
 
 > Legacy docs referencing AtlasFront platform **Sprint 110–190** or pivot-draft **191–196** are background only — not Daymark sprint numbers.
 
