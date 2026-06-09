@@ -124,9 +124,11 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
     useState<SiteArchetypeId | null>(null);
   const [offerings, setOfferings] = useState<string[]>([]);
   const [offeringDraft, setOfferingDraft] = useState("");
+  const [offeringNotice, setOfferingNotice] = useState<string | null>(null);
   const [proof, setProof] = useState<OnboardingProofAvailability | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [visited, setVisited] = useState<StepKey[]>(["name"]);
 
   const recommendation = useMemo(() => {
     if (!siteType || !visitorGoal) {
@@ -156,9 +158,17 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
   const currentStep = steps[safeIndex];
   const trimmedName = businessName.trim();
 
+  function markVisited(key: StepKey) {
+    setVisited((current) =>
+      current.includes(key) ? current : [...current, key],
+    );
+  }
+
   function goNext() {
     setError(null);
-    setStepIndex(Math.min(safeIndex + 1, total - 1));
+    const nextIndex = Math.min(safeIndex + 1, total - 1);
+    markVisited(steps[nextIndex]);
+    setStepIndex(nextIndex);
   }
 
   function goBack() {
@@ -184,21 +194,49 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
     setChosenArchetype(null);
   }
 
-  function addOffering() {
-    const trimmed = offeringDraft.trim().slice(0, MAX_OFFERING_LENGTH);
-    if (trimmed.length === 0 || offerings.length >= MAX_OFFERINGS) {
+  // Accepts a single entry or comma-separated list (e.g. paste "a, b, c").
+  function addOfferings(rawInput: string) {
+    const candidates = rawInput
+      .split(",")
+      .map((value) => value.trim().slice(0, MAX_OFFERING_LENGTH))
+      .filter((value) => value.length > 0);
+    if (candidates.length === 0) {
       return;
     }
-    if (offerings.some((item) => item.toLowerCase() === trimmed.toLowerCase())) {
-      setOfferingDraft("");
-      return;
+
+    const next = [...offerings];
+    let duplicates = 0;
+    let capped = false;
+    for (const candidate of candidates) {
+      if (next.length >= MAX_OFFERINGS) {
+        capped = true;
+        break;
+      }
+      if (next.some((item) => item.toLowerCase() === candidate.toLowerCase())) {
+        duplicates += 1;
+        continue;
+      }
+      next.push(candidate);
     }
-    setOfferings((current) => [...current, trimmed]);
+
+    setOfferings(next);
     setOfferingDraft("");
+
+    const notes: string[] = [];
+    if (duplicates > 0) {
+      notes.push(
+        `${duplicates} duplicate${duplicates > 1 ? "s" : ""} skipped`,
+      );
+    }
+    if (capped) {
+      notes.push(`limit of ${MAX_OFFERINGS} reached`);
+    }
+    setOfferingNotice(notes.length > 0 ? notes.join(" · ") : null);
   }
 
   function removeOffering(value: string) {
     setOfferings((current) => current.filter((item) => item !== value));
+    setOfferingNotice(null);
   }
 
   const canContinue = (() => {
@@ -256,17 +294,56 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
 
   return (
     <div className="mx-auto max-w-xl space-y-8">
-      <div
-        className="h-1.5 w-full overflow-hidden rounded-full bg-surface-muted"
-        role="progressbar"
-        aria-valuemin={1}
-        aria-valuemax={total}
-        aria-valuenow={safeIndex + 1}
-      >
+      <div className="space-y-3">
+        <div className="flex items-start justify-between gap-3">
+          <nav
+            aria-label="Setup steps"
+            className="flex flex-wrap gap-1.5"
+          >
+            {steps.map((key, index) => {
+              const isCurrent = index === safeIndex;
+              const isVisited = visited.includes(key);
+              const navigable = isVisited && !isCurrent;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  disabled={!navigable}
+                  aria-current={isCurrent ? "step" : undefined}
+                  onClick={() => jumpTo(key)}
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                    isCurrent
+                      ? "bg-primary text-primary-foreground"
+                      : navigable
+                        ? "bg-surface-muted text-foreground hover:bg-surface-muted/70"
+                        : "bg-surface-muted/40 text-muted-foreground"
+                  }`}
+                >
+                  {index + 1}. {STEP_TITLES[key]}
+                </button>
+              );
+            })}
+          </nav>
+          <Button
+            variant="ghost"
+            href="/app"
+            className="h-8 shrink-0 px-2 text-xs"
+          >
+            Exit
+          </Button>
+        </div>
         <div
-          className="h-full rounded-full bg-primary transition-all"
-          style={{ width: `${((safeIndex + 1) / total) * 100}%` }}
-        />
+          className="h-1.5 w-full overflow-hidden rounded-full bg-surface-muted"
+          role="progressbar"
+          aria-valuemin={1}
+          aria-valuemax={total}
+          aria-valuenow={safeIndex + 1}
+        >
+          <div
+            className="h-full rounded-full bg-primary transition-all"
+            style={{ width: `${((safeIndex + 1) / total) * 100}%` }}
+          />
+        </div>
       </div>
 
       {currentStep === "name" ? (
@@ -389,27 +466,27 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
             total={total}
             stepKey="offerings"
             title="What do you offer?"
-            description="Add a few of your main services or products. We'll put them on your homepage. This is optional — you can skip and add them later."
+            description="Add your main services or products. Type one and press Enter, or paste a comma-separated list. This is optional — you can skip and add them later."
           />
           <div className="space-y-3">
             <div className="flex gap-2">
               <Input
                 value={offeringDraft}
-                maxLength={MAX_OFFERING_LENGTH}
-                placeholder="e.g. Kitchen remodels"
+                maxLength={400}
+                placeholder="e.g. Kitchen remodels, Bathroom remodels"
                 aria-label="Add an offering"
                 onChange={(event) => setOfferingDraft(event.target.value)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") {
                     event.preventDefault();
-                    addOffering();
+                    addOfferings(offeringDraft);
                   }
                 }}
               />
               <Button
                 type="button"
                 variant="outline"
-                onClick={addOffering}
+                onClick={() => addOfferings(offeringDraft)}
                 disabled={
                   offeringDraft.trim().length === 0 ||
                   offerings.length >= MAX_OFFERINGS
@@ -420,6 +497,9 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
             </div>
             <p className="text-xs text-muted-foreground">
               {offerings.length} of {MAX_OFFERINGS} added.
+              {offeringNotice ? (
+                <span className="ml-2 text-amber-700">{offeringNotice}</span>
+              ) : null}
             </p>
             {offerings.length > 0 ? (
               <ul className="flex flex-wrap gap-2">
@@ -538,9 +618,7 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
             Back
           </Button>
         ) : (
-          <Button variant="ghost" href="/app">
-            Cancel
-          </Button>
+          <span aria-hidden="true" />
         )}
 
         {currentStep !== "review" ? (

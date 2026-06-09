@@ -24,6 +24,20 @@ function formatSiteStatus(status: string): string {
   }
 }
 
+/** Colored status pill — quick visual scan of site state on the dashboard. */
+function statusBadgeClasses(status: string): string {
+  switch (status) {
+    case "PUBLISHED":
+      return "bg-emerald-100 text-emerald-800";
+    case "DRAFT":
+      return "bg-amber-100 text-amber-800";
+    case "ARCHIVED":
+      return "bg-zinc-200 text-zinc-700";
+    default:
+      return "bg-surface-muted text-muted-foreground";
+  }
+}
+
 function formatSiteUpdatedAt(date: Date): string {
   return new Intl.DateTimeFormat("en", {
     dateStyle: "medium",
@@ -97,9 +111,15 @@ export default async function AppLandingPage() {
                           {site.description}
                         </p>
                       ) : null}
-                      <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                        {formatSiteStatus(site.status)} · Updated{" "}
-                        {formatSiteUpdatedAt(site.updatedAt)}
+                      <p className="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-wide text-muted-foreground">
+                        <span
+                          className={`rounded-full px-2 py-0.5 font-semibold ${statusBadgeClasses(
+                            site.status,
+                          )}`}
+                        >
+                          {formatSiteStatus(site.status)}
+                        </span>
+                        <span>Updated {formatSiteUpdatedAt(site.updatedAt)}</span>
                       </p>
                     </div>
                     <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
