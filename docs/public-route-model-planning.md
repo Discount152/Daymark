@@ -27,6 +27,7 @@ Related: [`persisted-editor-route-architecture-planning.md`](persisted-editor-ro
 | **Sprint 189 implements?** | **No** — planning only |
 | **Sprint 190 slug scaffold?** | **Yes** — [`site-slug-data-model-scaffold-report.md`](site-slug-data-model-scaffold-report.md) |
 | **Daymark Sprint 4 public routes?** | **Shipped** — [`sprint-004-public-route-scaffold-report.md`](sprint-004-public-route-scaffold-report.md) |
+| **Preview / export reframe (Sprint 9+)?** | **Partial supersession** — [`preview-export-model-reframe-planning.md`](preview-export-model-reframe-planning.md). `/sites/*` = **site preview inside Daymark**, not final hosted website. URLs unchanged until later sprints. |
 
 ---
 

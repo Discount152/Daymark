@@ -24,6 +24,7 @@
 | **Report filename convention?** | **`docs/sprint-<NNN>-<kebab-slug>-report.md`** (3-digit Daymark sprint number) |
 | **Planning doc convention?** | **`docs/<topic>-planning.md`** (durable); optional **`docs/<topic>-planning-report.md`** (evidence) |
 | **Legacy “Sprint 191”?** | **Superseded** — was AtlasFront platform-era next step; Daymark Sprint 2 replaces combined planning |
+| **Preview / export model (Sprint 9+)?** | [`preview-export-model-reframe-planning.md`](preview-export-model-reframe-planning.md) — Daymark does not host final customer sites; `/sites/*` = in-product **site preview**; export package = deliverable |
 
 ---
 

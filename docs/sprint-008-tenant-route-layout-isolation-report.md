@@ -5,6 +5,8 @@
 **Repo:** `F:\Frameworks\Daymark`  
 **GitHub:** `https://github.com/Discount152/Daymark`
 
+> **Sprint 9 note:** [`preview-export-model-reframe-planning.md`](preview-export-model-reframe-planning.md) reframes `/sites/*` as **site preview inside Daymark**, not final hosting. Sprint 8 layout isolation **remains valid** for that preview UX.
+
 **Guiding question:** Can I experience this like a customer would?
 
 Primary input: [`sprint-007-customer-journey-repair-review-report.md`](sprint-007-customer-journey-repair-review-report.md)
