@@ -337,4 +337,4 @@ See [`feature-module-maturity-audit.md`](feature-module-maturity-audit.md) for p
 
 ---
 
-*Framework backlog version: Sprint 190 (AtlasFront platform era). **Daymark forward work** uses Daymark Sprint numbers — see [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) and [`start-here.md`](start-here.md). Last platform-era item: Sprint 190 — site slug scaffold. Daymark Sprint 2 — surface + public route strategy planning complete. Next recommended: **Daymark Sprint 3 — Product Website Shell** (Track A), then **Sprint 4 — Public Route Scaffold** (Track B).*
+*Framework backlog version: Sprint 190 (AtlasFront platform era). **Daymark forward work** uses Daymark Sprint numbers — see [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) and [`start-here.md`](start-here.md). Daymark Sprint 3 — product website shell complete. Next recommended: **Daymark Sprint 4 — Public Route Scaffold** (Track B).*

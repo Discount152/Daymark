@@ -1,14 +1,14 @@
 const publicSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001";
 
 /**
  * Public-safe site configuration. Do not add secrets here (safe for client import later).
  * `url` drives metadataBase, canonical URLs, `/sitemap.xml`, and `/robots.txt` via `NEXT_PUBLIC_SITE_URL`.
  */
 export const siteConfig = {
-  name: "AtlasFront",
+  name: "Daymark",
   description:
-    "A modular frontend framework for premium client websites and future enterprise-scale frontend systems.",
+    "Self-service website builder—sign in, edit your site, save drafts, and publish snapshots with private preview.",
   url: publicSiteUrl,
   business: {
     legalName: "Your Studio Name",
