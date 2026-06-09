@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@atlasfront/core/components/ui/button";
 import { useEditorDirtyNavigation } from "@/platform/editor/editing/editor-dirty-navigation-context";
 
 export function UnsavedChangesDialog() {

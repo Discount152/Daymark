@@ -1,6 +1,6 @@
 import { auth, signOut } from "@/auth";
-import { Container } from "@/components/layout/container";
-import { Button } from "@/components/ui/button";
+import { Container } from "@atlasfront/core/components/layout/container";
+import { Button } from "@atlasfront/core/components/ui/button";
 import { prisma } from "@/lib/prisma";
 import { buildPageMetadata } from "@/lib/metadata";
 import { redirect } from "next/navigation";

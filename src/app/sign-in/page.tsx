@@ -1,7 +1,7 @@
 import { auth, signIn, signOut } from "@/auth";
-import { Container } from "@/components/layout/container";
-import { Button } from "@/components/ui/button";
-import { FormMessage } from "@/components/ui/form-message";
+import { Container } from "@atlasfront/core/components/layout/container";
+import { Button } from "@atlasfront/core/components/ui/button";
+import { FormMessage } from "@atlasfront/core/components/ui/form-message";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({

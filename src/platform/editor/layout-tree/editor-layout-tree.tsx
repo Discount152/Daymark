@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/lib/cn";
+import { cn } from "@atlasfront/core/lib/cn";
 import { GuardedEditorLink } from "@/platform/editor/editing/guarded-editor-link";
 import type { EditorLayoutTreeModel } from "@/platform/editor/layout-tree/editor-layout-tree-model";
 

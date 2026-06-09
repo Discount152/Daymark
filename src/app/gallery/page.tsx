@@ -1,8 +1,8 @@
 import { galleryPageContent } from "@/content/gallery/gallery.content";
-import { Container } from "@/components/layout/container";
-import { PageHeroSection } from "@/components/sections/page-hero-section";
-import { Button } from "@/components/ui/button";
-import { GalleryGrid } from "@/features/gallery/components/gallery-grid";
+import { Container } from "@atlasfront/core/components/layout/container";
+import { PageHeroSection } from "@atlasfront/core/components/sections/page-hero-section";
+import { Button } from "@atlasfront/core/components/ui/button";
+import { GalleryGrid } from "@atlasfront/core/features/gallery/components/gallery-grid";
 import { getGalleryItems } from "@/features/gallery/data/get-gallery-items";
 import { buildPageMetadata } from "@/lib/metadata";
 

@@ -1,4 +1,4 @@
-import type { LandingPageHomeContent } from "@/components/recipes/homepage/landing-page-homepage.types";
+import type { LandingPageHomeContent } from "@atlasfront/core/components/recipes/homepage/landing-page-homepage.types";
 
 /** Recipe: landingPage — rhythm: problem → offer → proof → single CTA (recipe-variation.ts).
  *  One-offer conversion only — not funnel tooling. Generic starter. Omit optional keys to hide sections. */

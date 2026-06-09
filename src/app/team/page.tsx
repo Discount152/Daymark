@@ -1,7 +1,7 @@
-import { MarketingCtaSection } from "@/components/sections/marketing-cta-section";
-import { PageHeroSection } from "@/components/sections/page-hero-section";
-import { Container } from "@/components/layout/container";
-import { TeamGrid } from "@/features/team/components/team-grid";
+import { MarketingCtaSection } from "@atlasfront/core/components/sections/marketing-cta-section";
+import { PageHeroSection } from "@atlasfront/core/components/sections/page-hero-section";
+import { Container } from "@atlasfront/core/components/layout/container";
+import { TeamGrid } from "@atlasfront/core/features/team/components/team-grid";
 import { teamPageContent } from "@/content/pages/team.content";
 import { getTeamMembers } from "@/features/team/data/get-team-members";
 import { buildPageMetadata } from "@/lib/metadata";

@@ -1,5 +1,5 @@
-import { Container } from "@/components/layout/container";
-import { Button } from "@/components/ui/button";
+import { Container } from "@atlasfront/core/components/layout/container";
+import { Button } from "@atlasfront/core/components/ui/button";
 
 export default function NotFound() {
   return (

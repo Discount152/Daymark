@@ -1,4 +1,4 @@
-import { LocalBusinessHomepage } from "@/components/recipes/homepage/local-business-homepage";
+import { LocalBusinessHomepage } from "@atlasfront/core/components/recipes/homepage/local-business-homepage";
 import { localBusinessHomeContent } from "@/content/pages/local-business-home.content";
 import { buildPageMetadata } from "@/lib/metadata";
 

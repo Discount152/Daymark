@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import {
   CONTACT_API_CODE,
   CONTACT_DELIVERY_NOT_CONFIGURED_RESPONSE,
-} from "@/features/contact/lib/contact-api";
+} from "@atlasfront/core/features/contact/lib/contact-api";
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;

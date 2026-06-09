@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { Container } from "@/components/layout/container";
-import { HeroSection } from "@/components/sections/hero-section";
-import { MarketingCtaSection } from "@/components/sections/marketing-cta-section";
-import { PageHeroSection } from "@/components/sections/page-hero-section";
-import { RecipeFaqPreviewSection } from "@/components/recipes/homepage/recipe-faq-preview-section";
-import { RecipeTestimonialsPreviewSection } from "@/components/recipes/homepage/recipe-testimonials-preview-section";
+import { Container } from "@atlasfront/core/components/layout/container";
+import { HeroSection } from "@atlasfront/core/components/sections/hero-section";
+import { MarketingCtaSection } from "@atlasfront/core/components/sections/marketing-cta-section";
+import { PageHeroSection } from "@atlasfront/core/components/sections/page-hero-section";
+import { RecipeFaqPreviewSection } from "@atlasfront/core/components/recipes/homepage/recipe-faq-preview-section";
+import { RecipeTestimonialsPreviewSection } from "@atlasfront/core/components/recipes/homepage/recipe-testimonials-preview-section";
 import type { PageSectionSchema } from "@/platform/schema/page-schema";
 import {
   parseFaqPreviewSectionProps,

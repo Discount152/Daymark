@@ -1,4 +1,4 @@
-import type { ProductBrandHomeContent } from "@/components/recipes/homepage/product-brand-homepage.types";
+import type { ProductBrandHomeContent } from "@atlasfront/core/components/recipes/homepage/product-brand-homepage.types";
 
 /** Recipe: productBrand — rhythm: products → categories → brand story (recipe-variation.ts).
  *  Not ecommerce — no cart/checkout. Generic starter only. Omit optional keys to hide sections. */

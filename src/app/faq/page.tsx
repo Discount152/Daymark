@@ -1,8 +1,8 @@
 import { faqPageContent } from "@/content/faqs/faqs.content";
-import { Container } from "@/components/layout/container";
-import { MarketingCtaSection } from "@/components/sections/marketing-cta-section";
-import { PageHeroSection } from "@/components/sections/page-hero-section";
-import { FaqList } from "@/features/faq/components/faq-list";
+import { Container } from "@atlasfront/core/components/layout/container";
+import { MarketingCtaSection } from "@atlasfront/core/components/sections/marketing-cta-section";
+import { PageHeroSection } from "@atlasfront/core/components/sections/page-hero-section";
+import { FaqList } from "@atlasfront/core/features/faq/components/faq-list";
 import { getFaqs } from "@/features/faq/data/get-faqs";
 import { buildPageMetadata } from "@/lib/metadata";
 
