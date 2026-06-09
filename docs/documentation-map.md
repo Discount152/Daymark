@@ -24,6 +24,7 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | [`../README.md`](../README.md) | Repo status, install, commands |
 | [`MIGRATION.md`](MIGRATION.md) | Repo split + `@atlasfront/core` consumption |
 | [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) | **Daymark Sprint 2** — Track A+B product surface + public route strategy |
+| [`daymark-sprint-report-template.md`](daymark-sprint-report-template.md) | **Daymark sprint report formats** (planning vs implementation) |
 | [`sprint-002-product-surface-public-route-strategy-planning-report.md`](sprint-002-product-surface-public-route-strategy-planning-report.md) | Daymark Sprint 2 evidence |
 | [`sprint-003-product-website-shell-report.md`](sprint-003-product-website-shell-report.md) | **Daymark Sprint 3** — product homepage at `/` |
 | [`project-direction.md`](project-direction.md) | Strategic direction |
@@ -38,6 +39,7 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | Doc | Role |
 | --- | ---- |
 | [`sprint-decision-checklist.md`](sprint-decision-checklist.md) | Before every sprint |
+| [`daymark-sprint-report-template.md`](daymark-sprint-report-template.md) | After every Daymark sprint — report section formats |
 | [`implementation-rules.md`](implementation-rules.md) | Implementation boundaries |
 | [`framework-backlog.md`](framework-backlog.md) | Backlog status |
 | [`core-backlog-review.md`](core-backlog-review.md) | Backlog review + next sprint recommendation |

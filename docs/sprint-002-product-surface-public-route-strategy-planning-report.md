@@ -2,7 +2,12 @@
 
 **Track:** A+B  
 **Type:** planning (docs-only)  
-**Legacy mapping:** Supersedes AtlasFront platform-era “Sprint 191 — Public Route Scaffold Planning” as Daymark’s combined planning step — not a Daymark Sprint 191.
+**Repo:** `F:\Frameworks\Daymark`  
+**GitHub:** `https://github.com/Discount152/Daymark`
+
+**Legacy mapping:** Supersedes AtlasFront platform-era “Sprint 191 — Public Route Scaffold Planning” as Daymark’s combined planning step — not Daymark Sprint 191.
+
+Format: [`daymark-sprint-report-template.md`](daymark-sprint-report-template.md) — Format A (planning).
 
 ---
 
@@ -17,6 +22,7 @@
 | **AtlasFront remote** | `https://github.com/Discount152/AtlasFront.git` (inspected only) |
 | **AtlasFront HEAD (inspected)** | `62434a7` — Merge pull request #3 from Discount152/feat/package-exports |
 | **Docs inspected** | `start-here.md`, `MIGRATION.md`, `public-route-model-planning.md`, `publish-architecture-planning.md`, `publish-ui-planning.md`, `sprint-decision-checklist.md`, `implementation-rules.md`, `gated-work-registry.md`, `public-usage-matrix.md`, `site-slug-data-model-scaffold-report.md`, `framework-backlog.md`, `home.content.ts` |
+| **Baseline gates before edits** | lint / typecheck / test / build / prisma validate — pass |
 
 ### Daymark recent commits
 
@@ -42,7 +48,7 @@
 
 **Verdict: Healthy Enough To Build On**
 
-**No source/schema/package changes. Docs-only planning sprint.**
+No source/schema/package changes. Docs-only planning sprint.
 
 ---
 
@@ -139,6 +145,8 @@ Full matrix: planning doc §8.
 
 **Alternative:** Swap 3/4 if user prioritizes engine doorway first.
 
+**Vertical slice after this planning:** Steps 1–6 already shipped; step 7 (public view) → Sprint 4; step 8 (status clarity) → Sprint 5 QA.
+
 ---
 
 ## 10. Guardrail Confirmation
@@ -174,10 +182,11 @@ Full matrix: planning doc §8.
 
 | Field | Value |
 | ----- | ----- |
-| **Commit** | `cce98ce` — `docs(product): plan surface and public route strategy` |
 | **Repo** | Daymark only |
-| **Pushed to origin/main** | Yes — `07818e9..cce98ce` |
-| **AtlasFront** | Inspected at `62434a7`; unchanged |
+| **Commit** | `cce98ce` — `docs(product): plan surface and public route strategy` |
+| **Pushed to origin/main** | Yes — `07818e9..cce98ce` (follow-up sync: `9caaa9a`) |
+| **AtlasFront inspected HEAD** | `62434a7` — Merge pull request #3 from Discount152/feat/package-exports |
+| **AtlasFront changed** | No |
 
 ---
 
@@ -191,15 +200,3 @@ Full matrix: planning doc §8.
 - **Read first:** [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) §11  
 
 Do **not** implement public routes or onboarding wizard in Sprint 3.
-
----
-
-## 14. Pivot / Strategy Alignment
-
-| Vertical slice step | Status after Sprint 2 |
-| ------------------- | ----------------------- |
-| 1–6 (sign-in through private preview) | Planned as **real** — already shipped |
-| 7 (public view) | Planned for **Sprint 4** |
-| 8 (status clarity) | Partial; Sprint 5 QA |
-
-Sprint 2 advanced **Track A+B planning**; unlocks **Track A implementation** (Sprint 3) without blocking **Track B** (Sprint 4).
