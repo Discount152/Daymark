@@ -1,4 +1,4 @@
-import { Container } from "@/components/layout/container";
+import { Container } from "@atlasfront/core/components/layout/container";
 import { getRenderModule } from "@/platform/registry/render-registry";
 import {
   SchemaLayoutContainerShell,

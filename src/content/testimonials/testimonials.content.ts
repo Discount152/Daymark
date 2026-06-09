@@ -1,4 +1,4 @@
-import type { Testimonial } from "@/features/testimonials/types/testimonial.types";
+import type { Testimonial } from "@atlasfront/core/features/testimonials/types/testimonial.types";
 
 export const testimonials: Testimonial[] = [
   {

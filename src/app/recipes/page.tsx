@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Container } from "@/components/layout/container";
-import { PageHeroSection } from "@/components/sections/page-hero-section";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Container } from "@atlasfront/core/components/layout/container";
+import { PageHeroSection } from "@atlasfront/core/components/sections/page-hero-section";
+import { Badge } from "@atlasfront/core/components/ui/badge";
+import { Button } from "@atlasfront/core/components/ui/button";
+import { Card } from "@atlasfront/core/components/ui/card";
 import { recipesIndexContent } from "@/content/pages/recipes-index.content";
 import { buildPageMetadata } from "@/lib/metadata";
 

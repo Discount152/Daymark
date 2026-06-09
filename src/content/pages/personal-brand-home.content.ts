@@ -1,4 +1,4 @@
-import type { PersonalBrandHomeContent } from "@/components/recipes/homepage/personal-brand-homepage.types";
+import type { PersonalBrandHomeContent } from "@atlasfront/core/components/recipes/homepage/personal-brand-homepage.types";
 
 /** Recipe: personalBrand — rhythm: credibility → offers → story (recipe-variation.ts).
  *  Person-led — no PrinciplesSection trust grid. Not blog/booking. Generic starter. Omit keys to hide sections. */

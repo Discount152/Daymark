@@ -1,4 +1,4 @@
-import { Container } from "@/components/layout/container";
+import { Container } from "@atlasfront/core/components/layout/container";
 import { BuilderMetadataDemoSummary } from "@/platform/builder/builder-metadata-demo-summary";
 import { BuilderPagePanelModels } from "@/platform/builder/panel/builder-page-panel-models";
 import { listPairedPlatformModuleTypes } from "@/platform/builder/platform-module-pairing";

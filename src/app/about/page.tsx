@@ -1,8 +1,8 @@
 import { aboutContent } from "@/content/pages/about.content";
-import { Container } from "@/components/layout/container";
-import { MarketingCtaSection } from "@/components/sections/marketing-cta-section";
-import { PageHeroSection } from "@/components/sections/page-hero-section";
-import { Card } from "@/components/ui/card";
+import { Container } from "@atlasfront/core/components/layout/container";
+import { MarketingCtaSection } from "@atlasfront/core/components/sections/marketing-cta-section";
+import { PageHeroSection } from "@atlasfront/core/components/sections/page-hero-section";
+import { Card } from "@atlasfront/core/components/ui/card";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({

@@ -1,7 +1,7 @@
-import { NextStepsSection } from "@/components/sections/next-steps-section";
-import { PlannedModulesSection } from "@/components/sections/planned-modules-section";
-import { PrinciplesSection } from "@/components/sections/principles-section";
-import { HeroSection } from "@/components/sections/hero-section";
+import { NextStepsSection } from "@atlasfront/core/components/sections/next-steps-section";
+import { PlannedModulesSection } from "@atlasfront/core/components/sections/planned-modules-section";
+import { PrinciplesSection } from "@atlasfront/core/components/sections/principles-section";
+import { HeroSection } from "@atlasfront/core/components/sections/hero-section";
 import { featuresConfig } from "@/config/features.config";
 import { homeContent } from "@/content/pages/home.content";
 import { getServices } from "@/features/services/data/get-services";

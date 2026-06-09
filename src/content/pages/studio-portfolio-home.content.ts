@@ -1,4 +1,4 @@
-import type { StudioPortfolioHomeContent } from "@/components/recipes/homepage/studio-portfolio-homepage.types";
+import type { StudioPortfolioHomeContent } from "@atlasfront/core/components/recipes/homepage/studio-portfolio-homepage.types";
 
 /** Recipe: studioPortfolio — rhythm: featured work → specialties → studio story (recipe-variation.ts).
  *  Generic starter only — wire /gallery for real proof. Omit optional keys to hide sections. */

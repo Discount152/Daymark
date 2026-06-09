@@ -1,7 +1,7 @@
-import { PageHeroSection } from "@/components/sections/page-hero-section";
-import { Container } from "@/components/layout/container";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
+import { PageHeroSection } from "@atlasfront/core/components/sections/page-hero-section";
+import { Container } from "@atlasfront/core/components/layout/container";
+import { Badge } from "@atlasfront/core/components/ui/badge";
+import { Card } from "@atlasfront/core/components/ui/card";
 import { privacyContent } from "@/content/legal/privacy.content";
 import { buildPageMetadata } from "@/lib/metadata";
 

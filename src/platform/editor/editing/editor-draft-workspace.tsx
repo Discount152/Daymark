@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useEditorDirtyNavigation } from "@/platform/editor/editing/editor-dirty-navigation-context";
-import { Button } from "@/components/ui/button";
+import { Button } from "@atlasfront/core/components/ui/button";
 import { EditableHeroSectionPanel } from "@/platform/builder/editable-panel/editable-hero-section-panel";
 import { EditablePageHeroSectionPanel } from "@/platform/builder/editable-panel/editable-page-hero-section-panel";
 import {

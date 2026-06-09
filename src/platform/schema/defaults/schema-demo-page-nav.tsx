@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cn } from "@/lib/cn";
+import { cn } from "@atlasfront/core/lib/cn";
 import type { SiteSchema } from "@/platform/schema/site-schema";
 import { listSitePageSummaries } from "@/platform/schema/defaults/site-page-collection";
 
