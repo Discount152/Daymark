@@ -225,9 +225,8 @@ Dev server: `http://localhost:3001/`
 
 | Field | Value |
 | ----- | ----- |
-| **Commit** | *(filled after commit)* |
-| **Message** | `docs(review): verify customer journey repairs` |
-| **Pushed to origin/main** | *(filled after push)* |
+| **Commit** | `259a2e7` — `docs(review): verify customer journey repairs` |
+| **Pushed to origin/main** | Yes |
 | **AtlasFront inspected HEAD** | `62434a7` |
 | **AtlasFront changed** | No |
 
