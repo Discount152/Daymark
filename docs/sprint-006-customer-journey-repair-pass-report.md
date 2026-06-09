@@ -185,8 +185,8 @@ No publish API changes. Slug comes from existing `Site.slug` on owner context.
 
 | Field | Value |
 | ----- | ----- |
-| **Commit** | *(filled after commit)* |
-| **Pushed to origin/main** | *(filled after push)* |
+| **Commit** | `5f25ebb` — `fix(product): align customer journey copy` |
+| **Pushed to origin/main** | Yes |
 | **AtlasFront inspected HEAD** | `62434a7` |
 | **AtlasFront changed** | No |
 
