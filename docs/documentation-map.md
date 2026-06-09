@@ -31,6 +31,8 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | [`sprint-006-customer-journey-repair-pass-report.md`](sprint-006-customer-journey-repair-pass-report.md) | **Daymark Sprint 6** — customer journey repair pass |
 | [`sprint-007-customer-journey-repair-review-report.md`](sprint-007-customer-journey-repair-review-report.md) | **Daymark Sprint 7** — repair review |
 | [`sprint-008-tenant-route-layout-isolation-report.md`](sprint-008-tenant-route-layout-isolation-report.md) | **Daymark Sprint 8** — tenant layout isolation |
+| [`preview-export-model-reframe-planning.md`](preview-export-model-reframe-planning.md) | **Daymark Sprint 9** — preview + export delivery model |
+| [`sprint-009-preview-export-model-reframe-planning-report.md`](sprint-009-preview-export-model-reframe-planning-report.md) | Sprint 9 planning evidence |
 | [`project-direction.md`](project-direction.md) | Strategic direction |
 | [`framework-roadmap.md`](framework-roadmap.md) | Phases and tracks |
 | [`phase-2-product-priorities.md`](phase-2-product-priorities.md) | Lane priorities |
@@ -391,4 +393,4 @@ Ephemeral sprint reports in client forks do not require map updates unless promo
 
 ---
 
-*Sprint 056 — documentation map. Updated Daymark Sprint 8 — tenant layout isolation.*
+*Sprint 056 — documentation map. Updated Daymark Sprint 9 — preview/export reframe planning.*

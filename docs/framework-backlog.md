@@ -206,7 +206,9 @@ Implementation **candidates** for upcoming sprints (select via sprint decision c
 | Customer journey repair pass | done | Daymark Sprint 6 | Copy, branding, public URL surfacing | Sprint 5 QA findings | Daymark Sprint 7 review |
 | Customer journey repair review | done | Daymark Sprint 7 | Verify Sprint 6 repairs end-to-end | Repair pass | Daymark Sprint 8 layout |
 | Tenant route layout isolation | done | Daymark Sprint 8 | `/sites/*` without product chrome | Repair review | Daymark Sprint 9 review |
-| Tenant route layout review | planned | Daymark Sprint 9 (proposed) | Verify published tenant chrome | Layout isolation | Daymark Sprint 9 |
+| Tenant route layout review | superseded | Daymark Sprint 9 | Replaced by preview/export reframe | Layout isolation | — |
+| Preview and export model reframe | done | Daymark Sprint 9 | Delivery model planning | Sprint 8 layout | Daymark Sprint 10 |
+| Preview copy and button scaffold | planned | Daymark Sprint 10 (proposed) | Copy + Preview site button | Sprint 9 planning | Daymark Sprint 10 |
 | Contact provider contract in source (optional seam) | deferred | After Outcome 3 + fork decision | Not main default provider | Gated |
 | Second real client intake | planned | Strengthen repave triggers | Business decision | Business decision |
 | Asset / visual / contact docs refinement | planned | Tighten Lane 3 + contact gates from evidence | — | Backlog |
@@ -341,4 +343,4 @@ See [`feature-module-maturity-audit.md`](feature-module-maturity-audit.md) for p
 
 ---
 
-*Framework backlog version: Sprint 190 (AtlasFront platform era). **Daymark forward work** uses Daymark Sprint numbers. Daymark Sprint 8 — tenant layout isolation complete. Next recommended: **Daymark Sprint 9 — Tenant Route Layout Review**.*
+*Framework backlog version: Sprint 190 (AtlasFront platform era). **Daymark forward work** uses Daymark Sprint numbers. Daymark Sprint 9 — preview/export reframe complete. Next recommended: **Daymark Sprint 10 — Preview Copy And Button Scaffold**.*
