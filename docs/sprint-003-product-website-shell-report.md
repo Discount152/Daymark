@@ -150,9 +150,9 @@ Verified:
 
 | Field | Value |
 | ----- | ----- |
-| **Commit** | *(filled after commit)* |
+| **Commit** | `ce8779a` — `feat(product): scaffold Daymark homepage` |
 | **Message** | `feat(product): scaffold Daymark homepage` |
-| **Pushed to origin/main** | *(filled after push)* |
+| **Pushed to origin/main** | Yes |
 | **AtlasFront** | Unchanged at `62434a7` |
 
 ---
