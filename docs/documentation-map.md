@@ -26,7 +26,7 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) | **Daymark Sprint 2** — Track A+B product surface + public route strategy |
 | [`daymark-sprint-report-template.md`](daymark-sprint-report-template.md) | **Daymark sprint report formats** (planning vs implementation) |
 | [`sprint-002-product-surface-public-route-strategy-planning-report.md`](sprint-002-product-surface-public-route-strategy-planning-report.md) | Daymark Sprint 2 evidence |
-| [`sprint-003-product-website-shell-report.md`](sprint-003-product-website-shell-report.md) | **Daymark Sprint 3** — product homepage at `/` |
+| [`sprint-004-public-route-scaffold-report.md`](sprint-004-public-route-scaffold-report.md) | **Daymark Sprint 4** — public tenant routes |
 | [`project-direction.md`](project-direction.md) | Strategic direction |
 | [`framework-roadmap.md`](framework-roadmap.md) | Phases and tracks |
 | [`phase-2-product-priorities.md`](phase-2-product-priorities.md) | Lane priorities |
@@ -387,4 +387,4 @@ Ephemeral sprint reports in client forks do not require map updates unless promo
 
 ---
 
-*Sprint 056 — documentation map. Updated Daymark Sprint 3 — product website shell.*
+*Sprint 056 — documentation map. Updated Daymark Sprint 4 — public route scaffold.*

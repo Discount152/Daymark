@@ -41,6 +41,25 @@ export function getPublishedHomePage(
   return getPublishedPageById(payload.pageSchemas, payload.siteSchema.homePageId);
 }
 
+/** Resolve a published page by public `PageSchema.slug` (trimmed, case-sensitive). */
+export function getPublishedPageBySlug(
+  payload: PublishedSnapshotPayload,
+  pageSlug: string,
+): PageSchema | null {
+  const normalized = pageSlug.trim();
+  if (!normalized) {
+    return null;
+  }
+
+  for (const page of Object.values(payload.pageSchemas)) {
+    if (page.slug.trim() === normalized) {
+      return page;
+    }
+  }
+
+  return null;
+}
+
 /** Ordered navigation pages that exist in the published snapshot (skips missing ids). */
 export function getPublishedNavigationPages(
   payload: PublishedSnapshotPayload,

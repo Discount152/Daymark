@@ -381,9 +381,11 @@ Full drag-and-drop builder · template marketplace · billing/payments · functi
 
 ## 15. Recommended next sprint
 
-**Daymark Sprint 3 — Product Website Shell**
+**Daymark Sprint 5 — Customer Journey QA**
 
-- **Track:** A
-- **Type:** implementation
+- **Track:** Review
+- **Type:** review
 - **Repo:** `F:\Frameworks\Daymark`
-- **Read first:** this doc, [`implementation-rules.md`](implementation-rules.md), [`public-usage-matrix.md`](public-usage-matrix.md)
+- **Purpose:** Full vertical slice after Sprint 4 public routes — sign-in through public view; copy audit including product homepage public-route step.
+
+**Shipped (reference):** Sprint 3 — [`sprint-003-product-website-shell-report.md`](sprint-003-product-website-shell-report.md); Sprint 4 — [`sprint-004-public-route-scaffold-report.md`](sprint-004-public-route-scaffold-report.md).

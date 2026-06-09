@@ -23,10 +23,10 @@ Related: [`persisted-editor-route-architecture-planning.md`](persisted-editor-ro
 | **Public rendering?** | Reuse **`parsePublishedSnapshotPayloadJson`** + **`SchemaPageRenderer`**; new **public site shell** (no owner banner) |
 | **Owner preview after public routes?** | **Keep both** — owner preview stays private `/app/...` by `siteId` |
 | **Publish UI copy now?** | **Unchanged** — “Published snapshot created” + private preview link |
-| **Public/live copy transition?** | Only after public routes + slug + public route review pass |
+| **Public/live copy transition?** | Only after public route review pass — Sprint 5+ QA |
 | **Sprint 189 implements?** | **No** — planning only |
 | **Sprint 190 slug scaffold?** | **Yes** — [`site-slug-data-model-scaffold-report.md`](site-slug-data-model-scaffold-report.md) |
-| **Recommended Sprint 191** | **Superseded for Daymark** — see [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md); **Daymark Sprint 4** — Public Route Scaffold |
+| **Daymark Sprint 4 public routes?** | **Shipped** — [`sprint-004-public-route-scaffold-report.md`](sprint-004-public-route-scaffold-report.md) |
 
 ---
 

@@ -14,7 +14,7 @@ Daymark is a **self-service website builder** — sign in, create a site, edit i
 - **Private owner preview** at `/app/sites/[siteId]/published-preview` — renders the latest snapshot (not public)
 - **Dev tooling** at `/platform/editor` and `/platform/schema-demo` — local-only schema/editor scaffolds
 
-**Not yet built:** public visitor routes (`/sites/[siteSlug]`), public site rendering, custom domains, contact-provider delivery (the contact API is a 501 stub).
+**Not yet built:** custom domains, contact-provider delivery (contact API is 501 stub). **Public routes:** `/sites/[siteSlug]` and `/sites/[siteSlug]/[pageSlug]` when site is published.
 
 ## Quick start
 
@@ -71,10 +71,10 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 - [`docs/start-here.md`](docs/start-here.md) — orientation and task routing
 - [`docs/MIGRATION.md`](docs/MIGRATION.md) — split from AtlasFront and `@atlasfront/core` consumption
 - [`docs/product-surface-public-route-strategy-planning.md`](docs/product-surface-public-route-strategy-planning.md) — Track A+B strategy (Sprint 2)
-- [`docs/sprint-003-product-website-shell-report.md`](docs/sprint-003-product-website-shell-report.md) — Sprint 3 product homepage
+- [`docs/sprint-004-public-route-scaffold-report.md`](docs/sprint-004-public-route-scaffold-report.md) — Sprint 4 public routes
 - [`docs/public-route-model-planning.md`](docs/public-route-model-planning.md) — planned public `/sites/[siteSlug]` model
 - [`docs/site-slug-data-model-scaffold-report.md`](docs/site-slug-data-model-scaffold-report.md) — `Site.slug` foundation (legacy platform Sprint 190)
 
 ## Status
 
-**Daymark Sprint 1 (repo bootstrap), Sprint 2 (planning), and Sprint 3 (product homepage shell) complete.** Daymark consumes `@atlasfront/core` from a sibling AtlasFront checkout under `F:\Frameworks\`. **Next:** Sprint 4 — Public Route Scaffold. See [`docs/start-here.md`](docs/start-here.md) and [`docs/MIGRATION.md`](docs/MIGRATION.md).
+**Daymark Sprint 1–4 complete.** Consumes `@atlasfront/core` from sibling AtlasFront checkout. **Next:** Sprint 5 — Customer Journey QA. See [`docs/start-here.md`](docs/start-here.md).
