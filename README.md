@@ -74,9 +74,10 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 - [`docs/sprint-004-public-route-scaffold-report.md`](docs/sprint-004-public-route-scaffold-report.md) — Sprint 4 public routes
 - [`docs/sprint-005-customer-journey-qa-report.md`](docs/sprint-005-customer-journey-qa-report.md) — Sprint 5 customer journey QA
 - [`docs/sprint-006-customer-journey-repair-pass-report.md`](docs/sprint-006-customer-journey-repair-pass-report.md) — Sprint 6 copy/branding repair
+- [`docs/sprint-007-customer-journey-repair-review-report.md`](docs/sprint-007-customer-journey-repair-review-report.md) — Sprint 7 repair review
 - [`docs/public-route-model-planning.md`](docs/public-route-model-planning.md) — planned public `/sites/[siteSlug]` model
 - [`docs/site-slug-data-model-scaffold-report.md`](docs/site-slug-data-model-scaffold-report.md) — `Site.slug` foundation (legacy platform Sprint 190)
 
 ## Status
 
-**Daymark Sprint 1–6 complete.** Consumes `@atlasfront/core` from sibling AtlasFront checkout. Public routes at `/sites/[siteSlug]`; customer journey copy aligned Sprint 6. **Next:** Sprint 7 — Customer Journey Repair Review. See [`docs/start-here.md`](docs/start-here.md).
+**Daymark Sprint 1–7 complete.** Consumes `@atlasfront/core` from sibling AtlasFront checkout. Customer journey copy aligned (Sprint 6); repair review passed (Sprint 7). **Next:** Sprint 8 — Tenant Route Layout Isolation. See [`docs/start-here.md`](docs/start-here.md).

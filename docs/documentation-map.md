@@ -29,6 +29,7 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | [`sprint-004-public-route-scaffold-report.md`](sprint-004-public-route-scaffold-report.md) | **Daymark Sprint 4** — public tenant routes |
 | [`sprint-005-customer-journey-qa-report.md`](sprint-005-customer-journey-qa-report.md) | **Daymark Sprint 5** — customer journey QA review |
 | [`sprint-006-customer-journey-repair-pass-report.md`](sprint-006-customer-journey-repair-pass-report.md) | **Daymark Sprint 6** — customer journey repair pass |
+| [`sprint-007-customer-journey-repair-review-report.md`](sprint-007-customer-journey-repair-review-report.md) | **Daymark Sprint 7** — repair review |
 | [`project-direction.md`](project-direction.md) | Strategic direction |
 | [`framework-roadmap.md`](framework-roadmap.md) | Phases and tracks |
 | [`phase-2-product-priorities.md`](phase-2-product-priorities.md) | Lane priorities |
@@ -389,4 +390,4 @@ Ephemeral sprint reports in client forks do not require map updates unless promo
 
 ---
 
-*Sprint 056 — documentation map. Updated Daymark Sprint 6 — customer journey repair pass.*
+*Sprint 056 — documentation map. Updated Daymark Sprint 7 — repair review.*

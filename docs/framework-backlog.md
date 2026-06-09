@@ -204,7 +204,8 @@ Implementation **candidates** for upcoming sprints (select via sprint decision c
 | Public route scaffold | done | Daymark Sprint 4 | `/sites/[siteSlug]` implementation | Product surface planning + slug scaffold | Daymark Sprint 4 |
 | Public route review | done | Daymark Sprint 5 | Customer journey QA + public route verification | Public route scaffold | Daymark Sprint 6 repair |
 | Customer journey repair pass | done | Daymark Sprint 6 | Copy, branding, public URL surfacing | Sprint 5 QA findings | Daymark Sprint 7 review |
-| Customer journey repair review | planned | Daymark Sprint 7 (proposed) | Verify Sprint 6 repairs end-to-end | Repair pass | Daymark Sprint 7 |
+| Customer journey repair review | done | Daymark Sprint 7 | Verify Sprint 6 repairs end-to-end | Repair pass | Daymark Sprint 8 layout |
+| Tenant route layout isolation | planned | Daymark Sprint 8 (proposed) | `/sites/*` without product chrome | Repair review | Daymark Sprint 8 |
 | Contact provider contract in source (optional seam) | deferred | After Outcome 3 + fork decision | Not main default provider | Gated |
 | Second real client intake | planned | Strengthen repave triggers | Business decision | Business decision |
 | Asset / visual / contact docs refinement | planned | Tighten Lane 3 + contact gates from evidence | — | Backlog |
@@ -339,4 +340,4 @@ See [`feature-module-maturity-audit.md`](feature-module-maturity-audit.md) for p
 
 ---
 
-*Framework backlog version: Sprint 190 (AtlasFront platform era). **Daymark forward work** uses Daymark Sprint numbers. Daymark Sprint 6 — customer journey repair pass complete. Next recommended: **Daymark Sprint 7 — Customer Journey Repair Review**.*
+*Framework backlog version: Sprint 190 (AtlasFront platform era). **Daymark forward work** uses Daymark Sprint numbers. Daymark Sprint 7 — repair review complete. Next recommended: **Daymark Sprint 8 — Tenant Route Layout Isolation**.*
