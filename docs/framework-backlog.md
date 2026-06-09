@@ -202,7 +202,8 @@ Implementation **candidates** for upcoming sprints (select via sprint decision c
 | Site slug data model scaffold | done | Sprint 190 | `Site.slug` migration + backfill + create flow | [`site-slug-data-model-scaffold-report.md`](site-slug-data-model-scaffold-report.md) | Sprint 190 |
 | Public route scaffold planning | done (Daymark) | Daymark Sprint 2 | Combined surface + route strategy | [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) | Daymark Sprint 2 |
 | Public route scaffold | done | Daymark Sprint 4 | `/sites/[siteSlug]` implementation | Product surface planning + slug scaffold | Daymark Sprint 4 |
-| Public route review | planned | Daymark Sprint 5 (proposed) | Customer journey QA + public route verification | Public route scaffold | Daymark Sprint 5 |
+| Public route review | done | Daymark Sprint 5 | Customer journey QA + public route verification | Public route scaffold | Daymark Sprint 6 repair |
+| Customer journey repair pass | planned | Daymark Sprint 6 (proposed) | Copy, branding, public URL surfacing | Sprint 5 QA findings | Daymark Sprint 6 |
 | Contact provider contract in source (optional seam) | deferred | After Outcome 3 + fork decision | Not main default provider | Gated |
 | Second real client intake | planned | Strengthen repave triggers | Business decision | Business decision |
 | Asset / visual / contact docs refinement | planned | Tighten Lane 3 + contact gates from evidence | — | Backlog |
@@ -337,4 +338,4 @@ See [`feature-module-maturity-audit.md`](feature-module-maturity-audit.md) for p
 
 ---
 
-*Framework backlog version: Sprint 190 (AtlasFront platform era). **Daymark forward work** uses Daymark Sprint numbers. Daymark Sprint 4 — public route scaffold complete. Next recommended: **Daymark Sprint 5 — Customer Journey QA** (Review).*
+*Framework backlog version: Sprint 190 (AtlasFront platform era). **Daymark forward work** uses Daymark Sprint numbers. Daymark Sprint 5 — customer journey QA complete. Next recommended: **Daymark Sprint 6 — Customer Journey Repair Pass**.*
