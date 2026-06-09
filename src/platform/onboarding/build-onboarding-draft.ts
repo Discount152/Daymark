@@ -1,6 +1,7 @@
-import type {
-  OnboardingAnswers,
-  SiteArchetypeId,
+import {
+  archetypeSupportsOfferings,
+  type OnboardingAnswers,
+  type SiteArchetypeId,
 } from "@/platform/onboarding/onboarding-types";
 import { createSectionDefault } from "@/platform/schema/defaults/create-section-defaults";
 import { createMainStackPageLayout } from "@/platform/schema/layout-helpers";
@@ -181,9 +182,40 @@ function ctaVariantFor(archetypeId: SiteArchetypeId): "stack" | "row" {
   return archetypeId === "landing-page" ? "stack" : "row";
 }
 
+/** Human-readable list: "A", "A and B", or "A, B, and C". */
+function joinOfferings(items: readonly string[]): string {
+  if (items.length === 1) {
+    return items[0];
+  }
+  if (items.length === 2) {
+    return `${items[0]} and ${items[1]}`;
+  }
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
+
 function buildHomeSections(answers: OnboardingAnswers): PageSectionSchema[] {
   const copy = ARCHETYPE_COPY[answers.archetypeId];
   const name = answers.businessName;
+
+  const useOfferings =
+    archetypeSupportsOfferings(answers.archetypeId) &&
+    answers.offerings.length > 0;
+  const offeringsSentence = useOfferings
+    ? `We offer ${joinOfferings(answers.offerings)}.`
+    : null;
+
+  // Branch answer personalizes the hero teaser and the first FAQ item (real, user-provided).
+  const heroDescription = offeringsSentence
+    ? `${offeringsSentence} ${copy.heroDescription}`
+    : copy.heroDescription;
+
+  const faqItems = copy.faqItems.map((item) => ({ ...item }));
+  if (offeringsSentence && faqItems.length > 0) {
+    faqItems[0] = {
+      question: "What do you offer?",
+      answer: `${offeringsSentence} Add more detail about each one in your own words.`,
+    };
+  }
 
   const sections: PageSectionSchema[] = [
     createSectionDefault({
@@ -194,7 +226,7 @@ function buildHomeSections(answers: OnboardingAnswers): PageSectionSchema[] {
       props: {
         eyebrow: copy.heroEyebrow,
         title: copy.heroTitle(name),
-        description: copy.heroDescription,
+        description: heroDescription,
       },
     }),
     createSectionDefault({
@@ -205,7 +237,7 @@ function buildHomeSections(answers: OnboardingAnswers): PageSectionSchema[] {
         title: copy.faqTitle,
         description:
           "Replace these starter questions with the ones your visitors actually ask.",
-        items: copy.faqItems.map((item) => ({ ...item })),
+        items: faqItems,
       },
     }),
     createSectionDefault({

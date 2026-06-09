@@ -52,9 +52,20 @@ pnpm test   # recommend-archetype + build-onboarding-draft suites
 pnpm lint && pnpm typecheck && pnpm build
 ```
 
+## Branch questions
+
+The wizard steps are **dynamic** (`steps: StepKey[]` computed from the selected archetype). The
+first branch question — **"What do you offer?"** (chip input, max 6) — appears only for
+offering-led archetypes (`archetypeSupportsOfferings`: service-business, local-business,
+product-brand). When provided, offerings personalize the hero teaser and the first FAQ item with
+real, user-entered copy. Both the validator (`sanitizeOfferings`) and the generator guard on the
+archetype, so offerings are ignored if the structure does not support them.
+
+To add more branch questions: add the field to `OnboardingAnswers`, add a `StepKey` + render block
+gated by state in `onboarding-wizard.tsx`, sanitize it in `validate-onboarding-answers.ts`, and use
+it in `build-onboarding-draft.ts`.
+
 ## Deferred (next iteration)
 
-The deeper per-archetype branch questions in `user-stories.md` (services list, hours, work
-samples, pricing display) are not yet collected — the generator is structured to accept richer
-answers, so those slot into `OnboardingAnswers` + the relevant archetype builder later. Image
-upload and the live info-card preview are also future work.
+Remaining per-archetype questions in `user-stories.md` (hours, work samples, pricing display),
+image upload, and the live info-card preview are still future work.

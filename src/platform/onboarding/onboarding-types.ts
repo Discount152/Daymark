@@ -40,7 +40,28 @@ export type OnboardingAnswers = {
   visitorGoal: OnboardingVisitorGoal;
   archetypeId: SiteArchetypeId;
   proof: OnboardingProofAvailability;
+  /**
+   * Branch answer: the things the business offers (services/products/menu).
+   * Only collected and used for offering-led archetypes; empty otherwise.
+   */
+  offerings: readonly string[];
 };
+
+/** Max offerings captured by the branch question. */
+export const MAX_OFFERINGS = 6;
+/** Max characters per offering entry. */
+export const MAX_OFFERING_LENGTH = 60;
+
+/** Archetypes whose generated draft is improved by an offerings list. */
+const OFFERINGS_ARCHETYPES: ReadonlySet<SiteArchetypeId> = new Set([
+  "service-business",
+  "local-business",
+  "product-brand",
+]);
+
+export function archetypeSupportsOfferings(id: SiteArchetypeId): boolean {
+  return OFFERINGS_ARCHETYPES.has(id);
+}
 
 export const SITE_ARCHETYPE_IDS: readonly SiteArchetypeId[] = [
   "service-business",
