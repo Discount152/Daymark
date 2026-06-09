@@ -1,4 +1,4 @@
-import { cn } from "@/lib/cn";
+import { cn } from "@atlasfront/core/lib/cn";
 import { BuilderPanelFieldList } from "@/platform/builder/panel/builder-panel-field-list";
 import type { BuilderPanelModelResolved } from "@/platform/builder/panel/builder-panel-model";
 

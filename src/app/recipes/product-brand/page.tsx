@@ -1,4 +1,4 @@
-import { ProductBrandHomepage } from "@/components/recipes/homepage/product-brand-homepage";
+import { ProductBrandHomepage } from "@atlasfront/core/components/recipes/homepage/product-brand-homepage";
 import { productBrandHomeContent } from "@/content/pages/product-brand-home.content";
 import { buildPageMetadata } from "@/lib/metadata";
 

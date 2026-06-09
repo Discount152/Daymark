@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@atlasfront/core':
+        specifier: link:../AtlasFront
+        version: link:../AtlasFront
       '@auth/prisma-adapter':
         specifier: ^2.11.2
         version: 2.11.2(@prisma/client@6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3))

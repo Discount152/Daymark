@@ -1,10 +1,10 @@
-import { MarketingCtaSection } from "@/components/sections/marketing-cta-section";
-import { PageHeroSection } from "@/components/sections/page-hero-section";
-import { Container } from "@/components/layout/container";
-import { Badge } from "@/components/ui/badge";
+import { MarketingCtaSection } from "@atlasfront/core/components/sections/marketing-cta-section";
+import { PageHeroSection } from "@atlasfront/core/components/sections/page-hero-section";
+import { Container } from "@atlasfront/core/components/layout/container";
+import { Badge } from "@atlasfront/core/components/ui/badge";
 import { testimonialsPageContent } from "@/content/pages/testimonials.content";
 import { getTestimonials } from "@/features/testimonials/data/get-testimonials";
-import { TestimonialsGrid } from "@/features/testimonials/components/testimonials-grid";
+import { TestimonialsGrid } from "@atlasfront/core/features/testimonials/components/testimonials-grid";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({

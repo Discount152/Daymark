@@ -1,4 +1,4 @@
-import type { TeamMember } from "@/features/team/types/team.types";
+import type { TeamMember } from "@atlasfront/core/features/team/types/team.types";
 
 /**
  * Starter team members intentionally omit `photo`.

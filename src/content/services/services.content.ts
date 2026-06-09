@@ -1,4 +1,4 @@
-import type { Service } from "@/features/services/types/service.types";
+import type { Service } from "@atlasfront/core/features/services/types/service.types";
 
 const defaultDetailBody =
   "Starter detail copy for this service line. Replace with client-approved scope and deliverables in a fork—no CMS adapter in Core yet.";

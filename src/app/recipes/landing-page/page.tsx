@@ -1,4 +1,4 @@
-import { LandingPageHomepage } from "@/components/recipes/homepage/landing-page-homepage";
+import { LandingPageHomepage } from "@atlasfront/core/components/recipes/homepage/landing-page-homepage";
 import { landingPageHomeContent } from "@/content/pages/landing-page-home.content";
 import { buildPageMetadata } from "@/lib/metadata";
 

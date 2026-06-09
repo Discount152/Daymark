@@ -1,4 +1,4 @@
-import type { Faq } from "@/features/faq/types/faq.types";
+import type { Faq } from "@atlasfront/core/features/faq/types/faq.types";
 
 export const faqPageContent = {
   eyebrow: "Answers",

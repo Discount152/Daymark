@@ -1,9 +1,9 @@
 import { auth } from "@/auth";
-import { Container } from "@/components/layout/container";
-import { Button } from "@/components/ui/button";
-import { FormMessage } from "@/components/ui/form-message";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Container } from "@atlasfront/core/components/layout/container";
+import { Button } from "@atlasfront/core/components/ui/button";
+import { FormMessage } from "@atlasfront/core/components/ui/form-message";
+import { Input } from "@atlasfront/core/components/ui/input";
+import { Label } from "@atlasfront/core/components/ui/label";
 import { buildPageMetadata } from "@/lib/metadata";
 import {
   createFirstSite,

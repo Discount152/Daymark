@@ -1,4 +1,4 @@
-import { StudioPortfolioHomepage } from "@/components/recipes/homepage/studio-portfolio-homepage";
+import { StudioPortfolioHomepage } from "@atlasfront/core/components/recipes/homepage/studio-portfolio-homepage";
 import { studioPortfolioHomeContent } from "@/content/pages/studio-portfolio-home.content";
 import { buildPageMetadata } from "@/lib/metadata";
 

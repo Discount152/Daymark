@@ -1,10 +1,10 @@
-import type { HeroSectionProps } from "@/components/sections/hero-section";
-import type { MarketingCtaSectionProps } from "@/components/sections/marketing-cta-section";
-import type { PageHeroSectionProps } from "@/components/sections/page-hero-section";
-import type { RecipeFaqPreviewSectionProps } from "@/components/recipes/homepage/recipe-faq-preview-section";
-import type { RecipeTestimonialsPreviewSectionProps } from "@/components/recipes/homepage/recipe-testimonials-preview-section";
-import type { Faq } from "@/features/faq/types/faq.types";
-import type { TestimonialPreviewItem } from "@/features/testimonials/lib/map-testimonial-preview-items";
+import type { HeroSectionProps } from "@atlasfront/core/components/sections/hero-section";
+import type { MarketingCtaSectionProps } from "@atlasfront/core/components/sections/marketing-cta-section";
+import type { PageHeroSectionProps } from "@atlasfront/core/components/sections/page-hero-section";
+import type { RecipeFaqPreviewSectionProps } from "@atlasfront/core/components/recipes/homepage/recipe-faq-preview-section";
+import type { RecipeTestimonialsPreviewSectionProps } from "@atlasfront/core/components/recipes/homepage/recipe-testimonials-preview-section";
+import type { Faq } from "@atlasfront/core/features/faq/types/faq.types";
+import type { TestimonialPreviewItem } from "@atlasfront/core/features/testimonials/lib/map-testimonial-preview-items";
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;

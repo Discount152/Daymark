@@ -2,7 +2,7 @@ import {
   GLOBAL_RECIPE_VARIATION_REQUIREMENTS,
   NO_CLONE_RULE,
   homepageRecipeVariationProfiles,
-} from "@/components/recipes/homepage/recipe-variation";
+} from "@atlasfront/core/components/recipes/homepage/recipe-variation";
 
 export type RecipeIndexEntry = {
   id: string;

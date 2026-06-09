@@ -1,6 +1,6 @@
 import type React from "react";
 
-import { Container } from "@/components/layout/container";
+import { Container } from "@atlasfront/core/components/layout/container";
 import { prisma } from "@/lib/prisma";
 import { buildPageMetadata } from "@/lib/metadata";
 import { requireSiteOwner } from "@/platform/editor/persisted-editor/require-site-owner";
