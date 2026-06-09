@@ -250,9 +250,8 @@ Dev server: `http://localhost:3001/` (existing instance).
 
 | Field | Value |
 | ----- | ----- |
-| **Commit** | *(filled after commit)* |
-| **Message** | `docs(review): audit customer journey vertical slice` |
-| **Pushed to origin/main** | *(filled after push)* |
+| **Commit** | `eec2c4e` — `docs(review): audit customer journey vertical slice` |
+| **Pushed to origin/main** | Yes |
 | **AtlasFront inspected HEAD** | `62434a7` |
 | **AtlasFront changed** | No |
 
