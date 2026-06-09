@@ -47,8 +47,8 @@ export type OnboardingAnswers = {
   offerings: readonly string[];
 };
 
-/** Max offerings captured by the branch question. */
-export const MAX_OFFERINGS = 6;
+/** Max offerings captured by the branch question (homepage stays readable; add more detail in the editor). */
+export const MAX_OFFERINGS = 12;
 /** Max characters per offering entry. */
 export const MAX_OFFERING_LENGTH = 60;
 

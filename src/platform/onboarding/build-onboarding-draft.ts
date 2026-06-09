@@ -200,20 +200,28 @@ function buildHomeSections(answers: OnboardingAnswers): PageSectionSchema[] {
   const useOfferings =
     archetypeSupportsOfferings(answers.archetypeId) &&
     answers.offerings.length > 0;
-  const offeringsSentence = useOfferings
+
+  // Hero teaser stays short; the FAQ answer lists everything.
+  const HERO_OFFERINGS_LIMIT = 4;
+  const heroSentence = useOfferings
+    ? answers.offerings.length > HERO_OFFERINGS_LIMIT
+      ? `We offer ${answers.offerings.slice(0, HERO_OFFERINGS_LIMIT).join(", ")}, and more.`
+      : `We offer ${joinOfferings(answers.offerings)}.`
+    : null;
+  const faqSentence = useOfferings
     ? `We offer ${joinOfferings(answers.offerings)}.`
     : null;
 
   // Branch answer personalizes the hero teaser and the first FAQ item (real, user-provided).
-  const heroDescription = offeringsSentence
-    ? `${offeringsSentence} ${copy.heroDescription}`
+  const heroDescription = heroSentence
+    ? `${heroSentence} ${copy.heroDescription}`
     : copy.heroDescription;
 
   const faqItems = copy.faqItems.map((item) => ({ ...item }));
-  if (offeringsSentence && faqItems.length > 0) {
+  if (faqSentence && faqItems.length > 0) {
     faqItems[0] = {
       question: "What do you offer?",
-      answer: `${offeringsSentence} Add more detail about each one in your own words.`,
+      answer: `${faqSentence} Add more detail about each one in your own words.`,
     };
   }
 

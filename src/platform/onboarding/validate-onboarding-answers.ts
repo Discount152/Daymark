@@ -44,14 +44,18 @@ function sanitizeOfferings(
     return [];
   }
   const cleaned: string[] = [];
+  const seen = new Set<string>();
   for (const entry of raw) {
     if (typeof entry !== "string") {
       continue;
     }
     const trimmed = entry.trim().slice(0, MAX_OFFERING_LENGTH);
-    if (trimmed.length > 0) {
-      cleaned.push(trimmed);
+    const key = trimmed.toLowerCase();
+    if (trimmed.length === 0 || seen.has(key)) {
+      continue;
     }
+    seen.add(key);
+    cleaned.push(trimmed);
     if (cleaned.length >= MAX_OFFERINGS) {
       break;
     }

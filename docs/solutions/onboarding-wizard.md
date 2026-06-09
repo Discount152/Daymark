@@ -61,6 +61,15 @@ product-brand). When provided, offerings personalize the hero teaser and the fir
 real, user-entered copy. Both the validator (`sanitizeOfferings`) and the generator guard on the
 archetype, so offerings are ignored if the structure does not support them.
 
+The offerings input accepts a single entry (Enter) or a **comma-separated paste**; duplicates
+(case-insensitive) and the cap (`MAX_OFFERINGS = 12`) are reported inline. The hero teaser lists up
+to 4 then "and more"; the FAQ answer lists all. `sanitizeOfferings` re-applies trim/dedupe/cap and
+strips offerings entirely for unsupported archetypes, so the server is authoritative
+(`validate-onboarding-answers.test.ts`).
+
+The wizard uses a **clickable breadcrumb stepper** (`visited: StepKey[]`) for non-linear navigation
+between completed steps, plus an always-visible **Exit** link to `/app`.
+
 To add more branch questions: add the field to `OnboardingAnswers`, add a `StepKey` + render block
 gated by state in `onboarding-wizard.tsx`, sanitize it in `validate-onboarding-answers.ts`, and use
 it in `build-onboarding-draft.ts`.
