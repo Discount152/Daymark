@@ -5,7 +5,7 @@
 New self-service customers landed on a single "site name" form at `/app/sites/new` that always
 seeded the same `basic-business-site` template. There was no guidance, no segment match, and the
 generated draft was identical for a plumber, a photographer, and a campaign landing page. The
-[user stories](../../src/user-stories.md) called for an adaptive ingestion flow that recommends a
+[user stories](../../src/user-stories.md) call for an adaptive ingestion flow that recommends a
 structure and produces a personalized, honest draft.
 
 ## Key constraint discovered
@@ -21,60 +21,77 @@ draft from the five registered section types: `hero`, `page-hero`, `marketing-ct
 
 Pure domain logic in `src/platform/onboarding/`, UI under `wizard/`:
 
-- `onboarding-types.ts` — answer model (`OnboardingAnswers`) + 6 `SiteArchetypeId`s.
+- `onboarding-types.ts` — answer model (`OnboardingAnswers`) + 6 `SiteArchetypeId`s + branch fields.
 - `site-archetypes.ts` — plain-language labels/taglines/page summaries (no internal recipe names).
 - `recommend-archetype.ts` — **pure** `(siteType, visitorGoal) → { recommendedId, alternativeIds, reason }`.
-  Site type sets the default; strong goals (`visit`, `view-work`, `browse-products`) override it.
+- `get-wizard-branch-steps.ts` — per-archetype branch step order after structure selection.
+- `sanitize-onboarding-branch.ts` — strips branch fields that do not apply to the chosen archetype.
+- `apply-branch-personalization.ts` — hero prefix, FAQ overrides, CTA label from branch answers.
 - `build-onboarding-draft.ts` — generates a single personalized home `PageSchema` (valid props,
   explicit main-stack layout). **Honesty rule:** testimonials section is added only when
   `proof === "yes"`; never auto-generate fake quotes.
 - `validate-onboarding-answers.ts` — validates the untrusted client payload server-side.
-- `create-site-from-onboarding.ts` + `persistGeneratedSite` (extracted from `create-first-site.ts`)
-  — shared atomic `Site` + `PageDraft` persistence (status stays `DRAFT`).
-- `wizard/onboarding-wizard.tsx` — `"use client"` 6-step flow (name → type → goal → structure →
-  proof → check answers), GOV.UK one-question-per-screen + progress bar + editable review.
-- `onboarding-setup-checklist.tsx` — first-run task list rendered in the editor on `?onboarded=1`.
+- `create-site-from-onboarding.ts` + `persistGeneratedSite` — shared atomic `Site` + `PageDraft`
+  persistence (status stays `DRAFT`).
+- `reapply-onboarding-to-site.ts` — same wizard in `mode="reapply"` at `/app/sites/[siteId]/setup`;
+  replaces homepage draft only.
+- `wizard/onboarding-wizard.tsx` — dynamic step flow, GOV.UK one-question-per-screen, clickable
+  breadcrumb stepper, editable review.
+- `wizard/wizard-branch-panels.tsx` — branch step UI (offerings chips, trust toggles, local info preview).
+- `onboarding-setup-checklist.tsx` — first-run task list in the editor on `?onboarded=1`.
+
+## Dynamic steps (core + branch + proof + review)
+
+Core steps are always: **name → type → goal → structure**.
+
+Branch steps depend on `SiteArchetypeId` (see `get-wizard-branch-steps.ts`):
+
+| Archetype | Branch steps (in order) |
+| --------- | ----------------------- |
+| service-business | offerings → service-area → trust-signals → contact-method |
+| local-business | visit-mode → location → hours → offerings → visit-notes → local-action |
+| product-brand | offerings |
+| studio-portfolio | work-type → specialties → inquiry-method → pricing |
+| landing-page | _(none)_ |
+| personal-brand | contact-method |
+
+Then **proof → review** for all archetypes.
+
+The breadcrumb stepper may show branch step labels once type + goal are chosen (recommended
+structure drives step count before structure is confirmed). Changing structure on step 4 **resets**
+branch form state.
+
+## Branch question behavior
+
+- **Optional text/chips:** offerings, service area, location, hours, visit notes, specialties —
+  user can skip and add detail in the editor.
+- **Required radios:** visit-mode, local-action, work-type (incl. custom when "Other"), inquiry-method,
+  pricing (starting-at requires a price string).
+- **Offerings:** comma-separated paste; dedupe (case-insensitive); cap `MAX_OFFERINGS = 12`; hero
+  lists up to 4 then "and more".
+- **Trust signals:** multi-select checklist; never invented credentials.
+- **Local info preview:** small card on location/hours steps when visit mode, address, or hours are set.
+- **Draft personalization:** branch answers prefix hero copy, override FAQ items, and set CTA label
+  (e.g. "Request a quote", "Get directions", "Send an email").
 
 ## Wiring gotchas
 
-- The server action lives in `app/(daymark)/app/sites/new/page.tsx`, is passed to the client
-  wizard as a prop, validates, then `redirect`s to
-  `/app/sites/[siteId]/editor?section=hero-main&onboarded=1` (the editor already honors `?section=`).
-- Core `Button` in link mode (`href`) is typed from `next/link` and does **not** accept `disabled`
-  — only pass `disabled` to native (no-`href`) buttons.
-- Generated section props must pass `parse*SectionProps`, or the renderer shows an
-  "Invalid props" placeholder. The draft test asserts every archetype's sections parse cleanly.
+- Server actions: `app/(daymark)/app/sites/new/page.tsx` (create) and
+  `app/(daymark)/app/sites/[siteId]/setup/page.tsx` (reapply).
+- On success, redirect to `/app/sites/[siteId]/editor?section=hero-main&onboarded=1`.
+- Core `Button` with `href` does **not** accept `disabled` — only native buttons.
+- Generated section props must pass `parse*SectionProps` or the renderer shows "Invalid props".
 
 ## Verify
 
 ```bash
-pnpm test   # recommend-archetype + build-onboarding-draft suites
+pnpm test   # onboarding + branch step + draft suites (57+ tests)
 pnpm lint && pnpm typecheck && pnpm build
 ```
 
-## Branch questions
+## Deferred (wizard polish — later)
 
-The wizard steps are **dynamic** (`steps: StepKey[]` computed from the selected archetype). The
-first branch question — **"What do you offer?"** (chip input, max 6) — appears only for
-offering-led archetypes (`archetypeSupportsOfferings`: service-business, local-business,
-product-brand). When provided, offerings personalize the hero teaser and the first FAQ item with
-real, user-entered copy. Both the validator (`sanitizeOfferings`) and the generator guard on the
-archetype, so offerings are ignored if the structure does not support them.
-
-The offerings input accepts a single entry (Enter) or a **comma-separated paste**; duplicates
-(case-insensitive) and the cap (`MAX_OFFERINGS = 12`) are reported inline. The hero teaser lists up
-to 4 then "and more"; the FAQ answer lists all. `sanitizeOfferings` re-applies trim/dedupe/cap and
-strips offerings entirely for unsupported archetypes, so the server is authoritative
-(`validate-onboarding-answers.test.ts`).
-
-The wizard uses a **clickable breadcrumb stepper** (`visited: StepKey[]`) for non-linear navigation
-between completed steps, plus an always-visible **Exit** link to `/app`.
-
-To add more branch questions: add the field to `OnboardingAnswers`, add a `StepKey` + render block
-gated by state in `onboarding-wizard.tsx`, sanitize it in `validate-onboarding-answers.ts`, and use
-it in `build-onboarding-draft.ts`.
-
-## Deferred (next iteration)
-
-Remaining per-archetype questions in `user-stories.md` (hours, work samples, pricing display),
-image upload, and the live info-card preview are still future work.
+- Optional **image upload** in wizard (logo, work samples).
+- **Weekly hours** widget for local business (plain text today).
+- **Site folders** on `/app` (needs schema).
+- Multi-page onboarding beyond a single generated homepage.
