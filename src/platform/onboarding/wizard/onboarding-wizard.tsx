@@ -465,6 +465,7 @@ export function OnboardingWizard({
           />
           <BranchStepPanel
             step={currentStep}
+            archetypeId={selectedArchetype}
             state={branchState}
             onChange={patchBranchState}
           />

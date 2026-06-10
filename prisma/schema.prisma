@@ -28,6 +28,7 @@ model User {
   accounts           Account[]
   sessions           Session[]
   sites              Site[]
+  siteFolders        SiteFolder[]
   updatedDrafts      PageDraft[]         @relation("PageDraftUpdatedBy")
   publishedSnapshots PublishedSnapshot[] @relation("PublishedSnapshotBy")
 }
@@ -78,13 +79,30 @@ model Site {
   homePageId  String
   status      SiteStatus @default(DRAFT)
   siteSchema  Json
+  folderId    String?
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
 
   owner              User                @relation(fields: [ownerUserId], references: [id], onDelete: Restrict)
+  folder             SiteFolder?         @relation(fields: [folderId], references: [id], onDelete: SetNull)
   pageDrafts         PageDraft[]
   publishedSnapshots PublishedSnapshot[]
 
+  @@index([ownerUserId])
+  @@index([folderId])
+}
+
+model SiteFolder {
+  id          String   @id @default(cuid())
+  ownerUserId String
+  name        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  owner User   @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  sites Site[]
+
+  @@unique([ownerUserId, name])
   @@index([ownerUserId])
 }
 

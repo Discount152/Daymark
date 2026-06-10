@@ -5,20 +5,30 @@ import { useRouter } from "next/navigation";
 
 import { Button } from "@atlasfront/core/components/ui/button";
 import { FormMessage } from "@atlasfront/core/components/ui/form-message";
+import { Input } from "@atlasfront/core/components/ui/input";
+import { Label } from "@atlasfront/core/components/ui/label";
 
-import type { DashboardSite } from "@/components/app/dashboard-site-types";
+import type {
+  DashboardFolder,
+  DashboardSite,
+} from "@/components/app/dashboard-site-types";
 import {
   formatSiteStatus,
   formatSiteUpdatedAt,
   statusBadgeClasses,
 } from "@/components/app/site-status";
 import {
+  createFolderAction,
+  deleteFolderAction,
   deleteSiteAction,
   duplicateSiteAction,
+  moveSiteToFolderAction,
 } from "@/app/(daymark)/app/site-actions";
+import { MAX_FOLDER_NAME_LENGTH } from "@/platform/sites/create-site-folder";
 
 type SiteManagerModalProps = {
   sites: DashboardSite[];
+  folders: DashboardFolder[];
   open: boolean;
   onClose: () => void;
 };
@@ -27,13 +37,19 @@ type PendingDelete = DashboardSite | null;
 
 export function SiteManagerModal({
   sites,
+  folders,
   open,
   onClose,
 }: SiteManagerModalProps) {
   const router = useRouter();
   const titleId = useId();
+  const folderNameId = useId();
   const [pendingDelete, setPendingDelete] = useState<PendingDelete>(null);
+  const [pendingFolderDelete, setPendingFolderDelete] =
+    useState<DashboardFolder | null>(null);
   const [busySiteId, setBusySiteId] = useState<string | null>(null);
+  const [busyFolderId, setBusyFolderId] = useState<string | null>(null);
+  const [folderDraft, setFolderDraft] = useState("");
   const [actionError, setActionError] = useState<string | null>(null);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
 
@@ -44,8 +60,11 @@ export function SiteManagerModal({
 
   const handleClose = useCallback(() => {
     setPendingDelete(null);
+    setPendingFolderDelete(null);
     resetTransient();
     setBusySiteId(null);
+    setBusyFolderId(null);
+    setFolderDraft("");
     onClose();
   }, [onClose, resetTransient]);
 
@@ -54,17 +73,69 @@ export function SiteManagerModal({
       return;
     }
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !pendingDelete) {
+      if (event.key === "Escape" && !pendingDelete && !pendingFolderDelete) {
         event.preventDefault();
         handleClose();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, handleClose, pendingDelete]);
+  }, [open, handleClose, pendingDelete, pendingFolderDelete]);
 
   if (!open) {
     return null;
+  }
+
+  async function handleCreateFolder() {
+    resetTransient();
+    setBusyFolderId("create");
+    try {
+      const result = await createFolderAction(folderDraft);
+      if (!result.ok) {
+        setActionError(result.error);
+        return;
+      }
+      setFolderDraft("");
+      setActionNotice("Folder created.");
+      router.refresh();
+    } finally {
+      setBusyFolderId(null);
+    }
+  }
+
+  async function handleMoveSite(siteId: string, folderId: string | null) {
+    resetTransient();
+    setBusySiteId(siteId);
+    try {
+      const result = await moveSiteToFolderAction(siteId, folderId);
+      if (!result.ok) {
+        setActionError(result.error);
+        return;
+      }
+      router.refresh();
+    } finally {
+      setBusySiteId(null);
+    }
+  }
+
+  async function handleDeleteFolderConfirm() {
+    if (!pendingFolderDelete) {
+      return;
+    }
+    resetTransient();
+    setBusyFolderId(pendingFolderDelete.id);
+    try {
+      const result = await deleteFolderAction(pendingFolderDelete.id);
+      if (!result.ok) {
+        setActionError(result.error);
+        return;
+      }
+      setPendingFolderDelete(null);
+      setActionNotice(`Deleted folder "${pendingFolderDelete.name}".`);
+      router.refresh();
+    } finally {
+      setBusyFolderId(null);
+    }
   }
 
   async function handleDuplicate(site: DashboardSite) {
@@ -113,7 +184,7 @@ export function SiteManagerModal({
         className="absolute inset-0 bg-foreground/40"
         aria-label="Close site manager"
         onClick={() => {
-          if (!pendingDelete) {
+          if (!pendingDelete && !pendingFolderDelete) {
             handleClose();
           }
         }}
@@ -129,8 +200,8 @@ export function SiteManagerModal({
             Manage your sites
           </h2>
           <p className="mt-1 text-xs text-muted-foreground">
-            Open, preview, duplicate, or delete sites. Duplicating copies your
-            saved drafts only — not published snapshots.
+            Open, preview, duplicate, or delete sites. Organize sites into folders.
+            Duplicating copies your saved drafts only — not published snapshots.
           </p>
         </header>
 
@@ -145,6 +216,63 @@ export function SiteManagerModal({
               {actionNotice}
             </p>
           ) : null}
+
+          <section className="mb-4 space-y-3 rounded-md border border-border bg-surface-muted/10 p-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Folders
+            </h3>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <div className="flex-1 space-y-1">
+                <Label htmlFor={folderNameId} className="sr-only">
+                  New folder name
+                </Label>
+                <Input
+                  id={folderNameId}
+                  value={folderDraft}
+                  maxLength={MAX_FOLDER_NAME_LENGTH}
+                  placeholder="New folder name"
+                  onChange={(event) => setFolderDraft(event.target.value)}
+                />
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                className="h-10 shrink-0 text-xs"
+                disabled={busyFolderId === "create"}
+                onClick={() => void handleCreateFolder()}
+              >
+                {busyFolderId === "create" ? "Creating…" : "Create folder"}
+              </Button>
+            </div>
+            {folders.length > 0 ? (
+              <ul className="space-y-2" aria-label="Your folders">
+                {folders.map((folder) => (
+                  <li
+                    key={folder.id}
+                    className="flex items-center justify-between gap-2 rounded border border-border px-3 py-2 text-xs"
+                  >
+                    <span className="font-medium text-foreground">{folder.name}</span>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      className="h-7 px-2 text-destructive hover:text-destructive"
+                      disabled={busyFolderId === folder.id}
+                      onClick={() => {
+                        resetTransient();
+                        setPendingFolderDelete(folder);
+                      }}
+                    >
+                      Delete
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-xs text-muted-foreground">
+                No folders yet. Create one to group related sites.
+              </p>
+            )}
+          </section>
 
           <ul className="space-y-3" aria-label="Site manager list">
             {sites.map((site) => {
@@ -174,6 +302,30 @@ export function SiteManagerModal({
                         </span>
                         <span>Updated {formatSiteUpdatedAt(site.updatedAt)}</span>
                       </p>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="block text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                        Folder
+                      </label>
+                      <select
+                        className="h-8 w-full rounded-md border border-border bg-background px-2 text-xs"
+                        value={site.folderId ?? ""}
+                        disabled={isBusy}
+                        onChange={(event) => {
+                          const value = event.target.value;
+                          void handleMoveSite(
+                            site.id,
+                            value.length > 0 ? value : null,
+                          );
+                        }}
+                      >
+                        <option value="">Uncategorized</option>
+                        {folders.map((folder) => (
+                          <option key={folder.id} value={folder.id}>
+                            {folder.name}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <Button
@@ -247,6 +399,15 @@ export function SiteManagerModal({
             onConfirm={() => void handleDeleteConfirm()}
           />
         ) : null}
+
+        {pendingFolderDelete ? (
+          <FolderDeleteConfirmOverlay
+            folderName={pendingFolderDelete.name}
+            busy={busyFolderId === pendingFolderDelete.id}
+            onCancel={() => setPendingFolderDelete(null)}
+            onConfirm={() => void handleDeleteFolderConfirm()}
+          />
+        ) : null}
       </div>
     </div>
   );
@@ -303,6 +464,59 @@ function DeleteConfirmOverlay({
             onClick={onConfirm}
           >
             {busy ? "Deleting…" : "Delete site"}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FolderDeleteConfirmOverlay({
+  folderName,
+  busy,
+  onCancel,
+  onConfirm,
+}: {
+  folderName: string;
+  busy: boolean;
+  onCancel: () => void;
+  onConfirm: () => void;
+}) {
+  const headingId = useId();
+
+  return (
+    <div className="absolute inset-0 z-20 flex items-center justify-center rounded-lg bg-background/95 p-4">
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby={headingId}
+        className="w-full max-w-sm rounded-lg border border-destructive/30 bg-background p-5 shadow-lg"
+      >
+        <h3 id={headingId} className="text-sm font-semibold text-foreground">
+          Delete folder &ldquo;{folderName}&rdquo;?
+        </h3>
+        <p className="mt-2 text-xs text-muted-foreground">
+          Sites in this folder move to Uncategorized. The sites themselves are not
+          deleted.
+        </p>
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full sm:w-auto"
+            disabled={busy}
+            onClick={onCancel}
+          >
+            Cancel
+          </Button>
+          <Button
+            type="button"
+            variant="primary"
+            className="w-full bg-destructive text-destructive-foreground hover:bg-destructive/90 sm:w-auto"
+            disabled={busy}
+            onClick={onConfirm}
+          >
+            {busy ? "Deleting…" : "Delete folder"}
           </Button>
         </div>
       </div>

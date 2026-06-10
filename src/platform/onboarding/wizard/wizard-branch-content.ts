@@ -2,7 +2,9 @@ import type {
   ContactMethod,
   InquiryMethod,
   LocalVisitorAction,
+  OnboardingImagePlan,
   PricingDisplay,
+  SiteArchetypeId,
   TrustSignalId,
   VisitMode,
 } from "@/platform/onboarding/onboarding-types";
@@ -74,6 +76,58 @@ export const PRICING_DISPLAY_OPTIONS: readonly WizardOption<PricingDisplay>[] = 
   { value: "custom-quote", label: "Custom quote only", hint: "Say pricing varies by project." },
   { value: "later", label: "Add pricing later", hint: "Skip for now in the draft." },
 ];
+
+export const IMAGE_PLAN_OPTIONS: readonly WizardOption<OnboardingImagePlan>[] = [
+  {
+    value: "later",
+    label: "Add images later",
+    hint: "Skip for now — add logos, product shots, and lifestyle photos in the editor.",
+  },
+  {
+    value: "urls",
+    label: "I have image links",
+    hint: "Paste URLs you already host elsewhere. File upload is not available yet.",
+  },
+  {
+    value: "skip",
+    label: "No images for now",
+    hint: "Your draft will not include photos until you add them.",
+  },
+];
+
+export function imageUrlFieldCopy(archetypeId: SiteArchetypeId | null): {
+  logoLabel: string;
+  logoPlaceholder: string;
+  chipsLabel: string;
+  chipsPlaceholder: string;
+  chipsAriaLabel: string;
+} {
+  if (archetypeId === "studio-portfolio") {
+    return {
+      logoLabel: "Logo or headshot URL (optional)",
+      logoPlaceholder: "https://example.com/logo.png",
+      chipsLabel: "Work sample URLs",
+      chipsPlaceholder: "https://example.com/project.jpg",
+      chipsAriaLabel: "Add a work sample URL",
+    };
+  }
+  if (archetypeId === "product-brand") {
+    return {
+      logoLabel: "Logo or brand mark URL (optional)",
+      logoPlaceholder: "https://example.com/logo.png",
+      chipsLabel: "Product or lifestyle image URLs",
+      chipsPlaceholder: "https://example.com/product.jpg",
+      chipsAriaLabel: "Add a product or lifestyle image URL",
+    };
+  }
+  return {
+    logoLabel: "Logo or brand mark URL (optional)",
+    logoPlaceholder: "https://example.com/logo.png",
+    chipsLabel: "Marketing or lifestyle image URLs",
+    chipsPlaceholder: "https://example.com/hero.jpg",
+    chipsAriaLabel: "Add a marketing or lifestyle image URL",
+  };
+}
 
 export function labelForTrustSignals(ids: readonly TrustSignalId[]): string {
   if (ids.length === 0) {

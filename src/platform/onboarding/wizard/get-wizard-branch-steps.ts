@@ -14,7 +14,8 @@ export type BranchStepKey =
   | "work-type"
   | "specialties"
   | "inquiry-method"
-  | "pricing";
+  | "pricing"
+  | "images";
 
 export type WizardStepKey =
   | "name"
@@ -39,6 +40,7 @@ export const BRANCH_STEP_LABELS: Record<BranchStepKey, string> = {
   specialties: "Specialties",
   "inquiry-method": "Inquiries",
   pricing: "Pricing",
+  images: "Images",
 };
 
 const BRANCH_STEPS_BY_ARCHETYPE: Record<SiteArchetypeId, readonly BranchStepKey[]> =
@@ -48,6 +50,7 @@ const BRANCH_STEPS_BY_ARCHETYPE: Record<SiteArchetypeId, readonly BranchStepKey[
       "service-area",
       "trust-signals",
       "contact-method",
+      "images",
     ],
     "local-business": [
       "visit-mode",
@@ -56,16 +59,18 @@ const BRANCH_STEPS_BY_ARCHETYPE: Record<SiteArchetypeId, readonly BranchStepKey[
       "offerings",
       "visit-notes",
       "local-action",
+      "images",
     ],
-    "product-brand": ["offerings"],
+    "product-brand": ["offerings", "images"],
     "studio-portfolio": [
       "work-type",
       "specialties",
       "inquiry-method",
       "pricing",
+      "images",
     ],
-    "landing-page": [],
-    "personal-brand": ["contact-method"],
+    "landing-page": ["images"],
+    "personal-brand": ["contact-method", "images"],
   };
 
 export function getBranchStepsForArchetype(

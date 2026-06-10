@@ -1,6 +1,7 @@
 import {
   archetypeSupportsOfferings,
   MAX_HOURS_LENGTH,
+  MAX_IMAGE_URL_LENGTH,
   MAX_LOCATION_LENGTH,
   MAX_OFFERING_LENGTH,
   MAX_OFFERINGS,
@@ -9,10 +10,12 @@ import {
   MAX_SPECIALTIES,
   MAX_SPECIALTY_LENGTH,
   MAX_VISIT_NOTES_LENGTH,
+  MAX_WORK_SAMPLE_URLS,
   MAX_WORK_TYPE_LENGTH,
   type ContactMethod,
   type InquiryMethod,
   type LocalVisitorAction,
+  type OnboardingImagePlan,
   type OnboardingAnswers,
   type PricingDisplay,
   type SiteArchetypeId,
@@ -60,6 +63,7 @@ const TRUST_SIGNALS: readonly TrustSignalId[] = [
   "fast-response",
   "family-owned",
 ];
+const IMAGE_PLANS: readonly OnboardingImagePlan[] = ["later", "urls", "skip"];
 
 function inSet<T extends string>(set: readonly T[], value: unknown): value is T {
   return typeof value === "string" && (set as readonly string[]).includes(value);
@@ -114,6 +118,42 @@ function sanitizeOfferings(
   return sanitizeChipList(raw, MAX_OFFERINGS, MAX_OFFERING_LENGTH);
 }
 
+function sanitizeImageUrl(raw: unknown): string | null {
+  const text = sanitizeOptionalText(raw, MAX_IMAGE_URL_LENGTH);
+  if (!text) {
+    return null;
+  }
+  try {
+    const url = new URL(text);
+    if (url.protocol !== "http:" && url.protocol !== "https:") {
+      return null;
+    }
+    return text;
+  } catch {
+    return null;
+  }
+}
+
+function sanitizeImageUrlList(raw: unknown): string[] {
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+  const cleaned: string[] = [];
+  const seen = new Set<string>();
+  for (const entry of raw) {
+    const url = sanitizeImageUrl(entry);
+    if (!url || seen.has(url.toLowerCase())) {
+      continue;
+    }
+    seen.add(url.toLowerCase());
+    cleaned.push(url);
+    if (cleaned.length >= MAX_WORK_SAMPLE_URLS) {
+      break;
+    }
+  }
+  return cleaned;
+}
+
 function sanitizeTrustSignals(raw: unknown): TrustSignalId[] {
   if (!Array.isArray(raw)) {
     return [];
@@ -154,6 +194,9 @@ export function sanitizeOnboardingBranchFields(
   | "inquiryMethod"
   | "pricingDisplay"
   | "pricingStartingAt"
+  | "imagePlan"
+  | "logoImageUrl"
+  | "workSampleUrls"
 > {
   const offerings = stepApplies(archetypeId, "offerings")
     ? sanitizeOfferings(record.offerings, archetypeId)
@@ -224,6 +267,21 @@ export function sanitizeOnboardingBranchFields(
         )
       : null;
 
+  const imagePlan =
+    stepApplies(archetypeId, "images") && inSet(IMAGE_PLANS, record.imagePlan)
+      ? record.imagePlan
+      : null;
+
+  const logoImageUrl =
+    stepApplies(archetypeId, "images") && imagePlan === "urls"
+      ? sanitizeImageUrl(record.logoImageUrl)
+      : null;
+
+  const workSampleUrls =
+    stepApplies(archetypeId, "images") && imagePlan === "urls"
+      ? sanitizeImageUrlList(record.workSampleUrls)
+      : [];
+
   return {
     offerings,
     serviceArea,
@@ -239,6 +297,9 @@ export function sanitizeOnboardingBranchFields(
     inquiryMethod,
     pricingDisplay,
     pricingStartingAt,
+    imagePlan,
+    logoImageUrl,
+    workSampleUrls,
   };
 }
 
@@ -259,6 +320,9 @@ export const EMPTY_BRANCH_FIELDS: Pick<
   | "inquiryMethod"
   | "pricingDisplay"
   | "pricingStartingAt"
+  | "imagePlan"
+  | "logoImageUrl"
+  | "workSampleUrls"
 > = {
   offerings: [],
   serviceArea: null,
@@ -274,4 +338,7 @@ export const EMPTY_BRANCH_FIELDS: Pick<
   inquiryMethod: null,
   pricingDisplay: null,
   pricingStartingAt: null,
+  imagePlan: null,
+  logoImageUrl: null,
+  workSampleUrls: [],
 };

@@ -71,6 +71,7 @@ export async function duplicateOwnedSite(input: {
         homePageId: source.homePageId,
         status: "DRAFT",
         siteSchema: newSiteSchema as unknown as Prisma.InputJsonValue,
+        folderId: source.folderId,
       },
     });
 
