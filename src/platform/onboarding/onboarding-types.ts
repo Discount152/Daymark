@@ -33,6 +33,29 @@ export type SiteArchetypeId =
 /** Whether real proof exists — controls honest inclusion of a testimonials section. */
 export type OnboardingProofAvailability = "yes" | "no" | "later";
 
+/** Service-business branch: how visitors should start. */
+export type ContactMethod = "call" | "form" | "quote" | "external-booking";
+
+/** Local-business branch: in-person visit model. */
+export type VisitMode = "in-person" | "appointment-only" | "remote";
+
+/** Local-business branch: primary visitor action on the homepage. */
+export type LocalVisitorAction = "directions" | "call" | "contact" | "menu";
+
+/** Portfolio branch: how inquiries should happen. */
+export type InquiryMethod = "email" | "form" | "external-booking" | "social";
+
+/** Portfolio branch: whether and how pricing appears in the draft. */
+export type PricingDisplay = "none" | "starting-at" | "custom-quote" | "later";
+
+/** Service-business branch: trust checklist items. */
+export type TrustSignalId =
+  | "licensed"
+  | "insured"
+  | "years-open"
+  | "fast-response"
+  | "family-owned";
+
 /** Complete, validated wizard result handed to the draft generator. */
 export type OnboardingAnswers = {
   businessName: string;
@@ -40,17 +63,48 @@ export type OnboardingAnswers = {
   visitorGoal: OnboardingVisitorGoal;
   archetypeId: SiteArchetypeId;
   proof: OnboardingProofAvailability;
-  /**
-   * Branch answer: the things the business offers (services/products/menu).
-   * Only collected and used for offering-led archetypes; empty otherwise.
-   */
+  /** Branch: services, products, or menu categories (offering-led archetypes). */
   offerings: readonly string[];
+  /** Branch: city, region, or service area (service-business). */
+  serviceArea: string | null;
+  /** Branch: trust checklist (service-business). */
+  trustSignals: readonly TrustSignalId[];
+  /** Branch: how customers start (service-business, personal-brand). */
+  contactMethod: ContactMethod | null;
+  /** Branch: in-person visit model (local-business). */
+  visitMode: VisitMode | null;
+  /** Branch: address or service area (local-business). */
+  location: string | null;
+  /** Branch: opening hours as free text (local-business). */
+  hours: string | null;
+  /** Branch: parking, walk-ins, appointments (local-business). */
+  visitNotes: string | null;
+  /** Branch: primary local visitor action (local-business). */
+  localVisitorAction: LocalVisitorAction | null;
+  /** Branch: kind of work shown (studio-portfolio). */
+  workType: string | null;
+  /** Branch: project types wanted (studio-portfolio). */
+  specialties: readonly string[];
+  /** Branch: how people inquire (studio-portfolio). */
+  inquiryMethod: InquiryMethod | null;
+  /** Branch: pricing visibility (studio-portfolio). */
+  pricingDisplay: PricingDisplay | null;
+  /** Branch: starting price when pricingDisplay is starting-at. */
+  pricingStartingAt: string | null;
 };
 
 /** Max offerings captured by the branch question (homepage stays readable; add more detail in the editor). */
 export const MAX_OFFERINGS = 12;
 /** Max characters per offering entry. */
 export const MAX_OFFERING_LENGTH = 60;
+export const MAX_SPECIALTIES = 12;
+export const MAX_SPECIALTY_LENGTH = 60;
+export const MAX_SERVICE_AREA_LENGTH = 120;
+export const MAX_LOCATION_LENGTH = 200;
+export const MAX_HOURS_LENGTH = 120;
+export const MAX_VISIT_NOTES_LENGTH = 200;
+export const MAX_WORK_TYPE_LENGTH = 60;
+export const MAX_PRICING_STARTING_AT_LENGTH = 40;
 
 /** Archetypes whose generated draft is improved by an offerings list. */
 const OFFERINGS_ARCHETYPES: ReadonlySet<SiteArchetypeId> = new Set([

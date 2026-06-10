@@ -13,15 +13,27 @@ import {
 } from "@/platform/onboarding/site-archetypes";
 import { recommendArchetype } from "@/platform/onboarding/recommend-archetype";
 import {
-  archetypeSupportsOfferings,
-  MAX_OFFERINGS,
-  MAX_OFFERING_LENGTH,
   type OnboardingAnswers,
   type OnboardingProofAvailability,
   type OnboardingSiteType,
   type OnboardingVisitorGoal,
   type SiteArchetypeId,
 } from "@/platform/onboarding/onboarding-types";
+import {
+  BRANCH_STEP_LABELS,
+  buildWizardStepSequence,
+  getBranchStepsForArchetype,
+  type WizardStepKey,
+} from "@/platform/onboarding/wizard/get-wizard-branch-steps";
+import {
+  BRANCH_STEP_COPY,
+  BranchStepPanel,
+  INITIAL_BRANCH_FORM_STATE,
+  branchReviewRows,
+  buildBranchPayload,
+  canContinueBranchStep,
+  type BranchFormState,
+} from "@/platform/onboarding/wizard/wizard-branch-panels";
 import {
   labelForOption,
   PROOF_OPTIONS,
@@ -41,23 +53,14 @@ export type OnboardingWizardProps = {
   onSubmit: (payload: OnboardingAnswers) => Promise<{ error: string } | void>;
 };
 
-type StepKey =
-  | "name"
-  | "type"
-  | "goal"
-  | "structure"
-  | "offerings"
-  | "proof"
-  | "review";
-
-const STEP_TITLES: Record<StepKey, string> = {
+const STEP_TITLES: Record<WizardStepKey, string> = {
   name: "Name",
   type: "Type",
   goal: "Goal",
   structure: "Structure",
-  offerings: "Offerings",
   proof: "Proof",
   review: "Review",
+  ...BRANCH_STEP_LABELS,
 };
 
 function OptionCard<T extends string>({
@@ -99,7 +102,7 @@ function StepHeader({
 }: {
   position: number;
   total: number;
-  stepKey: StepKey;
+  stepKey: WizardStepKey;
   title: string;
   description: string;
 }) {
@@ -114,6 +117,10 @@ function StepHeader({
       <p className="text-sm text-muted-foreground">{description}</p>
     </div>
   );
+}
+
+function isBranchStep(step: WizardStepKey): step is keyof typeof BRANCH_STEP_COPY {
+  return step in BRANCH_STEP_COPY;
 }
 
 export function OnboardingWizard({
@@ -131,14 +138,14 @@ export function OnboardingWizard({
   );
   const [chosenArchetype, setChosenArchetype] =
     useState<SiteArchetypeId | null>(null);
-  const [offerings, setOfferings] = useState<string[]>([]);
-  const [offeringDraft, setOfferingDraft] = useState("");
-  const [offeringNotice, setOfferingNotice] = useState<string | null>(null);
+  const [branchState, setBranchState] = useState<BranchFormState>(
+    INITIAL_BRANCH_FORM_STATE,
+  );
   const [proof, setProof] = useState<OnboardingProofAvailability | null>(null);
   const [reapplyConfirmed, setReapplyConfirmed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [visited, setVisited] = useState<StepKey[]>(["name"]);
+  const [visited, setVisited] = useState<WizardStepKey[]>(["name"]);
 
   const recommendation = useMemo(() => {
     if (!siteType || !visitorGoal) {
@@ -150,25 +157,29 @@ export function OnboardingWizard({
   const selectedArchetype: SiteArchetypeId | null =
     chosenArchetype ?? recommendation?.recommendedId ?? null;
 
-  const showOfferings =
-    selectedArchetype !== null && archetypeSupportsOfferings(selectedArchetype);
+  const steps = useMemo(
+    () => buildWizardStepSequence(selectedArchetype),
+    [selectedArchetype],
+  );
 
-  // Steps are dynamic: the offerings branch only appears for offering-led structures.
-  const steps = useMemo<StepKey[]>(() => {
-    const base: StepKey[] = ["name", "type", "goal", "structure"];
-    if (showOfferings) {
-      base.push("offerings");
-    }
-    base.push("proof", "review");
-    return base;
-  }, [showOfferings]);
+  const branchSteps = selectedArchetype
+    ? getBranchStepsForArchetype(selectedArchetype)
+    : [];
 
   const total = steps.length;
   const safeIndex = Math.min(stepIndex, total - 1);
   const currentStep = steps[safeIndex];
   const trimmedName = businessName.trim();
 
-  function markVisited(key: StepKey) {
+  function patchBranchState(patch: Partial<BranchFormState>) {
+    setBranchState((current) => ({ ...current, ...patch }));
+  }
+
+  function resetBranchState() {
+    setBranchState(INITIAL_BRANCH_FORM_STATE);
+  }
+
+  function markVisited(key: WizardStepKey) {
     setVisited((current) =>
       current.includes(key) ? current : [...current, key],
     );
@@ -186,7 +197,7 @@ export function OnboardingWizard({
     setStepIndex(Math.max(safeIndex - 1, 0));
   }
 
-  function jumpTo(key: StepKey) {
+  function jumpTo(key: WizardStepKey) {
     const index = steps.indexOf(key);
     if (index >= 0) {
       setError(null);
@@ -197,56 +208,20 @@ export function OnboardingWizard({
   function handleSiteType(value: OnboardingSiteType) {
     setSiteType(value);
     setChosenArchetype(null);
+    resetBranchState();
   }
 
   function handleVisitorGoal(value: OnboardingVisitorGoal) {
     setVisitorGoal(value);
     setChosenArchetype(null);
+    resetBranchState();
   }
 
-  // Accepts a single entry or comma-separated list (e.g. paste "a, b, c").
-  function addOfferings(rawInput: string) {
-    const candidates = rawInput
-      .split(",")
-      .map((value) => value.trim().slice(0, MAX_OFFERING_LENGTH))
-      .filter((value) => value.length > 0);
-    if (candidates.length === 0) {
-      return;
+  function handleArchetypeSelect(id: SiteArchetypeId) {
+    if (id !== selectedArchetype) {
+      resetBranchState();
     }
-
-    const next = [...offerings];
-    let duplicates = 0;
-    let capped = false;
-    for (const candidate of candidates) {
-      if (next.length >= MAX_OFFERINGS) {
-        capped = true;
-        break;
-      }
-      if (next.some((item) => item.toLowerCase() === candidate.toLowerCase())) {
-        duplicates += 1;
-        continue;
-      }
-      next.push(candidate);
-    }
-
-    setOfferings(next);
-    setOfferingDraft("");
-
-    const notes: string[] = [];
-    if (duplicates > 0) {
-      notes.push(
-        `${duplicates} duplicate${duplicates > 1 ? "s" : ""} skipped`,
-      );
-    }
-    if (capped) {
-      notes.push(`limit of ${MAX_OFFERINGS} reached`);
-    }
-    setOfferingNotice(notes.length > 0 ? notes.join(" · ") : null);
-  }
-
-  function removeOffering(value: string) {
-    setOfferings((current) => current.filter((item) => item !== value));
-    setOfferingNotice(null);
+    setChosenArchetype(id);
   }
 
   const canContinue = (() => {
@@ -259,11 +234,14 @@ export function OnboardingWizard({
         return visitorGoal !== null;
       case "structure":
         return selectedArchetype !== null;
-      case "offerings":
-        return true; // optional — users can skip
       case "proof":
         return proof !== null;
+      case "review":
+        return true;
       default:
+        if (isBranchStep(currentStep)) {
+          return canContinueBranchStep(currentStep, branchState);
+        }
         return true;
     }
   })();
@@ -294,7 +272,7 @@ export function OnboardingWizard({
         visitorGoal,
         archetypeId: selectedArchetype,
         proof,
-        offerings: showOfferings ? offerings : [],
+        ...buildBranchPayload(branchState),
       });
       if (result?.error) {
         setError(result.error);
@@ -306,6 +284,8 @@ export function OnboardingWizard({
       setSubmitting(false);
     }
   }
+
+  const branchReview = branchReviewRows(branchSteps, branchState);
 
   return (
     <div className="mx-auto max-w-xl space-y-8">
@@ -447,7 +427,7 @@ export function OnboardingWizard({
                   key={archetype.id}
                   type="button"
                   aria-pressed={isSelected}
-                  onClick={() => setChosenArchetype(archetype.id)}
+                  onClick={() => handleArchetypeSelect(archetype.id)}
                   className={`w-full rounded-lg border px-4 py-3 text-left transition-colors ${
                     isSelected
                       ? "border-primary bg-primary/5 ring-1 ring-primary"
@@ -474,68 +454,20 @@ export function OnboardingWizard({
         </div>
       ) : null}
 
-      {currentStep === "offerings" ? (
+      {isBranchStep(currentStep) ? (
         <div className="space-y-6">
           <StepHeader
             position={safeIndex}
             total={total}
-            stepKey="offerings"
-            title="What do you offer?"
-            description="Add your main services or products. Type one and press Enter, or paste a comma-separated list. This is optional — you can skip and add them later."
+            stepKey={currentStep}
+            title={BRANCH_STEP_COPY[currentStep].title}
+            description={BRANCH_STEP_COPY[currentStep].description}
           />
-          <div className="space-y-3">
-            <div className="flex gap-2">
-              <Input
-                value={offeringDraft}
-                maxLength={400}
-                placeholder="e.g. Kitchen remodels, Bathroom remodels"
-                aria-label="Add an offering"
-                onChange={(event) => setOfferingDraft(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter") {
-                    event.preventDefault();
-                    addOfferings(offeringDraft);
-                  }
-                }}
-              />
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => addOfferings(offeringDraft)}
-                disabled={
-                  offeringDraft.trim().length === 0 ||
-                  offerings.length >= MAX_OFFERINGS
-                }
-              >
-                Add
-              </Button>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              {offerings.length} of {MAX_OFFERINGS} added.
-              {offeringNotice ? (
-                <span className="ml-2 text-amber-700">{offeringNotice}</span>
-              ) : null}
-            </p>
-            {offerings.length > 0 ? (
-              <ul className="flex flex-wrap gap-2">
-                {offerings.map((item) => (
-                  <li key={item}>
-                    <button
-                      type="button"
-                      onClick={() => removeOffering(item)}
-                      className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted/30 px-3 py-1 text-xs text-foreground hover:border-primary/50"
-                      aria-label={`Remove ${item}`}
-                    >
-                      {item}
-                      <span aria-hidden="true" className="text-muted-foreground">
-                        ×
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
+          <BranchStepPanel
+            step={currentStep}
+            state={branchState}
+            onChange={patchBranchState}
+          />
         </div>
       ) : null}
 
@@ -595,15 +527,14 @@ export function OnboardingWizard({
               value={getSiteArchetype(selectedArchetype).label}
               onEdit={() => jumpTo("structure")}
             />
-            {showOfferings ? (
+            {branchReview.map((row) => (
               <ReviewRow
-                label="Offerings"
-                value={
-                  offerings.length > 0 ? offerings.join(", ") : "None added"
-                }
-                onEdit={() => jumpTo("offerings")}
+                key={row.step}
+                label={row.label}
+                value={row.value}
+                onEdit={() => jumpTo(row.step)}
               />
-            ) : null}
+            ))}
             <ReviewRow
               label="Testimonials"
               value={labelForOption(PROOF_OPTIONS, proof)}

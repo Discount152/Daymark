@@ -3,6 +3,7 @@ import {
   type OnboardingAnswers,
   type SiteArchetypeId,
 } from "@/platform/onboarding/onboarding-types";
+import { personalizeFromBranchAnswers } from "@/platform/onboarding/apply-branch-personalization";
 import { createSectionDefault } from "@/platform/schema/defaults/create-section-defaults";
 import { createMainStackPageLayout } from "@/platform/schema/layout-helpers";
 import type { PageSchema, PageSectionSchema } from "@/platform/schema/page-schema";
@@ -225,6 +226,23 @@ function buildHomeSections(answers: OnboardingAnswers): PageSectionSchema[] {
     };
   }
 
+  const branch = personalizeFromBranchAnswers(answers, copy.ctaLabel);
+  const branchHeroPrefix = branch.heroPrefix;
+  const heroDescriptionWithBranch = branchHeroPrefix
+    ? `${branchHeroPrefix} ${heroDescription}`
+    : heroDescription;
+
+  for (const override of branch.faqOverrides) {
+    if (override.index < faqItems.length) {
+      faqItems[override.index] = {
+        question: override.question,
+        answer: override.answer,
+      };
+    }
+  }
+
+  const ctaLabel = branch.ctaLabel;
+
   const sections: PageSectionSchema[] = [
     createSectionDefault({
       id: ONBOARDING_FIRST_SECTION_ID,
@@ -234,7 +252,7 @@ function buildHomeSections(answers: OnboardingAnswers): PageSectionSchema[] {
       props: {
         eyebrow: copy.heroEyebrow,
         title: copy.heroTitle(name),
-        description: heroDescription,
+        description: heroDescriptionWithBranch,
       },
     }),
     createSectionDefault({
@@ -257,7 +275,7 @@ function buildHomeSections(answers: OnboardingAnswers): PageSectionSchema[] {
         title: copy.ctaTitle,
         body: copy.ctaBody,
         ctaHref: "/contact",
-        ctaLabel: copy.ctaLabel,
+        ctaLabel: ctaLabel,
       },
     }),
   ];
