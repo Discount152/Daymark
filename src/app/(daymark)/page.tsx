@@ -11,7 +11,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Daymark — Build and publish your website",
   description:
-    "Sign in, create a site, edit content, save drafts, and publish a snapshot with private preview. Honest self-service website building.",
+    "Sign in, walk through the get-started wizard, edit your site, save drafts, publish a snapshot, and preview it inside Daymark. Honest self-service website building.",
   pathname: "/",
 });
 
@@ -143,7 +143,7 @@ export default function ProductHomePage() {
               {templatesTeaser.description}
             </p>
           </div>
-          <ul className="grid gap-4 md:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {templatesTeaser.cards.map((card) => (
               <li key={card.title}>
                 <Card className="h-full opacity-90">
