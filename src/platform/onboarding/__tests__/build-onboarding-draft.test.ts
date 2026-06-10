@@ -10,6 +10,7 @@ import type {
   OnboardingAnswers,
   SiteArchetypeId,
 } from "@/platform/onboarding/onboarding-types";
+import { EMPTY_BRANCH_FIELDS } from "@/platform/onboarding/sanitize-onboarding-branch";
 import { getRenderModule } from "@/platform/registry/render-registry";
 import {
   parseFaqPreviewSectionProps,
@@ -28,7 +29,7 @@ function answersFor(
     visitorGoal: "contact",
     archetypeId,
     proof: "later",
-    offerings: [],
+    ...EMPTY_BRANCH_FIELDS,
     ...overrides,
   };
 }
@@ -121,6 +122,60 @@ describe("buildOnboardingDraft", () => {
     );
     const hero = findHero(pages[0].sections);
     expect(String(hero?.props.description)).not.toContain("Should not appear");
+  });
+
+  it("personalizes service-business draft from branch answers", () => {
+    const { pages } = buildOnboardingDraft(
+      answersFor("service-business", {
+        serviceArea: "Portland metro",
+        trustSignals: ["licensed", "insured"],
+        contactMethod: "quote",
+      }),
+    );
+    const hero = findHero(pages[0].sections);
+    expect(String(hero?.props.description)).toContain("Serving Portland metro.");
+    expect(String(hero?.props.description)).toContain("licensed");
+
+    const cta = pages[0].sections.find((s) => s.type === "marketing-cta");
+    expect(cta?.props.ctaLabel).toBe("Request a quote");
+  });
+
+  it("personalizes local-business draft from branch answers", () => {
+    const { pages } = buildOnboardingDraft(
+      answersFor("local-business", {
+        visitMode: "in-person",
+        location: "123 Main St",
+        hours: "Mon–Fri 9–5",
+        localVisitorAction: "directions",
+      }),
+    );
+    const hero = findHero(pages[0].sections);
+    expect(String(hero?.props.description)).toContain("Walk-ins welcome.");
+    expect(String(hero?.props.description)).toContain("123 Main St");
+
+    const cta = pages[0].sections.find((s) => s.type === "marketing-cta");
+    expect(cta?.props.ctaLabel).toBe("Get directions");
+  });
+
+  it("personalizes studio-portfolio draft from branch answers", () => {
+    const { pages } = buildOnboardingDraft(
+      answersFor("studio-portfolio", {
+        workType: "Photography",
+        specialties: ["Brand shoots", "Product photography"],
+        inquiryMethod: "email",
+        pricingDisplay: "starting-at",
+        pricingStartingAt: "$500",
+      }),
+    );
+    const hero = findHero(pages[0].sections);
+    expect(String(hero?.props.description)).toContain("photography");
+
+    const faq = pages[0].sections.find((s) => s.type === "faq-preview");
+    const items = faq?.props.items as { question: string; answer: string }[];
+    expect(items[0].answer).toContain("Brand shoots");
+
+    const cta = pages[0].sections.find((s) => s.type === "marketing-cta");
+    expect(cta?.props.ctaLabel).toBe("Send an email");
   });
 
   it("generates only registered section types with valid props for every archetype", () => {

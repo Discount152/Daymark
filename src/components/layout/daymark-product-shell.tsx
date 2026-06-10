@@ -24,6 +24,7 @@ export function DaymarkProductShell({ children }: DaymarkProductShellProps) {
         siteName={siteConfig.name}
         legalName={siteConfig.business.legalName}
         email={siteConfig.business.email}
+        copyrightYear={siteConfig.copyrightYear}
         footerExploreLinks={footerExploreLinks}
         footerLegalLinks={footerLegalLinks}
       />

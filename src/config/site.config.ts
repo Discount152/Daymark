@@ -10,6 +10,8 @@ export const siteConfig = {
   description:
     "Self-service website builder—sign in, edit your site, save drafts, and publish snapshots with private preview.",
   url: publicSiteUrl,
+  /** Footer copyright year — set explicitly; do not derive from `new Date()` in shared layout. */
+  copyrightYear: 2026,
   business: {
     legalName: "Your Studio Name",
     email: "hello@example.com",
