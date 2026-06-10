@@ -630,7 +630,7 @@ export function OnboardingWizard({
                 checked={reapplyConfirmed}
                 onChange={(event) => setReapplyConfirmed(event.target.checked)}
               />
-              <span className="text-foreground">
+              <span className="text-red-700">
                 I understand these changes replace my current homepage draft.
                 Other pages, my site slug, and any published snapshot stay as
                 they are until I publish again.
