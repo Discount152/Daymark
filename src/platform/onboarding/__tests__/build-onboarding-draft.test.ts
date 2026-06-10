@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildOnboardingDraft,
+  buildOnboardingHomePage,
   ONBOARDING_FIRST_SECTION_ID,
 } from "@/platform/onboarding/build-onboarding-draft";
 import { SITE_ARCHETYPE_IDS } from "@/platform/onboarding/onboarding-types";
@@ -81,6 +82,19 @@ describe("buildOnboardingDraft", () => {
     expect(
       withProof.pages[0].sections.some((s) => s.type === "testimonials-preview"),
     ).toBe(true);
+  });
+
+  it("preserves existing page identity when re-applying setup", () => {
+    const page = buildOnboardingHomePage(answersFor("local-business"), {
+      pageId: "page-basic-business-home",
+      slug: "home",
+      title: "Welcome",
+    });
+    expect(page.id).toBe("page-basic-business-home");
+    expect(page.slug).toBe("home");
+    expect(page.title).toBe("Welcome");
+    expect(page.sections.length).toBeGreaterThan(0);
+    expect(page.sections[0].id).toBe(ONBOARDING_FIRST_SECTION_ID);
   });
 
   it("uses offerings in the hero and first FAQ for offering-led archetypes", () => {

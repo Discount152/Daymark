@@ -52,7 +52,7 @@ export default async function NewSitePage() {
 
   return (
     <Container size="narrow" className="py-12 sm:py-16">
-      <OnboardingWizard onCreateSite={createSiteAction} />
+      <OnboardingWizard onSubmit={createSiteAction} />
     </Container>
   );
 }

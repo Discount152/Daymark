@@ -287,6 +287,30 @@ function buildHomeSections(answers: OnboardingAnswers): PageSectionSchema[] {
   return sections;
 }
 
+export type ExistingHomePageIdentity = {
+  pageId: string;
+  slug: string;
+  title: string;
+};
+
+/**
+ * Builds the onboarding homepage schema. When re-applying to an existing site,
+ * preserves the persisted page id, slug, and title so routes and nav stay stable.
+ */
+export function buildOnboardingHomePage(
+  answers: OnboardingAnswers,
+  existing?: ExistingHomePageIdentity,
+): PageSchema {
+  const sections = buildHomeSections(answers);
+  return {
+    id: existing?.pageId ?? ONBOARDING_HOME_PAGE_ID,
+    title: existing?.title ?? "Home",
+    slug: existing?.slug ?? "home",
+    sections,
+    layout: createMainStackPageLayout(sections),
+  };
+}
+
 export type OnboardingDraft = {
   site: SiteSchema;
   pages: readonly PageSchema[];
@@ -297,14 +321,7 @@ export type OnboardingDraft = {
  * Uses only registered section types; testimonials appear only when real proof is claimed.
  */
 export function buildOnboardingDraft(answers: OnboardingAnswers): OnboardingDraft {
-  const sections = buildHomeSections(answers);
-  const homePage: PageSchema = {
-    id: ONBOARDING_HOME_PAGE_ID,
-    title: "Home",
-    slug: "home",
-    sections,
-    layout: createMainStackPageLayout(sections),
-  };
+  const homePage = buildOnboardingHomePage(answers);
 
   const site: SiteSchema = {
     id: "site-onboarding",

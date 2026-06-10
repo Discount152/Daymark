@@ -92,7 +92,14 @@ export default async function PersistedEditorPage({
         Site editor at{" "}
         <code className="rounded bg-surface-muted px-1">{editorBasePath}</code>{" "}
         — loads your saved site and page drafts. Use Save draft in the builder
-        panel, then Publish snapshot when your draft is saved.
+        panel, then Publish snapshot when your draft is saved.{" "}
+        <a
+          href={`/app/sites/${siteId}/setup`}
+          className="font-medium text-primary hover:underline"
+        >
+          Redo setup
+        </a>{" "}
+        to replace your homepage draft from the wizard.
       </p>
       <ReadOnlyEditorShell preview={preview} editorBasePath={editorBasePath} />
     </Container>

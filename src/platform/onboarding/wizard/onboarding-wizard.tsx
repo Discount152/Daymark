@@ -30,12 +30,15 @@ import {
   type WizardOption,
 } from "@/platform/onboarding/wizard/wizard-content";
 
-export type CreateSiteAction = (
-  payload: OnboardingAnswers,
-) => Promise<{ error: string } | void>;
+export type OnboardingWizardMode = "create" | "reapply";
 
 export type OnboardingWizardProps = {
-  onCreateSite: CreateSiteAction;
+  mode?: OnboardingWizardMode;
+  /** Prefills step 1 when re-applying setup to an existing site. */
+  initialBusinessName?: string;
+  /** Exit link target (defaults to /app). */
+  exitHref?: string;
+  onSubmit: (payload: OnboardingAnswers) => Promise<{ error: string } | void>;
 };
 
 type StepKey =
@@ -113,9 +116,15 @@ function StepHeader({
   );
 }
 
-export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
+export function OnboardingWizard({
+  mode = "create",
+  initialBusinessName = "",
+  exitHref = "/app",
+  onSubmit,
+}: OnboardingWizardProps) {
+  const isReapply = mode === "reapply";
   const [stepIndex, setStepIndex] = useState(0);
-  const [businessName, setBusinessName] = useState("");
+  const [businessName, setBusinessName] = useState(initialBusinessName);
   const [siteType, setSiteType] = useState<OnboardingSiteType | null>(null);
   const [visitorGoal, setVisitorGoal] = useState<OnboardingVisitorGoal | null>(
     null,
@@ -126,6 +135,7 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
   const [offeringDraft, setOfferingDraft] = useState("");
   const [offeringNotice, setOfferingNotice] = useState<string | null>(null);
   const [proof, setProof] = useState<OnboardingProofAvailability | null>(null);
+  const [reapplyConfirmed, setReapplyConfirmed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [visited, setVisited] = useState<StepKey[]>(["name"]);
@@ -266,14 +276,19 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
       !proof ||
       trimmedName.length === 0
     ) {
-      setError("Please complete every step before creating your site.");
+      setError("Please complete every step before continuing.");
+      return;
+    }
+
+    if (isReapply && !reapplyConfirmed) {
+      setError("Confirm that you understand your homepage draft will be replaced.");
       return;
     }
 
     setSubmitting(true);
     setError(null);
     try {
-      const result = await onCreateSite({
+      const result = await onSubmit({
         businessName: trimmedName,
         siteType,
         visitorGoal,
@@ -326,7 +341,7 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
           </nav>
           <Button
             variant="ghost"
-            href="/app"
+            href={exitHref}
             className="h-8 shrink-0 px-2 text-xs"
           >
             Exit
@@ -553,7 +568,11 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
             total={total}
             stepKey="review"
             title="Check your answers"
-            description="Review your choices, then create your editable draft. Nothing is published yet."
+            description={
+              isReapply
+                ? "Review your choices. Applying them replaces your current homepage draft. Your published snapshot stays unchanged until you publish again."
+                : "Review your choices, then create your editable draft. Nothing is published yet."
+            }
           />
           <dl className="divide-y divide-border rounded-lg border border-border">
             <ReviewRow
@@ -602,6 +621,22 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
               ))}
             </ul>
           </div>
+
+          {isReapply ? (
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm">
+              <input
+                type="checkbox"
+                className="mt-0.5"
+                checked={reapplyConfirmed}
+                onChange={(event) => setReapplyConfirmed(event.target.checked)}
+              />
+              <span className="text-foreground">
+                I understand these changes replace my current homepage draft.
+                Other pages, my site slug, and any published snapshot stay as
+                they are until I publish again.
+              </span>
+            </label>
+          ) : null}
         </div>
       ) : null}
 
@@ -626,8 +661,18 @@ export function OnboardingWizard({ onCreateSite }: OnboardingWizardProps) {
             Continue
           </Button>
         ) : (
-          <Button type="button" onClick={handleSubmit} disabled={submitting}>
-            {submitting ? "Creating your site…" : "Create my site"}
+          <Button
+            type="button"
+            onClick={handleSubmit}
+            disabled={submitting || (isReapply && !reapplyConfirmed)}
+          >
+            {submitting
+              ? isReapply
+                ? "Applying changes…"
+                : "Creating your site…"
+              : isReapply
+                ? "Replace homepage draft"
+                : "Create my site"}
           </Button>
         )}
       </div>

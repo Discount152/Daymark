@@ -70,6 +70,13 @@ export function AppSitesPanel({ sites }: AppSitesPanelProps) {
                   >
                     Open editor
                   </Button>
+                  <Button
+                    href={`/app/sites/${site.id}/setup`}
+                    variant="ghost"
+                    className="w-full sm:w-auto"
+                  >
+                    Redo setup
+                  </Button>
                   {site.status === "PUBLISHED" && site.slug ? (
                     <Button
                       href={`/sites/${encodeURIComponent(site.slug)}`}

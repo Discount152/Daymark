@@ -193,6 +193,13 @@ export function SiteManagerModal({
                         </Button>
                       ) : null}
                       <Button
+                        href={`/app/sites/${site.id}/setup`}
+                        variant="ghost"
+                        className="h-8 px-3 text-xs"
+                      >
+                        Redo setup
+                      </Button>
+                      <Button
                         type="button"
                         variant="ghost"
                         className="h-8 px-3 text-xs"
