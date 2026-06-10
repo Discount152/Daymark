@@ -196,6 +196,15 @@ export function personalizeFromBranchAnswers(
       break;
   }
 
+  if (answers.imagePlan === "later") {
+    faqOverrides.push({
+      index: 2,
+      question: "Where do I add photos?",
+      answer:
+        "Add your logo, product shots, and marketing images in the editor when you're ready. We don't insert placeholder images in your draft.",
+    });
+  }
+
   return {
     heroPrefix: heroParts.length > 0 ? heroParts.join(" ") : null,
     faqOverrides,

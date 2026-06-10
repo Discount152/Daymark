@@ -12,6 +12,7 @@ describe("get-wizard-branch-steps", () => {
       "service-area",
       "trust-signals",
       "contact-method",
+      "images",
     ]);
   });
 
@@ -23,11 +24,12 @@ describe("get-wizard-branch-steps", () => {
       "offerings",
       "visit-notes",
       "local-action",
+      "images",
     ]);
   });
 
-  it("has no branch steps for landing-page", () => {
-    expect(getBranchStepsForArchetype("landing-page")).toEqual([]);
+  it("includes images for landing-page", () => {
+    expect(getBranchStepsForArchetype("landing-page")).toEqual(["images"]);
   });
 
   it("builds the full wizard sequence with proof and review", () => {
@@ -35,6 +37,7 @@ describe("get-wizard-branch-steps", () => {
     expect(steps[0]).toBe("name");
     expect(steps).toContain("work-type");
     expect(steps).toContain("pricing");
+    expect(steps).toContain("images");
     expect(steps.at(-1)).toBe("review");
     expect(steps.at(-2)).toBe("proof");
   });

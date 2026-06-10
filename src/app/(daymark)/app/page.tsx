@@ -1,6 +1,6 @@
 import { auth, signOut } from "@/auth";
 import { AppSitesPanel } from "@/components/app/app-sites-panel";
-import type { DashboardSite } from "@/components/app/dashboard-site-types";
+import type { DashboardFolder, DashboardSite } from "@/components/app/dashboard-site-types";
 import { Container } from "@atlasfront/core/components/layout/container";
 import { Button } from "@atlasfront/core/components/ui/button";
 import { prisma } from "@/lib/prisma";
@@ -25,24 +25,39 @@ export default async function AppLandingPage() {
     await signOut({ redirectTo: "/sign-in" });
   }
 
-  const sites = await prisma.site.findMany({
-    where: {
-      ownerUserId: session.user.id,
-    },
-    select: {
-      id: true,
-      name: true,
-      description: true,
-      status: true,
-      slug: true,
-      homePageId: true,
-      createdAt: true,
-      updatedAt: true,
-    },
-    orderBy: {
-      updatedAt: "desc",
-    },
-  });
+  const [sites, folders] = await Promise.all([
+    prisma.site.findMany({
+      where: {
+        ownerUserId: session.user.id,
+      },
+      select: {
+        id: true,
+        name: true,
+        description: true,
+        status: true,
+        slug: true,
+        homePageId: true,
+        folderId: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+      orderBy: {
+        updatedAt: "desc",
+      },
+    }),
+    prisma.siteFolder.findMany({
+      where: {
+        ownerUserId: session.user.id,
+      },
+      select: {
+        id: true,
+        name: true,
+      },
+      orderBy: {
+        name: "asc",
+      },
+    }),
+  ]);
 
   const dashboardSites: DashboardSite[] = sites.map((site) => ({
     id: site.id,
@@ -51,6 +66,12 @@ export default async function AppLandingPage() {
     status: site.status,
     slug: site.slug,
     updatedAt: site.updatedAt.toISOString(),
+    folderId: site.folderId,
+  }));
+
+  const dashboardFolders: DashboardFolder[] = folders.map((folder) => ({
+    id: folder.id,
+    name: folder.name,
   }));
 
   const signedInLabel =
@@ -68,7 +89,7 @@ export default async function AppLandingPage() {
         </div>
 
         {hasSites ? (
-          <AppSitesPanel sites={dashboardSites} />
+          <AppSitesPanel sites={dashboardSites} folders={dashboardFolders} />
         ) : (
           <div className="space-y-4 text-center">
             <p className="text-sm text-muted-foreground">

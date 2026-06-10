@@ -6,4 +6,10 @@ export type DashboardSite = {
   status: string;
   slug: string;
   updatedAt: string;
+  folderId: string | null;
+};
+
+export type DashboardFolder = {
+  id: string;
+  name: string;
 };

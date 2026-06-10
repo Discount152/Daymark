@@ -5,6 +5,7 @@ import { Label } from "@atlasfront/core/components/ui/label";
 
 import {
   MAX_HOURS_LENGTH,
+  MAX_IMAGE_URL_LENGTH,
   MAX_LOCATION_LENGTH,
   MAX_OFFERINGS,
   MAX_OFFERING_LENGTH,
@@ -13,18 +14,23 @@ import {
   MAX_SPECIALTIES,
   MAX_SPECIALTY_LENGTH,
   MAX_VISIT_NOTES_LENGTH,
+  MAX_WORK_SAMPLE_URLS,
   MAX_WORK_TYPE_LENGTH,
   type ContactMethod,
   type InquiryMethod,
   type LocalVisitorAction,
   type OnboardingAnswers,
+  type OnboardingImagePlan,
   type PricingDisplay,
+  type SiteArchetypeId,
   type TrustSignalId,
   type VisitMode,
 } from "@/platform/onboarding/onboarding-types";
 import type { BranchStepKey } from "@/platform/onboarding/wizard/get-wizard-branch-steps";
 import {
   CONTACT_METHOD_OPTIONS,
+  IMAGE_PLAN_OPTIONS,
+  imageUrlFieldCopy,
   INQUIRY_METHOD_OPTIONS,
   LOCAL_ACTION_OPTIONS,
   PRICING_DISPLAY_OPTIONS,
@@ -39,6 +45,12 @@ import {
   addChipEntries,
 } from "@/platform/onboarding/wizard/wizard-chip-input";
 import type { WizardOption } from "@/platform/onboarding/wizard/wizard-content";
+import { WizardWeeklyHoursInput } from "@/platform/onboarding/wizard/wizard-weekly-hours-input";
+import {
+  createEmptyWeeklyHours,
+  serializeWeeklyHours,
+  type WeeklyHoursState,
+} from "@/platform/onboarding/wizard/wizard-weekly-hours";
 
 export type BranchFormState = {
   offerings: string[];
@@ -49,7 +61,8 @@ export type BranchFormState = {
   contactMethod: ContactMethod | null;
   visitMode: VisitMode | null;
   location: string;
-  hours: string;
+  weeklyHours: WeeklyHoursState;
+  hoursDeferred: boolean;
   visitNotes: string;
   localVisitorAction: LocalVisitorAction | null;
   workType: string | null;
@@ -60,6 +73,11 @@ export type BranchFormState = {
   inquiryMethod: InquiryMethod | null;
   pricingDisplay: PricingDisplay | null;
   pricingStartingAt: string;
+  imagePlan: OnboardingImagePlan | null;
+  logoImageUrl: string;
+  workSampleUrlDraft: string;
+  workSampleUrls: string[];
+  workSampleNotice: string | null;
 };
 
 export const INITIAL_BRANCH_FORM_STATE: BranchFormState = {
@@ -71,7 +89,8 @@ export const INITIAL_BRANCH_FORM_STATE: BranchFormState = {
   contactMethod: null,
   visitMode: null,
   location: "",
-  hours: "",
+  weeklyHours: createEmptyWeeklyHours(),
+  hoursDeferred: false,
   visitNotes: "",
   localVisitorAction: null,
   workType: null,
@@ -82,6 +101,11 @@ export const INITIAL_BRANCH_FORM_STATE: BranchFormState = {
   inquiryMethod: null,
   pricingDisplay: null,
   pricingStartingAt: "",
+  imagePlan: null,
+  logoImageUrl: "",
+  workSampleUrlDraft: "",
+  workSampleUrls: [],
+  workSampleNotice: null,
 };
 
 function OptionCard<T extends string>({
@@ -195,11 +219,24 @@ function LocalInfoPreview({
 
 export type BranchStepPanelProps = {
   step: BranchStepKey;
+  archetypeId: SiteArchetypeId | null;
   state: BranchFormState;
   onChange: (patch: Partial<BranchFormState>) => void;
 };
 
-export function BranchStepPanel({ step, state, onChange }: BranchStepPanelProps) {
+function resolveHoursPreview(state: BranchFormState): string {
+  if (state.hoursDeferred) {
+    return "";
+  }
+  return serializeWeeklyHours(state.weeklyHours) ?? "";
+}
+
+export function BranchStepPanel({
+  step,
+  archetypeId,
+  state,
+  onChange,
+}: BranchStepPanelProps) {
   switch (step) {
     case "offerings":
       return (
@@ -322,7 +359,7 @@ export function BranchStepPanel({ step, state, onChange }: BranchStepPanelProps)
           </div>
           <LocalInfoPreview
             location={state.location}
-            hours={state.hours}
+            hours={resolveHoursPreview(state)}
             visitMode={state.visitMode}
           />
         </div>
@@ -331,22 +368,15 @@ export function BranchStepPanel({ step, state, onChange }: BranchStepPanelProps)
     case "hours":
       return (
         <div className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="hours">Opening hours</Label>
-            <Input
-              id="hours"
-              value={state.hours}
-              maxLength={MAX_HOURS_LENGTH}
-              placeholder="e.g. Mon–Fri 9–5, Sat 10–2 — or “Add later”"
-              onChange={(event) => onChange({ hours: event.target.value })}
-            />
-            <p className="text-xs text-muted-foreground">
-              Optional — plain text is fine. You can refine hours in the editor.
-            </p>
-          </div>
+          <WizardWeeklyHoursInput
+            value={state.weeklyHours}
+            deferred={state.hoursDeferred}
+            onChange={(weeklyHours) => onChange({ weeklyHours })}
+            onDeferredChange={(hoursDeferred) => onChange({ hoursDeferred })}
+          />
           <LocalInfoPreview
             location={state.location}
-            hours={state.hours}
+            hours={resolveHoursPreview(state)}
             visitMode={state.visitMode}
           />
         </div>
@@ -493,6 +523,80 @@ export function BranchStepPanel({ step, state, onChange }: BranchStepPanelProps)
         </div>
       );
 
+    case "images": {
+      const imageCopy = imageUrlFieldCopy(archetypeId);
+      return (
+        <div className="space-y-4">
+          <div className="space-y-3">
+            {IMAGE_PLAN_OPTIONS.map((option) => (
+              <OptionCard
+                key={option.value}
+                option={option}
+                selected={state.imagePlan === option.value}
+                onSelect={(value) => onChange({ imagePlan: value })}
+              />
+            ))}
+          </div>
+          {state.imagePlan === "urls" ? (
+            <>
+              <div className="space-y-2">
+                <Label htmlFor="logoImageUrl">{imageCopy.logoLabel}</Label>
+                <Input
+                  id="logoImageUrl"
+                  value={state.logoImageUrl}
+                  maxLength={MAX_IMAGE_URL_LENGTH}
+                  placeholder={imageCopy.logoPlaceholder}
+                  onChange={(event) => onChange({ logoImageUrl: event.target.value })}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="marketingImageUrls">{imageCopy.chipsLabel}</Label>
+                <WizardChipInput
+                  items={state.workSampleUrls}
+                  draft={state.workSampleUrlDraft}
+                  onDraftChange={(value) => onChange({ workSampleUrlDraft: value })}
+                  onAdd={(raw) => {
+                    const { next, notice } = addChipEntries(
+                      raw,
+                      state.workSampleUrls,
+                      MAX_WORK_SAMPLE_URLS,
+                      MAX_IMAGE_URL_LENGTH,
+                    );
+                    onChange({
+                      workSampleUrls: next,
+                      workSampleUrlDraft: "",
+                      workSampleNotice: notice,
+                    });
+                  }}
+                  onRemove={(value) =>
+                    onChange({
+                      workSampleUrls: state.workSampleUrls.filter(
+                        (item) => item !== value,
+                      ),
+                      workSampleNotice: null,
+                    })
+                  }
+                  maxItems={MAX_WORK_SAMPLE_URLS}
+                  maxEntryLength={MAX_IMAGE_URL_LENGTH}
+                  placeholder={imageCopy.chipsPlaceholder}
+                  ariaLabel={imageCopy.chipsAriaLabel}
+                  notice={state.workSampleNotice}
+                />
+              </div>
+              <p className="text-xs text-muted-foreground">
+                We do not upload files yet — paste links you already host. Add images
+                in the editor after your site is created.
+              </p>
+            </>
+          ) : null}
+          <p className="text-xs text-muted-foreground">
+            Optional — file upload is coming later. Nothing is added to your draft
+            until you place images in the editor.
+          </p>
+        </div>
+      );
+    }
+
     default:
       return null;
   }
@@ -535,7 +639,7 @@ export const BRANCH_STEP_COPY: Record<
   hours: {
     title: "What are your hours?",
     description:
-      "Plain text is fine for now. You can refine this in the editor.",
+      "Set hours by day, mark days closed, or choose Add later. You can refine this in the editor.",
   },
   "visit-notes": {
     title: "What should visitors know before coming?",
@@ -566,6 +670,11 @@ export const BRANCH_STEP_COPY: Record<
     description:
       "We never invent prices. Choose how pricing should appear in your starter copy.",
   },
+  images: {
+    title: "Do you have images to add?",
+    description:
+      "Optional logos, product shots, work samples, or lifestyle photos. File upload is not available yet — paste links or skip and add images in the editor.",
+  },
 };
 
 export function canContinueBranchStep(
@@ -581,6 +690,7 @@ export function canContinueBranchStep(
     case "hours":
     case "visit-notes":
     case "specialties":
+    case "images":
       return true;
     case "visit-mode":
       return state.visitMode !== null;
@@ -625,11 +735,18 @@ export function buildBranchPayload(state: BranchFormState): Pick<
   | "inquiryMethod"
   | "pricingDisplay"
   | "pricingStartingAt"
+  | "imagePlan"
+  | "logoImageUrl"
+  | "workSampleUrls"
 > {
   const workType =
     state.workType === "Other"
       ? state.workTypeCustom.trim() || null
       : state.workType;
+
+  const hoursSerialized = state.hoursDeferred
+    ? null
+    : serializeWeeklyHours(state.weeklyHours);
 
   return {
     offerings: state.offerings,
@@ -638,7 +755,7 @@ export function buildBranchPayload(state: BranchFormState): Pick<
     contactMethod: state.contactMethod,
     visitMode: state.visitMode,
     location: state.location.trim() || null,
-    hours: state.hours.trim() || null,
+    hours: hoursSerialized?.slice(0, MAX_HOURS_LENGTH) ?? null,
     visitNotes: state.visitNotes.trim() || null,
     localVisitorAction: state.localVisitorAction,
     workType,
@@ -649,6 +766,9 @@ export function buildBranchPayload(state: BranchFormState): Pick<
       state.pricingDisplay === "starting-at"
         ? state.pricingStartingAt.trim() || null
         : null,
+    imagePlan: state.imagePlan,
+    logoImageUrl: state.logoImageUrl.trim() || null,
+    workSampleUrls: state.workSampleUrls,
   };
 }
 
@@ -705,7 +825,9 @@ export function branchReviewRows(
         return {
           step,
           label: "Hours",
-          value: state.hours.trim() || "Not added",
+          value: state.hoursDeferred
+            ? "Add later"
+            : resolveHoursPreview(state) || "Not added",
         };
       case "visit-notes":
         return {
@@ -757,6 +879,24 @@ export function branchReviewRows(
               ? `${labelForEnumOption(PRICING_DISPLAY_OPTIONS, state.pricingDisplay)} (${state.pricingStartingAt.trim()})`
               : labelForEnumOption(PRICING_DISPLAY_OPTIONS, state.pricingDisplay),
         };
+      case "images": {
+        const planLabel = labelForEnumOption(IMAGE_PLAN_OPTIONS, state.imagePlan);
+        const urlParts: string[] = [];
+        if (state.logoImageUrl.trim()) {
+          urlParts.push("logo URL saved");
+        }
+        if (state.workSampleUrls.length > 0) {
+          urlParts.push(`${state.workSampleUrls.length} image URL(s)`);
+        }
+        if (state.imagePlan === "urls" && urlParts.length > 0) {
+          return {
+            step,
+            label: "Images",
+            value: `${planLabel} — ${urlParts.join(", ")} for editor`,
+          };
+        }
+        return { step, label: "Images", value: planLabel };
+      }
       default:
         return { step, label: step, value: "—" };
     }

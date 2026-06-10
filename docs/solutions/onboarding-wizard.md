@@ -48,12 +48,12 @@ Branch steps depend on `SiteArchetypeId` (see `get-wizard-branch-steps.ts`):
 
 | Archetype | Branch steps (in order) |
 | --------- | ----------------------- |
-| service-business | offerings → service-area → trust-signals → contact-method |
-| local-business | visit-mode → location → hours → offerings → visit-notes → local-action |
-| product-brand | offerings |
-| studio-portfolio | work-type → specialties → inquiry-method → pricing |
-| landing-page | _(none)_ |
-| personal-brand | contact-method |
+| service-business | offerings → service-area → trust-signals → contact-method → images |
+| local-business | visit-mode → location → hours → offerings → visit-notes → local-action → images |
+| product-brand | offerings → images |
+| studio-portfolio | work-type → specialties → inquiry-method → pricing → images |
+| landing-page | images |
+| personal-brand | contact-method → images |
 
 Then **proof → review** for all archetypes.
 
@@ -63,8 +63,13 @@ branch form state.
 
 ## Branch question behavior
 
-- **Optional text/chips:** offerings, service area, location, hours, visit notes, specialties —
-  user can skip and add detail in the editor.
+- **Optional text/chips:** offerings, service area, location, visit notes, specialties,
+  image URLs — user can skip and add detail in the editor.
+- **Weekly hours:** local-business `hours` step uses a Mon–Sun widget (closed toggle per day,
+  “Copy Mon to Mon–Fri”, “Add later”); serializes to the existing `hours` string for drafts.
+- **Images step:** all archetypes get an optional `images` step — later, paste URLs (logo +
+  marketing/lifestyle/work-sample links), or skip. File upload is not available in Phase 1;
+  nothing is injected into the draft.
 - **Required radios:** visit-mode, local-action, work-type (incl. custom when "Other"), inquiry-method,
   pricing (starting-at requires a price string).
 - **Offerings:** comma-separated paste; dedupe (case-insensitive); cap `MAX_OFFERINGS = 12`; hero
@@ -85,13 +90,11 @@ branch form state.
 ## Verify
 
 ```bash
-pnpm test   # onboarding + branch step + draft suites (57+ tests)
+pnpm test   # onboarding + branch step + draft suites (61+ tests)
 pnpm lint && pnpm typecheck && pnpm build
 ```
 
 ## Deferred (wizard polish — later)
 
-- Optional **image upload** in wizard (logo, work samples).
-- **Weekly hours** widget for local business (plain text today).
-- **Site folders** on `/app` (needs schema).
+- **File upload** in wizard (logo, work samples) — URL paste only today.
 - Multi-page onboarding beyond a single generated homepage.

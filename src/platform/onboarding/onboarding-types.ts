@@ -48,6 +48,9 @@ export type InquiryMethod = "email" | "form" | "external-booking" | "social";
 /** Portfolio branch: whether and how pricing appears in the draft. */
 export type PricingDisplay = "none" | "starting-at" | "custom-quote" | "later";
 
+/** Branch images step: upload is not available in Phase 1 — URLs or defer. */
+export type OnboardingImagePlan = "later" | "urls" | "skip";
+
 /** Service-business branch: trust checklist items. */
 export type TrustSignalId =
   | "licensed"
@@ -91,6 +94,12 @@ export type OnboardingAnswers = {
   pricingDisplay: PricingDisplay | null;
   /** Branch: starting price when pricingDisplay is starting-at. */
   pricingStartingAt: string | null;
+  /** Branch: logo or work-sample plan (service-business, studio-portfolio). */
+  imagePlan: OnboardingImagePlan | null;
+  /** Branch: optional logo URL when imagePlan is urls. */
+  logoImageUrl: string | null;
+  /** Branch: optional marketing, lifestyle, or work-sample URLs when imagePlan is urls. */
+  workSampleUrls: readonly string[];
 };
 
 /** Max offerings captured by the branch question (homepage stays readable; add more detail in the editor). */
@@ -105,6 +114,8 @@ export const MAX_HOURS_LENGTH = 120;
 export const MAX_VISIT_NOTES_LENGTH = 200;
 export const MAX_WORK_TYPE_LENGTH = 60;
 export const MAX_PRICING_STARTING_AT_LENGTH = 40;
+export const MAX_IMAGE_URL_LENGTH = 500;
+export const MAX_WORK_SAMPLE_URLS = 8;
 
 /** Archetypes whose generated draft is improved by an offerings list. */
 const OFFERINGS_ARCHETYPES: ReadonlySet<SiteArchetypeId> = new Set([
