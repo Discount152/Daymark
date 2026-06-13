@@ -1,21 +1,26 @@
 # Daymark
 
-Daymark is a **self-service website builder** — sign in, create a site, edit it in a visual editor, and publish a snapshot you can privately preview. It is built on the **AtlasFront** framework (reusable Next.js components, sections, and feature modules).
+Daymark is a **self-service website builder** — sign in, run a guided get-started wizard, edit drafts in a visual editor, publish a snapshot, and preview inside Daymark. It is built on the **AtlasFront** framework (reusable Next.js components, sections, and feature modules).
 
 > **Naming:** *Atlas* = umbrella/platform identity · *AtlasFront* = the reusable framework layer ([repo](https://github.com/Discount152/AtlasFront)) · *Daymark* = this product (placeholder name, not final branding).
 
 ## What works today
 
 - **Google sign-in** (`/sign-in`) via Auth.js + Prisma adapter
-- **App shell** at `/app` — lists the signed-in owner's sites
-- **Create site** at `/app/sites/new` — seeds a Site + PageDraft rows; auto-generates a unique `Site.slug`
-- **Persisted editor** at `/app/sites/[siteId]/editor` — edit hero/page-hero drafts, Save draft, dirty-state guard
+- **Product homepage** at `/` — honest copy for wizard, editor, publish, and in-Daymark preview
+- **App workspace** at `/app` — signed-in site list with draft/published status badges, **folder filter chips**, and **Manage sites**
+- **Get-started wizard** at `/app/sites/new` — six archetypes, per-archetype branch questions, optional image URLs, weekly hours (local business), proof/review, personalized homepage draft
+- **Redo setup** at `/app/sites/[siteId]/setup` — re-run the wizard; replaces homepage draft only (slug, status, snapshots preserved)
+- **Site manager** — duplicate, delete, create/delete folders, move sites to folders (Manage sites modal)
+- **Persisted editor** at `/app/sites/[siteId]/editor` — edit and **Save draft** for **hero** and **page-hero** text; publish snapshot; dirty-state guard; first-run setup checklist after wizard
 - **Publish snapshot** — `POST /api/sites/[siteId]/publish` writes an immutable `PublishedSnapshot`
-- **Private owner preview** at `/app/sites/[siteId]/published-preview` — renders the latest snapshot (owner-only)
-- **Site preview inside Daymark** at `/sites/[siteSlug]` — preview route after publish (not final hosting; export coming later)
-- **Dev tooling** at `/platform/editor` and `/platform/schema-demo` — local-only schema/editor scaffolds
+- **Private owner preview** at `/app/sites/[siteId]/published-preview`
+- **Site preview inside Daymark** at `/sites/[siteSlug]` — after publish (not final hosting; export planned)
+- **Dev tooling** at `/platform/editor` and `/platform/schema-demo` — local-only scaffolds
 
-**Not yet built:** website export packages, custom domains, contact-provider delivery (contact API is 501 stub).
+**Editor gap (known):** The wizard also generates `marketing-cta`, `faq-preview`, and sometimes `testimonials-preview`. Those sections render and publish but are **read-only in the editor today** — see [`docs/completion-loop-reality-audit.md`](docs/completion-loop-reality-audit.md).
+
+**Not yet built:** website export packages, custom domains, contact-provider delivery (contact API is 501 stub), wizard file upload, final hosting.
 
 ## Quick start
 
@@ -27,7 +32,7 @@ docker compose up -d
 
 cp .env.example .env   # set AUTH_SECRET, AUTH_GOOGLE_ID/SECRET, DATABASE_URL
 pnpm prisma migrate deploy
-pnpm prisma generate
+pnpm prisma generate   # also runs on postinstall
 
 pnpm dev               # http://localhost:3001
 ```
@@ -35,6 +40,8 @@ pnpm dev               # http://localhost:3001
 Then open **http://localhost:3001/sign-in** and continue with Google. After sign-in you land on `/app`.
 
 > Google OAuth: add the redirect URI `http://localhost:3001/api/auth/callback/google` to your Google Cloud OAuth client.
+
+> If you change `prisma/schema.prisma`, run `pnpm db:generate` and restart the dev server so the Prisma client reloads.
 
 ## Stack
 
@@ -48,39 +55,48 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 
 ## Scripts
 
-| Command          | Purpose                                  |
-| ---------------- | ---------------------------------------- |
-| `pnpm dev`       | Dev server on port **3001**              |
-| `pnpm build`     | Production build                         |
-| `pnpm start`     | Serve production build on port 3001      |
-| `pnpm lint`      | ESLint                                   |
-| `pnpm typecheck` | `tsc --noEmit`                           |
-| `pnpm test`      | Vitest — publish validation + slug tests |
-| `pnpm db:migrate`| `prisma migrate dev`                     |
+| Command            | Purpose                                      |
+| ------------------ | -------------------------------------------- |
+| `pnpm dev`         | Dev server on port **3001**                  |
+| `pnpm build`       | Production build                             |
+| `pnpm start`       | Serve production build on port 3001          |
+| `pnpm lint`        | ESLint                                       |
+| `pnpm typecheck`   | `tsc --noEmit`                               |
+| `pnpm test`        | Vitest — **61 tests** (onboarding, publish, sites) |
+| `pnpm db:migrate`  | `prisma migrate dev`                         |
+| `pnpm db:generate` | Regenerate Prisma client after schema changes |
 
 ## Project layout
 
-- `src/app` — routes: marketing, `sign-in`, `app/*` (product), `platform/*` (dev tools), `api/*`
-- `src/platform` — schema, render registry, editor, builder panels, publishing, sites (slug)
+- `src/app` — routes: marketing, `sign-in`, `app/*` (product), `platform/*` (dev tools), `api/*`, `sites/*` (tenant preview)
+- `src/platform` — onboarding wizard, schema, render registry, editor, builder panels, publishing, sites
 - `src/config`, `src/content`, `src/features/*/data`, `src/lib/metadata` — Daymark-local content and config
 - Presentational UI — imported from `@atlasfront/core` (see [`MIGRATION.md`](docs/MIGRATION.md))
-- `prisma` — schema + migrations (`Site`, `PageDraft`, `PublishedSnapshot`, auth models)
-- `docs` — product planning, architecture, and sprint reports
+- `prisma` — schema + migrations (`User`, `Site`, `SiteFolder`, `PageDraft`, `PublishedSnapshot`, auth models)
+- `docs` — product planning, architecture, sprint reports, solution notes
 
 ## Documentation
 
+**Start here:**
+
 - [`docs/start-here.md`](docs/start-here.md) — orientation and task routing
+- [`docs/near-term-completion-loop-plan.md`](docs/near-term-completion-loop-plan.md) — active next moves (audit → editable sections → export)
+- [`docs/completion-loop-reality-audit.md`](docs/completion-loop-reality-audit.md) — Sprint A audit + editability matrix
+
+**Solutions (how shipped features work):**
+
+- [`docs/solutions/onboarding-wizard.md`](docs/solutions/onboarding-wizard.md)
+- [`docs/solutions/site-manager.md`](docs/solutions/site-manager.md)
+- [`docs/solutions/redo-setup-wizard.md`](docs/solutions/redo-setup-wizard.md)
+
+**Migration and history:**
+
 - [`docs/MIGRATION.md`](docs/MIGRATION.md) — split from AtlasFront and `@atlasfront/core` consumption
-- [`docs/product-surface-public-route-strategy-planning.md`](docs/product-surface-public-route-strategy-planning.md) — Track A+B strategy (Sprint 2)
-- [`docs/sprint-004-public-route-scaffold-report.md`](docs/sprint-004-public-route-scaffold-report.md) — Sprint 4 public routes
-- [`docs/sprint-005-customer-journey-qa-report.md`](docs/sprint-005-customer-journey-qa-report.md) — Sprint 5 customer journey QA
-- [`docs/sprint-006-customer-journey-repair-pass-report.md`](docs/sprint-006-customer-journey-repair-pass-report.md) — Sprint 6 copy/branding repair
-- [`docs/sprint-009-preview-export-model-reframe-planning-report.md`](docs/sprint-009-preview-export-model-reframe-planning-report.md) — Sprint 9 preview/export planning
-- [`docs/sprint-010-preview-copy-and-button-scaffold-report.md`](docs/sprint-010-preview-copy-and-button-scaffold-report.md) — Sprint 10 preview copy + editor button
-- [`docs/preview-export-model-reframe-planning.md`](docs/preview-export-model-reframe-planning.md) — delivery model (preview + export handoff)
-- [`docs/public-route-model-planning.md`](docs/public-route-model-planning.md) — planned public `/sites/[siteSlug]` model
-- [`docs/site-slug-data-model-scaffold-report.md`](docs/site-slug-data-model-scaffold-report.md) — `Site.slug` foundation (legacy platform Sprint 190)
+- [`docs/preview-export-model-reframe-planning.md`](docs/preview-export-model-reframe-planning.md) — preview + export delivery model (Sprint 9)
+- Sprint reports under `docs/sprint-*` — historical evidence
 
 ## Status
 
-**Daymark Sprint 1–9 complete.** `/sites/[siteSlug]` is **site preview inside Daymark** (not final hosting); export handoff planned. **Next:** Sprint 10 — Preview Copy And Button Scaffold. See [`docs/preview-export-model-reframe-planning.md`](docs/preview-export-model-reframe-planning.md).
+**Phase 1 self-service ingestion and workspace (wizard, site manager, folders, redo setup, publish, in-Daymark preview) — shipped.**
+
+**Next (authorized):** **Move 2 — Editable generated sections**, starting with `marketing-cta`. See [`docs/completion-loop-reality-audit.md`](docs/completion-loop-reality-audit.md) for the editability matrix and slice order.
