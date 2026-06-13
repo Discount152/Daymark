@@ -21,33 +21,34 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 ## Current status
 
-**Daymark Sprint 1 — repo bootstrap (done).** Product code imported from AtlasFront (commit `61b0e31`); consumes `@atlasfront/core` via local link (see [`MIGRATION.md`](MIGRATION.md)).
+**Phase 1 self-service (shipped):** get-started wizard, six archetypes with branch questions, optional image URLs, weekly hours (local business), redo setup, site manager (duplicate/delete), **site folders**, save draft, publish snapshot, owner preview, and site preview at `/sites/[siteSlug]`. See solution docs under [`docs/solutions/`](solutions/).
 
-**Daymark Sprint 2 — product surface + public route strategy planning (done).** See [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md).
+**Sprint A — completion loop reality audit (done).** Source review + editability matrix: [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md).
 
-**Daymark Sprint 3 — product website shell (done).** `/` is Daymark product marketing.
+**Historical Daymark sprints (done):** Sprints 1–10 — bootstrap, product homepage, public tenant routes, customer journey QA/repairs, tenant layout isolation, preview/export model reframe. Evidence in `docs/sprint-*` reports.
 
-**Daymark Sprint 9 — preview and export model reframe (done).** `/sites/*` = in-Daymark site preview, not final hosting. See [`preview-export-model-reframe-planning.md`](preview-export-model-reframe-planning.md).
+**Product rule (Sprint 9+):** Daymark does not host customers’ finished websites. Customers will receive an **export package** for their chosen host. `/sites/[siteSlug]` is a **preview route**, not the live customer URL.
 
-**Daymark Sprint 10 — preview copy and button scaffold (done).** Customer-facing copy reframed; **Preview site** action in editor. See [`sprint-010-preview-copy-and-button-scaffold-report.md`](sprint-010-preview-copy-and-button-scaffold-report.md).
+**Publish chain (current code):** wizard → generated draft → edit (hero today) → save draft → publish snapshot → `PublishedSnapshot` → private owner preview → **site preview** at `/sites/[siteSlug]`.
 
-**Daymark Sprint 5 — customer journey QA (done).** Vertical slice reviewed — see [`sprint-005-customer-journey-qa-report.md`](sprint-005-customer-journey-qa-report.md).
+**Editor gap (known):** Wizard generates `marketing-cta`, `faq-preview`, and optionally `testimonials-preview`. Only **hero** / **page-hero** text is editable in the persisted editor; other generated sections are read-only panel models until Move 2.
 
-**Daymark Sprint 6 — customer journey repair pass (done).** Copy, branding, and public URL discovery aligned with shipped behavior — see [`sprint-006-customer-journey-repair-pass-report.md`](sprint-006-customer-journey-repair-pass-report.md).
-
-**Daymark Sprint 7 — customer journey repair review (done).** Sprint 6 repairs verified — see [`sprint-007-customer-journey-repair-review-report.md`](sprint-007-customer-journey-repair-review-report.md).
-
-**Daymark Sprint 8 — tenant route layout isolation (done).** `/sites/*` no longer inherits Daymark product header/footer — see [`sprint-008-tenant-route-layout-isolation-report.md`](sprint-008-tenant-route-layout-isolation-report.md).
-
-**Daymark Sprint 9 — preview and export model reframe (done).** `/sites/*` is **site preview inside Daymark**, not final hosting; export handoff planned — see [`preview-export-model-reframe-planning.md`](preview-export-model-reframe-planning.md).
-
-**Product rule (Sprint 9+):** Daymark does not host customers’ finished websites. Customers receive an **export package** for their chosen host. `/sites/[siteSlug]` is a **preview route**, not the live customer URL.
-
-**Publish chain (current code):** save draft → publish snapshot → `PublishedSnapshot` → private owner preview → **site preview** at `/sites/[siteSlug]` (published snapshot today).
-
-**Next recommended:** **Daymark Sprint 10 — Preview Copy And Button Scaffold**.
+**Next recommended:** **Move 2 — Editable generated sections** (`marketing-cta` → `faq-preview` → `testimonials-preview`). See [`near-term-completion-loop-plan.md`](near-term-completion-loop-plan.md) and [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md).
 
 > Legacy docs referencing AtlasFront platform **Sprint 110–190** or pivot-draft **191–196** are background only — not Daymark sprint numbers.
+
+---
+
+## Workspace features (`/app`)
+
+| Feature | Route / entry | Notes |
+| ------- | ------------- | ----- |
+| Site list | `/app` | Status badges; folder filter chips when folders or uncategorized sites exist |
+| Create site (wizard) | `/app/sites/new` | Adaptive get-started flow; not a single name field |
+| Redo setup | `/app/sites/[siteId]/setup` | Same wizard in reapply mode; replaces homepage draft only |
+| Manage sites | `/app` → **Manage sites** | Duplicate, delete, folders, move site to folder |
+| Editor | `/app/sites/[siteId]/editor` | Save draft, publish, preview controls, setup checklist when `?onboarded=1` |
+| Owner preview | `/app/sites/[siteId]/published-preview` | Latest published snapshot (owner-only) |
 
 ---
 
@@ -55,27 +56,39 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 | Path | Notes |
 | ---- | ----- |
+| `/` | Daymark product marketing homepage |
 | `/sign-in` | Google sign-in (Auth.js) |
-| `/app` | Signed-in owner site list (protected) |
-| `/app/sites/new` | Create site — seeds Site + PageDraft, generates `Site.slug` |
-| `/app/sites/[siteId]/editor` | Persisted editor — edit + Save draft + Publish snapshot |
+| `/app` | Signed-in workspace — site list, folder filters, **Manage sites** |
+| `/app/sites/new` | **Get-started wizard** — creates Site + PageDraft from answers; generates unique `Site.slug` |
+| `/app/sites/[siteId]/setup` | **Redo setup** — reapply wizard to existing site (homepage draft only) |
+| `/app/sites/[siteId]/editor` | Persisted editor — hero/page-hero editable; Save draft; Publish snapshot |
 | `/app/sites/[siteId]/published-preview` | Private owner preview of latest snapshot |
 | `/api/sites/[siteId]/publish` | Owner-only publish API (writes `PublishedSnapshot`) |
 | `/api/sites/[siteId]/pages/[pageId]/draft` | Draft save API |
 | `/api/auth/[...nextauth]` | Auth.js handler |
 | `/platform/editor`, `/platform/schema-demo` | Local dev scaffolds (no auth/persistence) |
-| `/`, marketing routes | **Daymark product homepage** at `/`; legacy framework routes at `/about`, `/services`, etc. |
-| `/sites/[siteSlug]` | **Site preview** (in Daymark) — latest published snapshot today; not final hosted customer URL |
-| `/sites/[siteSlug]/[pageSlug]` | Site preview page by slug — tenant chrome only (see [`preview-export-model-reframe-planning.md`](preview-export-model-reframe-planning.md)) |
+| `/sites/[siteSlug]` | **Site preview** (in Daymark) — latest published snapshot; not final hosted URL |
+| `/sites/[siteSlug]/[pageSlug]` | Site preview page by slug — tenant chrome only |
+| `/about`, `/services`, `/recipes/*`, etc. | Legacy AtlasFront marketing/reference routes |
 
 ---
 
 ## Start here by task
 
+### Working on onboarding / wizard
+- `src/platform/onboarding/` — types, draft generation, validation, wizard UI
+- [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md), [`solutions/redo-setup-wizard.md`](solutions/redo-setup-wizard.md)
+- [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md) — editability matrix (Sprint A)
+
+### Working on site manager / folders
+- [`solutions/site-manager.md`](solutions/site-manager.md)
+- `src/components/app/site-manager-modal.tsx`, `src/platform/sites/*-site-folder.ts`
+
 ### Working on the editor / publishing
 - `src/platform/editor/` — editor shell, draft workspace, publish control
 - `src/platform/publishing/` — snapshot payload, validation, owner preview resolver
 - `src/platform/schema/` — Site/Page schema + layout
+- [`near-term-completion-loop-plan.md`](near-term-completion-loop-plan.md) — next three moves after the wizard: audit, editable generated sections, export handoff
 - [`publish-architecture-planning.md`](publish-architecture-planning.md), [`publish-ui-planning.md`](publish-ui-planning.md)
 
 ### Working on product surface / marketing

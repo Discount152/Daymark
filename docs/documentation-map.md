@@ -34,6 +34,11 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | [`preview-export-model-reframe-planning.md`](preview-export-model-reframe-planning.md) | **Daymark Sprint 9** — preview + export delivery model |
 | [`sprint-009-preview-export-model-reframe-planning-report.md`](sprint-009-preview-export-model-reframe-planning-report.md) | Sprint 9 planning evidence |
 | [`sprint-010-preview-copy-and-button-scaffold-report.md`](sprint-010-preview-copy-and-button-scaffold-report.md) | Sprint 10 preview copy + editor Preview site button |
+| [`near-term-completion-loop-plan.md`](near-term-completion-loop-plan.md) | Active next-direction plan — reality audit, editable generated sections, export handoff |
+| [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md) | **Sprint A** — editability matrix, completion loop findings, Move 2 order |
+| [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md) | Get-started wizard architecture and branch steps |
+| [`solutions/site-manager.md`](solutions/site-manager.md) | Delete, duplicate, folders |
+| [`solutions/redo-setup-wizard.md`](solutions/redo-setup-wizard.md) | Redo setup / reapply flow |
 | [`project-direction.md`](project-direction.md) | Strategic direction |
 | [`framework-roadmap.md`](framework-roadmap.md) | Phases and tracks |
 | [`phase-2-product-priorities.md`](phase-2-product-priorities.md) | Lane priorities |
@@ -394,4 +399,4 @@ Ephemeral sprint reports in client forks do not require map updates unless promo
 
 ---
 
-*Sprint 056 — documentation map. Updated Daymark Sprint 10 — preview copy and button scaffold.*
+*Sprint 056 — documentation map. Updated Sprint A — completion loop reality audit; Phase 1 wizard/folders/preview baseline.*
