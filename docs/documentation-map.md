@@ -36,6 +36,12 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | [`sprint-010-preview-copy-and-button-scaffold-report.md`](sprint-010-preview-copy-and-button-scaffold-report.md) | Sprint 10 preview copy + editor Preview site button |
 | [`near-term-completion-loop-plan.md`](near-term-completion-loop-plan.md) | Active next-direction plan — reality audit, editable generated sections, export handoff |
 | [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md) | **Sprint A** — editability matrix, completion loop findings, Move 2 order |
+| [`version-patch-system-implementation-handoff.md`](version-patch-system-implementation-handoff.md) | Implementation handoff for retroactive Daymark + AtlasFront release ledgers, changelogs, compatibility matrix, and tags |
+| [`../CHANGELOG.md`](../CHANGELOG.md) | **Release changelog** — notable Daymark changes per version |
+| [`versioning-policy.md`](versioning-policy.md) | **Versioning policy** — scheme, buckets vs tags, future release workflow |
+| [`releases/daymark-release-ledger.md`](releases/daymark-release-ledger.md) | **Release ledger** — retroactive release buckets + verification |
+| [`releases/daymark-commit-inventory.md`](releases/daymark-commit-inventory.md) | **Commit inventory** — every non-merge commit classified |
+| [`dependency-compatibility.md`](dependency-compatibility.md) | **Compatibility matrix** — Daymark ↔ AtlasFront (`@atlasfront/core`) |
 | [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md) | Get-started wizard architecture and branch steps |
 | [`solutions/site-manager.md`](solutions/site-manager.md) | Delete, duplicate, folders |
 | [`solutions/redo-setup-wizard.md`](solutions/redo-setup-wizard.md) | Redo setup / reapply flow |
@@ -399,4 +405,4 @@ Ephemeral sprint reports in client forks do not require map updates unless promo
 
 ---
 
-*Sprint 056 — documentation map. Updated Sprint A — completion loop reality audit; Phase 1 wizard/folders/preview baseline.*
+*Sprint 056 — documentation map. Updated for the version-patch system (changelog, versioning policy, release ledger, commit inventory, compatibility matrix); Sprint A completion loop reality audit; Phase 1 wizard/folders/preview baseline.*

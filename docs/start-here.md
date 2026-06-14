@@ -25,15 +25,17 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 **Sprint A — completion loop reality audit (done).** Source review + editability matrix: [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md).
 
+**Release tracking:** current release `0.9.0-alpha.0` (editable marketing CTA). Versioning is documented — see [`../CHANGELOG.md`](../CHANGELOG.md), [`versioning-policy.md`](versioning-policy.md), [`releases/daymark-release-ledger.md`](releases/daymark-release-ledger.md), and [`dependency-compatibility.md`](dependency-compatibility.md).
+
 **Historical Daymark sprints (done):** Sprints 1–10 — bootstrap, product homepage, public tenant routes, customer journey QA/repairs, tenant layout isolation, preview/export model reframe. Evidence in `docs/sprint-*` reports.
 
 **Product rule (Sprint 9+):** Daymark does not host customers’ finished websites. Customers will receive an **export package** for their chosen host. `/sites/[siteSlug]` is a **preview route**, not the live customer URL.
 
-**Publish chain (current code):** wizard → generated draft → edit (hero today) → save draft → publish snapshot → `PublishedSnapshot` → private owner preview → **site preview** at `/sites/[siteSlug]`.
+**Publish chain (current code):** wizard → generated draft → edit (hero, page-hero, marketing-cta today) → save draft → publish snapshot → `PublishedSnapshot` → private owner preview → **site preview** at `/sites/[siteSlug]`.
 
-**Editor gap (known):** Wizard generates `marketing-cta`, `faq-preview`, and optionally `testimonials-preview`. Only **hero** / **page-hero** text is editable in the persisted editor; other generated sections are read-only panel models until Move 2.
+**Editor gap (known):** `marketing-cta` is now editable (`0.9.0-alpha.0`). The wizard also generates `faq-preview` and optionally `testimonials-preview`; those remain read-only panel models until later Move 2 slices.
 
-**Next recommended:** **Move 2 — Editable generated sections** (`marketing-cta` → `faq-preview` → `testimonials-preview`). See [`near-term-completion-loop-plan.md`](near-term-completion-loop-plan.md) and [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md).
+**Next recommended:** **Move 2 — Editable generated sections** continues with `faq-preview`, then `testimonials-preview` (`marketing-cta` done). See [`near-term-completion-loop-plan.md`](near-term-completion-loop-plan.md) and [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md).
 
 > Legacy docs referencing AtlasFront platform **Sprint 110–190** or pivot-draft **191–196** are background only — not Daymark sprint numbers.
 
@@ -61,7 +63,7 @@ Daymark is the **self-service website builder product**. It is built on the **At
 | `/app` | Signed-in workspace — site list, folder filters, **Manage sites** |
 | `/app/sites/new` | **Get-started wizard** — creates Site + PageDraft from answers; generates unique `Site.slug` |
 | `/app/sites/[siteId]/setup` | **Redo setup** — reapply wizard to existing site (homepage draft only) |
-| `/app/sites/[siteId]/editor` | Persisted editor — hero/page-hero editable; Save draft; Publish snapshot |
+| `/app/sites/[siteId]/editor` | Persisted editor — hero/page-hero/marketing-cta editable; Save draft; Publish snapshot |
 | `/app/sites/[siteId]/published-preview` | Private owner preview of latest snapshot |
 | `/api/sites/[siteId]/publish` | Owner-only publish API (writes `PublishedSnapshot`) |
 | `/api/sites/[siteId]/pages/[pageId]/draft` | Draft save API |
@@ -110,6 +112,13 @@ Daymark is the **self-service website builder product**. It is built on the **At
 ### Working on auth / data
 - `auth.ts`, `src/lib/prisma.ts`, `prisma/schema.prisma`
 - [`google-auth-provider-setup.md`](google-auth-provider-setup.md)
+
+### Cutting a release / versioning
+- [`versioning-policy.md`](versioning-policy.md) — scheme, buckets vs tags, future workflow
+- [`../CHANGELOG.md`](../CHANGELOG.md) — update under `Unreleased` as you work
+- [`releases/daymark-release-ledger.md`](releases/daymark-release-ledger.md) and [`releases/daymark-commit-inventory.md`](releases/daymark-commit-inventory.md)
+- [`dependency-compatibility.md`](dependency-compatibility.md) — update when AtlasFront consumption changes
+- Cross-repo handoff: [`version-patch-system-implementation-handoff.md`](version-patch-system-implementation-handoff.md)
 
 ---
 

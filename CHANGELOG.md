@@ -1,0 +1,100 @@
+# Changelog
+
+All notable Daymark changes are tracked here. Daymark versions describe **product capability**, not AtlasFront framework capability. This changelog was added retroactively without rewriting git history; see [`docs/versioning-policy.md`](docs/versioning-policy.md), the [release ledger](docs/releases/daymark-release-ledger.md), and the [commit inventory](docs/releases/daymark-commit-inventory.md). Cross-repo compatibility lives in [`docs/dependency-compatibility.md`](docs/dependency-compatibility.md).
+
+Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions follow [`docs/versioning-policy.md`](docs/versioning-policy.md).
+
+## [Unreleased]
+
+### Added
+- Retroactive version-patch system: changelog, versioning policy, commit inventory, release ledger, and Daymark↔AtlasFront dependency-compatibility matrix.
+
+## [0.9.0-alpha.0] - 2026-06-14
+
+### Added
+- Editable `marketing-cta` sections in the persisted editor — title, body, primary/secondary CTA label and link, and row/stack layout, saved through the existing draft save/publish path.
+- CTA href validation (relative paths or `http(s)` URLs) and secondary-CTA label/link pairing checks; draft-save content warnings for empty CTA fields.
+
+### Known Limitations
+- `faq-preview` and `testimonials-preview` remain read-only until later slices.
+
+## [0.8.0-alpha.0] - 2026-06-14
+
+### Added
+- Completion-loop reality audit and editability matrix.
+
+### Changed
+- Current-state docs (README, start-here, documentation map) point to editable generated sections as the next product move.
+
+### Known Limitations
+- Generated `marketing-cta`, `faq-preview`, and `testimonials-preview` sections are read-only at this point.
+
+## [0.7.0-alpha.0] - 2026-06-10
+
+### Added
+- Wizard polish: weekly-hours widget (local business) and an optional image-URL step across archetypes.
+- Site folders — create/delete folders and move sites; folder filter chips on `/app`.
+
+### Infrastructure
+- `postinstall` runs `prisma generate`; `SiteFolder` model and migration added.
+
+### Known Limitations
+- No file upload; image URLs are stored in answers but not injected into the generated draft.
+
+## [0.6.0-alpha.0] - 2026-06-10
+
+### Added
+- Per-archetype wizard branch questions.
+
+### Changed
+- Product homepage refreshed to match the wizard workflow.
+
+### Fixed
+- Reapply-confirmation red text contrast.
+
+## [0.5.0-alpha.0] - 2026-06-10
+
+### Added
+- Site manager (duplicate, delete).
+- Redo setup — reapply the wizard to an existing site (replaces homepage draft only; slug, status, snapshots preserved).
+
+## [0.4.1-alpha.0] - 2026-06-10
+
+### Added
+- Offerings branch question in the wizard.
+
+### Changed
+- Wizard QA hardening: multi-entry offerings, stepper navigation, status badges.
+
+## [0.4.0-alpha.0] - 2026-06-10
+
+### Added
+- Initial get-started wizard for self-service site creation.
+
+## [0.3.0-alpha.0] - 2026-06-09
+
+### Changed
+- Reframed preview/export language: `/sites/[siteSlug]` is an in-Daymark preview, not final hosting; export package is planned.
+
+## [0.2.2-alpha.0] - 2026-06-09
+
+### Fixed
+- Isolated tenant route layout so `/sites/*` no longer inherits Daymark product chrome.
+
+## [0.2.1-alpha.0] - 2026-06-09
+
+### Fixed
+- Customer journey copy repair (branding, stale copy, public URL discovery).
+
+## [0.2.0-alpha.0] - 2026-06-09
+
+### Added
+- Product homepage and public preview route foundation.
+
+## [0.1.0-alpha.0] - 2026-06-09
+
+### Added
+- Repo split out of AtlasFront; consumes `@atlasfront/core` via `link:../AtlasFront`.
+
+### Infrastructure
+- Turbopack root pin and package exports-resolution learnings documented.

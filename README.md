@@ -12,13 +12,13 @@ Daymark is a **self-service website builder** — sign in, run a guided get-star
 - **Get-started wizard** at `/app/sites/new` — six archetypes, per-archetype branch questions, optional image URLs, weekly hours (local business), proof/review, personalized homepage draft
 - **Redo setup** at `/app/sites/[siteId]/setup` — re-run the wizard; replaces homepage draft only (slug, status, snapshots preserved)
 - **Site manager** — duplicate, delete, create/delete folders, move sites to folders (Manage sites modal)
-- **Persisted editor** at `/app/sites/[siteId]/editor` — edit and **Save draft** for **hero** and **page-hero** text; publish snapshot; dirty-state guard; first-run setup checklist after wizard
+- **Persisted editor** at `/app/sites/[siteId]/editor` — edit and **Save draft** for **hero**, **page-hero**, and **marketing-cta** sections; publish snapshot; dirty-state guard; first-run setup checklist after wizard
 - **Publish snapshot** — `POST /api/sites/[siteId]/publish` writes an immutable `PublishedSnapshot`
 - **Private owner preview** at `/app/sites/[siteId]/published-preview`
 - **Site preview inside Daymark** at `/sites/[siteSlug]` — after publish (not final hosting; export planned)
 - **Dev tooling** at `/platform/editor` and `/platform/schema-demo` — local-only scaffolds
 
-**Editor gap (known):** The wizard also generates `marketing-cta`, `faq-preview`, and sometimes `testimonials-preview`. Those sections render and publish but are **read-only in the editor today** — see [`docs/completion-loop-reality-audit.md`](docs/completion-loop-reality-audit.md).
+**Editor gap (known):** `marketing-cta` is now editable. The wizard also generates `faq-preview` and sometimes `testimonials-preview`, which still render and publish but are **read-only in the editor today** — see [`docs/completion-loop-reality-audit.md`](docs/completion-loop-reality-audit.md).
 
 **Not yet built:** website export packages, custom domains, contact-provider delivery (contact API is 501 stub), wizard file upload, final hosting.
 
@@ -62,7 +62,7 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 | `pnpm start`       | Serve production build on port 3001          |
 | `pnpm lint`        | ESLint                                       |
 | `pnpm typecheck`   | `tsc --noEmit`                               |
-| `pnpm test`        | Vitest — **61 tests** (onboarding, publish, sites) |
+| `pnpm test`        | Vitest — **66 tests** (onboarding, publish, sites, editor) |
 | `pnpm db:migrate`  | `prisma migrate dev`                         |
 | `pnpm db:generate` | Regenerate Prisma client after schema changes |
 
@@ -89,6 +89,14 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 - [`docs/solutions/site-manager.md`](docs/solutions/site-manager.md)
 - [`docs/solutions/redo-setup-wizard.md`](docs/solutions/redo-setup-wizard.md)
 
+**Releases and versioning:**
+
+- [`CHANGELOG.md`](CHANGELOG.md) — notable changes per release
+- [`docs/versioning-policy.md`](docs/versioning-policy.md) — how Daymark releases are numbered and tagged
+- [`docs/releases/daymark-release-ledger.md`](docs/releases/daymark-release-ledger.md) — release buckets + verification
+- [`docs/releases/daymark-commit-inventory.md`](docs/releases/daymark-commit-inventory.md) — every commit classified
+- [`docs/dependency-compatibility.md`](docs/dependency-compatibility.md) — Daymark ↔ AtlasFront compatibility matrix
+
 **Migration and history:**
 
 - [`docs/MIGRATION.md`](docs/MIGRATION.md) — split from AtlasFront and `@atlasfront/core` consumption
@@ -97,6 +105,8 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 
 ## Status
 
+**Current release:** `0.9.0-alpha.0` — editable marketing CTA (see [`CHANGELOG.md`](CHANGELOG.md)).
+
 **Phase 1 self-service ingestion and workspace (wizard, site manager, folders, redo setup, publish, in-Daymark preview) — shipped.**
 
-**Next (authorized):** **Move 2 — Editable generated sections**, starting with `marketing-cta`. See [`docs/completion-loop-reality-audit.md`](docs/completion-loop-reality-audit.md) for the editability matrix and slice order.
+**Next (authorized):** **Move 2 — Editable generated sections** continues with `faq-preview`, then `testimonials-preview` (`marketing-cta` shipped in `0.9.0-alpha.0`). See [`docs/completion-loop-reality-audit.md`](docs/completion-loop-reality-audit.md) for the editability matrix and slice order.

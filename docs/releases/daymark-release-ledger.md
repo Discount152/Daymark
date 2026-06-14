@@ -1,0 +1,24 @@
+# Daymark Release Ledger
+
+Retroactive release buckets for Daymark product capability. Tags are annotated and point at existing historical commits; no history was rewritten. Full per-commit classification: [`daymark-commit-inventory.md`](daymark-commit-inventory.md). Cross-repo compatibility: [`../dependency-compatibility.md`](../dependency-compatibility.md).
+
+| Version | Tag | Commit | Date | Type | Theme | Included range | Verification | Known limitations |
+| ------- | --- | ------ | ---- | ---- | ----- | -------------- | ------------ | ----------------- |
+| 0.1.0-alpha.0 | daymark-v0.1.0-alpha.0 | 07818e9 | 2026-06-09 | Infrastructure | Repo split and AtlasFront core consumption | 02743a4..07818e9 | Bootstrap; Turbopack root + exports resolution documented | No product UI yet; depends on local AtlasFront |
+| 0.2.0-alpha.0 | daymark-v0.2.0-alpha.0 | eebd5b8 | 2026-06-09 | Feature | Product homepage and public preview route foundation | cce98ce..eebd5b8 | Homepage + public routes scaffolded; Sprint 4 QA notes | Preview routes are scaffolds; no auth/editor yet |
+| 0.2.1-alpha.0 | daymark-v0.2.1-alpha.0 | bb66fa8 | 2026-06-09 | Fix | Customer journey copy repair | eec2c4e..bb66fa8 | Sprint 5 audit + Sprint 6 repair review | Copy-only; no new capability |
+| 0.2.2-alpha.0 | daymark-v0.2.2-alpha.0 | 21451f9 | 2026-06-09 | Fix | Tenant route layout isolation | 259a2e7..21451f9 | Sprint 7 verify + Sprint 8 report | `/sites/*` chrome isolation only |
+| 0.3.0-alpha.0 | daymark-v0.3.0-alpha.0 | 5f6599b | 2026-06-09 | Docs | Preview/export language model | 4c4afe2..5f6599b | Sprint 9-10 reframe; preview-not-hosting copy | Export package still not built |
+| 0.4.0-alpha.0 | daymark-v0.4.0-alpha.0 | 6961428 | 2026-06-10 | Feature | Initial get-started wizard | 6961428 | First guided self-service site creation | Single-archetype depth; pre-QA |
+| 0.4.1-alpha.0 | daymark-v0.4.1-alpha.0 | 61f3d91 | 2026-06-10 | Enhancement | Offerings and wizard QA | d371900..61f3d91 | Multi-entry offerings, stepper nav, status badges | Still pre-folders/redo |
+| 0.5.0-alpha.0 | daymark-v0.5.0-alpha.0 | b6511ef | 2026-06-10 | Feature | Site manager and redo setup | 0fa1600..b6511ef | Duplicate/delete + reapply wizard | Redo replaces homepage draft only |
+| 0.6.0-alpha.0 | daymark-v0.6.0-alpha.0 | 5e4985a | 2026-06-10 | Feature | Branch questions and wizard-aligned marketing | c542ebe..5e4985a | Per-archetype branch steps + homepage refresh | No folders/weekly-hours/image step yet |
+| 0.7.0-alpha.0 | daymark-v0.7.0-alpha.0 | 7335747 | 2026-06-10 | Feature | Wizard polish and site folders | 7335747 | Weekly hours, image URL step, folders, postinstall prisma generate | No file upload; image URLs not injected into draft |
+| 0.8.0-alpha.0 | daymark-v0.8.0-alpha.0 | 47f67de | 2026-06-14 | Docs | Completion loop audit | 47f67de | Docs-only; editability matrix; gates previously green | Generated CTA/FAQ/testimonials read-only at this point |
+| 0.9.0-alpha.0 | daymark-v0.9.0-alpha.0 | 4b1462c | 2026-06-14 | Feature | Editable marketing CTA | 4b1462c | lint + typecheck + 66 tests + build green | FAQ and testimonials preview still read-only |
+
+## Notes
+
+- **Latest release:** `0.9.0-alpha.0` (editable marketing CTA). `package.json` `version` tracks this.
+- **Unreleased:** the commit that introduces this versioning system (changelog/ledger/policy/compatibility/inventory) is untagged governance work; it will roll into the next product release.
+- **Range notation** `A..B` is exclusive of `A` and inclusive of `B` in git terms; here it lists the commits belonging to the bucket up to and including the tagged boundary commit `B`.
