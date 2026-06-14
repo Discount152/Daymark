@@ -1,0 +1,47 @@
+# Daymark Commit Inventory
+
+Every non-merge commit is classified for the retroactive release-ledger system. Daymark versions track product capability, not AtlasFront framework capability. History is not rewritten; this is a labeling layer. See [`../versioning-policy.md`](../versioning-policy.md).
+
+Boundary commits (last commit of each bucket) are marked **[tag]**.
+
+| Commit | Date | Subject | Change type | Release bucket | Area | Risk | Notes |
+| ------ | ---- | ------- | ----------- | -------------- | ---- | ---- | ----- |
+| 02743a4 | 2026-06-09 | Initial commit | Infrastructure | 0.1.0-alpha.0 | repo-bootstrap | Low | Repo init |
+| 7bfc70d | 2026-06-09 | chore: bootstrap Daymark from AtlasFront (Sprint 1) | Infrastructure | 0.1.0-alpha.0 | repo-bootstrap | Medium | Sprint 1 split out of AtlasFront |
+| 30d2020 | 2026-06-09 | chore: pin turbopack root and drop stray workspace manifest | Infrastructure | 0.1.0-alpha.0 | build-tooling | Low | Turbopack root pin |
+| 0a2d210 | 2026-06-09 | feat: consume @atlasfront/core instead of duplicating the framework | Infrastructure | 0.1.0-alpha.0 | atlasfront-consumption | Medium | link:../AtlasFront consumption |
+| 8b5ec70 | 2026-06-09 | docs: document local @atlasfront/core consumption (co-located layout, exports workflow) | Docs | 0.1.0-alpha.0 | atlasfront-consumption | Low | Consumption docs |
+| 07818e9 | 2026-06-09 | docs: capture Turbopack root + exports-resolution learnings in docs/solutions | Docs | 0.1.0-alpha.0 | docs-governance | Low | **[tag]** 0.1.0; solution learnings |
+| cce98ce | 2026-06-09 | docs(product): plan surface and public route strategy | Docs | 0.2.0-alpha.0 | product-marketing | Low | Sprint 2 plan |
+| 9caaa9a | 2026-06-09 | docs: sync Sprint 2 report commit and push notes | Docs | 0.2.0-alpha.0 | docs-governance | Low | Report sync |
+| ce8779a | 2026-06-09 | feat(product): scaffold Daymark homepage | Feature | 0.2.0-alpha.0 | product-marketing | Medium | Product homepage |
+| e6e3ffc | 2026-06-09 | docs: sync Sprint 3 report and copy fix | Docs | 0.2.0-alpha.0 | docs-governance | Low | Report sync |
+| 8eee528 | 2026-06-09 | docs: align Daymark sprint reports with report template | Docs | 0.2.0-alpha.0 | docs-governance | Low | Template align |
+| 2504c49 | 2026-06-09 | feat(platform): scaffold public routes | Feature | 0.2.0-alpha.0 | site-preview | Medium | Public tenant routes foundation |
+| eebd5b8 | 2026-06-09 | docs: finalize Sprint 4 report commit and QA notes | Docs | 0.2.0-alpha.0 | docs-governance | Low | **[tag]** 0.2.0 |
+| eec2c4e | 2026-06-09 | docs(review): audit customer journey vertical slice | Docs | 0.2.1-alpha.0 | docs-governance | Low | Sprint 5 audit |
+| a706aaf | 2026-06-09 | docs: finalize Sprint 5 report commit section | Docs | 0.2.1-alpha.0 | docs-governance | Low | Report sync |
+| 5f25ebb | 2026-06-09 | fix(product): align customer journey copy | Fix | 0.2.1-alpha.0 | product-marketing | Low | Copy repair |
+| bb66fa8 | 2026-06-09 | docs: finalize Sprint 6 report commit section | Docs | 0.2.1-alpha.0 | docs-governance | Low | **[tag]** 0.2.1 |
+| 259a2e7 | 2026-06-09 | docs(review): verify customer journey repairs | Docs | 0.2.2-alpha.0 | docs-governance | Low | Sprint 7 review |
+| 3be8fb1 | 2026-06-09 | docs: finalize Sprint 7 report commit section | Docs | 0.2.2-alpha.0 | docs-governance | Low | Report sync |
+| b39373a | 2026-06-09 | fix(platform): isolate tenant route layout | Fix | 0.2.2-alpha.0 | site-preview | Medium | Tenant route layout isolation |
+| 21451f9 | 2026-06-09 | docs: finalize Sprint 8 report commit section | Docs | 0.2.2-alpha.0 | docs-governance | Low | **[tag]** 0.2.2 |
+| 4c4afe2 | 2026-06-09 | docs(product): reframe preview and export model | Docs | 0.3.0-alpha.0 | preview-export-language | Low | Sprint 9 reframe |
+| 5d205f9 | 2026-06-09 | docs: finalize Sprint 9 report commit section | Docs | 0.3.0-alpha.0 | docs-governance | Low | Report sync |
+| b5b32f6 | 2026-06-09 | fix(product): reframe site preview copy | Fix | 0.3.0-alpha.0 | preview-export-language | Low | Preview-not-hosting copy |
+| 5f6599b | 2026-06-09 | docs: finalize Sprint 10 report commit section | Docs | 0.3.0-alpha.0 | docs-governance | Low | **[tag]** 0.3.0 |
+| 6961428 | 2026-06-10 | feat(onboarding): add get-started wizard for self-service sites | Feature | 0.4.0-alpha.0 | onboarding-wizard | Medium | **[tag]** 0.4.0; first guided wizard |
+| d371900 | 2026-06-10 | feat(onboarding): add offerings branch question to wizard | Feature | 0.4.1-alpha.0 | onboarding-wizard | Medium | Offerings branch |
+| 61f3d91 | 2026-06-10 | feat(onboarding): QA fixes — multi-entry offerings, stepper nav, status badges | Enhancement | 0.4.1-alpha.0 | onboarding-wizard | Medium | **[tag]** 0.4.1; wizard QA hardening |
+| 0fa1600 | 2026-06-10 | feat(app): site manager with delete and duplicate | Feature | 0.5.0-alpha.0 | site-manager | Medium | Duplicate/delete |
+| b6511ef | 2026-06-10 | feat(onboarding): redo setup wizard for existing sites | Feature | 0.5.0-alpha.0 | onboarding-wizard | Medium | **[tag]** 0.5.0; reapply wizard |
+| c542ebe | 2026-06-10 | fix(onboarding): red text on reapply confirmation for contrast | Fix | 0.6.0-alpha.0 | onboarding-wizard | Low | Contrast fix |
+| 5910055 | 2026-06-10 | feat(onboarding): add per-archetype wizard branch questions | Feature | 0.6.0-alpha.0 | onboarding-wizard | Medium | Per-archetype branch steps |
+| b23b06d | 2026-06-10 | docs(onboarding): refresh wizard solution doc after branch questions | Docs | 0.6.0-alpha.0 | docs-governance | Low | Solution doc refresh |
+| 5e4985a | 2026-06-10 | feat(marketing): refresh product homepage for wizard workflow | Feature | 0.6.0-alpha.0 | product-marketing | Low | **[tag]** 0.6.0; homepage refresh |
+| 7335747 | 2026-06-10 | feat(onboarding): polish wizard and add site folders | Feature | 0.7.0-alpha.0 | folders | Medium | **[tag]** 0.7.0; weekly hours, image URL step, folders, postinstall prisma generate |
+| 47f67de | 2026-06-14 | docs: audit completion loop and update Daymark status | Docs | 0.8.0-alpha.0 | completion-loop | Low | **[tag]** 0.8.0; editability matrix, docs-only |
+| 4b1462c | 2026-06-14 | feat(editor): make marketing CTA sections editable | Feature | 0.9.0-alpha.0 | editor | Medium | **[tag]** 0.9.0; persisted CTA editing + validation |
+
+**Untagged after 0.9.0-alpha.0:** the commit that adds this versioning system (changelog, ledger, policy, compatibility matrix, inventory) is a `Governance` / `docs-governance` change. It rolls forward under the next release rather than receiving its own tag.
