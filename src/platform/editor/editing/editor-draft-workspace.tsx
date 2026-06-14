@@ -4,21 +4,31 @@ import { useCallback, useEffect, useState } from "react";
 import { useEditorDirtyNavigation } from "@/platform/editor/editing/editor-dirty-navigation-context";
 import { Button } from "@atlasfront/core/components/ui/button";
 import { EditableHeroSectionPanel } from "@/platform/builder/editable-panel/editable-hero-section-panel";
+import { EditableMarketingCtaSectionPanel } from "@/platform/builder/editable-panel/editable-marketing-cta-section-panel";
 import { EditablePageHeroSectionPanel } from "@/platform/builder/editable-panel/editable-page-hero-section-panel";
 import {
   EDITABLE_DRAFT_RESET_NOTICE,
   EDITABLE_HERO_PANEL_NOTICE,
+  EDITABLE_MARKETING_CTA_PANEL_NOTICE,
   EDITABLE_NON_EDITABLE_SECTION_NOTICE,
   EDITABLE_PAGE_HERO_PANEL_NOTICE,
   EDITABLE_PREVIEW_CHROME_DESCRIPTION,
   PERSISTED_EDITABLE_DRAFT_RESET_NOTICE,
   PERSISTED_EDITABLE_HERO_PANEL_NOTICE,
+  PERSISTED_EDITABLE_MARKETING_CTA_PANEL_NOTICE,
   PERSISTED_EDITABLE_PAGE_HERO_PANEL_NOTICE,
 } from "@/platform/builder/editable-panel/editable-panel-copy";
 import { BuilderPanelModelSummary } from "@/platform/builder/panel/builder-panel-model-summary";
 import { getBuilderPanelModelsForPage } from "@/platform/builder/panel/get-builder-panel-model";
 import type { EditableTextPropPath } from "@/platform/editor/editing/update-section-prop-path";
 import { updateSectionPropPath } from "@/platform/editor/editing/update-section-prop-path";
+import {
+  readMarketingCtaLayout,
+  updateMarketingCtaSectionLayout,
+  updateMarketingCtaSectionProp,
+  type MarketingCtaLayout,
+  type MarketingCtaPropPath,
+} from "@/platform/editor/editing/update-marketing-cta-section";
 import { EditorPublishControl } from "@/platform/editor/editing/editor-publish-control";
 import { EditorSitePreviewControl } from "@/platform/editor/editing/editor-site-preview-control";
 import type { EditorSaveTarget } from "@/platform/editor/editor-shell-page-preview";
@@ -43,14 +53,18 @@ export type EditorDraftWorkspaceProps = {
 
 const DEFAULT_EDITOR_BASE_PATH = "/platform/editor";
 
-const EDITABLE_TEXT_SECTION_TYPES = ["hero", "page-hero"] as const;
-type EditableTextSectionType = (typeof EDITABLE_TEXT_SECTION_TYPES)[number];
+const EDITABLE_SECTION_TYPES = [
+  "hero",
+  "page-hero",
+  "marketing-cta",
+] as const;
+type EditableSectionType = (typeof EDITABLE_SECTION_TYPES)[number];
 
 const READ_ONLY_PREVIEW_CHROME_DESCRIPTION =
   "Read-only render from static site seed. Switch pages in the left layout tree — not here. Same registry path as a future published site; not generated routes or saved drafts.";
 
 const PERSISTED_PREVIEW_CHROME_DESCRIPTION =
-  "Loaded from your saved draft. Switch pages in the left layout tree. Use Save draft to persist hero/page-hero edits.";
+  "Loaded from your saved draft. Switch pages in the left layout tree. Use Save draft to persist hero, page intro, and call-to-action edits.";
 
 const PERSISTED_PREVIEW_CHROME_DESCRIPTION_UNSAVED =
   "Loaded from your saved draft. Unsaved local edits — use Save draft before leaving this page.";
@@ -75,10 +89,10 @@ type SavePageDraftError = {
   message: string;
 };
 
-function isEditableTextSectionType(
+function isEditableSectionType(
   sectionType: string,
-): sectionType is EditableTextSectionType {
-  return EDITABLE_TEXT_SECTION_TYPES.includes(sectionType as EditableTextSectionType);
+): sectionType is EditableSectionType {
+  return EDITABLE_SECTION_TYPES.includes(sectionType as EditableSectionType);
 }
 
 function clonePage(page: PageSchema): PageSchema {
@@ -91,14 +105,20 @@ function readTextProp(props: Record<string, unknown>, key: string): string {
 }
 
 function editablePanelNotice(
-  sectionType: EditableTextSectionType,
+  sectionType: EditableSectionType,
   saveTarget?: EditorSaveTarget,
 ): string {
   if (saveTarget) {
+    if (sectionType === "marketing-cta") {
+      return PERSISTED_EDITABLE_MARKETING_CTA_PANEL_NOTICE;
+    }
     if (sectionType === "page-hero") {
       return PERSISTED_EDITABLE_PAGE_HERO_PANEL_NOTICE;
     }
     return PERSISTED_EDITABLE_HERO_PANEL_NOTICE;
+  }
+  if (sectionType === "marketing-cta") {
+    return EDITABLE_MARKETING_CTA_PANEL_NOTICE;
   }
   if (sectionType === "page-hero") {
     return EDITABLE_PAGE_HERO_PANEL_NOTICE;
@@ -144,9 +164,9 @@ export function EditorDraftWorkspace({
   const isDirty =
     JSON.stringify(draftPage) !== JSON.stringify(lastSavedDraftPage);
 
-  const isEditableTextSectionSelected =
+  const isEditableSectionSelected =
     sectionSelection.status === "selected" &&
-    isEditableTextSectionType(sectionSelection.sectionType) &&
+    isEditableSectionType(sectionSelection.sectionType) &&
     selectedSectionId !== null;
 
   const baseChromeDescription = loadedFromDatabase
@@ -157,7 +177,7 @@ export function EditorDraftWorkspace({
       : "Loaded from your saved draft. Switch pages in the left layout tree. No saveable draft for this page."
     : READ_ONLY_PREVIEW_CHROME_DESCRIPTION;
 
-  const previewChromeDescription = isEditableTextSectionSelected
+  const previewChromeDescription = isEditableSectionSelected
     ? `${EDITABLE_PREVIEW_CHROME_DESCRIPTION} ${
         saveTarget
           ? PERSISTED_EDITABLE_DRAFT_RESET_NOTICE
@@ -174,6 +194,34 @@ export function EditorDraftWorkspace({
       }
       setDraftPage((current) =>
         updateSectionPropPath(current, selectedSectionId, propPath, value),
+      );
+      setSaveError(null);
+      setSaveWarnings([]);
+    },
+    [selectedSectionId],
+  );
+
+  const updateMarketingCtaProp = useCallback(
+    (propPath: MarketingCtaPropPath, value: string) => {
+      if (!selectedSectionId) {
+        return;
+      }
+      setDraftPage((current) =>
+        updateMarketingCtaSectionProp(current, selectedSectionId, propPath, value),
+      );
+      setSaveError(null);
+      setSaveWarnings([]);
+    },
+    [selectedSectionId],
+  );
+
+  const updateMarketingCtaLayout = useCallback(
+    (layout: MarketingCtaLayout) => {
+      if (!selectedSectionId) {
+        return;
+      }
+      setDraftPage((current) =>
+        updateMarketingCtaSectionLayout(current, selectedSectionId, layout),
       );
       setSaveError(null);
       setSaveWarnings([]);
@@ -260,17 +308,17 @@ export function EditorDraftWorkspace({
   ]);
 
   const selectedEditableSection =
-    isEditableTextSectionSelected && selectedSectionId
+    isEditableSectionSelected && selectedSectionId
       ? draftPage.sections.find(
           (section) =>
             section.id === selectedSectionId &&
-            isEditableTextSectionType(section.type),
+            isEditableSectionType(section.type),
         )
       : undefined;
 
   const selectedEditableSectionType =
     sectionSelection.status === "selected" &&
-    isEditableTextSectionType(sectionSelection.sectionType)
+    isEditableSectionType(sectionSelection.sectionType)
       ? sectionSelection.sectionType
       : null;
 
@@ -347,12 +395,12 @@ export function EditorDraftWorkspace({
                 Builder panel area
               </h3>
               <p className="text-xs text-muted-foreground">
-                {isEditableTextSectionSelected
+                {isEditableSectionSelected
                   ? saveTarget
-                    ? "Selected hero or page intro uses editable scaffold; use Save draft to persist changes."
-                    : "Selected hero or page intro uses editable scaffold; other sections remain read-only summaries in layout order."
+                    ? "Selected editable section uses input controls; use Save draft to persist changes."
+                    : "Selected editable section uses input controls; other sections remain read-only summaries in layout order."
                   : saveTarget
-                    ? "Read-only builder panel models in layout order. Hero/page-hero edits require Save draft."
+                    ? "Read-only builder panel models in layout order. Editable sections: hero, page intro, call to action."
                     : "Read-only builder panel models in layout zone → container → section order. No save, drag-and-drop, or persistence."}
               </p>
             </header>
@@ -361,7 +409,7 @@ export function EditorDraftWorkspace({
               {panels.map((resolved) => {
                 const sectionId = resolved.sectionId;
                 const isSelectedEditableSlot =
-                  isEditableTextSectionSelected &&
+                  isEditableSectionSelected &&
                   selectedSectionId === sectionId &&
                   selectedEditableSection &&
                   selectedEditableSectionType;
@@ -409,6 +457,53 @@ export function EditorDraftWorkspace({
                       onDescriptionChange={(value) =>
                         updateTextProp("props.description", value)
                       }
+                    />
+                  );
+                }
+
+                if (
+                  isSelectedEditableSlot &&
+                  selectedEditableSectionType === "marketing-cta"
+                ) {
+                  return (
+                    <EditableMarketingCtaSectionPanel
+                      key={sectionId}
+                      sectionId={sectionId}
+                      title={readTextProp(selectedEditableSection.props, "title")}
+                      body={readTextProp(selectedEditableSection.props, "body")}
+                      ctaLabel={readTextProp(
+                        selectedEditableSection.props,
+                        "ctaLabel",
+                      )}
+                      ctaHref={readTextProp(selectedEditableSection.props, "ctaHref")}
+                      secondaryCtaLabel={readTextProp(
+                        selectedEditableSection.props,
+                        "secondaryCtaLabel",
+                      )}
+                      secondaryCtaHref={readTextProp(
+                        selectedEditableSection.props,
+                        "secondaryCtaHref",
+                      )}
+                      layout={readMarketingCtaLayout(selectedEditableSection)}
+                      onTitleChange={(value) =>
+                        updateMarketingCtaProp("props.title", value)
+                      }
+                      onBodyChange={(value) =>
+                        updateMarketingCtaProp("props.body", value)
+                      }
+                      onCtaLabelChange={(value) =>
+                        updateMarketingCtaProp("props.ctaLabel", value)
+                      }
+                      onCtaHrefChange={(value) =>
+                        updateMarketingCtaProp("props.ctaHref", value)
+                      }
+                      onSecondaryCtaLabelChange={(value) =>
+                        updateMarketingCtaProp("props.secondaryCtaLabel", value)
+                      }
+                      onSecondaryCtaHrefChange={(value) =>
+                        updateMarketingCtaProp("props.secondaryCtaHref", value)
+                      }
+                      onLayoutChange={updateMarketingCtaLayout}
                     />
                   );
                 }
@@ -536,7 +631,7 @@ function EditorDraftSelectedSectionContext({
     );
   }
 
-  const editNotice = isEditableTextSectionType(sectionSelection.sectionType)
+  const editNotice = isEditableSectionType(sectionSelection.sectionType)
     ? editablePanelNotice(sectionSelection.sectionType, saveTarget)
     : EDITABLE_NON_EDITABLE_SECTION_NOTICE;
 

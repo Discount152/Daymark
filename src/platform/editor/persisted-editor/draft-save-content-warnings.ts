@@ -81,6 +81,45 @@ export function collectDraftSaveContentWarnings(
         );
       }
     }
+
+    if (section.type === "marketing-cta") {
+      if (isEmptyString(section.props.title)) {
+        warnEmptyTextField(
+          warnings,
+          section.id,
+          "marketing-cta",
+          "title",
+          "empty_marketing_cta_title",
+        );
+      }
+      if (isEmptyString(section.props.body)) {
+        warnEmptyTextField(
+          warnings,
+          section.id,
+          "marketing-cta",
+          "body",
+          "empty_marketing_cta_body",
+        );
+      }
+      if (isEmptyString(section.props.ctaLabel)) {
+        warnEmptyTextField(
+          warnings,
+          section.id,
+          "marketing-cta",
+          "ctaLabel",
+          "empty_marketing_cta_label",
+        );
+      }
+      if (isEmptyString(section.props.ctaHref)) {
+        warnEmptyTextField(
+          warnings,
+          section.id,
+          "marketing-cta",
+          "ctaHref",
+          "empty_marketing_cta_href",
+        );
+      }
+    }
   }
 
   return warnings;
