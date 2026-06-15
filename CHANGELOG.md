@@ -7,6 +7,8 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 ## [Unreleased]
 
 ### Added
+- Adopted AtlasFront **product-marketing visual system** on the Daymark product homepage: `daymarkProductMarketing` preset opt-in on the root layout and composition of `BuilderHeroShowcaseSection`, `TemplateShowcaseSection`, `GuidedCreationFlowSection`, and `HostingHandoffSection` (requires linked AtlasFront `c8768d6` or later). No editor or export-package behavior shipped.
+- Approved Open Design homepage/product-marketing visual system handoff (`design-handoffs/open-design/02-approved-for-technical-review/homepage-product-marketing-visual-system-2026-06-15/`) plus decision note (`design-handoffs/open-design/04-decisions/homepage-product-marketing-visual-system-2026-06-15.md`). Handoff only - no runtime UI, editor/export implementation, package version bump, or AtlasFront source changes.
 - Open Design integration workflow documentation (`docs/workflows/open-design-integration.md`) and a `design-handoffs/` design-intake area (`design-handoffs/README.md`). Documentation only — no runtime UI, routes, or AtlasFront changes; no design prototypes are claimed to exist.
 - Retroactive version-patch system: changelog, versioning policy, commit inventory, release ledger, and Daymark↔AtlasFront dependency-compatibility matrix.
 
