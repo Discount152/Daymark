@@ -3,6 +3,8 @@ import { Container } from "@atlasfront/core/components/layout/container";
 import { buildPageMetadata } from "@/lib/metadata";
 import { createSiteFromOnboarding } from "@/platform/onboarding/create-site-from-onboarding";
 import { ONBOARDING_FIRST_SECTION_ID } from "@/platform/onboarding/build-onboarding-draft";
+import { buildNewSiteSetupPath } from "@/platform/onboarding/new-site-setup-path";
+import { parseTemplateSearchParam } from "@/platform/onboarding/parse-template-search-param";
 import { validateOnboardingAnswers } from "@/platform/onboarding/validate-onboarding-answers";
 import type { OnboardingAnswers } from "@/platform/onboarding/onboarding-types";
 import { OnboardingWizard } from "@/platform/onboarding/wizard/onboarding-wizard";
@@ -15,11 +17,18 @@ export const metadata = buildPageMetadata({
   pathname: "/app/sites/new",
 });
 
-export default async function NewSitePage() {
+type NewSitePageProps = {
+  searchParams: Promise<{ template?: string | string[] }>;
+};
+
+export default async function NewSitePage({ searchParams }: NewSitePageProps) {
+  const query = await searchParams;
+  const initialArchetypeId = parseTemplateSearchParam(query.template);
+  const setupPath = buildNewSiteSetupPath(initialArchetypeId ?? undefined);
   const session = await auth();
 
   if (!session?.user?.id) {
-    redirect("/sign-in?callbackUrl=/app/sites/new");
+    redirect(`/sign-in?callbackUrl=${encodeURIComponent(setupPath)}`);
   }
 
   async function createSiteAction(payload: OnboardingAnswers) {
@@ -52,7 +61,10 @@ export default async function NewSitePage() {
 
   return (
     <Container size="narrow" className="py-12 sm:py-16">
-      <OnboardingWizard onSubmit={createSiteAction} />
+      <OnboardingWizard
+        initialArchetypeId={initialArchetypeId}
+        onSubmit={createSiteAction}
+      />
     </Container>
   );
 }

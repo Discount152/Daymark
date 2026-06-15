@@ -353,12 +353,12 @@ feat(marketing): add templates starting-points page
 
 ## Open Questions
 
-Resolve before or during implementation:
+Resolved in slice 1–2:
 
-1. Should `/app/sites/new?template=...` preselect the matching archetype now, or should this be a follow-up?
-2. Should template detail pages exist later, such as `/templates/local-service`, or should the first version stay as one page?
-3. Should the page include static mock previews, or only cards and section summaries for now?
-4. Should "Product / simple offer" map to `product-brand`, `landing-page`, or be split clearly from single-offer landing pages?
+1. **`?template=` preselect** — implemented. `/templates` CTAs link to `/app/sites/new?template=<id>`; the wizard respects the selection and does not auto-recommend a different structure.
+2. **Template detail pages** — deferred; one `/templates` page for now.
+3. **Static mock previews** — decorative preview frames on cards only (no interactive previews).
+4. **Product / simple offer vs single-offer landing page** — mapped to `product-brand` and `landing-page` with distinct public copy.
 
 ## Recommended First Slice
 

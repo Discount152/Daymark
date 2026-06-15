@@ -46,7 +46,7 @@ Daymark is the **self-service website builder product**. It is built on the **At
 | Feature | Route / entry | Notes |
 | ------- | ------------- | ----- |
 | Site list | `/app` | Status badges; folder filter chips when folders or uncategorized sites exist |
-| Create site (wizard) | `/app/sites/new` | Adaptive get-started flow; not a single name field |
+| Create site (wizard) | `/app/sites/new` | Adaptive get-started flow; optional `?template=` from `/templates` |
 | Redo setup | `/app/sites/[siteId]/setup` | Same wizard in reapply mode; replaces homepage draft only |
 | Manage sites | `/app` → **Manage sites** | Duplicate, delete, folders, move site to folder |
 | Editor | `/app/sites/[siteId]/editor` | Save draft, publish, preview controls, setup checklist when `?onboarded=1` |
@@ -59,9 +59,10 @@ Daymark is the **self-service website builder product**. It is built on the **At
 | Path | Notes |
 | ---- | ----- |
 | `/` | Daymark product marketing homepage |
+| `/templates` | Public starting-point picker — links into wizard with `?template=` |
 | `/sign-in` | Google sign-in (Auth.js) |
 | `/app` | Signed-in workspace — site list, folder filters, **Manage sites** |
-| `/app/sites/new` | **Get-started wizard** — creates Site + PageDraft from answers; generates unique `Site.slug` |
+| `/app/sites/new` | **Get-started wizard** — creates Site + PageDraft from answers; `?template=` preserves a chosen starting point |
 | `/app/sites/[siteId]/setup` | **Redo setup** — reapply wizard to existing site (homepage draft only) |
 | `/app/sites/[siteId]/editor` | Persisted editor — hero/page-hero/marketing-cta editable; Save draft; Publish snapshot |
 | `/app/sites/[siteId]/published-preview` | Private owner preview of latest snapshot |
@@ -96,6 +97,7 @@ Daymark is the **self-service website builder product**. It is built on the **At
 ### Working on product surface / marketing
 - [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) — Track A+B strategy (Sprint 2)
 - Product homepage: `src/app/(daymark)/page.tsx`, `src/content/pages/product-home.content.ts` — AtlasFront product-marketing sections + `daymarkProductMarketing` preset
+- Templates starting points: `src/app/(daymark)/templates/page.tsx`, `src/content/pages/templates.content.ts` — [`templates-page-implementation-handoff.md`](templates-page-implementation-handoff.md)
 - AtlasFront reference: [`../AtlasFront/docs/product-marketing-visual-system.md`](../AtlasFront/docs/product-marketing-visual-system.md) (linked `@atlasfront/core`)
 
 ### Working on preview / export model
