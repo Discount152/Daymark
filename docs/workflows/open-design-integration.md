@@ -127,7 +127,7 @@ When a visual decision is agreed, expect (or normalize handoffs into) this struc
 
 ## 10. Guardrails
 
-**engineering will not:** blindly merge design-generated code; overwrite working routes without scope approval; move Daymark UI into AtlasFront without a clear reuse reason; rename product concepts without approval; imply Daymark final hosting; mark prototype handoffs as runtime features; implement export unless explicitly scoped; bump `package.json` / add tags / change the release ledger or compatibility docs unless the task requires it; commit unrelated files; or make broad redesigns from a handoff without product-owner approval.
+**engineering will not:** blindly merge design-generated code; overwrite working routes without scope approval; move Daymark UI into AtlasFront without a clear reuse reason; rename product concepts without approval; imply Daymark final hosting; mark prototype handoffs as runtime features; implement export unless explicitly scoped; skip the release-cut checklist when merging capability work ([`release-cut-checklist.md`](release-cut-checklist.md)); commit unrelated files; or make broad redesigns from a handoff without product-owner approval.
 
 **engineering will:** preserve the repo split; treat `design-handoffs/` as intake; keep implementation scoped and reviewable; distinguish prototype from runtime; report when AtlasFront support may be needed; keep Daymark UI in Daymark by default; run appropriate checks; update docs/changelog honestly; and surface — rather than silently apply — any implementation constraint that would override approved visual direction.
 

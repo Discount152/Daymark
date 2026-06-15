@@ -10,13 +10,14 @@ Daymark consumes AtlasFront through `link:../AtlasFront` (`@atlasfront/core`). U
 
 | Daymark version | Daymark commit | Required AtlasFront tag/commit | AtlasFront package version | Notes |
 | --------------- | -------------- | ------------------------------ | -------------------------- | ----- |
-| 0.7.0-alpha.0 | 7335747 | atlasfront-v0.7.1-alpha.0 (09405ce) recommended | 0.7.1-alpha.0 (informational) | Wizard/folders baseline; Daymark renders `@atlasfront/core` UI |
+| 0.10.0-alpha.0 | d64a7306eebefa249123819c37026be8a482b9f2 | **atlasfront-v0.8.0-alpha.0** (`835a66e`) | 0.8.0-alpha.0 (informational) | Product-marketing homepage, `/templates`, `TemplateGallerySection`, template-respecting wizard |
+| 0.9.0-alpha.0 | 4b1462c | atlasfront-v0.7.1-alpha.0 (09405ce) | 0.7.1-alpha.0 (informational) | Editable CTA; pre-product-marketing homepage |
 | 0.8.0-alpha.0 | 47f67de | atlasfront-v0.7.1-alpha.0 (09405ce) recommended | 0.7.1-alpha.0 (informational) | Completion-loop docs only; no AtlasFront API change |
-| 0.9.0-alpha.0 | 4b1462c | atlasfront-v0.7.1-alpha.0 (09405ce) or **c8768d6+** for product-marketing visual system | 0.7.1-alpha.0 (informational) | Editable CTA + product homepage visual system adoption |
+| 0.7.0-alpha.0 | 7335747 | atlasfront-v0.7.1-alpha.0 (09405ce) recommended | 0.7.1-alpha.0 (informational) | Wizard/folders baseline; Daymark renders `@atlasfront/core` UI |
 
 > Daymark releases `0.1.0`–`0.6.0` predate the wizard/folders/editor surface tracked here; they consumed the pre-packaging AtlasFront source from the same local checkout. They are not pinned to a specific AtlasFront tag because the consumption boundary was still settling. Run them against AtlasFront `0.7.0-alpha.0` or later.
 
-> The AtlasFront package `version` field is now `0.7.1-alpha.0` and is **informational** while AtlasFront is private and locally linked. The authoritative AtlasFront release identity is its annotated tag (`atlasfront-v0.7.1-alpha.0`).
+> The AtlasFront package `version` field is now `0.8.0-alpha.0` and is **informational** while AtlasFront is private and locally linked. The authoritative AtlasFront release identity is its annotated tag (`atlasfront-v0.8.0-alpha.0`).
 
 ## Update this matrix whenever
 

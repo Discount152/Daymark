@@ -43,5 +43,13 @@ Boundary commits (last commit of each bucket) are marked **[tag]**.
 | 7335747 | 2026-06-10 | feat(onboarding): polish wizard and add site folders | Feature | 0.7.0-alpha.0 | folders | Medium | **[tag]** 0.7.0; weekly hours, image URL step, folders, postinstall prisma generate |
 | 47f67de | 2026-06-14 | docs: audit completion loop and update Daymark status | Docs | 0.8.0-alpha.0 | completion-loop | Low | **[tag]** 0.8.0; editability matrix, docs-only |
 | 4b1462c | 2026-06-14 | feat(editor): make marketing CTA sections editable | Feature | 0.9.0-alpha.0 | editor | Medium | **[tag]** 0.9.0; persisted CTA editing + validation |
-
-**Untagged after 0.9.0-alpha.0:** the commit that adds this versioning system (changelog, ledger, policy, compatibility matrix, inventory) is a `Governance` / `docs-governance` change. It rolls forward under the next release rather than receiving its own tag.
+| a37d53d | 2026-06-14 | docs(versioning): add Daymark release ledger and compatibility policy | Governance | 0.10.0-alpha.0 | docs-governance | Low | Version-patch system |
+| 2656cba | 2026-06-14 | docs(versioning): confirm AtlasFront 0.7.1-alpha.0 in compatibility matrix | Docs | 0.10.0-alpha.0 | docs-governance | Low | Compatibility matrix |
+| cc8f900 | 2026-06-14 | docs(workflow): document Open Design integration | Docs | 0.10.0-alpha.0 | docs-governance | Low | Open Design workflow |
+| 87fcb15 | 2026-06-14 | docs(design): add Open Design save location under design-handoffs | Docs | 0.10.0-alpha.0 | docs-governance | Low | Design handoffs README |
+| a8b3207 | 2026-06-15 | feat(marketing): adopt product-marketing visual system on homepage | Feature | 0.10.0-alpha.0 | product-marketing | Medium | Preset + PM sections |
+| 4242467 | 2026-06-15 | feat(marketing): apply polished product homepage layout | Feature | 0.10.0-alpha.0 | product-marketing | Medium | PM header + nav |
+| fc9b245 | 2026-06-15 | feat(marketing): add templates starting-points page | Feature | 0.10.0-alpha.0 | product-marketing | Medium | `/templates` route |
+| 2f0ea80 | 2026-06-15 | docs(marketing): add templates page implementation handoff | Docs | 0.10.0-alpha.0 | product-marketing | Low | Implementation handoff |
+| a55fc55 | 2026-06-15 | feat(onboarding): respect template selection in setup wizard | Feature | 0.10.0-alpha.0 | onboarding-wizard | Medium | `?template=` wizard mode |
+| d64a7306eebefa249123819c37026be8a482b9f2 | 2026-06-15 | chore(release): cut daymark v0.10.0-alpha.0 | Governance | 0.10.0-alpha.0 | docs-governance | Low | **[tag]** 0.10.0; release cut |
