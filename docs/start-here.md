@@ -25,7 +25,7 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 **Sprint A — completion loop reality audit (done).** Source review + editability matrix: [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md).
 
-**Release tracking:** current release `0.9.0-alpha.0` (editable marketing CTA). Versioning is documented — see [`../CHANGELOG.md`](../CHANGELOG.md), [`versioning-policy.md`](versioning-policy.md), [`releases/daymark-release-ledger.md`](releases/daymark-release-ledger.md), and [`dependency-compatibility.md`](dependency-compatibility.md).
+**Release tracking:** current release `0.9.0-alpha.0` (editable marketing CTA). Product homepage uses AtlasFront `daymarkProductMarketing` preset + product-marketing sections (linked AtlasFront `c8768d6+`). Versioning is documented — see [`../CHANGELOG.md`](../CHANGELOG.md), [`versioning-policy.md`](versioning-policy.md), [`releases/daymark-release-ledger.md`](releases/daymark-release-ledger.md), and [`dependency-compatibility.md`](dependency-compatibility.md).
 
 **Historical Daymark sprints (done):** Sprints 1–10 — bootstrap, product homepage, public tenant routes, customer journey QA/repairs, tenant layout isolation, preview/export model reframe. Evidence in `docs/sprint-*` reports.
 
@@ -95,8 +95,8 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 ### Working on product surface / marketing
 - [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) — Track A+B strategy (Sprint 2)
-- [`sprint-003-product-website-shell-report.md`](sprint-003-product-website-shell-report.md) — Sprint 3 evidence
-- Product homepage: `src/app/(daymark)/page.tsx`, `src/content/pages/product-home.content.ts`
+- Product homepage: `src/app/(daymark)/page.tsx`, `src/content/pages/product-home.content.ts` — AtlasFront product-marketing sections + `daymarkProductMarketing` preset
+- AtlasFront reference: [`../AtlasFront/docs/product-marketing-visual-system.md`](../AtlasFront/docs/product-marketing-visual-system.md) (linked `@atlasfront/core`)
 
 ### Working on preview / export model
 - [`preview-export-model-reframe-planning.md`](preview-export-model-reframe-planning.md) — delivery model, vocabulary, roadmap (Sprint 9)
