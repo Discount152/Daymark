@@ -113,6 +113,10 @@ Daymark is the **self-service website builder product**. It is built on the **At
 - `auth.ts`, `src/lib/prisma.ts`, `prisma/schema.prisma`
 - [`google-auth-provider-setup.md`](google-auth-provider-setup.md)
 
+### Working with Open Design (visual design intake)
+- [`workflows/open-design-integration.md`](workflows/open-design-integration.md) — roles, design-intake vs runtime, Daymark/AtlasFront ownership
+- [`../design-handoffs/README.md`](../design-handoffs/README.md) — the design-intake area (proposals/prototypes, not runtime changes)
+
 ### Cutting a release / versioning
 - [`versioning-policy.md`](versioning-policy.md) — scheme, buckets vs tags, future workflow
 - [`../CHANGELOG.md`](../CHANGELOG.md) — update under `Unreleased` as you work

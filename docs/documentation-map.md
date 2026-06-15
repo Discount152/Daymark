@@ -37,6 +37,7 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | [`near-term-completion-loop-plan.md`](near-term-completion-loop-plan.md) | Active next-direction plan — reality audit, editable generated sections, export handoff |
 | [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md) | **Sprint A** — editability matrix, completion loop findings, Move 2 order |
 | [`version-patch-system-implementation-handoff.md`](version-patch-system-implementation-handoff.md) | Implementation handoff for retroactive Daymark + AtlasFront release ledgers, changelogs, compatibility matrix, and tags |
+| [`workflows/open-design-integration.md`](workflows/open-design-integration.md) | **Open Design workflow** — design intake vs runtime, roles, Daymark/AtlasFront ownership, `design-handoffs/` |
 | [`../CHANGELOG.md`](../CHANGELOG.md) | **Release changelog** — notable Daymark changes per version |
 | [`versioning-policy.md`](versioning-policy.md) | **Versioning policy** — scheme, buckets vs tags, future release workflow |
 | [`releases/daymark-release-ledger.md`](releases/daymark-release-ledger.md) | **Release ledger** — retroactive release buckets + verification |
