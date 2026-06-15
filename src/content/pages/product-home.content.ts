@@ -11,8 +11,16 @@ export const productHomeContent = {
     title: "Build your website. Keep the code.",
     description:
       "Daymark helps freelancers, small businesses, and beginners create a polished site, preview it safely, then prepare an export-ready handoff for the host they choose.",
-    primaryCta: { label: "Create your site", href: "/sign-in" },
-    secondaryCta: { label: "Explore templates", href: "#template-showcase" },
+    primaryCta: {
+      label: "Create your site",
+      href: "/sign-in",
+      icon: "arrow-right",
+    },
+    secondaryCta: {
+      label: "Explore templates",
+      href: "#template-showcase",
+      icon: "menu-lines",
+    },
     proofPills: [
       "Guided setup",
       "Site preview first",
@@ -128,9 +136,14 @@ export const productHomeContent = {
     body: "After you publish a snapshot, preview your site at /sites/your-site-slug inside Daymark. That route is for preview and export verification—not your final hosted website.",
   },
   finalCta: {
+    kicker: "Ready when you are",
     title: "Ready to create your site?",
     body: "Sign in with Google and walk through the get-started wizard to create your first editable draft.",
-    primaryCta: { label: "Create your site", href: "/sign-in" },
-    secondaryCta: { label: "Explore templates", href: "#template-showcase" },
+    primaryCta: { label: "Create your site", href: "/sign-in", icon: "arrow-right" },
+    secondaryCta: {
+      label: "Explore templates",
+      href: "#template-showcase",
+      icon: "menu-lines",
+    },
   },
 } as const;
