@@ -18,7 +18,7 @@ export const productHomeContent = {
     },
     secondaryCta: {
       label: "Explore templates",
-      href: "#template-showcase",
+      href: "/templates",
       icon: "menu-lines",
     },
     proofPills: [
@@ -29,9 +29,9 @@ export const productHomeContent = {
   },
   templates: {
     kicker: "Start from an outcome",
-    title: "Big templates that feel finished.",
+    title: "Refined starting points—not lock-in.",
     description:
-      "Show what people can make before explaining every tool. These starting points are polished shapes from the get-started wizard—not small feature tiles.",
+      "Each shape below is a strong first draft from the get-started wizard. Pick the closest fit on the templates page, then customize sections and copy after setup.",
     items: [
       {
         id: "portfolio-studio",
@@ -142,7 +142,7 @@ export const productHomeContent = {
     primaryCta: { label: "Create your site", href: "/sign-in", icon: "arrow-right" },
     secondaryCta: {
       label: "Explore templates",
-      href: "#template-showcase",
+      href: "/templates",
       icon: "menu-lines",
     },
   },

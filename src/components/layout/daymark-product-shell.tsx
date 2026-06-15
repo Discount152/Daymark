@@ -22,11 +22,12 @@ type DaymarkProductShellProps = {
 /** Daymark product marketing + signed-in app chrome — not used on tenant site preview routes. */
 export function DaymarkProductShell({ children }: DaymarkProductShellProps) {
   const pathname = usePathname();
-  const isProductHome = pathname === "/";
+  const isProductMarketingSurface =
+    pathname === "/" || pathname === "/templates";
 
   return (
     <>
-      {isProductHome ? (
+      {isProductMarketingSurface ? (
         <ProductMarketingHeader
           siteName={siteConfig.name}
           navigationItems={productMarketingNavigationItems}
