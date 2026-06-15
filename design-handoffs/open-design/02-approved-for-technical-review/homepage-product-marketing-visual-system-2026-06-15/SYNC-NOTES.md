@@ -1,0 +1,28 @@
+# Sync Notes - June 15, 2026
+
+Scope: Open Design handoff files only. Daymark and AtlasFront production source files were used as local references and were not edited.
+
+## Synced
+
+- Homepage static preview now includes the product-marketing header, Sign in link, mobile hamburger navigation, and SiteFooter treatment.
+- Footer `Templates` link points to `/templates`.
+- Homepage CTAs use the 6px product-marketing primary/ghost treatment instead of pill buttons.
+- Hero scene keeps the current app-targeted structure: scene grid, side-a/main/side-b cards, 46px toolbar, export chip, and heroFloat/cardSlideA/cardSlideB/sectionRise/exportPulse motion.
+- Guided-flow Step 01 and Step 04 preview copy matches Daymark content in both `index.html` and `script.js`.
+- Hosting-handoff copy uses two sentences: "You choose where the finished site goes next. Daymark does not host your final website."
+- Preview note uses the bordered soft band treatment with centered text and the `/sites/your-site-slug` chip.
+- Template showcase belt fade is moved closer to the page edges in Open Design first.
+
+## Verification
+
+- Static handoff served at `http://127.0.0.1:4173/` returned the expected homepage hero, CTAs, preview note, footer, Sign in, and footer business copy.
+- Local Daymark at `http://localhost:3001/` returned the same key homepage/chrome copy.
+- Static `/templates/` route returned 200, includes the updated marketing chrome, and does not contain the old `/#template-showcase` link.
+- A true rendered side-by-side screenshot pass was not available in this session because the in-app browser surface was not registered and this Open Design CLI build does not expose a render/screenshot wrapper command.
+
+## Open / Intentional
+
+- Mobile hero hybrid remains TBD. This static homepage mirrors the current app by hiding the hero scene below 768px instead of locking a final mobile preview.
+- Small-screen hero and closing CTA width remains under evaluation: full-width stacked buttons versus wrapped intrinsic buttons.
+- Signed-in marketing-header state is still TBD.
+- Templates page was checked for route/link drift only. Its page-specific CTA treatment can remain until a dedicated templates review says otherwise.

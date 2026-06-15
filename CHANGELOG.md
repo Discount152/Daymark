@@ -6,6 +6,14 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 
 ## [Unreleased]
 
+### Changed
+- Homepage preview note, hosting handoff copy, and footer Templates link aligned with the approved Open Design handoff.
+- Synced Open Design homepage product-marketing handoff package (`homepage-product-marketing-visual-system-2026-06-15`) with current app chrome, copy, CTA shape, and hero behavior.
+- Native Open Design preview now mirrors the localhost product-marketing visual system for templates cards, CTA styling, typography, gradients, and the "What happens next" section.
+- Native Open Design templates intro now matches localhost spacing and kicker/text sizing instead of reusing homepage hero spacing.
+- Open Design homepage handoff now reflects the current `/templates` route, template-selected setup paths, and AtlasFront product-marketing component boundary.
+- Open Design workflow now requires a plain-language scan of both local repos (`Daymark` and `AtlasFront`) before promoting visual handoffs or asking engineering to implement approved design work.
+
 ## [0.10.0-alpha.0] - 2026-06-15
 
 ### Added

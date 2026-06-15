@@ -123,7 +123,7 @@ export const productHomeContent = {
     kicker: "Built here, hosted elsewhere",
     title: "Your website files are yours.",
     description:
-      "Daymark helps you build, edit, preview, and prepare an export-ready snapshot. You choose where the finished site goes next—Daymark does not host your final website.",
+      "Daymark helps you build, edit, preview, and prepare an export-ready snapshot. You choose where the finished site goes next. Daymark does not host your final website.",
     packageFiles: [
       { name: "index.html", description: "Page structure" },
       { name: "styles.css", description: "Visual styling" },
@@ -133,7 +133,10 @@ export const productHomeContent = {
   },
   previewNote: {
     title: "Site preview inside Daymark",
-    body: "After you publish a snapshot, preview your site at /sites/your-site-slug inside Daymark. That route is for preview and export verification—not your final hosted website.",
+    body: "After you publish a snapshot, preview your site at",
+    slugPath: "/sites/your-site-slug",
+    bodyAfterSlug:
+      "inside Daymark. That route is for preview and export verification, not your final hosted website.",
   },
   finalCta: {
     kicker: "Ready when you are",

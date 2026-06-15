@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daymark Create Site - Setup Preview</title>
+  <link rel="stylesheet" href="../../../styles.css" />
+</head>
+<body>
+  <div class="page" id="top">
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="/" aria-label="Daymark homepage">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Daymark</span>
+        </a>
+        <nav class="nav-links" aria-label="Product marketing navigation">
+          <a href="/templates">Templates</a>
+          <a href="/#guided-creation-flow">How it works</a>
+          <a href="/#hosting-handoff">Handoff</a>
+        </nav>
+        <a class="button primary" href="/sign-in">
+          Create your site
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="setup-shell">
+      <div class="container setup-layout">
+        <aside class="setup-intro">
+          <p class="eyebrow">Create site</p>
+          <h1>Setup still guides the details.</h1>
+          <p class="hero-lead">A template choice gives Daymark the starting point. The user still enters their website information before an editable draft is created.</p>
+
+          <div class="setup-card">
+            <h2>Your starting point</h2>
+            <div class="chosen-template">
+              <strong id="chosenTemplateTitle">No template selected yet.</strong>
+              <p id="chosenTemplateText">If a user arrives from the templates page, Daymark keeps that selected starting point and shapes the setup around it.</p>
+            </div>
+          </div>
+        </aside>
+
+        <section class="setup-panel" aria-labelledby="setup-title">
+          <div>
+            <p class="section-kicker">Guided setup</p>
+            <h2 id="setup-title">Tell Daymark about the website.</h2>
+            <p>These fields stay part of the flow even when the user starts from a template.</p>
+          </div>
+
+          <div class="setup-field">
+            <label for="businessName">Business or project name</label>
+            <input id="businessName" type="text" placeholder="e.g. Harbor & Pine" />
+          </div>
+
+          <div>
+            <p class="setup-label">What are you making?</p>
+            <div class="setup-options" aria-label="Site type examples">
+              <button class="setup-option" type="button" aria-pressed="true">
+                <strong>A business or service site</strong>
+                <span>For local service providers, shops, studios, or client work.</span>
+              </button>
+              <button class="setup-option" type="button" aria-pressed="false">
+                <strong>A personal or portfolio site</strong>
+                <span>For work samples, credibility, personal brand, or inquiries.</span>
+              </button>
+              <button class="setup-option" type="button" aria-pressed="false">
+                <strong>A product or single-offer page</strong>
+                <span>For one offer, launch, waitlist, or simple product story.</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="setup-label">Starting point</p>
+            <div class="setup-options" id="templateOptions" aria-label="Available starting points">
+              <button class="setup-option" type="button" data-template="studio-portfolio">
+                <strong>Portfolio / studio</strong>
+                <span>Work-forward hero, about your work, optional praise, and inquiry call to action.</span>
+              </button>
+              <button class="setup-option" type="button" data-template="service-business">
+                <strong>Local service site</strong>
+                <span>Service-focused hero, common questions, optional feedback, and contact call to action.</span>
+              </button>
+              <button class="setup-option" type="button" data-template="local-business">
+                <strong>Local storefront</strong>
+                <span>Location-forward hero, visit details, optional reviews, and directions/contact call to action.</span>
+              </button>
+              <button class="setup-option" type="button" data-template="product-brand">
+                <strong>Product / simple offer</strong>
+                <span>Product-forward hero, product questions, optional customer love, and inquiry call to action.</span>
+              </button>
+              <button class="setup-option" type="button" data-template="personal-brand">
+                <strong>Personal brand</strong>
+                <span>Personal introduction hero, about/offering sections, optional recommendations, and contact call to action.</span>
+              </button>
+              <button class="setup-option" type="button" data-template="landing-page">
+                <strong>Single-offer landing page</strong>
+                <span>One-offer hero, objection-handling questions, primary call to action, and optional social proof.</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="setup-note">Daymark should not recommend a different structure automatically when a template is selected. The user can intentionally switch starting points here if they want to.</p>
+
+          <a class="button primary" href="/sign-in">
+            Continue setup
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var templates = {
+        "studio-portfolio": {
+          title: "Portfolio / studio",
+          text: "We'll use the portfolio starting point and shape it around the user's answers."
+        },
+        "service-business": {
+          title: "Local service site",
+          text: "We'll use the local service starting point and shape it around the user's answers."
+        },
+        "local-business": {
+          title: "Local storefront",
+          text: "We'll use the storefront starting point and shape it around the user's answers."
+        },
+        "product-brand": {
+          title: "Product / simple offer",
+          text: "We'll use the product or simple-offer starting point and shape it around the user's answers."
+        },
+        "personal-brand": {
+          title: "Personal brand",
+          text: "We'll use the personal brand starting point and shape it around the user's answers."
+        },
+        "landing-page": {
+          title: "Single-offer landing page",
+          text: "We'll use the single-offer landing page starting point and shape it around the user's answers."
+        }
+      };
+
+      var title = document.getElementById("chosenTemplateTitle");
+      var text = document.getElementById("chosenTemplateText");
+      var optionButtons = Array.prototype.slice.call(document.querySelectorAll("[data-template]"));
+      var selected = new URLSearchParams(window.location.search).get("template");
+
+      function selectTemplate(id) {
+        var template = templates[id];
+        optionButtons.forEach(function (button) {
+          button.setAttribute("aria-pressed", button.getAttribute("data-template") === id ? "true" : "false");
+        });
+        if (!template) return;
+        title.textContent = "You chose " + template.title + ".";
+        text.textContent = template.text + " You can switch starting points before creating the draft.";
+      }
+
+      optionButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          selectTemplate(button.getAttribute("data-template"));
+        });
+      });
+
+      selectTemplate(selected);
+    })();
+  </script>
+</body>
+</html>

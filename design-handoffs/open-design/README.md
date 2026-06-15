@@ -49,6 +49,26 @@ Move work forward through the numbered stages as decisions are made. Nothing in 
 
 ---
 
+## Two-repo scan
+
+Before a visual handoff moves to technical review, scan both repos:
+
+```text
+F:\Frameworks\Daymark
+F:\Frameworks\AtlasFront
+```
+
+Record the result in simple language:
+
+- what changed in Daymark
+- whether AtlasFront is clean or has changes
+- whether the work is still design-only or touches real app code
+- whether the next review is Daymark-only, AtlasFront-only, or needs both
+
+Do not treat AtlasFront changes as part of a Daymark visual handoff unless the product owner has approved reusable framework work.
+
+---
+
 ## Honesty rule
 
 Content here is **documented design direction**, not a shipped feature. If `CHANGELOG.md` or other docs claim a handoff exists, the corresponding files must exist under this tree (or be moved to `05-archive/` with a note).
@@ -57,4 +77,4 @@ Content here is **documented design direction**, not a shipped feature. If `CHAN
 
 ## Status
 
-Structure initialized; folders are empty except for this README and `.gitkeep` placeholders.
+Structure initialized. Active drafts, approved review packets, and decision notes may now live in the stage folders above.

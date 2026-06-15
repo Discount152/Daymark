@@ -3,10 +3,10 @@ import { GuidedCreationFlowSection } from "@atlasfront/core/components/sections/
 import { HostingHandoffSection } from "@atlasfront/core/components/sections/product-marketing/hosting-handoff-section";
 import { TemplateShowcaseSection } from "@atlasfront/core/components/sections/product-marketing/template-showcase-section";
 import { MarketingCtaSection } from "@atlasfront/core/components/sections/marketing-cta-section";
+import { Container } from "@atlasfront/core/components/layout/container";
 import type { Metadata } from "next";
 import { productHomeContent } from "@/content/pages/product-home.content";
 import { buildPageMetadata } from "@/lib/metadata";
-
 export const metadata: Metadata = buildPageMetadata({
   title: "Daymark — Build your website. Keep the code.",
   description:
@@ -60,22 +60,16 @@ export default function ProductHomePage() {
       />
 
       <section
-        className="af-marketing-section border-y border-border bg-surface-muted/40"
+        className="af-marketing-preview-note"
         aria-labelledby="preview-note-title"
       >
-        <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6">
-          <p
-            id="preview-note-title"
-            className="mx-auto max-w-3xl text-center text-sm leading-relaxed text-muted-foreground sm:text-left sm:text-base"
-          >
-            <span className="font-semibold text-foreground">
-              {previewNote.title}.{" "}
-            </span>
-            {previewNote.body}
+        <Container size="marketing">
+          <p id="preview-note-title">
+            <strong>{previewNote.title}.</strong> {previewNote.body}{" "}
+            <code>{previewNote.slugPath}</code> {previewNote.bodyAfterSlug}
           </p>
-        </div>
+        </Container>
       </section>
-
       <MarketingCtaSection
         variant="product-marketing"
         kicker={finalCta.kicker}

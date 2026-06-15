@@ -75,7 +75,33 @@ Do not put Daymark-specific product screens into AtlasFront. Do not move code in
 
 ---
 
-## 6. Product model rules to preserve
+## 6. Two-repo scan rule
+
+Before promoting an Open Design handoff, updating workflow notes, or asking engineering to implement approved visual work, scan both local repos:
+
+```text
+F:\Frameworks\Daymark
+F:\Frameworks\AtlasFront
+```
+
+Report the result in plain language:
+
+- **Daymark changes:** what design files, docs, or app files changed.
+- **AtlasFront changes:** whether framework files changed, or whether the repo is clean.
+- **Production impact:** whether any real app code changed, or whether the work is still only design handoff material.
+- **Next owner:** whether the next review should be Daymark-only, AtlasFront-only, or coordinated across both.
+
+If AtlasFront has changes, do not assume they belong to the current design handoff. Confirm whether they are reusable framework support, unrelated work, or work that needs a separate technical review.
+
+Keep the version flow honest:
+
+- Design drafts stay in `design-handoffs/open-design/`.
+- Approved or meaningful design handoffs are recorded in Daymark `CHANGELOG.md` under `Unreleased`.
+- AtlasFront `CHANGELOG.md`, package versions, release ledgers, and tags change only when an actual AtlasFront or release workflow requires it.
+
+---
+
+## 7. Product model rules to preserve
 
 Daymark is **not** the final host for customer websites.
 
@@ -90,19 +116,32 @@ Customer host/provider = final website destination
 
 ---
 
-## 7. Current visual direction
+## 8. Current visual direction
 
 Premium and polished · friendly and guided · a little creative and visual · clear enough for non-technical users. Trustworthy, beginner-friendly without feeling cheap. Avoid: childish, generic-SaaS-bland, intimidatingly technical, corporate/cold, too flashy to trust, too minimal to guide, or developer-tool-first. (Current direction, not a permanent rule.)
 
 ---
 
-## 8. engineering's review checklist for any Open Design output
+## 9. engineering's review checklist for any Open Design output
 
-1. What files were created? 2. Which screens/flows do they apply to? 3. Approved direction vs rough concept? 4. What product behavior is implied? 5. Conflicts with the preview/export model? 6. Daymark-only? 7. Needs AtlasFront support? 8. Needs coordinated Daymark+AtlasFront changes? 9. Implies unbuilt features? 10. Safe to implement now? 11. Defer what? 12. Needs product-owner clarification? 13. Verification needed after implementation?
+- What files were created?
+- Which screens or flows do they apply to?
+- Is this an approved direction or still a rough concept?
+- What product behavior is implied?
+- Does it conflict with the preview/export model?
+- Is it Daymark-only?
+- Does it need AtlasFront support?
+- Does it need coordinated Daymark and AtlasFront changes?
+- What did the two-repo scan show?
+- Does it imply unbuilt features?
+- Is it safe to implement now?
+- What should be deferred?
+- Does the product owner need to clarify anything?
+- What should be checked after implementation?
 
 ---
 
-## 9. Design Decision Handoff format
+## 10. Design Decision Handoff format
 
 When a visual decision is agreed, expect (or normalize handoffs into) this structure:
 
@@ -125,7 +164,7 @@ When a visual decision is agreed, expect (or normalize handoffs into) this struc
 
 ---
 
-## 10. Guardrails
+## 11. Guardrails
 
 **engineering will not:** blindly merge design-generated code; overwrite working routes without scope approval; move Daymark UI into AtlasFront without a clear reuse reason; rename product concepts without approval; imply Daymark final hosting; mark prototype handoffs as runtime features; implement export unless explicitly scoped; skip the release-cut checklist when merging capability work ([`release-cut-checklist.md`](release-cut-checklist.md)); commit unrelated files; or make broad redesigns from a handoff without product-owner approval.
 
