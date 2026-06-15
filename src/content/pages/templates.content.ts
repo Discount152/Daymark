@@ -1,8 +1,7 @@
 import { getSiteArchetype } from "@/platform/onboarding/site-archetypes";
 import type { SiteArchetypeId } from "@/platform/onboarding/onboarding-types";
+import { buildNewSiteSetupPath } from "@/platform/onboarding/new-site-setup-path";
 import type { TemplateStartingPointItem } from "@atlasfront/core/components/sections/product-marketing/product-marketing.types";
-
-const SETUP_FLOW_HREF = "/app/sites/new";
 
 const REASSURANCE =
   "You can change sections, wording, and direction after setup.";
@@ -11,8 +10,7 @@ const REASSURANCE =
 const PUBLIC_TEMPLATE_COPY: Record<
   SiteArchetypeId,
   { title: string; description: string }
-> = {
-  "studio-portfolio": {
+> = {  "studio-portfolio": {
     title: "Portfolio / studio",
     description:
       "Show work, packages, and a clear path to inquire—without locking the layout.",
@@ -44,6 +42,10 @@ const PUBLIC_TEMPLATE_COPY: Record<
   },
 };
 
+export function getPublicTemplateTitle(archetypeId: SiteArchetypeId): string {
+  return PUBLIC_TEMPLATE_COPY[archetypeId].title;
+}
+
 const TEMPLATE_ORDER: readonly SiteArchetypeId[] = [
   "studio-portfolio",
   "service-business",
@@ -68,7 +70,7 @@ function buildTemplateStartingPoint(
     reassurance: REASSURANCE,
     primaryCta: {
       label: "Use this template",
-      href: SETUP_FLOW_HREF,
+      href: buildNewSiteSetupPath(archetypeId),
       icon: "arrow-right",
     },
   };
@@ -95,7 +97,7 @@ export const templatesPageContent = {
       "Use this template chooser to pick a direction, then sign in and answer a few setup questions. Daymark generates an editable draft you can preview inside the product—no final hosting on Daymark, and export package generation is not live yet.",
     primaryCta: {
       label: "Start setup",
-      href: SETUP_FLOW_HREF,
+      href: buildNewSiteSetupPath(),
       icon: "arrow-right" as const,
     },
     secondaryCta: {

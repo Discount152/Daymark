@@ -13,6 +13,10 @@ import {
 } from "@/platform/onboarding/site-archetypes";
 import { recommendArchetype } from "@/platform/onboarding/recommend-archetype";
 import {
+  isTemplateSelectedSetupMode,
+  resolveWizardSelectedArchetype,
+} from "@/platform/onboarding/resolve-wizard-archetype";
+import {
   type OnboardingAnswers,
   type OnboardingProofAvailability,
   type OnboardingSiteType,
@@ -41,6 +45,7 @@ import {
   VISITOR_GOAL_OPTIONS,
   type WizardOption,
 } from "@/platform/onboarding/wizard/wizard-content";
+import { getPublicTemplateTitle } from "@/content/pages/templates.content";
 
 export type OnboardingWizardMode = "create" | "reapply";
 
@@ -48,6 +53,8 @@ export type OnboardingWizardProps = {
   mode?: OnboardingWizardMode;
   /** Prefills step 1 when re-applying setup to an existing site. */
   initialBusinessName?: string;
+  /** When set, setup respects this template instead of auto-recommending another. */
+  initialArchetypeId?: SiteArchetypeId | null;
   /** Exit link target (defaults to /app). */
   exitHref?: string;
   onSubmit: (payload: OnboardingAnswers) => Promise<{ error: string } | void>;
@@ -126,10 +133,13 @@ function isBranchStep(step: WizardStepKey): step is keyof typeof BRANCH_STEP_COP
 export function OnboardingWizard({
   mode = "create",
   initialBusinessName = "",
+  initialArchetypeId = null,
   exitHref = "/app",
   onSubmit,
 }: OnboardingWizardProps) {
   const isReapply = mode === "reapply";
+  const templateFromUrl = initialArchetypeId;
+  const isTemplateSelectedMode = isTemplateSelectedSetupMode(templateFromUrl);
   const [stepIndex, setStepIndex] = useState(0);
   const [businessName, setBusinessName] = useState(initialBusinessName);
   const [siteType, setSiteType] = useState<OnboardingSiteType | null>(null);
@@ -154,8 +164,11 @@ export function OnboardingWizard({
     return recommendArchetype(siteType, visitorGoal);
   }, [siteType, visitorGoal]);
 
-  const selectedArchetype: SiteArchetypeId | null =
-    chosenArchetype ?? recommendation?.recommendedId ?? null;
+  const selectedArchetype: SiteArchetypeId | null = resolveWizardSelectedArchetype({
+    chosenArchetype,
+    templateFromUrl,
+    recommendedId: recommendation?.recommendedId ?? null,
+  });
 
   const steps = useMemo(
     () => buildWizardStepSequence(selectedArchetype),
@@ -207,13 +220,17 @@ export function OnboardingWizard({
 
   function handleSiteType(value: OnboardingSiteType) {
     setSiteType(value);
-    setChosenArchetype(null);
+    if (!isTemplateSelectedMode) {
+      setChosenArchetype(null);
+    }
     resetBranchState();
   }
 
   function handleVisitorGoal(value: OnboardingVisitorGoal) {
     setVisitorGoal(value);
-    setChosenArchetype(null);
+    if (!isTemplateSelectedMode) {
+      setChosenArchetype(null);
+    }
     resetBranchState();
   }
 
@@ -341,6 +358,18 @@ export function OnboardingWizard({
         </div>
       </div>
 
+      {isTemplateSelectedMode && templateFromUrl ? (
+        <div className="rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-sm">
+          <p className="font-medium text-foreground">
+            You chose {getPublicTemplateTitle(templateFromUrl)}.
+          </p>
+          <p className="mt-1 text-muted-foreground">
+            We&apos;ll use it as your starting point and shape it around your answers.
+            You can switch starting points before creating your draft.
+          </p>
+        </div>
+      ) : null}
+
       {currentStep === "name" ? (
         <div className="space-y-6">
           <StepHeader
@@ -371,7 +400,11 @@ export function OnboardingWizard({
             total={total}
             stepKey="type"
             title="What are you making?"
-            description="Pick the closest match. We use this to recommend a starting structure — you can switch later."
+            description={
+              isTemplateSelectedMode
+                ? "Pick the closest match. Your answers personalize the starting point you chose."
+                : "Pick the closest match. We use this to recommend a starting structure — you can switch later."
+            }
           />
           <div className="space-y-3">
             {SITE_TYPE_OPTIONS.map((option) => (
@@ -393,7 +426,11 @@ export function OnboardingWizard({
             total={total}
             stepKey="goal"
             title="What should visitors do first?"
-            description="Your most important visitor action shapes the whole homepage."
+            description={
+              isTemplateSelectedMode
+                ? "Your answers personalize this starting point — they do not replace the template you chose."
+                : "Your most important visitor action shapes the whole homepage."
+            }
           />
           <div className="space-y-3">
             {VISITOR_GOAL_OPTIONS.map((option) => (
@@ -408,19 +445,33 @@ export function OnboardingWizard({
         </div>
       ) : null}
 
-      {currentStep === "structure" && recommendation ? (
+      {currentStep === "structure" && (isTemplateSelectedMode || recommendation) ? (
         <div className="space-y-6">
           <StepHeader
             position={safeIndex}
             total={total}
             stepKey="structure"
-            title="Here's the structure we recommend"
-            description={recommendation.reason}
+            title={
+              isTemplateSelectedMode
+                ? "Your starting point"
+                : "Here's the structure we recommend"
+            }
+            description={
+              isTemplateSelectedMode && templateFromUrl
+                ? "We'll shape your answers around this starting point. Switch to a different one only if you want to."
+                : recommendation!.reason
+            }
           />
           <div className="space-y-3">
             {SITE_ARCHETYPE_LIST.map((archetype) => {
               const isRecommended =
+                !isTemplateSelectedMode &&
+                recommendation !== null &&
                 archetype.id === recommendation.recommendedId;
+              const isTemplateChoice =
+                isTemplateSelectedMode &&
+                templateFromUrl === archetype.id &&
+                chosenArchetype === null;
               const isSelected = selectedArchetype === archetype.id;
               return (
                 <button
@@ -441,6 +492,16 @@ export function OnboardingWizard({
                     {isRecommended ? (
                       <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
                         Recommended
+                      </span>
+                    ) : null}
+                    {isTemplateChoice ? (
+                      <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
+                        Your starting point
+                      </span>
+                    ) : null}
+                    {isSelected && chosenArchetype === archetype.id ? (
+                      <span className="rounded-full bg-surface-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                        Your choice
                       </span>
                     ) : null}
                   </span>
