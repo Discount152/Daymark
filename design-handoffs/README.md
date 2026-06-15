@@ -18,7 +18,26 @@ Full workflow: [`../docs/workflows/open-design-integration.md`](../docs/workflow
 
 If `CHANGELOG.md` says a handoff (visual lock, export flow, etc.) exists, the corresponding files **must** exist in this folder. Do not record handoff content in the changelog that is not present on disk.
 
-## Suggested layout
+## Canonical write location
+
+Open Design saves work here:
+
+```text
+design-handoffs/open-design/
+  00-inbox/
+  01-active-drafts/
+  02-approved-for-technical-review/
+  03-assets/
+  04-decisions/
+  05-archive/
+  README.md
+```
+
+See [`open-design/README.md`](open-design/README.md) for folder rules and Daymark vs AtlasFront ownership.
+
+## Topic handoffs (optional)
+
+For a self-contained decision packet, you may also use a dated topic folder:
 
 ```text
 design-handoffs/
@@ -29,6 +48,8 @@ design-handoffs/
     notes/               critique, decisions, open questions
 ```
 
+Prefer `open-design/` for day-to-day saves; use topic folders when a handoff is ready for ChatGPT/Cursor as a single bundle.
+
 ## Status
 
-Empty of topic handoffs at creation time — awaiting the first Open Design decision packet. No prototype, visual lock, or export-flow handoff has been added yet.
+`open-design/` structure initialized; awaiting first design drops. No prototype, visual lock, or export-flow handoff has been added yet.
