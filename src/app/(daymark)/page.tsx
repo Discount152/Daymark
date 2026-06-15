@@ -1,5 +1,3 @@
-import { Container } from "@atlasfront/core/components/layout/container";
-import { Section } from "@atlasfront/core/components/layout/section";
 import { BuilderHeroShowcaseSection } from "@atlasfront/core/components/sections/product-marketing/builder-hero-showcase-section";
 import { GuidedCreationFlowSection } from "@atlasfront/core/components/sections/product-marketing/guided-creation-flow-section";
 import { HostingHandoffSection } from "@atlasfront/core/components/sections/product-marketing/hosting-handoff-section";
@@ -61,33 +59,36 @@ export default function ProductHomePage() {
         packageFiles={[...hostingHandoff.packageFiles]}
       />
 
-      <Section spacing="md" tone="muted" aria-labelledby="preview-note-title">
-        <Container size="narrow">
+      <section
+        className="af-marketing-section border-y border-border bg-surface-muted/40"
+        aria-labelledby="preview-note-title"
+      >
+        <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6">
           <p
             id="preview-note-title"
-            className="text-center text-sm leading-relaxed text-muted-foreground sm:text-left"
+            className="mx-auto max-w-3xl text-center text-sm leading-relaxed text-muted-foreground sm:text-left sm:text-base"
           >
-            <span className="font-medium text-foreground">
+            <span className="font-semibold text-foreground">
               {previewNote.title}.{" "}
             </span>
             {previewNote.body}
           </p>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section spacing="lg" tone="default">
-        <Container>
-          <MarketingCtaSection
-            title={finalCta.title}
-            body={finalCta.body}
-            ctaHref={finalCta.primaryCta.href}
-            ctaLabel={finalCta.primaryCta.label}
-            secondaryCtaHref={finalCta.secondaryCta.href}
-            secondaryCtaLabel={finalCta.secondaryCta.label}
-            titleId="product-home-final-cta"
-          />
-        </Container>
-      </Section>
+      <MarketingCtaSection
+        variant="product-marketing"
+        kicker={finalCta.kicker}
+        title={finalCta.title}
+        body={finalCta.body}
+        ctaHref={finalCta.primaryCta.href}
+        ctaLabel={finalCta.primaryCta.label}
+        secondaryCtaHref={finalCta.secondaryCta.href}
+        secondaryCtaLabel={finalCta.secondaryCta.label}
+        primaryCta={finalCta.primaryCta}
+        secondaryCta={finalCta.secondaryCta}
+        titleId="product-home-final-cta"
+      />
     </div>
   );
 }
