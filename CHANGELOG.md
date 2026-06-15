@@ -7,6 +7,7 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 ## [Unreleased]
 
 ### Added
+- Open Design integration workflow documentation (`docs/workflows/open-design-integration.md`) and a `design-handoffs/` design-intake area (`design-handoffs/README.md`). Documentation only — no runtime UI, routes, or AtlasFront changes; no design prototypes are claimed to exist.
 - Retroactive version-patch system: changelog, versioning policy, commit inventory, release ledger, and Daymark↔AtlasFront dependency-compatibility matrix.
 
 ## [0.9.0-alpha.0] - 2026-06-14
