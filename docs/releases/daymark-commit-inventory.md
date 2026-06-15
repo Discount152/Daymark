@@ -52,4 +52,5 @@ Boundary commits (last commit of each bucket) are marked **[tag]**.
 | fc9b245 | 2026-06-15 | feat(marketing): add templates starting-points page | Feature | 0.10.0-alpha.0 | product-marketing | Medium | `/templates` route |
 | 2f0ea80 | 2026-06-15 | docs(marketing): add templates page implementation handoff | Docs | 0.10.0-alpha.0 | product-marketing | Low | Implementation handoff |
 | a55fc55 | 2026-06-15 | feat(onboarding): respect template selection in setup wizard | Feature | 0.10.0-alpha.0 | onboarding-wizard | Medium | `?template=` wizard mode |
-| d64a7306eebefa249123819c37026be8a482b9f2 | 2026-06-15 | chore(release): cut daymark v0.10.0-alpha.0 | Governance | 0.10.0-alpha.0 | docs-governance | Low | **[tag]** 0.10.0; release cut |
+| dc4515c | 2026-06-15 | chore(release): cut daymark v0.10.0-alpha.0 | Governance | 0.10.0-alpha.0 | docs-governance | Low | Release cut (pre-merge) |
+| 2c4ffbb | 2026-06-15 | Merge pull request #3 from Discount152/feat/templates-starting-points-page | Feature | 0.10.0-alpha.0 | product-marketing | Medium | **[tag]** 0.10.0; merge commit on `main` |

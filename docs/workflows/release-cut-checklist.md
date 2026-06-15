@@ -50,10 +50,13 @@ Repo: `F:\Frameworks\Daymark`
 8. Update `docs/start-here.md` **Current status** release line.
 9. Run gates: `pnpm lint && pnpm typecheck && pnpm test && pnpm build`.
 10. Commit: `chore(release): cut daymark vX.Y.Z-alpha.N`
-11. Tag (annotated): `git tag -a daymark-vX.Y.Z-alpha.N -m "Daymark vX.Y.Z-alpha.N - short theme"`
-12. Push commit, then push the tag explicitly.
+11. Merge the capability PR to `main`.
+12. Tag (annotated) on the **`main` merge commit**: `git tag -a daymark-vX.Y.Z-alpha.N <merge-commit> -m "Daymark vX.Y.Z-alpha.N - short theme"`
+13. If a tag was pushed on the PR branch tip during review, delete and recreate it on the merge commit (`git push origin :refs/tags/daymark-vX.Y.Z-alpha.N`, then push the new tag).
+14. Record the merge commit in the release ledger and commit inventory.
+15. Push commit, then push the tag explicitly.
 
-If the release spans a feature branch, the tag may land on the **merge commit** to `main` after the release commit is merged. The release commit must be the last commit on the branch before merge.
+**Policy:** release tags live on **`main` merge commits**, not PR branch tips — easier to reason about long-term.
 
 ---
 

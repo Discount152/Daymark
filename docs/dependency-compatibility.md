@@ -10,7 +10,7 @@ Daymark consumes AtlasFront through `link:../AtlasFront` (`@atlasfront/core`). U
 
 | Daymark version | Daymark commit | Required AtlasFront tag/commit | AtlasFront package version | Notes |
 | --------------- | -------------- | ------------------------------ | -------------------------- | ----- |
-| 0.10.0-alpha.0 | d64a7306eebefa249123819c37026be8a482b9f2 | **atlasfront-v0.8.0-alpha.0** (`835a66e`) | 0.8.0-alpha.0 (informational) | Product-marketing homepage, `/templates`, `TemplateGallerySection`, template-respecting wizard |
+| 0.10.0-alpha.0 | 2c4ffbb | **atlasfront-v0.8.0-alpha.0** (`835a66e`) | 0.8.0-alpha.0 (informational) | Product-marketing homepage, `/templates`, `TemplateGallerySection`, template-respecting wizard |
 | 0.9.0-alpha.0 | 4b1462c | atlasfront-v0.7.1-alpha.0 (09405ce) | 0.7.1-alpha.0 (informational) | Editable CTA; pre-product-marketing homepage |
 | 0.8.0-alpha.0 | 47f67de | atlasfront-v0.7.1-alpha.0 (09405ce) recommended | 0.7.1-alpha.0 (informational) | Completion-loop docs only; no AtlasFront API change |
 | 0.7.0-alpha.0 | 7335747 | atlasfront-v0.7.1-alpha.0 (09405ce) recommended | 0.7.1-alpha.0 (informational) | Wizard/folders baseline; Daymark renders `@atlasfront/core` UI |
