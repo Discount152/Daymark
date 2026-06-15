@@ -1,10 +1,18 @@
+"use client";
+
 import { SiteFooter } from "@atlasfront/core/components/layout/site-footer";
 import { SiteHeader } from "@atlasfront/core/components/layout/site-header";
+import { ProductMarketingHeader } from "@atlasfront/core/components/layout/product-marketing-header";
+import { usePathname } from "next/navigation";
 import {
   footerExploreLinks,
   footerLegalLinks,
 } from "@/config/footer.config";
 import { navigationItems } from "@/config/navigation.config";
+import {
+  productMarketingHeaderCta,
+  productMarketingNavigationItems,
+} from "@/config/product-marketing-shell.config";
 import { siteConfig } from "@/config/site.config";
 
 type DaymarkProductShellProps = {
@@ -13,12 +21,24 @@ type DaymarkProductShellProps = {
 
 /** Daymark product marketing + signed-in app chrome — not used on tenant site preview routes. */
 export function DaymarkProductShell({ children }: DaymarkProductShellProps) {
+  const pathname = usePathname();
+  const isProductHome = pathname === "/";
+
   return (
     <>
-      <SiteHeader
-        siteName={siteConfig.name}
-        navigationItems={navigationItems}
-      />
+      {isProductHome ? (
+        <ProductMarketingHeader
+          siteName={siteConfig.name}
+          navigationItems={productMarketingNavigationItems}
+          primaryCta={productMarketingHeaderCta}
+          signInHref="/sign-in"
+        />
+      ) : (
+        <SiteHeader
+          siteName={siteConfig.name}
+          navigationItems={navigationItems}
+        />
+      )}
       <main className="flex-1">{children}</main>
       <SiteFooter
         siteName={siteConfig.name}
