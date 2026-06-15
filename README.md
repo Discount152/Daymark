@@ -7,7 +7,7 @@ Daymark is a **self-service website builder** — sign in, run a guided get-star
 ## What works today
 
 - **Google sign-in** (`/sign-in`) via Auth.js + Prisma adapter
-- **Product homepage** at `/` — honest copy for wizard, editor, publish, and in-Daymark preview
+- **Product homepage** at `/` — approved Open Design product-marketing direction via AtlasFront preset + sections (guided flow, template showcase, hosting handoff)
 - **App workspace** at `/app` — signed-in site list with draft/published status badges, **folder filter chips**, and **Manage sites**
 - **Get-started wizard** at `/app/sites/new` — six archetypes, per-archetype branch questions, optional image URLs, weekly hours (local business), proof/review, personalized homepage draft
 - **Redo setup** at `/app/sites/[siteId]/setup` — re-run the wizard; replaces homepage draft only (slug, status, snapshots preserved)
