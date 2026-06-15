@@ -6,11 +6,23 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 
 ## [Unreleased]
 
+## [0.10.0-alpha.0] - 2026-06-15
+
 ### Added
-- Adopted AtlasFront **product-marketing visual system** on the Daymark product homepage: `daymarkProductMarketing` preset opt-in on the root layout and composition of `BuilderHeroShowcaseSection`, `TemplateShowcaseSection`, `GuidedCreationFlowSection`, and `HostingHandoffSection` (requires linked AtlasFront `c8768d6` or later). No editor or export-package behavior shipped.
-- Approved Open Design homepage/product-marketing visual system handoff (`design-handoffs/open-design/02-approved-for-technical-review/homepage-product-marketing-visual-system-2026-06-15/`) plus decision note (`design-handoffs/open-design/04-decisions/homepage-product-marketing-visual-system-2026-06-15.md`). Handoff only - no runtime UI, editor/export implementation, package version bump, or AtlasFront source changes.
-- Open Design integration workflow documentation (`docs/workflows/open-design-integration.md`) and a `design-handoffs/` design-intake area (`design-handoffs/README.md`). Documentation only — no runtime UI, routes, or AtlasFront changes; no design prototypes are claimed to exist.
+- **Product-marketing homepage** — `daymarkProductMarketing` preset opt-in, AtlasFront product-marketing sections, polished layout, and product-marketing header on `/`.
+- **Public `/templates` page** — six archetype starting points with links into setup via `?template=<SiteArchetypeId>`.
+- **Template-respecting setup** — wizard keeps the URL-selected archetype unless the user intentionally switches structure; normal `/app/sites/new` recommendation unchanged.
+- Open Design integration workflow (`docs/workflows/open-design-integration.md`) and design-intake area (`design-handoffs/README.md`).
 - Retroactive version-patch system: changelog, versioning policy, commit inventory, release ledger, and Daymark↔AtlasFront dependency-compatibility matrix.
+- Release-cut workflow (`docs/workflows/release-cut-checklist.md`) — standard on capability PR merge.
+
+### Known Limitations
+- Templates are structural starting points (archetypes), not distinct visual skins in the editor.
+- `faq-preview` and `testimonials-preview` remain read-only.
+- Export package generation is not live.
+
+### Compatibility
+- Requires AtlasFront **`atlasfront-v0.8.0-alpha.0`** (`835a66e` or later) for product-marketing sections and `TemplateGallerySection`.
 
 ## [0.9.0-alpha.0] - 2026-06-14
 

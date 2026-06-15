@@ -62,19 +62,21 @@ Each inventory commit gets one primary change type: `Feature`, `Enhancement`, `F
 - Old versions live in tags and the changelog, never by editing historical commits.
 - Bump `version` only when cutting a release.
 
-Current Daymark release: **`0.9.0-alpha.0`** (editable marketing CTA).
+Current Daymark release: **`0.10.0-alpha.0`** (product marketing homepage, templates starting points, template-respecting setup).
 
 ---
 
 ## 7. Future release workflow
 
+**Standard checklist:** [`workflows/release-cut-checklist.md`](workflows/release-cut-checklist.md) — follow on every capability PR merge, not only when versioning is mentioned.
+
 **Before work:** confirm the release bucket (or add an `Unreleased` changelog entry); confirm whether the work affects AtlasFront and its compatibility.
 
-**During work:** keep commits focused; use `feat` / `fix` / `docs` / `refactor` / `test` / `chore` prefixes.
+**During work:** keep commits focused; use `feat` / `fix` / `docs` / `refactor` / `test` / `chore` prefixes; append notable changes to `CHANGELOG.md` under `[Unreleased]`.
 
-**Before commit:** update `CHANGELOG.md` under `Unreleased`; update the release ledger if cutting now; update the compatibility matrix if cross-repo behavior changed; bump `package.json` only when cutting.
+**Before merge (capability PRs):** run the release-cut checklist — cut AtlasFront first if needed, then Daymark; bump `package.json` only as part of that cut.
 
-**Before tag:** worktree clean, gates pass, changelog + ledger + compatibility + known limitations updated.
+**Before tag:** worktree clean, gates pass, changelog + ledger + inventory + compatibility + known limitations updated.
 
 **Tag (annotated only):**
 

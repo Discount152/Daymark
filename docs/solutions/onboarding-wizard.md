@@ -83,6 +83,12 @@ branch form state.
 
 - Server actions: `app/(daymark)/app/sites/new/page.tsx` (create) and
   `app/(daymark)/app/sites/[siteId]/setup/page.tsx` (reapply).
+- **Template-selected setup:** `/app/sites/new?template=<SiteArchetypeId>` (from `/templates`)
+  passes `initialArchetypeId` into the wizard. Valid ids are validated with
+  `parseTemplateSearchParam`; invalid values fall back to normal recommendation mode. In
+  template-selected mode, `resolveWizardSelectedArchetype` keeps the URL template unless the
+  user intentionally picks a different structure on the structure step — site type and visitor
+  goal answers personalize copy but do not auto-recommend a competing archetype.
 - On success, redirect to `/app/sites/[siteId]/editor?section=hero-main&onboarded=1`.
 - Core `Button` with `href` does **not** accept `disabled` — only native buttons.
 - Generated section props must pass `parse*SectionProps` or the renderer shows "Invalid props".
