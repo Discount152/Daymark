@@ -16,9 +16,10 @@ Retroactive release buckets for Daymark product capability. Tags are annotated a
 | 0.7.0-alpha.0 | daymark-v0.7.0-alpha.0 | 7335747 | 2026-06-10 | Feature | Wizard polish and site folders | 7335747 | Weekly hours, image URL step, folders, postinstall prisma generate | No file upload; image URLs not injected into draft |
 | 0.8.0-alpha.0 | daymark-v0.8.0-alpha.0 | 47f67de | 2026-06-14 | Docs | Completion loop audit | 47f67de | Docs-only; editability matrix; gates previously green | Generated CTA/FAQ/testimonials read-only at this point |
 | 0.9.0-alpha.0 | daymark-v0.9.0-alpha.0 | 4b1462c | 2026-06-14 | Feature | Editable marketing CTA | 4b1462c | lint + typecheck + 66 tests + build green | FAQ and testimonials preview still read-only |
+| 0.10.0-alpha.0 | daymark-v0.10.0-alpha.0 | d64a7306eebefa249123819c37026be8a482b9f2 | 2026-06-15 | Feature | Product marketing homepage + templates setup | 4b1462c..d64a7306eebefa249123819c37026be8a482b9f2 | lint + typecheck + 72 tests + build green | Structural templates only; no export package |
 
 ## Notes
 
-- **Latest release:** `0.9.0-alpha.0` (editable marketing CTA). `package.json` `version` tracks this.
-- **Unreleased:** the commit that introduces this versioning system (changelog/ledger/policy/compatibility/inventory) is untagged governance work; it will roll into the next product release.
+- **Latest release:** `0.10.0-alpha.0` (product marketing homepage, `/templates`, template-respecting setup). `package.json` `version` tracks this.
+- **Unreleased:** empty after `0.10.0-alpha.0`.
 - **Range notation** `A..B` is exclusive of `A` and inclusive of `B` in git terms; here it lists the commits belonging to the bucket up to and including the tagged boundary commit `B`.

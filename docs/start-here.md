@@ -25,7 +25,7 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 **Sprint A — completion loop reality audit (done).** Source review + editability matrix: [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md).
 
-**Release tracking:** current release `0.9.0-alpha.0` (editable marketing CTA). Product homepage uses AtlasFront `daymarkProductMarketing` preset + product-marketing sections (linked AtlasFront `c8768d6+`). Versioning is documented — see [`../CHANGELOG.md`](../CHANGELOG.md), [`versioning-policy.md`](versioning-policy.md), [`releases/daymark-release-ledger.md`](releases/daymark-release-ledger.md), and [`dependency-compatibility.md`](dependency-compatibility.md).
+**Release tracking:** current release `0.10.0-alpha.0` (product marketing homepage, `/templates`, template-respecting setup). Versioning is documented — see [`../CHANGELOG.md`](../CHANGELOG.md), [`versioning-policy.md`](versioning-policy.md), [`releases/daymark-release-ledger.md`](releases/daymark-release-ledger.md), and [`dependency-compatibility.md`](dependency-compatibility.md). **Cut a release with every capability PR** — [`workflows/release-cut-checklist.md`](workflows/release-cut-checklist.md).
 
 **Historical Daymark sprints (done):** Sprints 1–10 — bootstrap, product homepage, public tenant routes, customer journey QA/repairs, tenant layout isolation, preview/export model reframe. Evidence in `docs/sprint-*` reports.
 
@@ -120,8 +120,9 @@ Daymark is the **self-service website builder product**. It is built on the **At
 - [`../design-handoffs/README.md`](../design-handoffs/README.md) — the design-intake area (proposals/prototypes, not runtime changes)
 
 ### Cutting a release / versioning
-- [`versioning-policy.md`](versioning-policy.md) — scheme, buckets vs tags, future workflow
-- [`../CHANGELOG.md`](../CHANGELOG.md) — update under `Unreleased` as you work
+- [`workflows/release-cut-checklist.md`](workflows/release-cut-checklist.md) — **required on capability PR merge**
+- [`versioning-policy.md`](versioning-policy.md) — scheme, buckets vs tags
+- [`../CHANGELOG.md`](../CHANGELOG.md) — `[Unreleased]` during work; cut before merge
 - [`releases/daymark-release-ledger.md`](releases/daymark-release-ledger.md) and [`releases/daymark-commit-inventory.md`](releases/daymark-commit-inventory.md)
 - [`dependency-compatibility.md`](dependency-compatibility.md) — update when AtlasFront consumption changes
 - Cross-repo handoff: [`version-patch-system-implementation-handoff.md`](version-patch-system-implementation-handoff.md)
