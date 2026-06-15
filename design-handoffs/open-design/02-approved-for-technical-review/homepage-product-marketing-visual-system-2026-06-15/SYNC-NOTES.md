@@ -11,7 +11,7 @@ Scope: Open Design handoff files only. Daymark and AtlasFront production source 
 - Guided-flow Step 01 and Step 04 preview copy matches Daymark content in both `index.html` and `script.js`.
 - Hosting-handoff copy uses two sentences: "You choose where the finished site goes next. Daymark does not host your final website."
 - Preview note uses the bordered soft band treatment with centered text and the `/sites/your-site-slug` chip.
-- Template showcase belt fade is moved closer to the page edges in Open Design first.
+- Template showcase belt fade is locked at the page edges: full-width belt outside `.container`, mask stops at **3% / 97%**. The older **7% / 93%** inset is obsolete and should not be restored during manual edits or revert passes.
 
 ## Verification
 

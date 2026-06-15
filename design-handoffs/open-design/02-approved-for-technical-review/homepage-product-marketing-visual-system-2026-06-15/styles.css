@@ -702,6 +702,7 @@
       line-height: 1.58;
     }
 
+    /* Locked: full-viewport belt (sibling of .container), edge vignette at 3% / 97%. */
     .template-belt {
       width: 100%;
       overflow: hidden;

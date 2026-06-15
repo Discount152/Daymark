@@ -17,6 +17,7 @@ Local visual reference: `http://localhost:3001/` for Daymark.
 - Header Sign in: stays visible until the user is signed in. Signed-in marketing-header behavior is still TBD.
 - Mobile nav: Templates, How it works, and Handoff move into a hamburger menu on small screens. Brand, Sign in, and Create your site stay in the header.
 - SiteFooter: marketing pages include the shared footer treatment.
+- Template showcase belt: `.template-belt` is a full-viewport-width sibling of `.container` (not nested inside the 1180px column). Edge vignette mask is `transparent → black 3% → black 97% → transparent`. Do not revert to the older `7% / 93%` inset or constrain belt width to the marketing container.
 - Hero visual: keep the finished-site preview scene for this review: scene grid, side-a/main/side-b site cards, toolbar, export chip, and the current heroFloat/cardSlideA/cardSlideB/sectionRise/exportPulse motion.
 - Mobile hero preview: current app hides the hero scene below 768px. Hybrid mobile behavior is not final and should not be locked from this handoff.
 - Audience examples: cover local service, portfolio/studio, local storefront, product/simple offer, and personal brand.
