@@ -10,6 +10,7 @@ Daymark consumes AtlasFront through `link:../AtlasFront` (`@atlasfront/core`). U
 
 | Daymark version | Daymark commit | Required AtlasFront tag/commit | AtlasFront package version | Notes |
 | --------------- | -------------- | ------------------------------ | -------------------------- | ----- |
+| 0.11.0-alpha.0 | 19c4cee | **atlasfront-v0.9.0-alpha.0** (`e021e77`) | 0.9.0-alpha.0 (informational) | Mega-menu nav, homepage PM parity, template belt wizard-link fix |
 | 0.10.0-alpha.0 | 2c4ffbb | **atlasfront-v0.8.0-alpha.0** (`835a66e`) | 0.8.0-alpha.0 (informational) | Product-marketing homepage, `/templates`, `TemplateGallerySection`, template-respecting wizard |
 | 0.9.0-alpha.0 | 4b1462c | atlasfront-v0.7.1-alpha.0 (09405ce) | 0.7.1-alpha.0 (informational) | Editable CTA; pre-product-marketing homepage |
 | 0.8.0-alpha.0 | 47f67de | atlasfront-v0.7.1-alpha.0 (09405ce) recommended | 0.7.1-alpha.0 (informational) | Completion-loop docs only; no AtlasFront API change |
@@ -17,7 +18,7 @@ Daymark consumes AtlasFront through `link:../AtlasFront` (`@atlasfront/core`). U
 
 > Daymark releases `0.1.0`–`0.6.0` predate the wizard/folders/editor surface tracked here; they consumed the pre-packaging AtlasFront source from the same local checkout. They are not pinned to a specific AtlasFront tag because the consumption boundary was still settling. Run them against AtlasFront `0.7.0-alpha.0` or later.
 
-> The AtlasFront package `version` field is now `0.8.0-alpha.0` and is **informational** while AtlasFront is private and locally linked. The authoritative AtlasFront release identity is its annotated tag (`atlasfront-v0.8.0-alpha.0`).
+> The AtlasFront package `version` field is now `0.9.0-alpha.0` and is **informational** while AtlasFront is private and locally linked. The authoritative AtlasFront release identity is its annotated tag (`atlasfront-v0.9.0-alpha.0`).
 
 ## Update this matrix whenever
 

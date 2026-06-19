@@ -64,7 +64,7 @@ Each inventory commit gets one primary change type: `Feature`, `Enhancement`, `F
 - Old versions live in tags and the changelog, never by editing historical commits.
 - Bump `version` only when cutting a release.
 
-Current Daymark release: **`0.10.0-alpha.0`** (product marketing homepage, templates starting points, template-respecting setup).
+Current Daymark release: **`0.11.0-alpha.0`** (marketing nav mega-menu, homepage PM parity, template belt wizard links).
 
 ---
 

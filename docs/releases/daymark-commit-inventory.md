@@ -54,3 +54,9 @@ Boundary commits (last commit of each bucket) are marked **[tag]**.
 | a55fc55 | 2026-06-15 | feat(onboarding): respect template selection in setup wizard | Feature | 0.10.0-alpha.0 | onboarding-wizard | Medium | `?template=` wizard mode |
 | dc4515c | 2026-06-15 | chore(release): cut daymark v0.10.0-alpha.0 | Governance | 0.10.0-alpha.0 | docs-governance | Low | Release cut (pre-merge) |
 | 2c4ffbb | 2026-06-15 | Merge pull request #3 from Discount152/feat/templates-starting-points-page | Feature | 0.10.0-alpha.0 | product-marketing | Medium | **[tag]** 0.10.0; merge commit on `main` |
+| 5c7705a | 2026-06-15 | docs(releases): record daymark v0.10.0 tag on main merge commit | Docs | 0.11.0-alpha.0 | docs-governance | Low | Tag boundary note |
+| 14ff1d4 | 2026-06-16 | docs(handoff): sync homepage PM visual system with app | Docs | 0.11.0-alpha.0 | product-marketing | Low | Handoff sync |
+| 27e34aa | 2026-06-16 | fix(handoff): restore locked template belt edge vignette | Fix | 0.11.0-alpha.0 | product-marketing | Low | Belt vignette handoff |
+| 6337394 | 2026-06-19 | feat(homepage): wire mega-menu nav and fix template belt wizard links | Feature | 0.11.0-alpha.0 | product-marketing | Medium | Nav groups + wizard id map |
+| d8013ab | 2026-06-19 | docs(handoff): promote homepage PM visual system through nav mega-menu v1 | Docs | 0.11.0-alpha.0 | product-marketing | Low | O.D. workspace + handoff promotion |
+| 19c4cee | 2026-06-19 | chore(release): cut daymark v0.11.0-alpha.0 | Governance | 0.11.0-alpha.0 | docs-governance | Low | **[tag]** 0.11.0; release cut |
