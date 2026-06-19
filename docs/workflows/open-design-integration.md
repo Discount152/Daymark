@@ -51,6 +51,10 @@ A prototype, "visual lock," or export-flow handoff means **documented design dir
 
 engineering preserves this prototype-vs-runtime distinction in every report and commit.
 
+**Surface port rule:** On-dark and special-surface blocks (e.g. `#hosting-handoff` ownership card) must not be ported through light-surface shared React components. Open Design labels each section **light / on-dark / special**; engineering ports on-dark blocks with dedicated markup and scoped CSS. See [`../../design-handoffs/open-design/SURFACE-PORT-RULES.md`](../../design-handoffs/open-design/SURFACE-PORT-RULES.md).
+
+**Typography preview:** Living HTML must load Geist via `@font-face` + `assets/geist-latin.woff2` so O.D./handoff preview matches localhost (`next/font`). See [`../solutions/geist-embed-open-design.md`](../solutions/geist-embed-open-design.md).
+
 The project already has working foundations that visual work must not silently replace or break: app routes, product homepage, dashboard surfaces, editor/builder foundations, Save Draft, Publish Snapshot, preview route behavior, the Daymark/AtlasFront split, and the product language/preview-export rules.
 
 ---
@@ -138,6 +142,7 @@ Premium and polished · friendly and guided · a little creative and visual · c
 - What should be deferred?
 - Does the product owner need to clarify anything?
 - What should be checked after implementation?
+- **Surface type** for each section in scope (light / on-dark / special) — see [`../../design-handoffs/open-design/SURFACE-PORT-RULES.md`](../../design-handoffs/open-design/SURFACE-PORT-RULES.md)
 
 ---
 

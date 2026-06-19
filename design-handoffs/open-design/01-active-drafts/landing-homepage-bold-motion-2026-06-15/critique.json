@@ -1,0 +1,27 @@
+{
+  "kind": "critique-panel",
+  "stage": "draft",
+  "score": 4,
+  "axes": {
+    "philosophy": {
+      "score": 4,
+      "notes": "Matches the requested homepage direction: bold, visual, guided, and less template-like."
+    },
+    "hierarchy": {
+      "score": 4,
+      "notes": "The first read is the headline, followed by the animated site-preview scene and clear action buttons."
+    },
+    "execution": {
+      "score": 4,
+      "notes": "Typography, spacing, motion, and responsive structure are coherent. A rendered browser pass is still recommended when available."
+    },
+    "specificity": {
+      "score": 4,
+      "notes": "Copy is specific to Daymark's build, preview, export, and host-elsewhere model."
+    },
+    "restraint": {
+      "score": 4,
+      "notes": "The draft uses one main hero motion idea, large visual cards, and controlled color without turning into a busy editor page."
+    }
+  }
+}

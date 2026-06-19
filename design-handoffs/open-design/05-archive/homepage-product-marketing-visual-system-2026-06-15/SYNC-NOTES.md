@@ -5,6 +5,10 @@ Scope: Open Design handoff files only. Daymark and AtlasFront production source 
 ## Synced
 
 - Homepage static preview now includes the product-marketing header, Sign in link, mobile hamburger navigation, and SiteFooter treatment.
+- Desktop layout follows the attached guide: brand and hero content align to the teal 100px left guide, header links are centered as their own group, Sign in / Create your site sit in the right-side marked areas, and the side-a hero animation starts at the orange guide.
+- Desktop right edge is corrected: the header no longer reserves a 100px right gutter, and the hero scene/card/grid runs to the browser edge instead of ending early.
+- Edit-mode alignment now cache-busts `styles.css` with `?v=2026-06-16-right-edge`, and `.page .container` explicitly keeps the preview margin if the editor canvas tries to restore centered container defaults.
+- Tablet/mobile keeps the existing responsive breakpoints; below the hamburger breakpoint, Create your site is removed from the nav bar and Sign in moves into the hamburger menu.
 - Footer `Templates` link points to `/templates`.
 - Homepage CTAs use the 6px product-marketing primary/ghost treatment instead of pill buttons.
 - Hero scene keeps the current app-targeted structure: scene grid, side-a/main/side-b cards, 46px toolbar, export chip, and heroFloat/cardSlideA/cardSlideB/sectionRise/exportPulse motion.

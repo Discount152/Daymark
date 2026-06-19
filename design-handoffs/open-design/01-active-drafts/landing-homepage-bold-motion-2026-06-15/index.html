@@ -3,43 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Daymark Homepage - Product Marketing Review</title>
+  <title>Daymark Homepage Draft - Bold Motion</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="page" id="top">
     <header class="nav">
       <div class="container nav-inner">
-        <a class="brand" href="./index.html" aria-label="Daymark homepage">
+        <a class="brand" href="#top" aria-label="Daymark homepage">
           <span class="brand-mark" aria-hidden="true"></span>
           <span>Daymark</span>
         </a>
-        <div class="nav-actions">
-          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileNav">
-            <span class="sr-only">Open menu</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path class="menu-line menu-line-top" d="M4 7h16"></path>
-              <path class="menu-line menu-line-middle" d="M4 12h16"></path>
-              <path class="menu-line menu-line-bottom" d="M4 17h16"></path>
-            </svg>
-          </button>
-          <nav class="nav-links" aria-label="Product marketing navigation">
-            <a href="/templates">Templates</a>
-            <a href="/#guided-creation-flow">How it works</a>
-            <a href="/#hosting-handoff">Handoff</a>
-          </nav>
-          <a class="sign-in-link" href="/sign-in">Sign in</a>
-          <a class="button primary" href="/sign-in">
-            Create your site
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
+        <nav class="nav-links" aria-label="Landing page sections">
+          <a href="#examples">Examples</a>
+          <a href="#flow">How it works</a>
+          <a href="#ownership">Export</a>
+        </nav>
+        <a class="button primary" href="#flow">
+          See the flow
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
-      <nav class="container mobile-nav" id="mobileNav" aria-label="Mobile primary navigation">
-        <a href="/templates">Templates</a>
-        <a href="/#guided-creation-flow">How it works</a>
-        <a href="/#hosting-handoff">Handoff</a>
-      </nav>
     </header>
 
     <main>
@@ -138,14 +122,14 @@
             <h1 id="hero-title">Build your website. Keep the code.</h1>
             <p class="hero-lead">Daymark helps freelancers, small businesses, and beginners create a polished site, preview it safely, then prepare an export-ready handoff for the host they choose.</p>
             <div class="hero-actions">
-              <a class="button primary" href="/sign-in">
-                Create your site
+              <a class="button primary" href="#examples">
+                Explore examples
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
-              <a class="button ghost" href="/templates">
-                Explore templates
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
-              </a>
+              <button class="button ghost" type="button" id="replayHero">
+                Replay the build
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v6h6"/></svg>
+              </button>
             </div>
             <div class="hero-proof" aria-label="Daymark product promises">
               <span class="proof-pill">Guided setup</span>
@@ -156,13 +140,13 @@
         </div>
       </section>
 
-      <section class="section tight" id="template-showcase" aria-labelledby="examples-title">
+      <section class="section tight" id="examples" aria-labelledby="examples-title">
         <div class="container section-head">
           <div>
             <p class="section-kicker">Start from an outcome</p>
-            <h2 id="examples-title">Refined starting points&mdash;not lock-in.</h2>
+            <h2 id="examples-title">Big templates that feel finished.</h2>
           </div>
-          <p class="section-copy">Each shape below is a strong first draft from the get-started wizard. Pick the closest fit on the templates page, then customize sections and copy after setup.</p>
+          <p class="section-copy">The homepage should show what people can make before it explains every tool. These cards are meant to feel like polished starting points, not small feature tiles.</p>
         </div>
 
         <div class="template-belt" aria-label="Example website types">
@@ -272,13 +256,13 @@
         </div>
       </section>
 
-      <section class="section" id="guided-creation-flow" aria-labelledby="flow-title">
+      <section class="section" id="flow" aria-labelledby="flow-title">
         <div class="container section-head">
           <div>
             <p class="section-kicker">Simple path</p>
             <h2 id="flow-title">A guided route from idea to handoff.</h2>
           </div>
-          <p class="section-copy">Daymark guides the site creation process, then prepares files for you to host elsewhere. Preview before handoff&mdash;not final hosting on Daymark.</p>
+          <p class="section-copy">This section keeps the homepage focused on the promise: Daymark guides the site creation process, then prepares files for the customer to host elsewhere.</p>
         </div>
 
         <div class="container flow-grid">
@@ -298,10 +282,10 @@
               <strong>Preview before handoff</strong>
               <p>Review the export-ready version inside Daymark before taking it to a hosting provider.</p>
             </button>
-            <button class="flow-step" type="button" role="tab" aria-selected="false" data-step="handoff">
+            <button class="flow-step" type="button" role="tab" aria-selected="false" data-step="export">
               <span>Step 04</span>
               <strong>Prepare hosting handoff</strong>
-              <p>Prepare website files and hosting notes for review. Full export package generation is planned&mdash;not live product behavior yet.</p>
+              <p>Prepare website files and hosting notes for review before future export generation is treated as live product behavior.</p>
             </button>
           </div>
 
@@ -310,7 +294,7 @@
               <div>
                 <p class="flow-preview-label" id="previewLabel">Step 01</p>
                 <h3 id="previewTitle">Start with the right shape.</h3>
-                <p id="previewText">Site creation is a simple guided path, not a technical setup process. That helps beginners trust the product faster.</p>
+                <p id="previewText">The homepage can show site creation as a simple guided path, not a technical setup process. That helps beginners trust the product faster.</p>
                 <div class="flow-visual" id="flowVisual">
                   <div class="flow-block"></div>
                   <div class="flow-block"></div>
@@ -326,12 +310,12 @@
         </div>
       </section>
 
-      <section class="section" id="hosting-handoff" aria-labelledby="ownership-title">
+      <section class="section" id="ownership" aria-labelledby="ownership-title">
         <div class="container ownership">
           <div>
             <p class="section-kicker">Built here, hosted elsewhere</p>
             <h2 id="ownership-title">Your website files are yours.</h2>
-            <p class="section-copy">Daymark helps you build, edit, preview, and prepare an export-ready snapshot. You choose where the finished site goes next. Daymark does not host your final website.</p>
+            <p class="section-copy">Daymark should be clear about the product model: build, edit, preview, and prepare the export. The customer chooses where the finished site goes next.</p>
           </div>
           <div class="code-pack" aria-label="Example export package">
             <div class="code-file">
@@ -354,53 +338,22 @@
         </div>
       </section>
 
-      <section class="preview-note" aria-labelledby="preview-note-title">
-        <div class="container">
-          <p id="preview-note-title"><strong>Site preview inside Daymark.</strong> After you publish a snapshot, preview your site at <code>/sites/your-site-slug</code> inside Daymark. That route is for preview and export verification, not your final hosted website.</p>
-        </div>
-      </section>
-
       <section class="closing" aria-labelledby="closing-title">
         <div class="container">
-          <p class="section-kicker">Ready when you are</p>
-          <h2 id="closing-title">Ready to create your site?</h2>
-          <p>Sign in with Google and walk through the get-started wizard to create your first editable draft.</p>
+          <p class="section-kicker">Homepage draft direction</p>
+          <h2 id="closing-title">Make the first screen feel alive.</h2>
+          <p>This draft pushes Daymark toward a stronger homepage: bold headline, animated site previews, large visual cards, and simple language around export ownership.</p>
           <div class="hero-actions">
-            <a class="button primary" href="/sign-in">
-              Create your site
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="button ghost" href="/templates">
-              Explore templates
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+            <a class="button primary" href="#top">
+              Back to top
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
             </a>
           </div>
         </div>
       </section>
     </main>
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-top">
-          <p>&copy; 2026 Daymark. Your Studio Name.</p>
-          <p><a href="mailto:hello@example.com">hello@example.com</a></p>
-        </div>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <div class="footer-link-group">
-            <span>Explore</span>
-            <a href="/sign-in">Sign in</a>
-            <a href="/templates">Templates</a>
-            <a href="/#guided-creation-flow">How it works</a>
-          </div>
-          <span class="footer-separator" aria-hidden="true">|</span>
-          <div class="footer-link-group">
-            <span>Legal</span>
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms</a>
-          </div>
-        </nav>
-      </div>
-    </footer>
   </div>
   <script src="./script.js"></script>
 </body>
 </html>
+

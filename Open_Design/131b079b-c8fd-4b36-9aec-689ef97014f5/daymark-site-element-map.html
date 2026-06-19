@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daymark Site Element Map</title>
+  <style>
+    :root {
+      --bg: oklch(98% 0.006 230);
+      --surface: oklch(100% 0 0);
+      --surface-soft: oklch(95% 0.01 225);
+      --surface-tint: oklch(96% 0.018 190);
+      --fg: oklch(18% 0.024 240);
+      --muted: oklch(48% 0.018 240);
+      --border: oklch(88% 0.009 235);
+      --accent: oklch(51% 0.13 168);
+      --accent-strong: oklch(42% 0.14 168);
+      --sky: oklch(58% 0.13 235);
+      --sun: oklch(72% 0.14 78);
+      --ink-soft: oklch(28% 0.022 240);
+      --label-bg: oklch(97% 0.018 170);
+      --label-border: oklch(82% 0.055 170);
+      --font-display: "Geist", "Aptos Display", "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-body: "Geist", "Aptos", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      --shadow-soft: 0 24px 80px rgba(28, 42, 61, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 6px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--fg);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at top right, color-mix(in oklch, var(--sky), transparent 72%), transparent 34rem),
+        linear-gradient(180deg, color-mix(in oklch, var(--bg), white 42%), var(--bg));
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    strong { font-weight: 650; }
+
+    .page {
+      width: min(1440px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 56px;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 440px);
+      gap: 28px;
+      align-items: end;
+      padding: 30px 0 28px;
+    }
+
+    .kicker,
+    .tag,
+    .mini-label,
+    .legend-kicker {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 760;
+      line-height: 1.2;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--fg);
+      text-wrap: balance;
+    }
+
+    h1 {
+      max-width: 11ch;
+      font-size: clamp(46px, 7vw, 96px);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+    }
+
+    .intro-copy {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.56;
+    }
+
+    .map-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .site-map,
+    .legend-panel {
+      border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface), transparent 2%);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .site-map {
+      overflow: hidden;
+      border-radius: 26px;
+    }
+
+    .legend-panel {
+      position: sticky;
+      top: 20px;
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .legend-panel h2 {
+      font-size: 25px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .legend-kicker {
+      margin: 0 0 8px;
+      color: var(--accent-strong);
+      font-size: 11px;
+      font-weight: 760;
+      line-height: 1.2;
+    }
+
+    .legend-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .legend-item {
+      display: grid;
+      gap: 5px;
+      border: 1px solid color-mix(in oklch, var(--border), transparent 14%);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: var(--surface);
+    }
+
+    .legend-item span {
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 760;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .legend-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .browser-top {
+      min-height: 58px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface-soft), white 48%);
+    }
+
+    .dot-row {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .dot-row span {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--muted), white 52%);
+    }
+
+    .address-label {
+      min-height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .screen-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+    }
+
+    .section-block {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      border-bottom: 1px solid var(--border);
+      padding: clamp(18px, 3vw, 30px);
+      background: var(--surface);
+    }
+
+    .section-block:last-child { border-bottom: 0; }
+    .section-block.tint { background: color-mix(in oklch, var(--surface-tint), white 44%); }
+    .section-block.dark {
+      background: linear-gradient(135deg, var(--fg), color-mix(in oklch, var(--fg), var(--sky) 16%));
+      color: white;
+    }
+
+    .section-block.dark h2,
+    .section-block.dark h3,
+    .section-block.dark .plain-copy,
+    .section-block.dark .section-number { color: white; }
+
+    .section-block.dark .tag {
+      color: white;
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .section-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-number {
+      color: var(--accent-strong);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 760;
+      line-height: 1;
+    }
+
+    .section-title h2 {
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+
+    .plain-copy {
+      margin: 0 auto;
+      max-width: 68ch;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      min-height: 26px;
+      border: 1px solid var(--label-border);
+      border-radius: 999px;
+      padding: 0 9px;
+      background: var(--label-bg);
+      color: var(--accent-strong);
+      font-size: 10px;
+      font-weight: 760;
+      line-height: 1.2;
+      white-space: normal;
+    }
+
+    .element {
+      position: relative;
+      border: 1px solid color-mix(in oklch, var(--border), transparent 10%);
+      border-radius: var(--radius-md);
+      background: color-mix(in oklch, var(--surface), var(--surface-soft) 24%);
+      padding: 10px;
+    }
+
+    .element .tag {
+      margin-bottom: 8px;
+    }
+
+    .mini-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 760;
+      line-height: 1.2;
+    }
+
+    .fake-line,
+    .fake-heading,
+    .fake-button,
+    .fake-pill,
+    .fake-chip,
+    .fake-box {
+      display: block;
+      border-radius: var(--radius-sm);
+    }
+
+    .fake-line {
+      height: 10px;
+      background: color-mix(in oklch, var(--muted), transparent 70%);
+    }
+
+    .fake-heading {
+      height: 42px;
+      background: var(--fg);
+    }
+
+    .fake-button {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid color-mix(in oklch, var(--accent-strong), black 8%);
+      padding: 0 12px;
+      background: var(--accent-strong);
+      color: white;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+    }
+
+    .fake-button.secondary {
+      border-color: var(--border);
+      background: var(--surface);
+      color: var(--fg);
+    }
+
+    .fake-pill {
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .fake-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .label-row,
+    .button-row,
+    .pill-row,
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-diagram {
+      display: grid;
+      grid-template-columns: minmax(190px, auto) minmax(220px, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(140deg, var(--accent), var(--sky));
+      box-shadow: 0 10px 28px rgba(33, 143, 112, 0.22);
+    }
+
+    .brand-name {
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .menu-icon {
+      width: 38px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+
+    .menu-icon span,
+    .menu-icon::before,
+    .menu-icon::after {
+      content: "";
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--fg);
+    }
+
+    .hero-diagram {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.9fr) minmax(300px, 1.1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .copy-stack {
+      display: grid;
+      gap: 11px;
+    }
+
+    .headline-copy {
+      display: grid;
+      gap: 8px;
+      padding: 14px;
+      border: 1px solid color-mix(in oklch, var(--border), transparent 8%);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+
+    .headline-copy strong {
+      font-family: var(--font-display);
+      font-size: clamp(27px, 4vw, 52px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+
+    .scene-diagram {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(90deg, color-mix(in oklch, var(--border), transparent 52%) 1px, transparent 1px),
+        linear-gradient(color-mix(in oklch, var(--border), transparent 54%) 1px, transparent 1px),
+        color-mix(in oklch, var(--surface-soft), white 36%);
+      background-size: 38px 38px;
+      padding: 16px;
+    }
+
+    .preview-card {
+      position: absolute;
+      display: grid;
+      grid-template-rows: 34px 1fr;
+      overflow: hidden;
+      border: 1px solid color-mix(in oklch, var(--border), white 16%);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 18px 45px rgba(28, 42, 61, 0.12);
+    }
+
+    .preview-card.main {
+      width: 55%;
+      min-width: 250px;
+      height: 292px;
+      right: 18px;
+      top: 42px;
+    }
+
+    .preview-card.side-a {
+      width: 38%;
+      height: 175px;
+      left: 18px;
+      top: 92px;
+      transform: rotate(-4deg);
+    }
+
+    .preview-card.side-b {
+      width: 38%;
+      height: 126px;
+      right: 44px;
+      bottom: 18px;
+      transform: rotate(3deg);
+    }
+
+    .preview-card.side-c,
+    .preview-card.side-d {
+      width: 30%;
+      height: 108px;
+      border-style: dashed;
+      opacity: 0.88;
+    }
+
+    .preview-card.side-c {
+      left: 8px;
+      top: 210px;
+      transform: rotate(-3deg);
+    }
+
+    .preview-card.side-d {
+      right: 12%;
+      top: 52%;
+      transform: rotate(12deg);
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding: 0 10px;
+      background: color-mix(in oklch, var(--surface), var(--surface-soft) 52%);
+    }
+
+    .preview-address {
+      width: 42%;
+      height: 12px;
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--border), white 38%);
+    }
+
+    .preview-body {
+      display: grid;
+      gap: 9px;
+      padding: 12px;
+      background: linear-gradient(180deg, white, color-mix(in oklch, var(--surface-soft), white 52%));
+    }
+
+    .tiny-site-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.78fr;
+      gap: 10px;
+      min-height: 95px;
+    }
+
+    .image-box {
+      min-height: 88px;
+      border-radius: 15px;
+      background:
+        radial-gradient(circle at 70% 28%, color-mix(in oklch, var(--sun), white 16%) 0 23px, transparent 24px),
+        linear-gradient(145deg, color-mix(in oklch, var(--sky), white 62%), color-mix(in oklch, var(--accent), white 72%));
+    }
+
+    .site-mini-sections {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .site-mini-sections span {
+      min-height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+    }
+
+    .export-chip {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      width: min(280px, 48%);
+      border: 1px solid color-mix(in oklch, var(--accent), white 48%);
+      border-radius: 16px;
+      padding: 10px;
+      background: color-mix(in oklch, var(--surface), var(--accent) 7%);
+      box-shadow: 0 18px 45px rgba(32, 139, 111, 0.14);
+    }
+
+    .file-line {
+      min-height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 7px;
+      border: 1px solid color-mix(in oklch, var(--border), white 18%);
+      border-radius: 9px;
+      padding: 0 8px;
+      background: white;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(128px, 1fr));
+      gap: 12px;
+    }
+
+    .template-mini,
+    .audience-mini {
+      display: grid;
+      gap: 9px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      background: var(--surface);
+    }
+
+    .template-mini.selected {
+      border-color: color-mix(in oklch, var(--accent), white 42%);
+      background: color-mix(in oklch, var(--surface), var(--accent) 4%);
+    }
+
+    .template-art {
+      height: 74px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, color-mix(in oklch, var(--sky), white 68%), color-mix(in oklch, var(--accent), white 80%));
+    }
+
+    .template-mini:nth-child(2n) .template-art {
+      background: linear-gradient(145deg, color-mix(in oklch, var(--sun), white 52%), color-mix(in oklch, var(--accent), white 78%));
+    }
+
+    .template-mini:nth-child(3n) .template-art {
+      background: linear-gradient(145deg, color-mix(in oklch, var(--fg), white 76%), color-mix(in oklch, var(--sky), white 70%));
+    }
+
+    .template-mini h3,
+    .audience-mini h3 {
+      font-size: 17px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .small-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .flow-diagram {
+      display: grid;
+      grid-template-columns: minmax(240px, 0.8fr) minmax(260px, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .step-mini {
+      display: grid;
+      gap: 6px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      background: var(--surface);
+    }
+
+    .step-mini.active {
+      border-color: color-mix(in oklch, var(--accent), white 42%);
+      background: color-mix(in oklch, var(--surface), var(--accent) 5%);
+    }
+
+    .step-mini b {
+      font-size: 15px;
+      line-height: 1.12;
+    }
+
+    .flow-preview-map {
+      display: grid;
+      gap: 12px;
+      align-content: space-between;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      background:
+        radial-gradient(circle at top right, color-mix(in oklch, var(--accent), transparent 80%), transparent 230px),
+        var(--surface);
+    }
+
+    .flow-blocks {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 9px;
+      min-height: 130px;
+    }
+
+    .flow-blocks span {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: color-mix(in oklch, var(--surface-soft), white 42%);
+    }
+
+    .flow-blocks span:first-child { grid-row: span 2; }
+
+    .file-pack {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .file-pack .element {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .file-pack .small-copy,
+    .section-block.dark .small-copy {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(128px, 1fr));
+      gap: 12px;
+    }
+
+    .audience-line {
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), color-mix(in oklch, var(--sky), white 28%));
+    }
+
+    .note-box {
+      display: grid;
+      gap: 8px;
+      border: 1px solid color-mix(in oklch, var(--sky), white 50%);
+      border-radius: 18px;
+      padding: 16px;
+      background: color-mix(in oklch, var(--surface), var(--sky) 5%);
+    }
+
+    .code-pill {
+      display: inline-flex;
+      width: fit-content;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: color-mix(in oklch, var(--fg), transparent 92%);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .footer-map {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .footer-links .element {
+      background: color-mix(in oklch, var(--surface-soft), white 44%);
+    }
+
+    @media (max-width: 1120px) {
+      .intro,
+      .map-layout,
+      .hero-diagram,
+      .flow-diagram,
+      .footer-map {
+        grid-template-columns: 1fr;
+      }
+
+      .legend-panel { position: static; }
+      .card-grid,
+      .audience-grid,
+      .file-pack {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100% - 24px, 1440px);
+        padding-top: 20px;
+      }
+
+      .intro {
+        padding-top: 14px;
+      }
+
+      .nav-diagram,
+      .card-grid,
+      .audience-grid,
+      .file-pack,
+      .footer-links {
+        grid-template-columns: 1fr;
+      }
+
+      .browser-top {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px;
+      }
+
+      .scene-diagram {
+        min-height: 500px;
+      }
+
+      .preview-card.main,
+      .preview-card.side-a,
+      .preview-card.side-b,
+      .export-chip {
+        position: static;
+        width: 100%;
+        height: auto;
+        min-height: 138px;
+        transform: none;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="intro">
+      <div>
+        <p class="kicker">Daymark visual design</p>
+        <h1>Current site element map.</h1>
+      </div>
+      <p class="intro-copy">This illustration labels the current Daymark homepage handoff in plain language: what each section is, what each box means, and what every major text/button/card is doing for the visitor.</p>
+    </header>
+
+    <div class="map-layout">
+      <main class="site-map" aria-label="Annotated Daymark page map">
+        <div class="browser-top" aria-label="Browser frame">
+          <div class="dot-row" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="address-label">daymark.com</div>
+          <div class="screen-label">Annotated homepage</div>
+        </div>
+
+        <section class="section-block" id="header-map">
+          <div class="section-title">
+            <span class="section-number">01</span>
+            <h2>Header and navigation</h2>
+            <span class="tag">Purpose: help visitors move or start</span>
+          </div>
+          <div class="nav-diagram">
+            <div class="element brand-box">
+              <span class="brand-mark" aria-hidden="true"></span>
+              <span class="brand-name">Daymark</span>
+              <span class="tag">Logo: home link</span>
+            </div>
+            <div class="element">
+              <span class="tag">Main menu (mega-menu v1)</span>
+              <div class="nav-row">
+                <span class="fake-pill">Products</span>
+                <span class="fake-pill">Solutions</span>
+                <span class="fake-pill">Resources</span>
+              </div>
+              <p class="small-copy">Desktop: hover/click opens a light panel below the header (Products, Solutions, Resources). Mobile (≤980px): hamburger accordion groups; Sign in stays last after a separator.</p>
+            </div>
+            <div class="element">
+              <span class="tag">Account and action area</span>
+              <div class="button-row">
+                <span class="fake-button secondary">Sign in</span>
+                <span class="fake-button">Create your site</span>
+                <span class="menu-icon" aria-label="Mobile menu icon"><span></span></span>
+              </div>
+              <p class="small-copy">Sign in and Create your site stay visible in the bar on desktop; mobile hides them from the bar per existing rules — Sign in moves into the hamburger menu.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block tint" id="hero-map">
+          <div class="section-title">
+            <span class="section-number">02</span>
+            <h2>Hero section</h2>
+            <span class="tag">Purpose: explain the main promise fast</span>
+          </div>
+          <p class="plain-copy">Left column: eyebrow, headline, lead, CTAs, and trust pills. Right column: decorative finished-site previews on a grid — main card plus side cards. At ≥1900px the cluster repositions; at ≥2400px side-c and side-d appear (side-d sits between main and side-b at `right: 8vw; top: 360px; rotate: 12deg`). Scene hidden ≤767px.</p>
+          <div class="hero-diagram">
+            <div class="copy-stack">
+              <div class="headline-copy">
+                <span class="tag">Small label text</span>
+                <span class="mini-label">Website builder for ownership</span>
+              </div>
+              <div class="headline-copy">
+                <span class="tag">Main headline text</span>
+                <strong>Build the website you can take with you.</strong>
+              </div>
+              <div class="headline-copy">
+                <span class="tag">Supporting paragraph</span>
+                <p class="small-copy">Explains that Daymark guides beginners from a starting point to preview-ready pages and export-ready files.</p>
+              </div>
+              <div class="headline-copy">
+                <span class="tag">Hero buttons</span>
+                <div class="button-row">
+                  <span class="fake-button">Create your site</span>
+                  <span class="fake-button secondary">Explore templates</span>
+                </div>
+              </div>
+              <div class="headline-copy">
+                <span class="tag">Trust promise pills</span>
+                <div class="pill-row">
+                  <span class="fake-pill">Preview before handoff</span>
+                  <span class="fake-pill">Export-ready files</span>
+                  <span class="fake-pill">Host elsewhere</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="scene-diagram" aria-label="Hero illustration labels">
+              <span class="tag">Background grid: gives the hero depth</span>
+              <div class="preview-card side-a">
+                <div class="preview-top">
+                  <div class="dot-row"><span></span><span></span><span></span></div>
+                  <div class="preview-address"></div>
+                </div>
+                <div class="preview-body">
+                  <span class="tag">Side website preview</span>
+                  <span class="fake-line"></span>
+                  <span class="fake-line" style="width: 68%"></span>
+                </div>
+              </div>
+              <div class="preview-card main">
+                <div class="preview-top">
+                  <div class="dot-row"><span></span><span></span><span></span></div>
+                  <div class="preview-address"></div>
+                </div>
+                <div class="preview-body">
+                  <span class="tag">Main finished-site preview</span>
+                  <div class="tiny-site-grid">
+                    <div>
+                      <span class="fake-line" style="width: 36%; background: var(--accent)"></span>
+                      <span class="fake-heading" style="margin-top: 10px"></span>
+                      <span class="fake-line" style="margin-top: 9px"></span>
+                    </div>
+                    <div class="image-box" aria-label="Site image area"></div>
+                  </div>
+                  <div class="site-mini-sections" aria-label="Site content cards">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="preview-card side-b">
+                <div class="preview-top">
+                  <div class="dot-row"><span></span><span></span><span></span></div>
+                  <div class="preview-address"></div>
+                </div>
+                <div class="preview-body">
+                  <span class="tag">Small website preview</span>
+                  <span class="fake-line"></span>
+                </div>
+              </div>
+              <div class="preview-card side-c">
+                <div class="preview-top">
+                  <div class="dot-row"><span></span><span></span><span></span></div>
+                  <div class="preview-address"></div>
+                </div>
+                <div class="preview-body">
+                  <span class="tag">Ultrawide only (≥2400px)</span>
+                  <span class="fake-line"></span>
+                </div>
+              </div>
+              <div class="preview-card side-d">
+                <div class="preview-top">
+                  <div class="dot-row"><span></span><span></span><span></span></div>
+                  <div class="preview-address"></div>
+                </div>
+                <div class="preview-body">
+                  <span class="tag">Ultrawide only (≥2400px)</span>
+                  <span class="fake-line"></span>
+                </div>
+              </div>
+              <div class="export-chip">
+                <span class="tag">Handoff chip</span>
+                <div class="file-line"><span>index.html</span><span>ready</span></div>
+                <div class="file-line"><span>styles.css</span><span>ready</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="templates-map">
+          <div class="section-title">
+            <span class="section-number">03</span>
+            <h2>Template starting points</h2>
+            <span class="tag">Purpose: show real website shapes</span>
+          </div>
+          <p class="plain-copy">The section title says "Choose the closest real website shape." The paragraph explains that six templates serve local services, studios, shops, product showcases, single offers, and personal brands. The belt uses three duplicated track sets for a seamless endless carousel (see `daymark-visual-design.html`).</p>
+          <div class="card-grid" aria-label="Template card labels">
+            <article class="template-mini selected">
+              <span class="tag">Selected template card</span>
+              <div class="template-art"></div>
+              <h3>Local service</h3>
+              <p class="small-copy">Offer, trust markers, service area, and contact path.</p>
+              <span class="mini-label">Label: Starts with five sections</span>
+              <span class="fake-button secondary">Use template</span>
+              <span class="mini-label">State text: Selected</span>
+            </article>
+            <article class="template-mini">
+              <span class="tag">Template card</span>
+              <div class="template-art"></div>
+              <h3>Portfolio studio</h3>
+              <p class="small-copy">Projects, bio, services, and inquiry route.</p>
+              <span class="mini-label">Label: Built for client review</span>
+              <span class="fake-button secondary">Use template</span>
+              <span class="mini-label">State text: Preview</span>
+            </article>
+            <article class="template-mini">
+              <span class="tag">Template card</span>
+              <div class="template-art"></div>
+              <h3>Local storefront</h3>
+              <p class="small-copy">Hours, location, product highlights, and updates.</p>
+              <span class="mini-label">Label: Made for quick updates</span>
+              <span class="fake-button secondary">Use template</span>
+              <span class="mini-label">State text: Preview</span>
+            </article>
+            <article class="template-mini">
+              <span class="tag">Template card</span>
+              <div class="template-art"></div>
+              <h3>Simple offer</h3>
+              <p class="small-copy">Focused page for a product, course, launch, or waitlist.</p>
+              <span class="mini-label">Label: One promise, one path</span>
+              <span class="fake-button secondary">Use template</span>
+              <span class="mini-label">State text: Preview</span>
+            </article>
+            <article class="template-mini">
+              <span class="tag">Template card</span>
+              <div class="template-art"></div>
+              <h3>Personal brand</h3>
+              <p class="small-copy">Bio, proof, links, writing, and contact.</p>
+              <span class="mini-label">Label: Designed for credibility</span>
+              <span class="fake-button secondary">Use template</span>
+              <span class="mini-label">State text: Preview</span>
+            </article>
+            <article class="template-mini">
+              <span class="tag">Template card</span>
+              <div class="template-art"></div>
+              <h3>Product showcase</h3>
+              <p class="small-copy">Product highlights, proof, and inquiry path.</p>
+              <span class="mini-label">Label: Built for catalog-style offers</span>
+              <span class="fake-button secondary">Use template</span>
+              <span class="mini-label">State text: Preview</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-block tint" id="flow-map">
+          <div class="section-title">
+            <span class="section-number">04</span>
+            <h2>Guided creation flow</h2>
+            <span class="tag">Purpose: show a simple path</span>
+          </div>
+          <p class="plain-copy">The section headline says "A simple path, not technical setup." The layout pairs clickable step tabs with a live preview panel.</p>
+          <div class="flow-diagram">
+            <div class="step-list">
+              <div class="step-mini active">
+                <span class="tag">Step tab 01</span>
+                <b>Choose a starting point</b>
+                <p class="small-copy">Explains that site creation is guided, not a technical setup process.</p>
+              </div>
+              <div class="step-mini">
+                <span class="tag">Step tab 02</span>
+                <b>Shape the details</b>
+                <p class="small-copy">Captures audience, offer, tone, and useful visitor details.</p>
+              </div>
+              <div class="step-mini">
+                <span class="tag">Step tab 03</span>
+                <b>Preview before handoff</b>
+                <p class="small-copy">Shows a working preview before files are prepared.</p>
+              </div>
+              <div class="step-mini">
+                <span class="tag">Step tab 04</span>
+                <b>Prepare the handoff</b>
+                <p class="small-copy">Says the user controls where the site goes next.</p>
+              </div>
+            </div>
+            <aside class="flow-preview-map">
+              <div>
+                <span class="tag">Live preview panel</span>
+                <h3>Local service site</h3>
+                <p class="small-copy">The preview text changes when a step is selected.</p>
+              </div>
+              <div class="flow-blocks" aria-label="Preview panel blocks"><span></span><span></span><span></span></div>
+              <div class="button-row">
+                <span class="fake-pill">Status: Ready to shape</span>
+                <span class="mini-label">Footnote: selected template stays selected</span>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section-block dark" id="handoff-map">
+          <div class="section-title">
+            <span class="section-number">05</span>
+            <h2>Ownership handoff</h2>
+            <span class="tag">Purpose: make ownership clear</span>
+          </div>
+          <p class="small-copy">The headline uses a 70px display size on two lines — “Your website” / “files stay yours.” — with top padding on the copy column. The file pack lists index.html, styles.css, assets/, and handoff notes.</p>
+          <div class="file-pack">
+            <div class="element">
+              <span class="tag">File card</span>
+              <h3>index.html</h3>
+              <p class="small-copy">Page structure</p>
+            </div>
+            <div class="element">
+              <span class="tag">File card</span>
+              <h3>styles.css</h3>
+              <p class="small-copy">Visual system</p>
+            </div>
+            <div class="element">
+              <span class="tag">Folder card</span>
+              <h3>assets/</h3>
+              <p class="small-copy">Images and media</p>
+            </div>
+            <div class="element">
+              <span class="tag">Notes card</span>
+              <h3>handoff notes</h3>
+              <p class="small-copy">Where to publish next</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="audience-map">
+          <div class="section-title">
+            <span class="section-number">06</span>
+            <h2>Audience examples</h2>
+            <span class="tag">Purpose: prove fit for first sites</span>
+          </div>
+          <p class="plain-copy">The section headline says "Common first websites, handled with care." Each audience card names a user type and the practical site structure they need.</p>
+          <div class="audience-grid">
+            <article class="audience-mini">
+              <span class="tag">Audience card</span>
+              <h3>Local service</h3>
+              <p class="small-copy">Trust, service area, booking path, and proof.</p>
+              <div class="audience-line"></div>
+            </article>
+            <article class="audience-mini">
+              <span class="tag">Audience card</span>
+              <h3>Portfolio studio</h3>
+              <p class="small-copy">Selected work, services, story, and inquiry.</p>
+              <div class="audience-line"></div>
+            </article>
+            <article class="audience-mini">
+              <span class="tag">Audience card</span>
+              <h3>Local storefront</h3>
+              <p class="small-copy">Hours, location, highlights, and updates.</p>
+              <div class="audience-line"></div>
+            </article>
+            <article class="audience-mini">
+              <span class="tag">Audience card</span>
+              <h3>Simple offer</h3>
+              <p class="small-copy">One promise, a proof path, and a clear action.</p>
+              <div class="audience-line"></div>
+            </article>
+            <article class="audience-mini">
+              <span class="tag">Audience card</span>
+              <h3>Personal brand</h3>
+              <p class="small-copy">Credibility, links, writing, and contact.</p>
+              <div class="audience-line"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-block tint" id="note-map">
+          <div class="section-title">
+            <span class="section-number">07</span>
+            <h2>Preview note</h2>
+            <span class="tag">Purpose: prevent hosting confusion</span>
+          </div>
+          <div class="note-box">
+            <span class="tag">Clarifying note box</span>
+            <p class="plain-copy"><strong>Preview note:</strong> Daymark can show a preview route while the user reviews the site.</p>
+            <span class="code-pill">/sites/your-site-slug</span>
+            <p class="small-copy">The final sentence makes clear that the preview route is not the same as final hosting.</p>
+          </div>
+        </section>
+
+        <section class="section-block" id="closing-map">
+          <div class="section-title">
+            <span class="section-number">08</span>
+            <h2>Closing call to action</h2>
+            <span class="tag">Purpose: repeat the next step</span>
+          </div>
+          <div class="headline-copy">
+            <span class="tag">Final headline</span>
+            <h3>Start from a page shape, then make it yours.</h3>
+            <p class="small-copy">The text repeats the guided-template, preview, and handoff promise.</p>
+            <div class="button-row">
+              <span class="fake-button">Create your site</span>
+              <span class="fake-button secondary">Explore templates</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block tint" id="footer-map">
+          <div class="section-title">
+            <span class="section-number">09</span>
+            <h2>Footer</h2>
+            <span class="tag">Purpose: end with brand and links</span>
+          </div>
+          <div class="footer-map">
+            <div class="element">
+              <span class="tag">Footer brand block</span>
+              <div class="brand-box">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-name">Daymark</span>
+              </div>
+              <p class="small-copy">A short sentence restates guided website creation and portable finished files.</p>
+            </div>
+            <div class="footer-links">
+              <div class="element">
+                <span class="tag">Product links</span>
+                <div class="label-row">
+                  <span class="fake-pill">Templates</span>
+                  <span class="fake-pill">How it works</span>
+                  <span class="fake-pill">Handoff</span>
+                </div>
+              </div>
+              <div class="element">
+                <span class="tag">Account links</span>
+                <div class="label-row">
+                  <span class="fake-pill">Sign in</span>
+                  <span class="fake-pill">Create your site</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="legend-panel" aria-label="Plain-language legend">
+        <p class="legend-kicker">How to read this</p>
+        <h2>Labels use simple site language.</h2>
+        <div class="legend-list">
+          <div class="legend-item">
+            <span>Section</span>
+            <p>A large horizontal part of the page, such as Hero, Templates, or Footer.</p>
+          </div>
+          <div class="legend-item">
+            <span>Text</span>
+            <p>Headlines, small labels, paragraphs, button text, notes, and card copy.</p>
+          </div>
+          <div class="legend-item">
+            <span>Box</span>
+            <p>A visual container: preview card, template card, file card, audience card, or note box.</p>
+          </div>
+          <div class="legend-item">
+            <span>Button</span>
+            <p>A clickable action, mostly "Create your site," "Explore templates," or "Use template."</p>
+          </div>
+          <div class="legend-item">
+            <span>State</span>
+            <p>A selected, preview, ready, or open/closed label that tells the user what is active.</p>
+          </div>
+          <div class="legend-item">
+            <span>Motion area</span>
+            <p>The hero site previews and template belt are the main moving parts of the current site.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

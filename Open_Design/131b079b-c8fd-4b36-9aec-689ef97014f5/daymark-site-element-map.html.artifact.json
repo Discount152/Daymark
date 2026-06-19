@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "Daymark Site Element Map",
+  "entry": "daymark-site-element-map.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "primary": false,
+  "createdAt": "2026-06-16T14:00:00.000Z",
+  "updatedAt": "2026-06-16T14:00:00.000Z",
+  "metadata": {
+    "identifier": "daymark-site-element-map",
+    "artifactType": "text/html",
+    "inferred": false
+  }
+}

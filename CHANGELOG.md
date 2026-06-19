@@ -7,8 +7,16 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 ## [Unreleased]
 
 ### Changed
+- Promoted marketing nav mega-menu v1 (Products / Solutions / Resources) from Open Design; handoff `?v=2026-06-20-nav`; ported to AtlasFront `ProductMarketingHeader` + Daymark `productMarketingNavGroups`.
+- Re-synced Open Design ownership handoff + preview note sections (70px headline, copy-column padding, border, responsive stack; preview note container centering); handoff `?v=2026-06-19-handoff-note`, AtlasFront CSS, and localhost `<aside>` aligned.
+- Re-synced Open Design hero side-d at ≥2400px (`right: 8vw; top: 360px; rotate: 12deg`); handoff packet `?v=2026-06-19-hero`, element map, and AtlasFront CSS aligned.
+- Promoted Open Design homepage handoff to `homepage-product-marketing-visual-system-2026-06-18` (template belt: six cards, three-set carousel; hero: 1900/2400 ultrawide scene with side-c/d); packet + element map synced; ported to AtlasFront.
+- Promoted Open Design homepage handoff to `homepage-product-marketing-visual-system-2026-06-17` (template showcase belt: card bodies, endless carousel, selection); June 16 packet archived under `design-handoffs/open-design/05-archive/`.
+- Ported template showcase belt to AtlasFront `TemplateShowcaseSection` and Daymark `product-home.content.ts` (starts labels, Use template CTAs, Preview/Selected, seamless carousel track sets).
+- Promoted Open Design homepage handoff to `homepage-product-marketing-visual-system-2026-06-16` (split `index.html`, `styles.css`, `script.js` from `daymark-visual-design.html`); previous June 15 packet archived under `design-handoffs/open-design/05-archive/`.
+- Ported June 16 approved homepage handoff to AtlasFront product-marketing components/CSS and Daymark homepage content (section centering, audience examples, guided-flow preview copy, mobile nav Sign in divider).
 - Homepage preview note, hosting handoff copy, and footer Templates link aligned with the approved Open Design handoff.
-- Synced Open Design homepage product-marketing handoff package (`homepage-product-marketing-visual-system-2026-06-15`) with current app chrome, copy, CTA shape, and hero behavior.
+- Synced Open Design homepage product-marketing handoff package (`homepage-product-marketing-visual-system-2026-06-15`, now archived) with current app chrome, copy, CTA shape, and hero behavior.
 - Native Open Design preview now mirrors the localhost product-marketing visual system for templates cards, CTA styling, typography, gradients, and the "What happens next" section.
 - Native Open Design templates intro now matches localhost spacing and kicker/text sizing instead of reusing homepage hero spacing.
 - Open Design homepage handoff now reflects the current `/templates` route, template-selected setup paths, and AtlasFront product-marketing component boundary.

@@ -1,0 +1,27 @@
+{
+  "kind": "critique-panel",
+  "stage": "approved-for-technical-review",
+  "score": 4,
+  "axes": {
+    "philosophy": {
+      "score": 4,
+      "notes": "Bold, visual, outcome-led homepage direction matching the approved brief. Not an editor dashboard."
+    },
+    "hierarchy": {
+      "score": 4,
+      "notes": "Clear first read: headline, animated site preview, CTAs. Sections flow logically from template showcase through guided flow to ownership and audience examples."
+    },
+    "execution": {
+      "score": 4,
+      "notes": "Typography uses correct Geist display/body, OKLch color system, controlled radii, responsive breakpoints. Section heading centering holds at all widths."
+    },
+    "specificity": {
+      "score": 5,
+      "notes": "All copy specific to Daymark's product model. No filler, no invented metrics. Route links, template IDs, and hosting language match real behavior."
+    },
+    "restraint": {
+      "score": 4,
+      "notes": "Single accent (green), two-color hero scene, one animated belt, no competing flourishes. Full-page gradient backgrounds not used."
+    }
+  }
+}

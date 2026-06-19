@@ -2,6 +2,8 @@
 
 How Daymark releases are numbered, labeled, and tagged. This system was added retroactively to label work already done **without rewriting git history**. It applies to all future work as well.
 
+**Plain-language summary:** [`versioning-for-humans.md`](versioning-for-humans.md) · **Open Design handoff versions (separate):** [`workflows/open-design-versioning.md`](workflows/open-design-versioning.md)
+
 See also: [`CHANGELOG.md`](../CHANGELOG.md) · [`releases/daymark-release-ledger.md`](releases/daymark-release-ledger.md) · [`releases/daymark-commit-inventory.md`](releases/daymark-commit-inventory.md) · [`dependency-compatibility.md`](dependency-compatibility.md).
 
 ---
