@@ -11,7 +11,7 @@ import {
 import { navigationItems } from "@/config/navigation.config";
 import {
   productMarketingHeaderCta,
-  productMarketingNavigationItems,
+  productMarketingNavGroups,
 } from "@/config/product-marketing-shell.config";
 import { siteConfig } from "@/config/site.config";
 
@@ -30,7 +30,7 @@ export function DaymarkProductShell({ children }: DaymarkProductShellProps) {
       {isProductMarketingSurface ? (
         <ProductMarketingHeader
           siteName={siteConfig.name}
-          navigationItems={productMarketingNavigationItems}
+          navGroups={productMarketingNavGroups}
           primaryCta={productMarketingHeaderCta}
           signInHref="/sign-in"
         />
