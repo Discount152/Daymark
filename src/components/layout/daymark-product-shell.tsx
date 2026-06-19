@@ -33,6 +33,7 @@ export function DaymarkProductShell({ children }: DaymarkProductShellProps) {
           navGroups={productMarketingNavGroups}
           primaryCta={productMarketingHeaderCta}
           signInHref="/sign-in"
+          appearance="detached-transparent"
         />
       ) : (
         <SiteHeader
