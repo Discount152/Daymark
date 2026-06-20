@@ -35,6 +35,7 @@ export function AuthRouteLayout({
       siteName={siteConfig.name}
       brandHref="/"
       routeSwitch={routeSwitch}
+      helperMobileSummary={helper.mobileSummary}
       form={
         <AuthFormCard title={title} description={description}>
           {children}

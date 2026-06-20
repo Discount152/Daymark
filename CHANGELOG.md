@@ -12,7 +12,7 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 - [`docs/account-creation-flow.md`](docs/account-creation-flow.md) — flow, session strategy checkpoint, env vars.
 
 ### Changed
-- **Auth visual system** — account routes use AtlasFront `AuthSplitShell`, auth-only header, helper rail, and saved-work preview; `DaymarkProductShell` skips full marketing chrome on auth paths.
+- **Auth visual system** — account routes use AtlasFront `AuthSplitShell`, auth-only header, helper rail, and saved-work preview; `DaymarkProductShell` skips full marketing chrome on auth paths. Mobile shows a compact reassurance line above the form; desktop keeps the full helper rail.
 - `/sign-in` — **Continue with Google** + **Continue with email**; preserves `callbackUrl` (including `/app/sites/new?template=…`).
 - **Split auth entry points** — `/sign-in` for returning users; `/create-account` for new users. Marketing “Create your site” CTAs point to `/create-account`. Unauthenticated new-site wizard visits redirect to `/create-account`; other app/editor routes redirect to `/sign-in`.
 
