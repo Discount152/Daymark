@@ -1,18 +1,19 @@
 # Daymark Auth Account Brand Spec
 
-Source: shipped localhost Daymark homepage/auth routes and attached homepage reference `mqmis3j5-image.png` on 2026-06-20.
+Source: shipped localhost Daymark homepage/auth routes and attached homepage reference `mqmis3j5-image.png` on 2026-06-20. Baseline sync 2026-06-21.
 
 Current baseline for future auth/account work:
 
-- Daymark `0.13.0-alpha.0` (`main` e48796b; release tag target db94583).
-- AtlasFront auth/account visual primitives ship in `atlasfront-v0.11.0-alpha.0`.
-- AtlasFront main `87aa6ef` is the current unreleased working baseline for
-  header/logo alignment. No AtlasFront release tag contains `87aa6ef` yet.
-- Auth/account visual system ships through AtlasFront auth primitives; the
-  header/logo alignment fix is newer than the current AtlasFront release.
+- Daymark `0.13.1-alpha.0` (`daymark-v0.13.1-alpha.0` → `8f306cf`).
+- AtlasFront `0.11.1-alpha.0` (`atlasfront-v0.11.1-alpha.0` → `1192447`) for
+  header/logo/nav baseline; auth visual primitives from `0.11.0-alpha.0` onward.
 - Desktop auth pages use the full helper rail; mobile auth pages use the compact helper summary.
 - Older Open Design auth HTML previews are historical references only. Repo + localhost win on conflicts.
 - Header/logo standard: homepage brand treatment is the default across Daymark pages.
+
+Historical note: before the release cut, header/logo alignment was verified on
+AtlasFront main `87aa6ef` and the logo shape fix landed on `b0c0dfb`. The
+current released baseline is AtlasFront `v0.11.1-alpha.0` (`1192447`).
 
 ## Tokens
 
@@ -58,7 +59,7 @@ Support colors observed in the current product-marketing preset:
 ## Header/Logo Standard
 
 - Homepage brand treatment is canonical unless a future brief explicitly overrides it.
-- Logo mark: `34px` square, `12px` radius, homepage green-to-blue gradient and
+- Logo mark: `34px` square, `12px` radius (rounded square), homepage green-to-blue gradient and
   shadow resolved through the `daymarkProductMarketing` visual preset.
 - Brand text: homepage foreground color, `18px`, semibold, `letter-spacing: -0.01em`, `11px` gap from mark.
 - Desktop header target: `80px` total band, top edge at `0`, contents vertically centered.

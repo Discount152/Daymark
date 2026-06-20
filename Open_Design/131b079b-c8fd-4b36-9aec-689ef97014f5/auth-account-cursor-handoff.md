@@ -1,6 +1,6 @@
 # Daymark auth/account current reference
 
-Date: 2026-06-20
+Date: 2026-06-21 (baseline sync)
 
 Scope: design/reference sync only. Do not change auth behavior, callback
 routing, template routing, onboarding behavior, Daymark app source, or
@@ -8,21 +8,17 @@ AtlasFront source from this Open Design note.
 
 ## Current baseline
 
-- Daymark repo main: e48796b.
-- Daymark latest release: `daymark-v0.13.0-alpha.0`.
-- Daymark release tag target: db94583.
-- AtlasFront repo main / origin main: 87aa6ef.
-- AtlasFront latest release: `atlasfront-v0.11.0-alpha.0`.
-- AtlasFront header/logo fix baseline: `87aa6ef`
-  (`fix(header): make brand header standard preset-driven`).
-- No AtlasFront release tag contains `87aa6ef` yet; do not claim this fix is
-  in `atlasfront-v0.11.0-alpha.0`.
-- Daymark uses AtlasFront `atlasfront-v0.11.0-alpha.0` for the shipped auth
-  visual system, and the linked local AtlasFront main for the current
-  unreleased header/logo behavior.
-- Auth pages now use AtlasFront auth visual primitives.
+- Daymark latest release: `daymark-v0.13.1-alpha.0` (`8f306cf`).
+- AtlasFront required release: `atlasfront-v0.11.1-alpha.0` (`1192447`).
+- Auth/account visual primitives ship through AtlasFront `0.11.0-alpha.0` and
+  later; header/logo/nav alignment is formally tagged in AtlasFront `0.11.1-alpha.0`.
+- Auth pages use AtlasFront auth visual primitives.
 - Desktop auth pages use the full helper rail.
 - Mobile auth pages use the compact helper summary instead of the large helper rail.
+
+Historical note: before the release cut, header/logo work was verified on
+AtlasFront main `87aa6ef` and the logo shape fix landed on `b0c0dfb`. The
+current released baseline is AtlasFront `v0.11.1-alpha.0` (`1192447`).
 
 Important: current repos + localhost are ahead of the older Open Design auth
 HTML previews. Do not treat old auth previews as current implementation. If
@@ -66,10 +62,10 @@ files" everywhere.
 
 Homepage brand treatment is the default for auth/account pages too. Auth pages
 keep the simple auth-only header, but the logo mark, wordmark color, and brand
-positioning now match the homepage through AtlasFront main `87aa6ef`.
+positioning match the homepage through AtlasFront `0.11.1-alpha.0`.
 
-- Use the homepage logo mark: `34px` square, `12px` radius, green-to-blue
-  gradient and shadow resolved through the `daymarkProductMarketing` preset.
+- Use the homepage logo mark: `34px` square, `12px` radius (rounded square),
+  green-to-blue gradient and shadow resolved through the `daymarkProductMarketing` preset.
 - Use homepage brand text treatment: foreground color, `18px`, semibold,
   `letter-spacing: -0.01em`, `11px` gap from mark.
 - Desktop auth header target: `80px` header band, top edge at `0`, contents
@@ -88,7 +84,7 @@ defaults. Do not patch this per Daymark route with one-off page CSS.
 
 ## AtlasFront primitive status
 
-These primitives are now part of the shipped AtlasFront auth visual system or
+These primitives are part of the shipped AtlasFront auth visual system or
 are covered by the shipped composition:
 
 - Auth split shell with form slot, helper rail slot, route switch rhythm, and
@@ -105,7 +101,7 @@ are covered by the shipped composition:
 Future Open Design work should reference these shipped AtlasFront primitives,
 not the older HTML preview's pre-ship stop-list.
 
-Header/logo primitives present on AtlasFront main `87aa6ef`:
+Header/logo primitives in AtlasFront `0.11.1-alpha.0`:
 
 - `ProductMarketingBrandMark`
 - `ProductMarketingBrandLink`
@@ -113,6 +109,9 @@ Header/logo primitives present on AtlasFront main `87aa6ef`:
   primitive
 - Daymark-specific header/logo geometry scoped to
   `[data-visual-preset="daymarkProductMarketing"]`
+
+See also: [`header-logo-visual-standard.md`](header-logo-visual-standard.md),
+[`../../docs/solutions/marketing-header-nav-reference.md`](../../docs/solutions/marketing-header-nav-reference.md).
 
 ## Keep unchanged
 

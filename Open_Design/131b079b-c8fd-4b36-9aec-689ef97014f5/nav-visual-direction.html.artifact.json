@@ -16,6 +16,6 @@
     "inferred": true,
     "reconciled": true,
     "navSync": "Direction B / Warm tint is the locked state. Direction A Frost glass is retained only as a rejected comparison label.",
-    "headerLogoStandard": "Use homepage brand treatment as the default Daymark header/logo standard. Current verified Daymark target is preset-scoped: 80px header band, 34px mark, 100px/24px desktop insets, 16px mobile inset. AtlasFront main 87aa6ef is the unreleased header/logo baseline. See header-logo-visual-standard.md."
+    "headerLogoStandard": "Use homepage brand treatment as the default Daymark header/logo standard. Current released baseline: Daymark 0.13.1-alpha.0 with AtlasFront 0.11.1-alpha.0. Preset-scoped target: 80px header band, 34px rounded-square mark, 100px/24px desktop insets, 16px mobile inset. See header-logo-visual-standard.md and docs/solutions/marketing-header-nav-reference.md."
   }
 }

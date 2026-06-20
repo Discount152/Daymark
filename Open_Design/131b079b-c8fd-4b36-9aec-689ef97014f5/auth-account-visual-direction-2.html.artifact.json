@@ -12,14 +12,14 @@
   ],
   "primary": false,
   "createdAt": "2026-06-20T15:55:58.410Z",
-  "updatedAt": "2026-06-20T21:00:30+02:00",
+  "updatedAt": "2026-06-21T01:30:00+02:00",
   "metadata": {
     "identifier": "auth-account-visual-direction",
     "artifactType": "text/html",
     "inferred": false,
     "duplicateOf": "auth-account-visual-direction.html",
     "sourceOfTruth": "Current repos + localhost; this duplicate preview is historical only.",
-    "supersededBy": "Daymark 0.13.0-alpha.0 with AtlasFront 0.11.0-alpha.0 auth visual primitives plus unreleased AtlasFront main 87aa6ef header/logo baseline",
-    "headerLogoStandard": "Historical duplicate. Current auth/header work should use homepage logo mark and preset-scoped homepage-aligned positioning per header-logo-visual-standard.md."
+    "supersededBy": "Daymark 0.13.1-alpha.0 with AtlasFront 0.11.1-alpha.0 header/logo/nav baseline",
+    "headerLogoStandard": "Historical duplicate. Current auth/header work uses released baseline Daymark 0.13.1-alpha.0 with AtlasFront 0.11.1-alpha.0. See header-logo-visual-standard.md and docs/solutions/marketing-header-nav-reference.md."
   }
 }

@@ -18,6 +18,6 @@
     "artifactType": "text/html",
     "inferred": false,
     "navSync": "Aligned 2026-06-20 to accepted localhost Warm tint / Direction B nav: transparent rest, Warm tint hover/open/scroll, detached content-sized popovers, trigger pointer, mobile accordion unchanged.",
-    "headerLogoStandard": "Homepage brand treatment is canonical. Current repo/localhost target uses the daymarkProductMarketing preset: 80px header band, 34px mark, 100px desktop brand left, 24px desktop right inset, 16px mobile inset. AtlasFront main 87aa6ef is the unreleased header/logo baseline; no AtlasFront release tag contains it yet. See header-logo-visual-standard.md."
+    "headerLogoStandard": "Homepage brand treatment is canonical. Current released baseline: Daymark 0.13.1-alpha.0 with AtlasFront 0.11.1-alpha.0. Preset-scoped target: 80px header band, 34px rounded-square mark, 100px desktop brand left, 24px desktop right inset, 16px mobile inset. See header-logo-visual-standard.md and docs/solutions/marketing-header-nav-reference.md."
   }
 }

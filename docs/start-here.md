@@ -92,7 +92,6 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 ### Working on onboarding / wizard
 - `src/platform/onboarding/` — types, draft generation, validation, wizard UI
-- [`solutions/warm-tint-detached-nav.md`](solutions/warm-tint-detached-nav.md) — Warm tint detached marketing nav (0.12.0)
 - [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md), [`solutions/redo-setup-wizard.md`](solutions/redo-setup-wizard.md)
 - [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md) — editability matrix (Sprint A)
 
@@ -109,6 +108,7 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 ### Working on product surface / marketing
 - [`product-surface-public-route-strategy-planning.md`](product-surface-public-route-strategy-planning.md) — Track A+B strategy (Sprint 2)
+- [`solutions/marketing-header-nav-reference.md`](solutions/marketing-header-nav-reference.md) — marketing header/nav + logo baseline reference (`0.13.1` / AtlasFront `0.11.1`)
 - Product homepage: `src/app/(daymark)/page.tsx`, `src/content/pages/product-home.content.ts` — AtlasFront product-marketing sections + `daymarkProductMarketing` preset
 - Templates starting points: `src/app/(daymark)/templates/page.tsx`, `src/content/pages/templates.content.ts` — [`templates-page-implementation-handoff.md`](templates-page-implementation-handoff.md)
 - AtlasFront reference: [`../AtlasFront/docs/product-marketing-visual-system.md`](../AtlasFront/docs/product-marketing-visual-system.md) (linked `@atlasfront/core`)

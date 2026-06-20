@@ -2,7 +2,9 @@
 
 ## [Unreleased]
 
-- Synced Open Design header/logo references to current repo/localhost baseline: AtlasFront main `87aa6ef` is the unreleased preset-driven header/logo fix; Daymark-specific `80px`/`100px`/`34px` values are scoped to `daymarkProductMarketing`, not AtlasFront universal defaults.
+- Synced Open Design and Daymark docs to released header/logo/nav baseline: Daymark `0.13.1-alpha.0` (`8f306cf`) requires AtlasFront `0.11.1-alpha.0` (`1192447`); Daymark-specific values remain scoped to `daymarkProductMarketing`.
+- Renamed Daymark solutions doc to `marketing-header-nav-reference.md` (from `warm-tint-detached-nav.md`) to reflect broader header/nav/logo reference scope.
+- Synced Open Design header/logo references to current repo/localhost baseline: preset-driven header/logo fix is released in AtlasFront `0.11.1-alpha.0`; Daymark-specific `80px`/`100px`/`34px` values are scoped to `daymarkProductMarketing`, not AtlasFront universal defaults.
 - Locked Daymark header/logo visual standard: homepage brand treatment is canonical across pages; auth/account should reuse homepage mark color and homepage-aligned header positioning through AtlasFront primitives.
 - Synced Open Design auth/account notes and artifact metadata to shipped repo state: Daymark `0.13.0-alpha.0` with AtlasFront `0.11.0-alpha.0`; localhost/repo now supersede older auth HTML previews.
 - Synced Open Design native nav preview and handoff notes to accepted localhost Warm tint / Direction B behavior; no Daymark or AtlasFront code changes.

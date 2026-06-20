@@ -12,27 +12,26 @@
     "zip"
   ],
   "createdAt": "2026-06-20T17:46:39+02:00",
-  "updatedAt": "2026-06-20T21:00:30+02:00",
+  "updatedAt": "2026-06-21T01:30:00+02:00",
   "metadata": {
     "identifier": "auth-account-visual-direction",
     "artifactType": "text/html",
     "sourceOfTruth": "Current repos + localhost. Older Open Design auth HTML previews are historical references only.",
     "scope": "Open Design reference only; no Daymark or AtlasFront implementation source changes.",
-    "supersededBy": "Daymark 0.13.0-alpha.0 with AtlasFront 0.11.0-alpha.0 auth visual primitives plus unreleased AtlasFront main 87aa6ef header/logo baseline",
+    "supersededBy": "Daymark 0.13.1-alpha.0 with AtlasFront 0.11.1-alpha.0 header/logo/nav baseline",
     "daymark": {
-      "main": "e48796b",
-      "latestRelease": "daymark-v0.13.0-alpha.0",
-      "releaseTagTarget": "db94583"
+      "latestRelease": "daymark-v0.13.1-alpha.0",
+      "releaseTagTarget": "8f306cf"
     },
     "atlasfront": {
-      "main": "87aa6ef",
-      "latestRelease": "atlasfront-v0.11.0-alpha.0",
-      "headerLogoBaseline": "87aa6ef",
-      "headerLogoBaselineReleased": false,
+      "latestRelease": "atlasfront-v0.11.1-alpha.0",
+      "releaseTagTarget": "1192447",
+      "headerLogoBaseline": "1192447",
+      "headerLogoBaselineReleased": true,
       "requiredByDaymark": true
     },
-    "implementationState": "Auth pages now use AtlasFront auth visual primitives; desktop uses full helper rail and mobile uses compact helper summary.",
-    "headerLogoStandard": "Historical auth preview is superseded by current repos/localhost. Auth uses homepage logo treatment and homepage-aligned positioning through the daymarkProductMarketing preset: 80px header band, 34px mark, 100px desktop brand left, 24px desktop right inset, 16px mobile inset. AtlasFront main 87aa6ef is the unreleased header/logo baseline.",
+    "implementationState": "Auth pages use AtlasFront auth visual primitives; desktop uses full helper rail and mobile uses compact helper summary.",
+    "headerLogoStandard": "Historical auth preview is superseded by current repos/localhost. Released baseline: Daymark 0.13.1-alpha.0 with AtlasFront 0.11.1-alpha.0. Auth uses homepage logo treatment and homepage-aligned positioning through the daymarkProductMarketing preset: 80px header band, 34px rounded-square mark, 100px desktop brand left, 24px desktop right inset, 16px mobile inset.",
     "referenceImage": "mqmis3j5-image.png",
     "routes": [
       "/sign-in",
