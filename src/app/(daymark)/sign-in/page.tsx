@@ -1,25 +1,21 @@
-import { auth, signIn, signOut } from "@/auth";
-import { Container } from "@atlasfront/core/components/layout/container";
+import Link from "next/link";
+
+import { AuthErrorMessage } from "@/components/auth/auth-error-message";
+import { AuthPageShell } from "@/components/auth/auth-page-shell";
+import { EmailSignInForm } from "@/components/auth/email-sign-in-form";
+import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
 import { Button } from "@atlasfront/core/components/ui/button";
-import { FormMessage } from "@atlasfront/core/components/ui/form-message";
+import { signInPageCopy } from "@/lib/auth/auth-page-copy";
+import { CREATE_ACCOUNT_PATH } from "@/lib/auth/auth-routes";
+import { appendCallbackUrl, safeCallbackUrl } from "@/lib/auth/safe-callback-url";
 import { buildPageMetadata } from "@/lib/metadata";
+import { auth, signOut } from "@/auth";
 
 export const metadata = buildPageMetadata({
-  title: "Sign in to Daymark",
-  description: "Use Google to continue to Daymark.",
+  title: signInPageCopy.title,
+  description: signInPageCopy.description,
   pathname: "/sign-in",
 });
-
-const DEFAULT_POST_SIGN_IN_PATH = "/app";
-
-/** Only allow same-site relative paths as a post-login destination (guards against open redirects). */
-function safeCallbackUrl(raw: string | string[] | undefined): string {
-  const value = Array.isArray(raw) ? raw[0] : raw;
-  if (value && value.startsWith("/") && !value.startsWith("//")) {
-    return value;
-  }
-  return DEFAULT_POST_SIGN_IN_PATH;
-}
 
 type SignInPageProps = {
   searchParams: Promise<{
@@ -32,12 +28,6 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
   const { callbackUrl, error } = await searchParams;
   const session = await auth();
   const destination = safeCallbackUrl(callbackUrl);
-  const hasError = Boolean(error);
-
-  async function signInWithGoogle() {
-    "use server";
-    await signIn("google", { redirectTo: destination });
-  }
 
   async function signOutAndReturn() {
     "use server";
@@ -48,46 +38,65 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
     session?.user?.email ?? session?.user?.name ?? "your account";
 
   return (
-    <Container size="narrow" className="py-16 sm:py-24">
-      <div className="mx-auto max-w-md space-y-8 text-center">
-        <div className="space-y-3">
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Sign in to Daymark
-          </h1>
-          <p className="text-muted-foreground">Use Google to continue.</p>
+    <AuthPageShell
+      title={signInPageCopy.title}
+      description={signInPageCopy.description}
+      footer="Daymark saves your sites, drafts, and published snapshots to your account."
+    >
+      <AuthErrorMessage
+        error={error}
+        callbackUrl={destination}
+        entryPath="/sign-in"
+      />
+
+      {session?.user ? (
+        <div className="space-y-4">
+          <p className="text-sm text-muted-foreground">
+            You are signed in as {signedInLabel}.
+          </p>
+          <div className="flex flex-col gap-3">
+            <Button href={destination}>Go to app</Button>
+            <form action={signOutAndReturn}>
+              <Button type="submit" variant="outline" className="w-full">
+                Sign out
+              </Button>
+            </form>
+          </div>
         </div>
+      ) : (
+        <div className="space-y-6">
+          <GoogleSignInButton callbackUrl={destination} />
 
-        {hasError ? (
-          <FormMessage tone="error">
-            We couldn&apos;t sign you in. Please try again.
-          </FormMessage>
-        ) : null}
-
-        {session?.user ? (
-          <div className="space-y-4">
-            <p className="text-sm text-muted-foreground">
-              You are signed in as {signedInLabel}.
-            </p>
-            <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-              <Button href={destination}>Go to app</Button>
-              <form action={signOutAndReturn}>
-                <Button type="submit" variant="outline">
-                  Sign out
-                </Button>
-              </form>
+          <div className="relative">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t border-border" aria-hidden="true" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-surface px-2 text-muted-foreground">or</span>
             </div>
           </div>
-        ) : (
-          <form action={signInWithGoogle} className="flex justify-center">
-            <Button type="submit">Sign in with Google</Button>
-          </form>
-        )}
 
-        <p className="text-xs text-muted-foreground">
-          Daymark uses Google sign-in to save your sites, drafts, and published
-          snapshots.
-        </p>
-      </div>
-    </Container>
+          <EmailSignInForm callbackUrl={destination} />
+
+          <p className="text-center text-sm">
+            <Link
+              href={appendCallbackUrl("/forgot-password", destination)}
+              className="text-foreground underline-offset-4 hover:underline"
+            >
+              {signInPageCopy.forgotPasswordLabel}
+            </Link>
+          </p>
+
+          <p className="text-center text-sm">
+            <Link
+              href={appendCallbackUrl(CREATE_ACCOUNT_PATH, destination)}
+              className="text-foreground underline-offset-4 hover:underline"
+            >
+              {signInPageCopy.createAccountLink.label}
+            </Link>
+          </p>
+        </div>
+      )}
+    </AuthPageShell>
   );
 }

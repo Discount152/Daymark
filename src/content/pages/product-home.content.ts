@@ -38,7 +38,7 @@ export const productHomeContent = {
       "Daymark guides beginners from a starting point to preview-ready pages, then prepares the final website files for hosting wherever they choose.",
     primaryCta: {
       label: "Create your site",
-      href: "/sign-in",
+      href: "/create-account",
       icon: "arrow-right",
     },
     secondaryCta: {
@@ -224,7 +224,7 @@ export const productHomeContent = {
   finalCta: {
     title: "Start from a page shape, then make it yours.",
     body: "Use a guided template, preview the result, and prepare a handoff package for the hosting path you choose.",
-    primaryCta: { label: "Create your site", href: "/sign-in", icon: "arrow-right" },
+    primaryCta: { label: "Create your site", href: "/create-account", icon: "arrow-right" },
     secondaryCta: {
       label: "Explore templates",
       href: "/templates",

@@ -1,5 +1,6 @@
 import { auth } from "@/auth";
 import { Container } from "@atlasfront/core/components/layout/container";
+import { requireAppAccess } from "@/lib/auth/require-app-access";
 import { buildPageMetadata } from "@/lib/metadata";
 import { createSiteFromOnboarding } from "@/platform/onboarding/create-site-from-onboarding";
 import { ONBOARDING_FIRST_SECTION_ID } from "@/platform/onboarding/build-onboarding-draft";
@@ -25,11 +26,7 @@ export default async function NewSitePage({ searchParams }: NewSitePageProps) {
   const query = await searchParams;
   const initialArchetypeId = parseTemplateSearchParam(query.template);
   const setupPath = buildNewSiteSetupPath(initialArchetypeId ?? undefined);
-  const session = await auth();
-
-  if (!session?.user?.id) {
-    redirect(`/sign-in?callbackUrl=${encodeURIComponent(setupPath)}`);
-  }
+  await requireAppAccess(setupPath);
 
   async function createSiteAction(payload: OnboardingAnswers) {
     "use server";

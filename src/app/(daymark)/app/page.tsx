@@ -1,11 +1,11 @@
-import { auth, signOut } from "@/auth";
+import { signOut } from "@/auth";
 import { AppSitesPanel } from "@/components/app/app-sites-panel";
 import type { DashboardFolder, DashboardSite } from "@/components/app/dashboard-site-types";
 import { Container } from "@atlasfront/core/components/layout/container";
 import { Button } from "@atlasfront/core/components/ui/button";
+import { requireAppAccess } from "@/lib/auth/require-app-access";
 import { prisma } from "@/lib/prisma";
 import { buildPageMetadata } from "@/lib/metadata";
-import { redirect } from "next/navigation";
 
 export const metadata = buildPageMetadata({
   title: "Daymark app",
@@ -14,11 +14,7 @@ export const metadata = buildPageMetadata({
 });
 
 export default async function AppLandingPage() {
-  const session = await auth();
-
-  if (!session?.user?.id) {
-    redirect("/sign-in?callbackUrl=/app");
-  }
+  const session = await requireAppAccess("/app");
 
   async function signOutAction() {
     "use server";

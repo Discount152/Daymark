@@ -111,6 +111,6 @@ export const productMarketingNavGroups: ProductMarketingNavGroup[] = [
 
 export const productMarketingHeaderCta: ProductMarketingCta = {
   label: "Create your site",
-  href: "/sign-in",
+  href: "/create-account",
   icon: "arrow-right",
 };

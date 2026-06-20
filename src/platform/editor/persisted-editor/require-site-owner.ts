@@ -1,7 +1,7 @@
-import { auth } from "@/auth";
+import { requireAppAccess } from "@/lib/auth/require-app-access";
 import { prisma } from "@/lib/prisma";
 import type { Site } from "@prisma/client";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import type { Session } from "next-auth";
 
 export type SiteOwnerSession = Session & {
@@ -15,17 +15,14 @@ export type SiteOwnerContext = {
 
 /**
  * Requires a signed-in user who owns the site. Unsigned → sign-in redirect.
+ * Email/password accounts must finish profile setup before reaching /app routes.
  * Missing or non-owned site → notFound() (no existence leak).
  */
 export async function requireSiteOwner(
   siteId: string,
   callbackUrl: string,
 ): Promise<SiteOwnerContext> {
-  const session = await auth();
-
-  if (!session?.user?.id) {
-    redirect(`/sign-in?callbackUrl=${encodeURIComponent(callbackUrl)}`);
-  }
+  const session = await requireAppAccess(callbackUrl);
 
   const site = await prisma.site.findFirst({
     where: {

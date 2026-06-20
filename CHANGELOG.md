@@ -6,6 +6,21 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 
 ## [Unreleased]
 
+### Added
+- **Email/password accounts** alongside Google — verification email, password creation, profile setup, forgot/reset password, and Credentials sign-in with Argon2id hashes.
+- Auth routes: `/create-account`, `/create-account/check-email`, `/create-account/create-password`, `/create-account/profile`, `/sign-in/password`, `/forgot-password`, `/reset-password`, and `/api/auth/email/verify-signup` (legacy `/sign-in/check-email`, `/sign-in/create-password`, `/sign-in/profile` aliases retained).
+- [`docs/account-creation-flow.md`](docs/account-creation-flow.md) — flow, session strategy checkpoint, env vars.
+
+### Changed
+- `/sign-in` — **Continue with Google** + **Continue with email**; preserves `callbackUrl` (including `/app/sites/new?template=…`).
+- **Split auth entry points** — `/sign-in` for returning users; `/create-account` for new users. Marketing “Create your site” CTAs point to `/create-account`. Unauthenticated new-site wizard visits redirect to `/create-account`; other app/editor routes redirect to `/sign-in`.
+
+### Fixed
+- Email/password sign-in after password creation — Auth.js Credentials always writes a JWT cookie, which is incompatible with database sessions; password flows now create a Prisma `Session` row and set the Auth.js session cookie directly so `/sign-in/profile` and `/app` recognize the user.
+- **Forgot password** discoverability — link on `/sign-in` and next to the password field on `/sign-in/password`; dev reset link shown inline when `EMAIL_PROVIDER=console`.
+- Password requirements — minimum 8 characters with at least one capital letter, number, and symbol; shown on create/reset password forms and enforced server-side.
+- Google sign-in — moved to a dedicated server action (fixes PKCE cookie issues with inline page actions); enabled email account linking when Google email matches an existing user.
+
 ## [0.12.0-alpha.0] - 2026-06-20
 
 ### Changed

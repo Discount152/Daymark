@@ -15,6 +15,7 @@ Daymark is the **self-service website builder product**. It is built on the **At
 | **Dev URL** | http://localhost:3001 |
 | **Database** | PostgreSQL via Prisma — one DB per deploy |
 | **Auth** | Auth.js (Google) + Prisma adapter |
+| **Email/password auth** | Verification link, password setup, profile gate, forgot/reset — see [`account-creation-flow.md`](account-creation-flow.md) |
 | **Naming** | Atlas = umbrella · AtlasFront = framework · **Daymark** = this product (placeholder name) |
 
 ---
@@ -60,7 +61,18 @@ Daymark is the **self-service website builder product**. It is built on the **At
 | ---- | ----- |
 | `/` | Daymark product marketing homepage |
 | `/templates` | Public starting-point picker — links into wizard with `?template=` |
-| `/sign-in` | Google sign-in (Auth.js) |
+| `/sign-in` | Returning users — Google + email/password sign-in |
+| `/create-account` | New users — Google + email account creation |
+| `/create-account/check-email` | After requesting email verification |
+| `/create-account/create-password` | Verified new users create a password |
+| `/create-account/profile` | New email users complete profile before `/app` |
+| `/sign-in/password` | Password sign-in for existing email accounts |
+| `/sign-in/check-email` | Legacy alias → `/create-account/check-email` |
+| `/sign-in/create-password` | Legacy alias for password setup |
+| `/sign-in/profile` | Legacy alias for profile setup |
+| `/forgot-password` | Request password reset (generic response) |
+| `/reset-password` | Set a new password from reset link |
+| `/api/auth/email/verify-signup` | Consumes signup verification email link |
 | `/app` | Signed-in workspace — site list, folder filters, **Manage sites** |
 | `/app/sites/new` | **Get-started wizard** — creates Site + PageDraft from answers; `?template=` preserves a chosen starting point |
 | `/app/sites/[siteId]/setup` | **Redo setup** — reapply wizard to existing site (homepage draft only) |
@@ -80,6 +92,7 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 ### Working on onboarding / wizard
 - `src/platform/onboarding/` — types, draft generation, validation, wizard UI
+- [`solutions/warm-tint-detached-nav.md`](solutions/warm-tint-detached-nav.md) — Warm tint detached marketing nav (0.12.0)
 - [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md), [`solutions/redo-setup-wizard.md`](solutions/redo-setup-wizard.md)
 - [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md) — editability matrix (Sprint A)
 

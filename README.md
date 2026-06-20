@@ -6,8 +6,9 @@ Daymark is a **self-service website builder** — sign in, run a guided get-star
 
 ## What works today
 
-- **Google sign-in** (`/sign-in`) via Auth.js + Prisma adapter
-- **Product homepage** at `/` — approved Open Design product-marketing direction via AtlasFront preset + sections (guided flow, template showcase, hosting handoff)
+- **Google sign-in** (`/sign-in`) and **Create account** (`/create-account`) via Auth.js + Prisma adapter
+- **Email/password accounts** — verify email, create password, profile setup, forgot/reset password
+- **Product homepage** at `/` — Open Design product-marketing direction via AtlasFront preset + sections; **Warm tint detached-transparent** marketing nav mega-menu (`0.12.0-alpha.0`)
 - **App workspace** at `/app` — signed-in site list with draft/published status badges, **folder filter chips**, and **Manage sites**
 - **Get-started wizard** at `/app/sites/new` — six archetypes, per-archetype branch questions, optional image URLs, weekly hours (local business), proof/review, personalized homepage draft
 - **Redo setup** at `/app/sites/[siteId]/setup` — re-run the wizard; replaces homepage draft only (slug, status, snapshots preserved)
@@ -62,7 +63,7 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 | `pnpm start`       | Serve production build on port 3001          |
 | `pnpm lint`        | ESLint                                       |
 | `pnpm typecheck`   | `tsc --noEmit`                               |
-| `pnpm test`        | Vitest — **66 tests** (onboarding, publish, sites, editor) |
+| `pnpm test`        | Vitest — **108 tests** (onboarding, publish, sites, editor, auth) |
 | `pnpm db:migrate`  | `prisma migrate dev`                         |
 | `pnpm db:generate` | Regenerate Prisma client after schema changes |
 
@@ -105,8 +106,10 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 
 ## Status
 
-**Current release:** `0.9.0-alpha.0` — editable marketing CTA (see [`CHANGELOG.md`](CHANGELOG.md)).
+**Current release:** `0.12.0-alpha.0` — Warm tint detached-transparent marketing nav + Open Design nav sync (requires AtlasFront `atlasfront-v0.10.0-alpha.0`). See [`CHANGELOG.md`](CHANGELOG.md) and [`docs/dependency-compatibility.md`](docs/dependency-compatibility.md).
 
 **Phase 1 self-service ingestion and workspace (wizard, site manager, folders, redo setup, publish, in-Daymark preview) — shipped.**
+
+**Product marketing (shipped):** Homepage PM visual system (`0.10.0`), mega-menu nav IA (`0.11.0`), Warm tint detached popovers (`0.12.0`).
 
 **Next (authorized):** **Move 2 — Editable generated sections** continues with `faq-preview`, then `testimonials-preview` (`marketing-cta` shipped in `0.9.0-alpha.0`). See [`docs/completion-loop-reality-audit.md`](docs/completion-loop-reality-audit.md) for the editability matrix and slice order.
