@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { AuthPageShell } from "@/components/auth/auth-page-shell";
+
+import { InlineSecurityNotice } from "@atlasfront/core/components/auth/inline-security-notice";
+import { AuthRouteLayout } from "@/components/auth/auth-route-layout";
 import { appendCallbackUrl } from "@/lib/auth/safe-callback-url";
 
 type CheckEmailViewProps = {
@@ -18,10 +20,16 @@ export function CheckEmailView({
   backLabel,
 }: CheckEmailViewProps) {
   return (
-    <AuthPageShell
+    <AuthRouteLayout
+      routeKey="check-email"
       title="Check your email"
       description="We sent a one-time verification link. Open it on this device to continue."
     >
+      <InlineSecurityNotice tone="info">
+        Verification protects your account and keeps the saved site work tied to
+        the right email.
+      </InlineSecurityNotice>
+
       <p className="text-sm text-muted-foreground">
         {email
           ? `If ${email} is eligible for a new account, you’ll see a message from Daymark shortly.`
@@ -58,6 +66,6 @@ export function CheckEmailView({
           {backLabel}
         </Link>
       </p>
-    </AuthPageShell>
+    </AuthRouteLayout>
   );
 }

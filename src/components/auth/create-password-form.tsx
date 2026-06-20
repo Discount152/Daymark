@@ -9,7 +9,8 @@ import {
   submitCreatePassword,
   type EmailAuthActionState,
 } from "@/app/actions/email-auth";
-import { PasswordRequirementsHint } from "@/components/auth/password-requirements-hint";
+import { PasswordRequirementsChecklist } from "@atlasfront/core/components/auth/password-requirements-checklist";
+import { PASSWORD_REQUIREMENTS } from "@/lib/auth/password-policy";
 
 const initialState: EmailAuthActionState = {};
 const passwordRequirementsId = "password-requirements";
@@ -48,7 +49,10 @@ export function CreatePasswordForm({
           aria-describedby={passwordRequirementsId}
         />
         <div className="mt-2">
-          <PasswordRequirementsHint id={passwordRequirementsId} />
+          <PasswordRequirementsChecklist
+            id={passwordRequirementsId}
+            items={PASSWORD_REQUIREMENTS}
+          />
         </div>
       </div>
 

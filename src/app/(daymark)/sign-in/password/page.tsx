@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { AuthPageShell } from "@/components/auth/auth-page-shell";
+
+import { AuthRouteLayout } from "@/components/auth/auth-route-layout";
 import { PasswordSignInForm } from "@/components/auth/password-sign-in-form";
-import {
-  appendCallbackUrl,
-  safeCallbackUrl,
-} from "@/lib/auth/safe-callback-url";
+import { buildAuthRouteSwitch } from "@/lib/auth/auth-route-switch";
+import { CREATE_ACCOUNT_PATH, SIGN_IN_PATH } from "@/lib/auth/auth-routes";
 import { normalizeEmail } from "@/lib/auth/normalize-email";
+import { appendCallbackUrl, safeCallbackUrl } from "@/lib/auth/safe-callback-url";
 import { buildPageMetadata } from "@/lib/metadata";
 import { redirect } from "next/navigation";
 
@@ -30,26 +30,33 @@ export default async function PasswordSignInPage({
   const callbackUrl = safeCallbackUrl(query.callbackUrl);
 
   if (!emailRaw) {
-    redirect(appendCallbackUrl("/sign-in", callbackUrl));
+    redirect(appendCallbackUrl(SIGN_IN_PATH, callbackUrl));
   }
 
   const email = normalizeEmail(emailRaw);
 
   return (
-    <AuthPageShell
+    <AuthRouteLayout
+      routeKey="password-sign-in"
       title="Sign in with password"
       description="We’ll bring you back to where you left off."
+      routeSwitch={buildAuthRouteSwitch(
+        "New to Daymark?",
+        "Create an account",
+        CREATE_ACCOUNT_PATH,
+        callbackUrl,
+      )}
     >
       <PasswordSignInForm email={email} callbackUrl={callbackUrl} />
 
       <p className="text-sm">
         <Link
-          href={appendCallbackUrl("/sign-in", callbackUrl)}
+          href={appendCallbackUrl(SIGN_IN_PATH, callbackUrl)}
           className="text-muted-foreground underline-offset-4 hover:underline"
         >
           Back to sign in
         </Link>
       </p>
-    </AuthPageShell>
+    </AuthRouteLayout>
   );
 }

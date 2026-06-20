@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { AuthPageShell } from "@/components/auth/auth-page-shell";
+
+import { AuthRouteLayout } from "@/components/auth/auth-route-layout";
 import { ResetPasswordForm } from "@/components/auth/reset-password-form";
-import {
-  appendCallbackUrl,
-  safeCallbackUrl,
-} from "@/lib/auth/safe-callback-url";
+import { buildAuthRouteSwitch } from "@/lib/auth/auth-route-switch";
+import { SIGN_IN_PATH } from "@/lib/auth/auth-routes";
+import { appendCallbackUrl, safeCallbackUrl } from "@/lib/auth/safe-callback-url";
 import { buildPageMetadata } from "@/lib/metadata";
 import { redirect } from "next/navigation";
 
@@ -33,20 +33,27 @@ export default async function ResetPasswordPage({
   }
 
   return (
-    <AuthPageShell
+    <AuthRouteLayout
+      routeKey="reset-password"
       title="Create a new password"
       description="Choose a strong password for your Daymark account."
+      routeSwitch={buildAuthRouteSwitch(
+        "Ready to sign in?",
+        "Sign in",
+        SIGN_IN_PATH,
+        callbackUrl,
+      )}
     >
       <ResetPasswordForm token={token} callbackUrl={callbackUrl} />
 
       <p className="text-sm">
         <Link
-          href={appendCallbackUrl("/sign-in", callbackUrl)}
+          href={appendCallbackUrl(SIGN_IN_PATH, callbackUrl)}
           className="text-muted-foreground underline-offset-4 hover:underline"
         >
           Back to sign in
         </Link>
       </p>
-    </AuthPageShell>
+    </AuthRouteLayout>
   );
 }

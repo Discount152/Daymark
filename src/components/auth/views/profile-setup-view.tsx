@@ -1,4 +1,4 @@
-import { AuthPageShell } from "@/components/auth/auth-page-shell";
+import { AuthRouteLayout } from "@/components/auth/auth-route-layout";
 import { ProfileSetupForm } from "@/components/auth/profile-setup-form";
 
 type ProfileSetupViewProps = {
@@ -11,11 +11,12 @@ export function ProfileSetupView({
   defaultName,
 }: ProfileSetupViewProps) {
   return (
-    <AuthPageShell
+    <AuthRouteLayout
+      routeKey="profile"
       title="Set up your profile"
       description="We’ll bring you back to where you left off."
     >
       <ProfileSetupForm callbackUrl={callbackUrl} defaultName={defaultName} />
-    </AuthPageShell>
+    </AuthRouteLayout>
   );
 }

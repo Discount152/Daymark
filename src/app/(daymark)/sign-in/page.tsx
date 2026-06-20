@@ -1,15 +1,13 @@
-import Link from "next/link";
-
+import { auth, signOut } from "@/auth";
 import { AuthErrorMessage } from "@/components/auth/auth-error-message";
-import { AuthPageShell } from "@/components/auth/auth-page-shell";
-import { EmailSignInForm } from "@/components/auth/email-sign-in-form";
-import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
+import { AuthGoogleEmailEntry } from "@/components/auth/auth-google-email-entry";
+import { AuthRouteLayout } from "@/components/auth/auth-route-layout";
 import { Button } from "@atlasfront/core/components/ui/button";
 import { signInPageCopy } from "@/lib/auth/auth-page-copy";
+import { buildAuthRouteSwitch } from "@/lib/auth/auth-route-switch";
 import { CREATE_ACCOUNT_PATH } from "@/lib/auth/auth-routes";
-import { appendCallbackUrl, safeCallbackUrl } from "@/lib/auth/safe-callback-url";
+import { safeCallbackUrl } from "@/lib/auth/safe-callback-url";
 import { buildPageMetadata } from "@/lib/metadata";
-import { auth, signOut } from "@/auth";
 
 export const metadata = buildPageMetadata({
   title: signInPageCopy.title,
@@ -38,10 +36,16 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
     session?.user?.email ?? session?.user?.name ?? "your account";
 
   return (
-    <AuthPageShell
+    <AuthRouteLayout
+      routeKey="sign-in"
       title={signInPageCopy.title}
       description={signInPageCopy.description}
-      footer="Daymark saves your sites, drafts, and published snapshots to your account."
+      routeSwitch={buildAuthRouteSwitch(
+        "New to Daymark?",
+        "Create an account",
+        CREATE_ACCOUNT_PATH,
+        destination,
+      )}
     >
       <AuthErrorMessage
         error={error}
@@ -64,39 +68,15 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
           </div>
         </div>
       ) : (
-        <div className="space-y-6">
-          <GoogleSignInButton callbackUrl={destination} />
-
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t border-border" aria-hidden="true" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-surface px-2 text-muted-foreground">or</span>
-            </div>
-          </div>
-
-          <EmailSignInForm callbackUrl={destination} />
-
-          <p className="text-center text-sm">
-            <Link
-              href={appendCallbackUrl("/forgot-password", destination)}
-              className="text-foreground underline-offset-4 hover:underline"
-            >
-              {signInPageCopy.forgotPasswordLabel}
-            </Link>
-          </p>
-
-          <p className="text-center text-sm">
-            <Link
-              href={appendCallbackUrl(CREATE_ACCOUNT_PATH, destination)}
-              className="text-foreground underline-offset-4 hover:underline"
-            >
-              {signInPageCopy.createAccountLink.label}
-            </Link>
-          </p>
-        </div>
+        <AuthGoogleEmailEntry
+          mode="sign-in"
+          callbackUrl={destination}
+          createAccountHref={CREATE_ACCOUNT_PATH}
+          createAccountLabel={signInPageCopy.createAccountLink.label}
+          forgotPasswordHref="/forgot-password"
+          forgotPasswordLabel={signInPageCopy.forgotPasswordLabel}
+        />
       )}
-    </AuthPageShell>
+    </AuthRouteLayout>
   );
 }

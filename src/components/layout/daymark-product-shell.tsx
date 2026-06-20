@@ -1,9 +1,10 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 import { SiteFooter } from "@atlasfront/core/components/layout/site-footer";
 import { SiteHeader } from "@atlasfront/core/components/layout/site-header";
 import { ProductMarketingHeader } from "@atlasfront/core/components/layout/product-marketing-header";
-import { usePathname } from "next/navigation";
 import {
   footerExploreLinks,
   footerLegalLinks,
@@ -19,12 +20,24 @@ type DaymarkProductShellProps = {
   children: React.ReactNode;
 };
 
-/** Daymark product marketing + signed-in app chrome — not used on tenant site preview routes. */
-export function DaymarkProductShell({ children }: DaymarkProductShellProps) {
-  const pathname = usePathname();
-  const isProductMarketingSurface =
-    pathname === "/" || pathname === "/templates";
+function isAuthSurface(pathname: string): boolean {
+  return (
+    pathname === "/sign-in" ||
+    pathname.startsWith("/sign-in/") ||
+    pathname === "/create-account" ||
+    pathname.startsWith("/create-account/") ||
+    pathname === "/forgot-password" ||
+    pathname === "/reset-password"
+  );
+}
 
+function DaymarkStandardShell({
+  children,
+  isProductMarketingSurface,
+}: {
+  children: React.ReactNode;
+  isProductMarketingSurface: boolean;
+}) {
   return (
     <>
       {isProductMarketingSurface ? (
@@ -51,5 +64,23 @@ export function DaymarkProductShell({ children }: DaymarkProductShellProps) {
         footerLegalLinks={footerLegalLinks}
       />
     </>
+  );
+}
+
+/** Daymark product marketing + signed-in app chrome — not used on tenant site preview routes. */
+export function DaymarkProductShell({ children }: DaymarkProductShellProps) {
+  const pathname = usePathname();
+
+  if (isAuthSurface(pathname)) {
+    return <main className="flex-1">{children}</main>;
+  }
+
+  const isProductMarketingSurface =
+    pathname === "/" || pathname === "/templates";
+
+  return (
+    <DaymarkStandardShell isProductMarketingSurface={isProductMarketingSurface}>
+      {children}
+    </DaymarkStandardShell>
   );
 }

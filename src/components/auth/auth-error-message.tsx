@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { FormMessage } from "@atlasfront/core/components/ui/form-message";
+
+import { InlineSecurityNotice } from "@atlasfront/core/components/auth/inline-security-notice";
 import { resolveAuthErrorMessage } from "@/lib/auth/auth-error-messages";
 import { CREATE_ACCOUNT_PATH } from "@/lib/auth/auth-routes";
 import { appendCallbackUrl } from "@/lib/auth/safe-callback-url";
@@ -28,7 +29,7 @@ export function AuthErrorMessage({
 
   if (resolved.code === "verify" && entryPath === "/sign-in") {
     return (
-      <FormMessage tone="error">
+      <InlineSecurityNotice tone="error">
         That verification link expired or was already used.{" "}
         <Link
           href={appendCallbackUrl(CREATE_ACCOUNT_PATH, callbackUrl)}
@@ -37,9 +38,11 @@ export function AuthErrorMessage({
           Create an account
         </Link>{" "}
         to try again.
-      </FormMessage>
+      </InlineSecurityNotice>
     );
   }
 
-  return <FormMessage tone="error">{resolved.message}</FormMessage>;
+  return (
+    <InlineSecurityNotice tone="error">{resolved.message}</InlineSecurityNotice>
+  );
 }

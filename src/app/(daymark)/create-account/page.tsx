@@ -1,13 +1,12 @@
-import Link from "next/link";
 import { auth, signOut } from "@/auth";
 import { AuthErrorMessage } from "@/components/auth/auth-error-message";
-import { AuthPageShell } from "@/components/auth/auth-page-shell";
-import { EmailCreateAccountForm } from "@/components/auth/email-create-account-form";
-import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
+import { AuthGoogleEmailEntry } from "@/components/auth/auth-google-email-entry";
+import { AuthRouteLayout } from "@/components/auth/auth-route-layout";
 import { Button } from "@atlasfront/core/components/ui/button";
 import { createAccountPageCopy } from "@/lib/auth/auth-page-copy";
+import { buildAuthRouteSwitch } from "@/lib/auth/auth-route-switch";
 import { SIGN_IN_PATH } from "@/lib/auth/auth-routes";
-import { appendCallbackUrl, safeCallbackUrl } from "@/lib/auth/safe-callback-url";
+import { safeCallbackUrl } from "@/lib/auth/safe-callback-url";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({
@@ -39,10 +38,16 @@ export default async function CreateAccountPage({
     session?.user?.email ?? session?.user?.name ?? "your account";
 
   return (
-    <AuthPageShell
+    <AuthRouteLayout
+      routeKey="create-account"
       title={createAccountPageCopy.title}
       description={createAccountPageCopy.description}
-      footer="Daymark saves your sites, drafts, and published snapshots to your account."
+      routeSwitch={buildAuthRouteSwitch(
+        "Already have an account?",
+        "Sign in",
+        SIGN_IN_PATH,
+        destination,
+      )}
     >
       <AuthErrorMessage
         error={error}
@@ -65,30 +70,13 @@ export default async function CreateAccountPage({
           </div>
         </div>
       ) : (
-        <div className="space-y-6">
-          <GoogleSignInButton callbackUrl={destination} />
-
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t border-border" aria-hidden="true" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-surface px-2 text-muted-foreground">or</span>
-            </div>
-          </div>
-
-          <EmailCreateAccountForm callbackUrl={destination} />
-
-          <p className="text-center text-sm">
-            <Link
-              href={appendCallbackUrl(SIGN_IN_PATH, destination)}
-              className="text-foreground underline-offset-4 hover:underline"
-            >
-              {createAccountPageCopy.signInLink.label}
-            </Link>
-          </p>
-        </div>
+        <AuthGoogleEmailEntry
+          mode="create-account"
+          callbackUrl={destination}
+          signInHref={SIGN_IN_PATH}
+          signInLabel={createAccountPageCopy.signInLink.label}
+        />
       )}
-    </AuthPageShell>
+    </AuthRouteLayout>
   );
 }

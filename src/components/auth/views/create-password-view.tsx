@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { AuthPageShell } from "@/components/auth/auth-page-shell";
+
+import { AuthRouteLayout } from "@/components/auth/auth-route-layout";
 import { CreatePasswordForm } from "@/components/auth/create-password-form";
 import { appendCallbackUrl } from "@/lib/auth/safe-callback-url";
 
@@ -19,7 +20,8 @@ export function CreatePasswordView({
   backLabel,
 }: CreatePasswordViewProps) {
   return (
-    <AuthPageShell
+    <AuthRouteLayout
+      routeKey="create-password"
       title="Create a password"
       description={
         email
@@ -37,6 +39,6 @@ export function CreatePasswordView({
           {backLabel}
         </Link>
       </p>
-    </AuthPageShell>
+    </AuthRouteLayout>
   );
 }
