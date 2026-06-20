@@ -18,7 +18,7 @@ Retroactive release buckets for Daymark product capability. Tags are annotated a
 | 0.9.0-alpha.0 | daymark-v0.9.0-alpha.0 | 4b1462c | 2026-06-14 | Feature | Editable marketing CTA | 4b1462c | lint + typecheck + 66 tests + build green | FAQ and testimonials preview still read-only |
 | 0.10.0-alpha.0 | daymark-v0.10.0-alpha.0 | 2c4ffbb | 2026-06-15 | Feature | Product marketing homepage + templates setup | 4b1462c..2c4ffbb | lint + typecheck + 72 tests + build green | Structural templates only; no export package |
 | 0.11.0-alpha.0 | daymark-v0.11.0-alpha.0 | 19c4cee | 2026-06-19 | Feature | Marketing nav mega-menu + homepage PM sync | 2c4ffbb..6337394 | lint + typecheck + 72 tests + build green | Structural templates only; no export package |
-| 0.12.0-alpha.0 | daymark-v0.12.0-alpha.0 | 3c938a0 | 2026-06-20 | Enhancement | Warm tint detached nav + Open Design sync | 19c4cee..89bd3a3 | lint + typecheck + 72 tests + build green | Structural templates only; no export package |
+| 0.12.0-alpha.0 | daymark-v0.12.0-alpha.0 | df5c2d2 | 2026-06-20 | Enhancement | Warm tint detached nav + Open Design sync | 19c4cee..89bd3a3 | lint + typecheck + 72 tests + build green | Structural templates only; no export package |
 
 ## Notes
 

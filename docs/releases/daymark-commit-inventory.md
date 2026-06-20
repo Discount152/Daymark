@@ -62,4 +62,4 @@ Boundary commits (last commit of each bucket) are marked **[tag]**.
 | 19c4cee | 2026-06-19 | chore(release): cut daymark v0.11.0-alpha.0 | Governance | 0.11.0-alpha.0 | docs-governance | Low | **[tag]** 0.11.0; release cut |
 | 3b4022f | 2026-06-19 | feat(marketing): enable detached transparent product-marketing header | Feature | 0.12.0-alpha.0 | product-marketing | Medium | `appearance="detached-transparent"` on product shell |
 | 89bd3a3 | 2026-06-20 | docs(open-design): sync Warm tint nav preview to accepted localhost | Docs | 0.12.0-alpha.0 | product-marketing | Low | O.D. nav preview + handoff decision sync |
-| 3c938a0 | 2026-06-20 | chore(release): cut daymark v0.12.0-alpha.0 | Governance | 0.12.0-alpha.0 | docs-governance | Low | **[tag]** 0.12.0; release cut |
+| df5c2d2 | 2026-06-20 | chore(release): cut daymark v0.12.0-alpha.0 | Governance | 0.12.0-alpha.0 | docs-governance | Low | **[tag]** 0.12.0; release cut |

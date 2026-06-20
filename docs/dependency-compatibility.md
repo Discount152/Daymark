@@ -10,7 +10,7 @@ Daymark consumes AtlasFront through `link:../AtlasFront` (`@atlasfront/core`). U
 
 | Daymark version | Daymark commit | Required AtlasFront tag/commit | AtlasFront package version | Notes |
 | --------------- | -------------- | ------------------------------ | -------------------------- | ----- |
-| 0.12.0-alpha.0 | 3c938a0 | **atlasfront-v0.10.0-alpha.0** (`bc0f1c8`) | 0.10.0-alpha.0 (informational) | Warm tint detached-transparent nav; Open Design nav sync |
+| 0.12.0-alpha.0 | df5c2d2 | **atlasfront-v0.10.0-alpha.0** (`bc0f1c8`) | 0.10.0-alpha.0 (informational) | Warm tint detached-transparent nav; Open Design nav sync |
 | 0.11.0-alpha.0 | 19c4cee | **atlasfront-v0.9.0-alpha.0** (`e021e77`) | 0.9.0-alpha.0 (informational) | Mega-menu nav, homepage PM parity, template belt wizard-link fix |
 | 0.10.0-alpha.0 | 2c4ffbb | **atlasfront-v0.8.0-alpha.0** (`835a66e`) | 0.8.0-alpha.0 (informational) | Product-marketing homepage, `/templates`, `TemplateGallerySection`, template-respecting wizard |
 | 0.9.0-alpha.0 | 4b1462c | atlasfront-v0.7.1-alpha.0 (09405ce) | 0.7.1-alpha.0 (informational) | Editable CTA; pre-product-marketing homepage |
