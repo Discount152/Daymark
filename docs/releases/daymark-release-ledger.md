@@ -19,7 +19,7 @@ Retroactive release buckets for Daymark product capability. Tags are annotated a
 | 0.10.0-alpha.0 | daymark-v0.10.0-alpha.0 | 2c4ffbb | 2026-06-15 | Feature | Product marketing homepage + templates setup | 4b1462c..2c4ffbb | lint + typecheck + 72 tests + build green | Structural templates only; no export package |
 | 0.11.0-alpha.0 | daymark-v0.11.0-alpha.0 | 19c4cee | 2026-06-19 | Feature | Marketing nav mega-menu + homepage PM sync | 2c4ffbb..6337394 | lint + typecheck + 72 tests + build green | Structural templates only; no export package |
 | 0.12.0-alpha.0 | daymark-v0.12.0-alpha.0 | df5c2d2 | 2026-06-20 | Enhancement | Warm tint detached nav + Open Design sync | 19c4cee..89bd3a3 | lint + typecheck + 72 tests + build green | Structural templates only; no export package |
-| 0.13.0-alpha.0 | daymark-v0.13.0-alpha.0 | f7fab27 | 2026-06-20 | Feature | Email/password accounts + auth visual system | df5c2d2..f7fab27 | lint + typecheck + 108 tests + build green | Production email provider not wired; no export package |
+| 0.13.0-alpha.0 | daymark-v0.13.0-alpha.0 | db94583 | 2026-06-20 | Feature | Email/password accounts + auth visual system | df5c2d2..f7fab27 | lint + typecheck + 108 tests + build green | Production email provider not wired; no export package |
 
 ## Notes
 

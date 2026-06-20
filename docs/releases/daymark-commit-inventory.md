@@ -67,3 +67,4 @@ Boundary commits (last commit of each bucket) are marked **[tag]**.
 | 75ad932 | 2026-06-20 | feat(auth): add email accounts and split create-account flow | Feature | 0.13.0-alpha.0 | auth | High | Email verification, password setup/reset, profile gate, database sessions |
 | 8246b7a | 2026-06-20 | feat(auth): apply auth visual system to account routes | Feature | 0.13.0-alpha.0 | auth-visual-system | Medium | AtlasFront auth primitives wired across account routes |
 | f7fab27 | 2026-06-20 | fix(auth): compact helper rail on mobile | Fix | 0.13.0-alpha.0 | auth-visual-system | Low | Mobile compact helper summary; desktop helper rail preserved |
+| db94583 | 2026-06-20 | chore(release): cut daymark v0.13.0-alpha.0 | Governance | 0.13.0-alpha.0 | docs-governance | Low | **[tag]** 0.13.0; release cut |
