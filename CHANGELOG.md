@@ -6,6 +6,21 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 
 ## [Unreleased]
 
+## [0.12.0-alpha.0] - 2026-06-20
+
+### Changed
+- Product-marketing header uses **`appearance="detached-transparent"`** — Warm tint mega-menu popovers from AtlasFront Direction B (hover/open/scroll surface, trigger-anchored panels).
+
+### Docs
+- Open Design Warm tint nav sync — `nav-visual-direction.html`, homepage PoC, handoff decision doc (`marketing-nav-mega-menu-2026-06-20`).
+
+### Known Limitations
+- Structural templates only; export package generation is not live yet.
+- Open Design HTML mirrors localhost nav behavior; content config remains authoritative for wizard pre-selection.
+
+### Compatibility
+- Requires AtlasFront **`atlasfront-v0.10.0-alpha.0`** (`bc0f1c8` or later) for Warm tint detached-transparent nav popovers.
+
 ## [0.11.0-alpha.0] - 2026-06-19
 
 ### Added
