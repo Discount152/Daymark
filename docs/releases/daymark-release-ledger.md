@@ -19,10 +19,11 @@ Retroactive release buckets for Daymark product capability. Tags are annotated a
 | 0.10.0-alpha.0 | daymark-v0.10.0-alpha.0 | 2c4ffbb | 2026-06-15 | Feature | Product marketing homepage + templates setup | 4b1462c..2c4ffbb | lint + typecheck + 72 tests + build green | Structural templates only; no export package |
 | 0.11.0-alpha.0 | daymark-v0.11.0-alpha.0 | 19c4cee | 2026-06-19 | Feature | Marketing nav mega-menu + homepage PM sync | 2c4ffbb..6337394 | lint + typecheck + 72 tests + build green | Structural templates only; no export package |
 | 0.12.0-alpha.0 | daymark-v0.12.0-alpha.0 | df5c2d2 | 2026-06-20 | Enhancement | Warm tint detached nav + Open Design sync | 19c4cee..89bd3a3 | lint + typecheck + 72 tests + build green | Structural templates only; no export package |
+| 0.13.0-alpha.0 | daymark-v0.13.0-alpha.0 | f7fab27 | 2026-06-20 | Feature | Email/password accounts + auth visual system | df5c2d2..f7fab27 | lint + typecheck + 108 tests + build green | Production email provider not wired; no export package |
 
 ## Notes
 
-- **Latest release:** `0.12.0-alpha.0` (Warm tint detached-transparent marketing nav, Open Design nav sync). `package.json` `version` tracks this.
+- **Latest release:** `0.13.0-alpha.0` (email/password accounts, split create-account flow, and AtlasFront auth visual system). `package.json` `version` tracks this.
 - **Tag policy:** `daymark-v0.10.0-alpha.0` points at **`2c4ffbb`** — the PR #3 merge commit on `main` (not the pre-merge release-cut commit).
-- **Unreleased:** empty after `0.12.0-alpha.0`.
+- **Unreleased:** empty after `0.13.0-alpha.0`.
 - **Range notation** `A..B` is exclusive of `A` and inclusive of `B` in git terms; here it lists the commits belonging to the bucket up to and including the tagged boundary commit `B`.

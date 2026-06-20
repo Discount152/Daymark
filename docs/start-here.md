@@ -26,7 +26,7 @@ Daymark is the **self-service website builder product**. It is built on the **At
 
 **Sprint A — completion loop reality audit (done).** Source review + editability matrix: [`completion-loop-reality-audit.md`](completion-loop-reality-audit.md).
 
-**Release tracking:** current release `0.12.0-alpha.0` (Warm tint detached-transparent marketing nav, Open Design nav sync). Versioning is documented — see [`../CHANGELOG.md`](../CHANGELOG.md), [`versioning-for-humans.md`](versioning-for-humans.md), [`versioning-policy.md`](versioning-policy.md), [`releases/daymark-release-ledger.md`](releases/daymark-release-ledger.md), and [`dependency-compatibility.md`](dependency-compatibility.md). **Cut a release with every capability PR** — [`workflows/release-cut-checklist.md`](workflows/release-cut-checklist.md).
+**Release tracking:** current release `0.13.0-alpha.0` (email/password accounts, split create-account flow, and AtlasFront auth visual system). Versioning is documented; see [`../CHANGELOG.md`](../CHANGELOG.md), [`versioning-for-humans.md`](versioning-for-humans.md), [`versioning-policy.md`](versioning-policy.md), [`releases/daymark-release-ledger.md`](releases/daymark-release-ledger.md), and [`dependency-compatibility.md`](dependency-compatibility.md). **Cut a release with every capability PR:** [`workflows/release-cut-checklist.md`](workflows/release-cut-checklist.md).
 
 **Historical Daymark sprints (done):** Sprints 1–10 — bootstrap, product homepage, public tenant routes, customer journey QA/repairs, tenant layout isolation, preview/export model reframe. Evidence in `docs/sprint-*` reports.
 

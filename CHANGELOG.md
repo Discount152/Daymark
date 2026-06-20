@@ -6,6 +6,8 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 
 ## [Unreleased]
 
+## [0.13.0-alpha.0] - 2026-06-20
+
 ### Added
 - **Email/password accounts** alongside Google — verification email, password creation, profile setup, forgot/reset password, and Credentials sign-in with Argon2id hashes.
 - Auth routes: `/create-account`, `/create-account/check-email`, `/create-account/create-password`, `/create-account/profile`, `/sign-in/password`, `/forgot-password`, `/reset-password`, and `/api/auth/email/verify-signup` (legacy `/sign-in/check-email`, `/sign-in/create-password`, `/sign-in/profile` aliases retained).
@@ -21,6 +23,11 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 - **Forgot password** discoverability — link on `/sign-in` and next to the password field on `/sign-in/password`; dev reset link shown inline when `EMAIL_PROVIDER=console`.
 - Password requirements — minimum 8 characters with at least one capital letter, number, and symbol; shown on create/reset password forms and enforced server-side.
 - Google sign-in — moved to a dedicated server action (fixes PKCE cookie issues with inline page actions); enabled email account linking when Google email matches an existing user.
+
+### Known Limitations
+- Production email delivery is not wired yet; local development uses `EMAIL_PROVIDER=console` for verification and reset links.
+- Website export packages remain planned, not live; helper copy uses future-facing handoff language.
+- `faq-preview` and `testimonials-preview` remain read-only in the editor.
 
 ## [0.12.0-alpha.0] - 2026-06-20
 
