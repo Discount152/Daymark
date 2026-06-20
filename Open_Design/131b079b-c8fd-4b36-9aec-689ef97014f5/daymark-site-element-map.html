@@ -869,13 +869,16 @@
               <span class="tag">Logo: home link</span>
             </div>
             <div class="element">
-              <span class="tag">Main menu (mega-menu v1)</span>
+              <span class="tag">Main menu — mega-menu v1</span>
               <div class="nav-row">
                 <span class="fake-pill">Products</span>
                 <span class="fake-pill">Solutions</span>
                 <span class="fake-pill">Resources</span>
               </div>
-              <p class="small-copy">Desktop: hover/click opens a light panel below the header (Products, Solutions, Resources). Mobile (≤980px): hamburger accordion groups; Sign in stays last after a separator.</p>
+              <p class="small-copy"><strong>Desktop (≥981px):</strong> Three centered triggers (Products · Solutions · Resources). Hover/focus opens a detached content-sized popover with a rotating‑square pointer aimed at the active trigger. The popover has a warm‑tint background matching the header hover state — not a full‑width panel. Active trigger shows an accent‑strong underline and rotated chevron. Header is transparent at the top of the page; hovering the nav area or scrolling past the hero fades it to a Warm tint (oklch(93% 0.04 155) at 35% alpha) with a 900ms cross‑fade. No bottom border in the tinted state. Only one popover open at a time; Escape closes and refocuses the trigger.</p>
+              <p class="small-copy"><strong>Products panel (~480px):</strong> Starting points (→/templates), Guided creation (→/#guided‑creation‑flow), Preview before handoff (→/#preview‑note), Export‑ready files (→/#hosting‑handoff) — all live. Editor (Coming soon badge, no link).</p>
+              <p class="small-copy"><strong>Solutions panel (~640px):</strong> 2‑column grid of six audience rows (Local service, Portfolio studio, Local storefront, Simple offer, Personal brand, Product showcase) plus “View all starting points →” footer. All link to /templates in v1.</p>
+              <p class="small-copy"><strong>Resources panel (~400px):</strong> How Daymark works (→/#guided‑creation‑flow), Ownership & hosting (→/#hosting‑handoff) — live. Help center, Blog (Coming soon badges, no links). No Pricing anywhere.</p>
             </div>
             <div class="element">
               <span class="tag">Account and action area</span>
@@ -884,7 +887,7 @@
                 <span class="fake-button">Create your site</span>
                 <span class="menu-icon" aria-label="Mobile menu icon"><span></span></span>
               </div>
-              <p class="small-copy">Sign in and Create your site stay visible in the bar on desktop; mobile hides them from the bar per existing rules — Sign in moves into the hamburger menu.</p>
+              <p class="small-copy">Sign in and Create your site stay visible in the bar on desktop; both stay right‑aligned (Brand | centered nav | Sign in + CTA) via grid `1fr auto 1fr`. Mobile (≤980px): both hide from the bar; Sign in moves into the hamburger menu as the last link after a separator. Hamburger accordion groups: Products, Solutions, Resources.</p>
             </div>
           </div>
         </section>
@@ -895,7 +898,7 @@
             <h2>Hero section</h2>
             <span class="tag">Purpose: explain the main promise fast</span>
           </div>
-          <p class="plain-copy">Left column: eyebrow, headline, lead, CTAs, and trust pills. Right column: decorative finished-site previews on a grid — main card plus side cards. At ≥1900px the cluster repositions; at ≥2400px side-c and side-d appear (side-d sits between main and side-b at `right: 8vw; top: 360px; rotate: 12deg`). Scene hidden ≤767px.</p>
+          <p class="plain-copy">Left column: eyebrow, headline, lead, CTAs, and trust pills. Right column: decorative finished-site previews — side-a, main, side-b in a tight cluster. At ≥1900px the scene shifts left (`left: max(22vw, 360px)`) and cards spread horizontally to fill the wider viewport. At ≥2400px side-c and side-d appear: side-c sits left of side-a (`right: 52vw`), side-d at `right: 8vw; top: 360px; rotate: 12deg` barely overlapping the main card's right edge. Scene hidden ≤767px.</p>
           <div class="hero-diagram">
             <div class="copy-stack">
               <div class="headline-copy">
@@ -976,7 +979,7 @@
                   <div class="preview-address"></div>
                 </div>
                 <div class="preview-body">
-                  <span class="tag">Ultrawide only (≥2400px)</span>
+                  <span class="tag">Ultrawide only — side-c (right: 52vw)</span>
                   <span class="fake-line"></span>
                 </div>
               </div>
@@ -986,7 +989,7 @@
                   <div class="preview-address"></div>
                 </div>
                 <div class="preview-body">
-                  <span class="tag">Ultrawide only (≥2400px)</span>
+                  <span class="tag">Ultrawide only — side-d (right: 8vw, top: 360px, rotate: 12deg)</span>
                   <span class="fake-line"></span>
                 </div>
               </div>
@@ -1005,7 +1008,7 @@
             <h2>Template starting points</h2>
             <span class="tag">Purpose: show real website shapes</span>
           </div>
-          <p class="plain-copy">The section title says "Choose the closest real website shape." The paragraph explains that six templates serve local services, studios, shops, product showcases, single offers, and personal brands. The belt uses three duplicated track sets for a seamless endless carousel (see `daymark-visual-design.html`).</p>
+          <p class="plain-copy">The section title says "Choose the closest real website shape." The paragraph explains that six templates serve local services, studios, shops, product showcases, single offers, and personal brands. The belt uses three duplicated track sets for a seamless endless carousel. The section head (h2 + paragraph) is page‑centered. Cards have 18px gap throughout (including between the two `.template-track-set` rows via `gap: 18px` on `.template-track`).</p>
           <div class="card-grid" aria-label="Template card labels">
             <article class="template-mini selected">
               <span class="tag">Selected template card</span>
@@ -1070,7 +1073,7 @@
             <h2>Guided creation flow</h2>
             <span class="tag">Purpose: show a simple path</span>
           </div>
-          <p class="plain-copy">The section headline says "A simple path, not technical setup." The layout pairs clickable step tabs with a live preview panel.</p>
+          <p class="plain-copy">The section headline says "A simple path, not technical setup." The layout pairs clickable step tabs with a live preview panel. The section head (h2 + paragraph) is page‑centered.</p>
           <div class="flow-diagram">
             <div class="step-list">
               <div class="step-mini active">
@@ -1115,7 +1118,7 @@
             <h2>Ownership handoff</h2>
             <span class="tag">Purpose: make ownership clear</span>
           </div>
-          <p class="small-copy">The headline uses a 70px display size on two lines — “Your website” / “files stay yours.” — with top padding on the copy column. The file pack lists index.html, styles.css, assets/, and handoff notes.</p>
+          <p class="small-copy">The headline uses a 70px display size on two lines — “Your website” / “files stay yours.” — with top padding on the copy column and `line-height: 1.15` to prevent descender overlap with the paragraph. The file pack lists index.html, styles.css, assets/, and handoff notes. The section container is page‑centered. On‑dark scoped CSS ensures all text (including the flat kicker → h2 → copy stack) stays white.</p>
           <div class="file-pack">
             <div class="element">
               <span class="tag">File card</span>
@@ -1146,7 +1149,7 @@
             <h2>Audience examples</h2>
             <span class="tag">Purpose: prove fit for first sites</span>
           </div>
-          <p class="plain-copy">The section headline says "Common first websites, handled with care." Each audience card names a user type and the practical site structure they need.</p>
+          <p class="plain-copy">The section headline says "Common first websites, handled with care." Each audience card names a user type and the practical site structure they need. The section head (kicker, h2, paragraph) is page‑centered via `flex-direction: column; align-items: center; text-align: center`.</p>
           <div class="audience-grid">
             <article class="audience-mini">
               <span class="tag">Audience card</span>
@@ -1188,10 +1191,10 @@
             <span class="tag">Purpose: prevent hosting confusion</span>
           </div>
           <div class="note-box">
-            <span class="tag">Clarifying note box</span>
+            <span class="tag">Clarifying note box (id="preview-note")</span>
             <p class="plain-copy"><strong>Preview note:</strong> Daymark can show a preview route while the user reviews the site.</p>
             <span class="code-pill">/sites/your-site-slug</span>
-            <p class="small-copy">The final sentence makes clear that the preview route is not the same as final hosting.</p>
+            <p class="small-copy">The final sentence makes clear that the preview route is not the same as final hosting. The section container is page‑centered. Products → Preview before handoff links to /#preview-note.</p>
           </div>
         </section>
 
@@ -1204,7 +1207,7 @@
           <div class="headline-copy">
             <span class="tag">Final headline</span>
             <h3>Start from a page shape, then make it yours.</h3>
-            <p class="small-copy">The text repeats the guided-template, preview, and handoff promise.</p>
+            <p class="small-copy">The text repeats the guided-template, preview, and handoff promise. The section container is page‑centered.</p>
             <div class="button-row">
               <span class="fake-button">Create your site</span>
               <span class="fake-button secondary">Explore templates</span>
@@ -1225,22 +1228,22 @@
                 <span class="brand-mark" aria-hidden="true"></span>
                 <span class="brand-name">Daymark</span>
               </div>
-              <p class="small-copy">A short sentence restates guided website creation and portable finished files.</p>
+              <p class="small-copy">A short sentence restates guided website creation and portable finished files. Brand column is left‑aligned on desktop (100px left guide matching hero) and centered below 1280px.</p>
             </div>
             <div class="footer-links">
               <div class="element">
-                <span class="tag">Product links</span>
+                <span class="tag">Product links (centered)</span>
                 <div class="label-row">
-                  <span class="fake-pill">Templates</span>
-                  <span class="fake-pill">How it works</span>
-                  <span class="fake-pill">Handoff</span>
+                  <span class="fake-pill">Templates → /templates</span>
+                  <span class="fake-pill">How it works → /#guided‑creation‑flow</span>
+                  <span class="fake-pill">Handoff → /#hosting‑handoff</span>
                 </div>
               </div>
               <div class="element">
-                <span class="tag">Account links</span>
+                <span class="tag">Account links (centered)</span>
                 <div class="label-row">
-                  <span class="fake-pill">Sign in</span>
-                  <span class="fake-pill">Create your site</span>
+                  <span class="fake-pill">Sign in → /sign-in</span>
+                  <span class="fake-pill">Create your site → /sign-in</span>
                 </div>
               </div>
             </div>

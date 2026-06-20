@@ -8,7 +8,7 @@
       --bg: oklch(98% 0.006 230);
       --surface: oklch(100% 0 0);
       --surface-soft: oklch(95% 0.01 225);
-      --surface-tint: oklch(96% 0.018 190);
+      --surface-tint: oklch(93% 0.04 155);
       --fg: oklch(18% 0.024 240);
       --muted: oklch(48% 0.018 240);
       --border: oklch(88% 0.009 235);
@@ -28,6 +28,10 @@
       --radius-lg: 20px;
       --radius-md: 12px;
       --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+      --nav-hover-bg: color-mix(in oklch, var(--surface-tint), transparent 35%);
+      --nav-popover-bg: var(--surface-tint);
+      --nav-border: color-mix(in oklch, var(--accent), transparent 80%);
+      --nav-popover-shadow: 0 32px 80px rgba(33, 143, 112, 0.10);
     }
 
     @font-face {
@@ -70,10 +74,13 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      border-bottom: 1px solid color-mix(in oklch, var(--border), transparent 28%);
-      background: color-mix(in oklch, var(--bg), transparent 10%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 0;
+      background: transparent;
+      transition: background 900ms var(--ease-calm), border-color 900ms var(--ease-calm), box-shadow 900ms var(--ease-calm);
+    }
+    .nav.is-nav-surface-active {
+      background: var(--nav-hover-bg);
+      border-bottom: 0;
     }
     .nav-inner {
       min-height: 72px;
@@ -122,11 +129,14 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
       color: color-mix(in oklch, var(--fg), var(--muted) 24%);
       font-size: 14px;
       font-weight: 520;
       white-space: nowrap;
+      width: fit-content;
+      max-width: fit-content;
+      cursor: default;
     }
     .nav-links a,
     .nav-mega-trigger,
@@ -227,6 +237,7 @@
 
     /* Mega-menu */
     .nav-mega-trigger {
+      position: relative;
       min-height: 40px;
       display: inline-flex;
       align-items: center;
@@ -239,10 +250,21 @@
       font-weight: 520;
       color: inherit;
       white-space: nowrap;
+      padding: 0 4px;
       transition: color 180ms var(--ease-calm);
     }
     .nav-mega-trigger:hover,
     .nav-mega-trigger[aria-expanded="true"] { color: var(--fg); }
+    .nav-mega-trigger[aria-expanded="true"]::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: -2px;
+      height: 2px;
+      border-radius: 1px;
+      background: var(--accent-strong);
+    }
     .nav-mega-trigger svg {
       width: 14px;
       height: 14px;
@@ -255,53 +277,71 @@
 
     .nav-mega-panel {
       position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
+      top: calc(100% + 10px);
+      left: var(--nav-popover-left, 50%);
+      right: auto;
       z-index: 999;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 24px 80px rgba(28, 42, 61, 0.12);
+      background: var(--nav-popover-bg);
+      border: 1px solid var(--nav-border);
+      border-radius: 16px;
+      box-shadow: var(--nav-popover-shadow);
       opacity: 0;
       visibility: hidden;
-      transform: translateY(-8px);
+      transform: translate(-50%, -8px);
       transition: opacity 240ms var(--ease-calm), visibility 240ms var(--ease-calm), transform 240ms var(--ease-calm);
       pointer-events: none;
+      overflow: visible;
     }
     .nav-mega-panel.is-open {
       opacity: 1;
       visibility: visible;
-      transform: translateY(0);
+      transform: translate(-50%, 0);
       pointer-events: auto;
     }
-    .nav-mega-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 32px 24px;
-      display: grid;
-      gap: 6px;
+    .nav-mega-panel::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: var(--nav-popover-pointer-left, 50%);
+      width: 16px;
+      height: 16px;
+      translate: -50% 0;
+      rotate: 45deg;
+      border-radius: 2px 0 0 0;
+      border: 1px solid var(--nav-border);
+      border-top: 0;
+      border-right: 0;
+      background: var(--nav-popover-bg);
     }
-    .nav-mega-products .nav-mega-inner {
-      grid-template-columns: 1fr;
-      max-width: 520px;
-      margin-left: auto;
-      margin-right: auto;
+    .nav-mega-inner {
+      min-width: 0;
+      max-width: none;
+      margin: 0;
+      padding: 20px 0;
+      display: block;
+      overflow: visible;
+    }
+    .nav-mega-products {
+      width: 480px;
+      max-width: min(calc(100vw - 32px), 480px);
+    }
+    .nav-mega-solutions {
+      width: 640px;
+      max-width: min(calc(100vw - 32px), 640px);
+    }
+    .nav-mega-resources {
+      width: 400px;
+      max-width: min(calc(100vw - 32px), 400px);
     }
     .nav-mega-solutions .nav-mega-inner {
-      grid-template-columns: 1fr 1fr;
-      max-width: 720px;
-    }
-    .nav-mega-resources .nav-mega-inner {
-      grid-template-columns: 1fr;
-      max-width: 460px;
-      margin-left: auto;
-      margin-right: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
     }
     .nav-mega-column-header {
       grid-column: 1 / -1;
       margin: 0 0 8px;
-      padding: 0 14px;
+      padding: 0 24px;
       font-size: 11px;
       font-weight: 760;
       letter-spacing: 0.1em;
@@ -309,9 +349,16 @@
       color: var(--muted);
     }
     .nav-mega-item {
-      display: block;
-      padding: 10px 14px;
-      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
+      padding: 10px 24px;
+      border-radius: 0;
+      white-space: normal;
+      overflow-wrap: break-word;
+      overflow: visible;
       transition: background 180ms var(--ease-calm);
     }
     .nav-mega-item:hover { background: var(--surface-soft); }
@@ -320,7 +367,11 @@
       font-size: 15px;
       font-weight: 620;
       color: var(--fg);
-      letter-spacing: -0.01em;
+      letter-spacing: 0;
+      width: 100%;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: break-word;
     }
     .nav-mega-item-desc {
       display: block;
@@ -328,6 +379,11 @@
       color: var(--muted);
       margin-top: 2px;
       line-height: 1.4;
+      width: 100%;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
     .nav-mega-item--soon {
       opacity: 0.55;
@@ -352,7 +408,7 @@
       grid-column: 1 / -1;
       border-top: 1px solid var(--border);
       margin-top: 10px;
-      padding: 16px 14px 4px;
+      padding: 16px 24px 4px;
     }
     .nav-mega-footer a {
       font-size: 14px;
@@ -2277,24 +2333,62 @@
 
     // Mega-menu desktop hover/click
     (function () {
+      var nav = document.querySelector(".nav");
       var triggers = document.querySelectorAll(".nav-mega-trigger");
       var panels = document.querySelectorAll(".nav-mega-panel");
       var closeTimer = null;
       var openTimer = null;
 
+      function hasOpenPanel() {
+        return Array.prototype.some.call(panels, function (p) { return p.classList.contains("is-open"); });
+      }
+      function syncNavSurface() {
+        if (!nav) return;
+        nav.classList.toggle("is-nav-surface-active", window.scrollY > 60 || hasOpenPanel());
+      }
+      function setPanelGeometry(trigger, panel) {
+        if (!nav || !trigger || !panel) return;
+        var navRect = nav.getBoundingClientRect();
+        var triggerRect = trigger.getBoundingClientRect();
+        var panelStyle = window.getComputedStyle(panel);
+        var panelWidth = Math.min(parseFloat(panelStyle.width) || panel.offsetWidth || 480, window.innerWidth - 32);
+        var triggerCenter = triggerRect.left + triggerRect.width / 2;
+        var left = triggerCenter - navRect.left;
+        var minLeft = 16 + panelWidth / 2;
+        var maxLeft = window.innerWidth - 16 - panelWidth / 2;
+        left = Math.max(minLeft, Math.min(maxLeft, left));
+        var pointerLeft = triggerCenter - (navRect.left + left - panelWidth / 2);
+        pointerLeft = Math.max(16, Math.min(panelWidth - 16, pointerLeft));
+        panel.style.setProperty("--nav-popover-left", left + "px");
+        panel.style.setProperty("--nav-popover-pointer-left", pointerLeft + "px");
+      }
       function openPanel(id) {
-        panels.forEach(function (p) { p.classList.toggle("is-open", p.id === id); });
-        triggers.forEach(function (t) { t.setAttribute("aria-expanded", t.getAttribute("aria-controls") === id ? "true" : "false"); });
+        var activeTrigger = null;
+        var activePanel = null;
+        triggers.forEach(function (t) {
+          var isActive = t.getAttribute("aria-controls") === id;
+          t.setAttribute("aria-expanded", isActive ? "true" : "false");
+          if (isActive) activeTrigger = t;
+        });
+        panels.forEach(function (p) {
+          var isActive = p.id === id;
+          p.classList.toggle("is-open", isActive);
+          if (isActive) activePanel = p;
+        });
+        if (activeTrigger && activePanel) setPanelGeometry(activeTrigger, activePanel);
+        syncNavSurface();
       }
       function closeAll() {
         panels.forEach(function (p) { p.classList.remove("is-open"); });
         triggers.forEach(function (t) { t.setAttribute("aria-expanded", "false"); });
+        syncNavSurface();
       }
 
       triggers.forEach(function (tr) {
         var panelId = tr.getAttribute("aria-controls");
         tr.addEventListener("mouseenter", function () {
           clearTimeout(closeTimer);
+          if (nav) nav.classList.add("is-nav-surface-active");
           openTimer = setTimeout(function () { openPanel(panelId); }, 120);
         });
         tr.addEventListener("mouseleave", function () {
@@ -2314,19 +2408,30 @@
       });
 
       panels.forEach(function (p) {
-        p.addEventListener("mouseenter", function () { clearTimeout(closeTimer); });
+        p.addEventListener("mouseenter", function () {
+          clearTimeout(closeTimer);
+          if (nav) nav.classList.add("is-nav-surface-active");
+        });
         p.addEventListener("mouseleave", function () { closeTimer = setTimeout(closeAll, 250); });
       });
 
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
+          var active = Array.prototype.find.call(triggers, function (t) { return t.getAttribute("aria-expanded") === "true"; });
           closeAll();
-          triggers.forEach(function (t) { if (t.getAttribute("aria-expanded") === "true") t.focus(); });
+          if (active) active.focus();
         }
       });
       document.addEventListener("click", function (e) {
         if (!e.target.closest(".nav-mega-trigger") && !e.target.closest(".nav-mega-panel")) closeAll();
       });
+      window.addEventListener("scroll", syncNavSurface, { passive: true });
+      window.addEventListener("resize", function () {
+        var openPanelEl = document.querySelector(".nav-mega-panel.is-open");
+        var openTrigger = Array.prototype.find.call(triggers, function (t) { return t.getAttribute("aria-expanded") === "true"; });
+        if (openPanelEl && openTrigger) setPanelGeometry(openTrigger, openPanelEl);
+      });
+      syncNavSurface();
     })();
 
     // Mobile accordion

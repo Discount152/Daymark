@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daymark — Nav Visual Direction</title>
+  <style>
+    :root {
+      --bg: oklch(98% 0.006 230);
+      --surface: oklch(100% 0 0);
+      --surface-soft: oklch(95% 0.01 225);
+      --surface-tint: oklch(93% 0.04 155);
+      --fg: oklch(18% 0.024 240);
+      --muted: oklch(48% 0.018 240);
+      --border: oklch(88% 0.009 235);
+      --accent: oklch(51% 0.13 168);
+      --accent-strong: oklch(42% 0.14 168);
+      --sky: oklch(58% 0.13 235);
+      --font-display: "Geist", "Aptos Display", "SF Pro Display", -apple-system, sans-serif;
+      --font-body: "Geist", "Aptos", "SF Pro Text", -apple-system, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Direction A — frost glass, rejected */
+      --nav-hover-bg: color-mix(in oklch, var(--surface), color-mix(in oklch, var(--surface-soft), transparent 30%) 60%);
+      --nav-border: color-mix(in oklch, var(--border), transparent 50%);
+
+      /* Direction B — warm tint, locked */
+      --nav-hover-bg-b: color-mix(in oklch, var(--surface-tint), transparent 35%);
+      --nav-border-b: color-mix(in oklch, var(--accent), transparent 80%);
+      --popover-warm-b: var(--surface-tint);
+
+      /* Direction C — sharp surface */
+      --nav-hover-bg-c: var(--surface);
+      --nav-border-c: var(--border);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── Canvas ─── */
+    .canvas { position: relative; }
+    .hero-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 68% 40%, color-mix(in oklch, var(--accent), white 70%) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 30% 60%, color-mix(in oklch, var(--sky), white 75%) 0%, transparent 55%),
+        linear-gradient(160deg, var(--bg) 0%, color-mix(in oklch, var(--surface-tint), transparent 30%) 100%);
+    }
+
+    /* ─── Controls ─── */
+    .controls {
+      position: fixed;
+      top: 100px;
+      right: 24px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      width: 240px;
+      box-shadow: 0 24px 64px rgba(28,42,61,0.14);
+    }
+    .controls-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .ctrl-btn {
+      display: block;
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 520;
+      color: var(--fg);
+      cursor: pointer;
+      text-align: left;
+      transition: all 140ms var(--ease);
+    }
+    .ctrl-btn:hover { border-color: var(--muted); }
+    .ctrl-btn.is-active {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: white;
+    }
+    .ctrl-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+      color: var(--muted);
+    }
+    .ctrl-btn.is-active .ctrl-tag { color: rgba(255,255,255,0.7); }
+    .ctrl-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 6px 0;
+    }
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--accent), transparent 82%);
+      color: var(--accent-strong);
+      font-size: 11px;
+      font-weight: 620;
+      letter-spacing: 0.02em;
+    }
+    .rec-badge::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent-strong);
+    }
+
+    /* ─── Demo hero content ─── */
+    .demo-hero {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      min-height: 80vh;
+      padding: 180px 48px 120px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .demo-text h1 {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 4.5vw, 68px);
+      font-weight: 680;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .demo-text p {
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 32px;
+    }
+    .demo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 28px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent-strong);
+      color: white;
+      font-size: 16px;
+      font-weight: 620;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: all 180ms var(--ease);
+      box-shadow: 0 20px 50px rgba(34,145,111,0.25);
+    }
+    .demo-btn:hover { transform: translateY(-2px); box-shadow: 0 24px 56px rgba(34,145,111,0.30); }
+
+    /* Scene cards */
+    .demo-scene { position: relative; height: 480px; }
+    .scene-card {
+      position: absolute;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(28,42,61,0.08);
+      overflow: hidden;
+    }
+    .scene-card .ph-img {
+      background: linear-gradient(140deg, var(--surface-soft), var(--border));
+      border-radius: 6px;
+    }
+    .card-a {
+      top: 0; left: 0;
+      width: 180px; height: 130px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-a .ph-img { width: 100%; height: 36px; }
+    .card-a .ph-line { height: 6px; border-radius: 3px; background: var(--border); }
+    .card-a .ph-line:nth-child(3) { width: 65%; }
+
+    .card-main {
+      top: 10px; left: 120px;
+      width: 340px; height: 420px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-main .ph-img {
+      width: 100%;
+      height: 200px;
+    }
+    .card-main .ph-line-group { display: flex; flex-direction: column; gap: 6px; }
+    .card-main .ph-line-group .ph-line { height: 8px; border-radius: 4px; background: var(--border); }
+    .card-main .ph-line-group .ph-line:nth-child(1) { width: 90%; }
+    .card-main .ph-line-group .ph-line:nth-child(2) { width: 72%; }
+    .card-main .ph-line-group .ph-line:nth-child(3) { width: 50%; }
+    .card-main .ph-tag {
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: auto;
+    }
+
+    .card-b {
+      top: 300px; left: 280px;
+      width: 200px; height: 140px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-b .ph-img { width: 100%; height: 48px; }
+    .card-b .ph-line { height: 6px; border-radius: 3px; background: var(--border); }
+    .card-b .ph-line:nth-child(3) { width: 55%; }
+    .card-b .ph-line:nth-child(4) { width: 80%; }
+
+    /* ─── Header ─── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      transition: background 900ms var(--ease), border-color 900ms var(--ease), box-shadow 900ms var(--ease);
+    }
+    /* Direction A option hover */
+    .nav:not(.nav-b):not(.nav-c) { --nav-current-bg: var(--nav-hover-bg); --nav-current-border: var(--nav-border); --popover-bg: var(--surface); }
+    .nav.nav-b { --nav-current-bg: var(--nav-hover-bg-b); --nav-current-border: var(--nav-border-b); --popover-bg: var(--popover-warm-b); }
+    .nav.nav-c { --nav-current-bg: var(--nav-hover-bg-c); --nav-current-border: var(--nav-border-c); --popover-bg: var(--surface); }
+    .nav-b .mega-panel,
+    .nav-b .mega-panel::before { border-color: var(--nav-border-b); }
+    .nav-b .mega-panel {
+      box-shadow: 0 32px 80px rgba(33,143,112,0.10);
+    }
+    .nav-b .mega-panel::before {
+      background: var(--popover-warm-b);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* Brand */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 620;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+    }
+    .brand-mark {
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(140deg, var(--accent), var(--sky));
+      box-shadow: 0 10px 28px rgba(33,143,112,0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-mark::before {
+      content: ""; position: absolute;
+      width: 17px; height: 4px; left: 8px; top: 10px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.86);
+    }
+    .brand-mark::after {
+      content: ""; position: absolute;
+      width: 10px; height: 10px; right: 7px; bottom: 7px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.86);
+    }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      justify-self: center;
+    }
+    .nav-trigger {
+      position: relative;
+      background: transparent;
+      border: 0;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 520;
+      cursor: pointer;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: color-mix(in oklch, var(--fg), var(--muted) 24%);
+      transition: color 180ms var(--ease);
+      padding: 0 4px;
+      white-space: nowrap;
+    }
+    .nav-trigger:hover,
+    .nav-trigger.is-active { color: var(--fg); }
+
+    /* Active link treatment — underline */
+    .nav-trigger.is-active::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 4px;
+      right: 4px;
+      height: 2px;
+      border-radius: 1px;
+      background: var(--accent-strong);
+      transition: opacity 180ms var(--ease);
+    }
+
+    /* Chevron */
+    .nav-trigger svg {
+      width: 12px; height: 12px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      transition: transform 180ms var(--ease);
+    }
+    .nav-trigger.is-active svg { transform: rotate(180deg); }
+
+    /* Nav actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      justify-self: end;
+    }
+    .sign-in {
+      font-size: 14px;
+      font-weight: 520;
+      color: color-mix(in oklch, var(--fg), var(--muted) 24%);
+      transition: color 180ms var(--ease);
+    }
+    .sign-in:hover { color: var(--fg); }
+
+    .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0 16px;
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 620;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 180ms var(--ease);
+    }
+    .btn-primary {
+      color: white;
+      background: var(--accent-strong);
+      border-color: color-mix(in oklch, var(--accent-strong), black 12%);
+      box-shadow: 0 18px 45px rgba(34,145,111,0.22);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(28,42,61,0.10);
+    }
+
+    /* ─── Mega-menu popover ─── */
+    .mega-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: var(--popover-left, 50%);
+      translate: -50% 0;
+      z-index: 200;
+      background: var(--popover-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 32px 80px rgba(28,42,61,0.16);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 240ms var(--ease), visibility 240ms var(--ease), transform 240ms var(--ease);
+      pointer-events: none;
+    }
+    .mega-trigger-wrap:hover .mega-panel,
+    .mega-panel.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Pointer */
+    .mega-panel::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: var(--popover-pointer-left, 50%);
+      translate: -50% 0;
+      width: 16px; height: 16px;
+      background: var(--popover-bg);
+      border-radius: 2px 0 0 0;
+      border: 1px solid var(--border);
+      border-top: 0;
+      border-right: 0;
+      rotate: 45deg;
+    }
+
+    /* Products panel */
+    .mega-panel.products {
+      width: 480px;
+      padding: 20px 0;
+    }
+    /* Solutions panel */
+    .mega-panel.solutions {
+      width: 640px;
+      padding: 20px 0;
+    }
+    /* Resources panel */
+    .mega-panel.resources {
+      width: 400px;
+      padding: 20px 0;
+    }
+
+    .mega-col-hdr {
+      padding: 0 24px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 760;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .mega-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 24px;
+      transition: background 140ms var(--ease);
+      cursor: pointer;
+    }
+    .mega-item:hover { background: color-mix(in oklch, var(--surface-soft), transparent 40%); }
+    .mega-item-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 530;
+      color: var(--fg);
+    }
+    .mega-item-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .mega-item.is-soon .mega-item-title { color: var(--muted); }
+    .mega-item.is-soon { cursor: default; }
+    .mega-item.is-soon:hover { background: transparent; }
+
+    .mega-badge {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--border), transparent 40%);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Solutions grid */
+    .mega-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .mega-panel.solutions .mega-item { padding: 12px 24px; }
+
+    .mega-footer {
+      padding: 12px 24px 4px;
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+    }
+    .mega-footer a {
+      font-size: 13px;
+      font-weight: 560;
+      color: var(--accent-strong);
+    }
+
+    /* ─── Header hover/scroll state — applied on nav hover or page scroll ─── */
+    .nav.is-hovered,
+    .nav.is-scrolled {
+      background: var(--nav-current-bg);
+    }
+
+    /* ─── Label annotations ─── */
+    .anno {
+      position: fixed;
+      z-index: 300;
+      pointer-events: none;
+      font-size: 12px;
+      font-weight: 520;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .anno-line {
+      height: 1px;
+      flex: 1;
+      min-width: 32px;
+      background: var(--muted);
+      opacity: 0.4;
+    }
+    .anno-top-left { top: 88px; left: 28px; }
+    .anno-top-center { top: 68px; left: 50%; translate: -50% 0; }
+    .anno-popover { top: 160px; left: 50%; translate: -50% 0; gap: 10px; }
+    .anno-popover .anno-line { min-width: 24px; }
+
+    .dim-label {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      translate: -50% 0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      pointer-events: none;
+    }
+
+    /* ─── Demo scroll sections ─── */
+    .demo-section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 48px;
+      border-top: 1px solid var(--border);
+    }
+    .demo-section.alt { background: color-mix(in oklch, var(--surface-tint), transparent 60%); }
+    .demo-section-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .demo-section-inner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3vw, 44px);
+      font-weight: 660;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .demo-section-inner p {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .demo-footer {
+      position: relative;
+      z-index: 1;
+      padding: 48px;
+      border-top: 1px solid var(--border);
+    }
+    .demo-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .controls { top: auto; bottom: 24px; right: 16px; left: 16px; width: auto; }
+      .demo-hero { grid-template-columns: 1fr; padding: 160px 24px 80px; }
+      .demo-scene { display: none; }
+      .demo-section { padding: 60px 24px; }
+      .demo-footer { padding: 32px 24px; }
+      .demo-footer-inner { flex-direction: column; gap: 8px; }
+      .nav-links { display: none; }
+      .nav-actions { justify-self: end; }
+      .nav-inner { grid-template-columns: 1fr auto; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="canvas">
+
+  <!-- Hero background -->
+  <div class="hero-bg"></div>
+
+  <!-- Header -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark"></span>
+        Daymark
+      </a>
+
+      <div class="nav-links">
+        <!-- Products -->
+        <span class="mega-trigger-wrap">
+          <button class="nav-trigger" data-panel="products" aria-expanded="false">
+            Products
+            <svg viewBox="0 0 12 12"><polyline points="2 4 6 8 10 4"/></svg>
+          </button>
+          <div class="mega-panel products" data-panel-id="products">
+            <div class="mega-col-hdr">BUILD WITH DAYMARK</div>
+            <div class="mega-item">
+              <span class="mega-item-title">Starting points</span>
+              <span class="mega-item-desc">Six website shapes to begin from — not blank pages.</span>
+            </div>
+            <div class="mega-item">
+              <span class="mega-item-title">Guided creation</span>
+              <span class="mega-item-desc">Choose a shape, answer plain-language questions, get a draft.</span>
+            </div>
+            <div class="mega-item">
+              <span class="mega-item-title">Preview before handoff</span>
+              <span class="mega-item-desc">Review a working preview route before you commit.</span>
+            </div>
+            <div class="mega-item">
+              <span class="mega-item-title">Export-ready files</span>
+              <span class="mega-item-desc">Prepare a file pack for hosting wherever you choose.</span>
+            </div>
+            <div class="mega-item is-soon">
+              <span class="mega-item-title">Editor <span class="mega-badge">Coming soon</span></span>
+              <span class="mega-item-desc">Shape copy and sections after setup.</span>
+            </div>
+          </div>
+        </span>
+
+        <!-- Solutions -->
+        <span class="mega-trigger-wrap">
+          <button class="nav-trigger" data-panel="solutions" aria-expanded="false">
+            Solutions
+            <svg viewBox="0 0 12 12"><polyline points="2 4 6 8 10 4"/></svg>
+          </button>
+          <div class="mega-panel solutions" data-panel-id="solutions">
+            <div class="mega-col-hdr">SOLUTIONS FOR</div>
+            <div class="mega-grid-2">
+              <div class="mega-item">
+                <span class="mega-item-title">Local service</span>
+                <span class="mega-item-desc">Trust, service area, booking path, and proof.</span>
+              </div>
+              <div class="mega-item">
+                <span class="mega-item-title">Portfolio studio</span>
+                <span class="mega-item-desc">Selected work, services, story, and inquiry.</span>
+              </div>
+              <div class="mega-item">
+                <span class="mega-item-title">Local storefront</span>
+                <span class="mega-item-desc">Hours, location, highlights, and updates.</span>
+              </div>
+              <div class="mega-item">
+                <span class="mega-item-title">Simple offer</span>
+                <span class="mega-item-desc">One promise, a short proof path, and a clear action.</span>
+              </div>
+              <div class="mega-item">
+                <span class="mega-item-title">Personal brand</span>
+                <span class="mega-item-desc">Credibility, links, writing, and contact.</span>
+              </div>
+              <div class="mega-item">
+                <span class="mega-item-title">Product showcase</span>
+                <span class="mega-item-desc">Product highlights, customer proof, and a clear inquiry path.</span>
+              </div>
+            </div>
+            <div class="mega-footer">
+              <a href="#">View all starting points →</a>
+            </div>
+          </div>
+        </span>
+
+        <!-- Resources -->
+        <span class="mega-trigger-wrap">
+          <button class="nav-trigger" data-panel="resources" aria-expanded="false">
+            Resources
+            <svg viewBox="0 0 12 12"><polyline points="2 4 6 8 10 4"/></svg>
+          </button>
+          <div class="mega-panel resources" data-panel-id="resources">
+            <div class="mega-col-hdr">LEARN & TRUST</div>
+            <div class="mega-item">
+              <span class="mega-item-title">How Daymark works</span>
+              <span class="mega-item-desc">The guided path from starting point to handoff.</span>
+            </div>
+            <div class="mega-item">
+              <span class="mega-item-title">Ownership & hosting</span>
+              <span class="mega-item-desc">You choose where the site lives; Daymark does not host the final site.</span>
+            </div>
+            <div class="mega-item is-soon">
+              <span class="mega-item-title">Help center <span class="mega-badge">Coming soon</span></span>
+              <span class="mega-item-desc">Guides and answers as the product grows.</span>
+            </div>
+            <div class="mega-item is-soon">
+              <span class="mega-item-title">Blog <span class="mega-badge">Coming soon</span></span>
+              <span class="mega-item-desc">Product updates and website tips.</span>
+            </div>
+          </div>
+        </span>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#" class="sign-in">Sign in</a>
+        <button class="btn btn-primary">Create your site</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Annotations -->
+  <div class="anno anno-top-left">
+    <span class="anno-line"></span>
+    Transparent idle header — no background, no border, just content
+  </div>
+  <div class="anno anno-top-center">
+    Hover a nav trigger -> Warm tint fades in
+    <span class="anno-line"></span>
+  </div>
+  <div class="anno anno-popover">
+    <span class="anno-line"></span>
+    Detached content-sized popover with pointer
+  </div>
+
+  <!-- Demo hero content -->
+  <div class="demo-hero" style="margin-top: -72px;"><!-- offset for fixed header height -->
+    <div class="demo-text">
+      <h1>Build a website<br>that's yours.</h1>
+      <p>Answer plain-language questions. Get a polished draft. Hand off clean, publishable code to your domain host — Daymark never keeps you locked in.</p>
+      <button class="demo-btn">Create your site <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2" y1="8" x2="14" y2="8"/><polyline points="9 3 14 8 9 13"/></svg></button>
+    </div>
+    <div class="demo-scene">
+      <div class="scene-card card-a">
+        <div class="ph-img"></div>
+        <div class="ph-line"></div>
+        <div class="ph-line"></div>
+      </div>
+      <div class="scene-card card-main">
+        <div class="ph-img"></div>
+        <div class="ph-line-group">
+          <div class="ph-line"></div>
+          <div class="ph-line"></div>
+          <div class="ph-line"></div>
+        </div>
+        <div class="ph-tag">Export-ready</div>
+      </div>
+      <div class="scene-card card-b">
+        <div class="ph-img"></div>
+        <div class="ph-line"></div>
+        <div class="ph-line"></div>
+        <div class="ph-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls" id="controls">
+    <span class="controls-label">Header hover background</span>
+    <button class="ctrl-btn" data-mode="a">
+      <span>A · Frost glass (rejected)</span>
+      <span class="ctrl-tag">Earlier static mockup state — not the locked behavior</span>
+    </button>
+    <button class="ctrl-btn is-active" data-mode="b">
+      <span>B · Warm tint ✓</span>
+      <span class="ctrl-tag">Accepted localhost state — transparent rest, warm hover/open/scroll</span>
+    </button>
+    <button class="ctrl-btn" data-mode="c">
+      <span>C · Sharp surface</span>
+      <span class="ctrl-tag">Clean white, visible border — crisp, direct</span>
+    </button>
+    <div class="ctrl-divider"></div>
+    <span class="controls-label">Popover state</span>
+    <button class="ctrl-btn is-active" data-panel-toggle="products">Products panel</button>
+    <button class="ctrl-btn" data-panel-toggle="solutions">Solutions panel</button>
+    <button class="ctrl-btn" data-panel-toggle="resources">Resources panel</button>
+    <button class="ctrl-btn" data-panel-toggle="none">Close all</button>
+    <div class="ctrl-divider"></div>
+    <span class="rec-badge">Locked: B · Warm tint</span>
+  </div>
+
+  <!-- Demo content sections for scroll context -->
+  <div class="demo-section">
+    <div class="demo-section-inner">
+      <h2>Starting points</h2>
+      <p>Six website shapes to begin from — not blank pages. Each one comes with a structure designed for its purpose, guided questions tailored to your needs, and a polished result you can publish anywhere.</p>
+    </div>
+  </div>
+  <div class="demo-section alt">
+    <div class="demo-section-inner">
+      <h2>Guided creation</h2>
+      <p>Choose a shape, answer plain-language questions about your work, and get a complete draft. No templates to wrestle with — just your content in a structure that fits.</p>
+    </div>
+  </div>
+  <div class="demo-section">
+    <div class="demo-section-inner">
+      <h2>Ownership &amp; hosting</h2>
+      <p>You choose where the finished site goes next. Daymark does not host your final website — you export clean, publishable code and hand it off to your domain host.</p>
+    </div>
+  </div>
+
+  <footer class="demo-footer">
+    <div class="demo-footer-inner">
+      <span>Daymark visual direction — nav v1</span>
+      <span>Open Design · 2026</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function() {
+  var nav = document.getElementById('nav');
+  var triggers = document.querySelectorAll('.nav-trigger');
+  var panels = document.querySelectorAll('.mega-panel');
+  var ctrlBtns = document.querySelectorAll('[data-mode]');
+  var panelToggles = document.querySelectorAll('[data-panel-toggle]');
+
+  // Header hover state is only driven by real nav triggers/panels, not blank header space.
+  function hasOpenPanel() {
+    return !!document.querySelector('.mega-panel.is-open');
+  }
+  function syncHeaderSurface() {
+    nav.classList.toggle('is-hovered', hasOpenPanel());
+  }
+  function setPanelGeometry(trigger, panel) {
+    if (!trigger || !panel) return;
+    var navRect = nav.getBoundingClientRect();
+    var triggerRect = trigger.getBoundingClientRect();
+    var panelWidth = Math.min(parseFloat(window.getComputedStyle(panel).width) || panel.offsetWidth || 480, window.innerWidth - 32);
+    var triggerCenter = triggerRect.left + triggerRect.width / 2;
+    var left = triggerCenter - navRect.left;
+    var minLeft = 16 + panelWidth / 2;
+    var maxLeft = window.innerWidth - 16 - panelWidth / 2;
+    left = Math.max(minLeft, Math.min(maxLeft, left));
+    var pointerLeft = triggerCenter - (navRect.left + left - panelWidth / 2);
+    pointerLeft = Math.max(16, Math.min(panelWidth - 16, pointerLeft));
+    panel.style.setProperty('--popover-left', left + 'px');
+    panel.style.setProperty('--popover-pointer-left', pointerLeft + 'px');
+  }
+
+  // ── Scroll state — header gains tinted background on scroll ──
+  function onScroll() {
+    if (window.scrollY > 60) {
+      nav.classList.add('is-scrolled');
+    } else {
+      nav.classList.remove('is-scrolled');
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ── Mega-panel open/close ──
+  var hoverCloseTimer = null;
+  function openPanel(id) {
+    panels.forEach(function(p) { p.classList.remove('is-open'); });
+    triggers.forEach(function(t) { t.classList.remove('is-active'); t.setAttribute('aria-expanded', 'false'); });
+    if (id === 'none') { syncHeaderSurface(); return; }
+    var panel = document.querySelector('.mega-panel[data-panel-id="' + id + '"]');
+    var trigger = document.querySelector('.nav-trigger[data-panel="' + id + '"]');
+    if (panel && trigger) setPanelGeometry(trigger, panel);
+    if (panel) { panel.classList.add('is-open'); }
+    if (trigger) { trigger.classList.add('is-active'); trigger.setAttribute('aria-expanded', 'true'); }
+    syncHeaderSurface();
+  }
+
+  triggers.forEach(function(t) {
+    t.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var id = t.getAttribute('data-panel');
+      var panel = document.querySelector('.mega-panel[data-panel-id="' + id + '"]');
+      if (panel && panel.classList.contains('is-open')) { openPanel('none'); return; }
+      if (hoverCloseTimer) clearTimeout(hoverCloseTimer);
+      openPanel(id);
+    });
+  });
+
+  // Default to Warm tint + Products open
+  setMode('b');
+  openPanel('products');
+
+  // Close on click outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav')) openPanel('none');
+  });
+
+  // ── Direction controls ──
+  function setMode(mode) {
+    nav.classList.remove('nav-b', 'nav-c');
+    if (mode === 'b') nav.classList.add('nav-b');
+    if (mode === 'c') nav.classList.add('nav-c');
+    ctrlBtns.forEach(function(b) {
+      b.classList.toggle('is-active', b.getAttribute('data-mode') === mode);
+    });
+    // Keep hover state
+    syncHeaderSurface();
+  }
+  ctrlBtns.forEach(function(b) {
+    b.addEventListener('click', function() { setMode(b.getAttribute('data-mode')); });
+  });
+
+  // ── Panel toggles ──
+  panelToggles.forEach(function(b) {
+    b.addEventListener('click', function() {
+      if (hoverCloseTimer) clearTimeout(hoverCloseTimer);
+      var id = b.getAttribute('data-panel-toggle');
+      openPanel(id);
+      panelToggles.forEach(function(x) { x.classList.toggle('is-active', x === b); });
+    });
+  });
+
+  // ── Hover on trigger wraps ──
+  document.querySelectorAll('.mega-trigger-wrap').forEach(function(w) {
+    w.addEventListener('mouseenter', function() {
+      if (hoverCloseTimer) clearTimeout(hoverCloseTimer);
+      var t = w.querySelector('.nav-trigger');
+      var id = t ? t.getAttribute('data-panel') : null;
+      if (id) openPanel(id);
+    });
+    w.addEventListener('mouseleave', function() {
+      hoverCloseTimer = setTimeout(function() {
+        if (!w.matches(':hover') && !w.querySelector('.mega-panel:hover')) {
+          openPanel('none');
+        }
+      }, 80);
+    });
+  });
+  window.addEventListener('resize', function() {
+    var panel = document.querySelector('.mega-panel.is-open');
+    var trigger = document.querySelector('.nav-trigger.is-active');
+    if (panel && trigger) setPanelGeometry(trigger, panel);
+  });
+})();
+</script>
+</body>
+</html>

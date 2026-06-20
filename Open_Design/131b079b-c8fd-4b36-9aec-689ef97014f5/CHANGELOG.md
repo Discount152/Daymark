@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Synced Open Design native nav preview and handoff notes to accepted localhost Warm tint / Direction B behavior; no Daymark or AtlasFront code changes.
 - Marketing nav mega-menu v1: Products / Solutions / Resources in living HTML + handoff packet (`?v=2026-06-20-nav`); ported to `ProductMarketingHeader` on localhost.
 - Embedded Geist via `@font-face` + `assets/geist-latin.woff2` so O.D./HTML preview matches localhost (`next/font`); handoff packet regenerated (`?v=2026-06-19-geist`).
 - Ownership headline: explicit two-line break — “Your website” / “files stay yours.” (`.ownership-title-line` block spans + `titleLines`); handoff `?v=2026-06-19-ownership-lines`.

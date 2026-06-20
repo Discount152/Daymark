@@ -5,13 +5,25 @@
 | Field | Value |
 | ----- | ----- |
 | **Design area** | Product-marketing header — desktop mega-menu + mobile grouped nav |
-| **Status** | Approved for Open Design exploration (IA locked; visual not yet signed off) |
+| **Status** | Accepted on localhost; Open Design native preview synced to match |
 | **Decided on** | 2026-06-20 |
 | **Approved by** | Product owner |
-| **Living artifact** | `Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/daymark-visual-design.html` |
+| **Living artifact** | `Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/daymark-visual-design.html` (full homepage PoC) |
+| **Nav reference artifact** | `Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/nav-visual-direction.html` (nav/header only) |
 | **Target packet (on promotion)** | `02-approved-for-technical-review/homepage-product-marketing-visual-system-2026-06-18/` (same packet; nav milestone) |
 | **Homepage design version** | Still **Homepage in progress** — this is a **section milestone**, not a full-page v1 bump |
 | **Supersedes (nav only)** | Flat center links: Templates · How it works · Handoff |
+
+---
+
+## Current source-of-truth sync (2026-06-20)
+
+- **`http://localhost:3001/`** and **`http://localhost:3001/templates`** are the accepted implementation source for nav behavior.
+- **`daymark-visual-design.html`** = full homepage Open Design PoC / overall homepage QA preview (includes accepted nav).
+- **`nav-visual-direction.html`** = nav/header-only reference artifact with direction comparison controls.
+- **Direction B / Warm tint** is locked. **Direction A / Frost glass** is rejected (comparison label only in `nav-visual-direction.html`).
+- Header is transparent at rest; Warm tint on nav hover/open and scroll.
+- Detached content-sized Warm tint popovers with trigger-targeted pointer, slight gap below header edge, no text clipping, non-interactive blank header space; mobile hamburger accordion unchanged.
 
 ---
 
@@ -61,7 +73,7 @@ These destinations **move inside** Products / Solutions / Resources. They are no
 
 ### Unchanged (layout rules from prior handoff)
 
-- Header stays **sticky** with backdrop blur.
+- Header stays **sticky**, transparent at rest, and uses **Warm tint** on nav hover/open and scroll; no Frost/glass blur treatment.
 - Marketing column alignment: brand left; **nav cluster viewport-centered** separately from brand (see prior packet README).
 - **≤980px:** center mega triggers hidden; grouped links live in **hamburger** (extend current mobile nav pattern).
 - Brand, Sign in, and Create your site remain in the bar on small screens; Create your site may hide from bar per existing mobile rules — **do not regress** locked mobile CTA behavior without explicit review.
@@ -133,11 +145,11 @@ Column header suggestion: **LEARN & TRUST**.
 
 ## Visual direction (Open Design)
 
-- **Surface:** Light mega-panel on **calm/premium** Daymark marketing system — same tokens as current header (`--bg`, `--surface`, `--border`, `--accent-strong`). Do **not** default to competitor-dark panels unless product owner explicitly requests a dark nav treatment.
+- **Surface:** **Direction B / Warm tint** is locked. Popovers use `--surface-tint` and warm border/shadow matching localhost. **Direction A / Frost glass** is rejected — do not describe Frost glass, white panels, or competitor-dark panels as the chosen state.
 - **Pattern:** Wix-style **bold title + muted description** per row is a good fit; Shopify-style column headers optional.
 - **Coming soon:** Muted text + small **Coming soon** badge/pill; no hover “clickable” affordance.
-- **Active trigger:** Chevron or underline on open top-level item (design choice).
-- **Panel width:** Full-bleed below header or aligned to marketing container — design to decide; must not clip at 1440px laptop.
+- **Active trigger:** Underline plus chevron rotation on open top-level item.
+- **Panel width:** Detached content-sized popovers — Products 480px, Solutions 640px, Resources 400px; slight visible gap below header edge; must not clip at 1440px laptop.
 - **Motion:** Subtle open/close; respect `prefers-reduced-motion`.
 - **Accessibility (design intent):** Focusable triggers, visible focus ring, ESC closes panel, `aria-expanded` on triggers — implementation detail for port, but design should show focus states.
 

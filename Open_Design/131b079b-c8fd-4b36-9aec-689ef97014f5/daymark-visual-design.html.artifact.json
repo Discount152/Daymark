@@ -12,10 +12,11 @@
   ],
   "primary": true,
   "createdAt": "2026-06-16T13:51:26.044Z",
-  "updatedAt": "2026-06-16T23:51:57.879Z",
+  "updatedAt": "2026-06-20T00:40:23.6799781+02:00",
   "metadata": {
     "identifier": "daymark-visual-design",
     "artifactType": "text/html",
-    "inferred": false
+    "inferred": false,
+    "navSync": "Aligned 2026-06-20 to accepted localhost Warm tint / Direction B nav: transparent rest, Warm tint hover/open/scroll, detached content-sized popovers, trigger pointer, mobile accordion unchanged."
   }
 }

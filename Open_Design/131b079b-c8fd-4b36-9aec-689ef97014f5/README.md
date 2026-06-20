@@ -6,7 +6,8 @@ Do **not** add or restore `index.html` in this folder. Open Design previously in
 
 | File | Role |
 | ---- | ---- |
-| `daymark-visual-design.html` | Living homepage design — source of truth |
+| `daymark-visual-design.html` | Full homepage Open Design PoC — primary native preview artifact |
+| `nav-visual-direction.html` | Nav/header-only reference — Warm tint direction comparison (Direction B locked; A rejected) |
 | `assets/geist-latin.woff2` | Geist variable font (v1.7.2) — loaded via `@font-face` so O.D./HTML preview matches localhost |
 | `daymark-site-element-map.html` | Reference diagram — not shippable |
 | `_stale-index-do-not-use.html` | Archived duplicate — ignore |
@@ -30,7 +31,7 @@ Do **not** add or restore `index.html` in this folder. Open Design previously in
 
 **Promotion:** active packet **`homepage-product-marketing-visual-system-2026-06-18`** — see `CURRENT-HOMEPAGE.md`.
 
-**Nav mega-menu (v1, in design):** IA locked in [`../../design-handoffs/open-design/04-decisions/marketing-nav-mega-menu-2026-06-20.md`](../../design-handoffs/open-design/04-decisions/marketing-nav-mega-menu-2026-06-20.md) — implement Products · Solutions · Resources in `daymark-visual-design.html` when ready.
+**Nav mega-menu (v1, synced 2026-06-20):** localhost `/` and `/templates` are the accepted source of truth for this nav update. Native preview files have been aligned to Direction B / Warm tint: transparent header at rest, Warm tint on nav hover/open and scroll, detached content-sized Warm tint popovers, trigger-targeted pointer, underline + chevron active state, non-interactive blank header space, no clipping, and existing mobile hamburger accordion behavior.
 
 **Surface port rules:** [`../../design-handoffs/open-design/SURFACE-PORT-RULES.md`](../../design-handoffs/open-design/SURFACE-PORT-RULES.md) — label sections **light / on-dark / special**; on-dark blocks (e.g. `#hosting-handoff` `.ownership`) must use scoped CSS and flat copy-column structure; do not assume a shared light-surface section head on localhost.
 

@@ -5,13 +5,29 @@
 | Field | Value |
 | ----- | ----- |
 | **Design area** | Product-marketing header — desktop mega-menu + mobile grouped nav |
-| **Status** | Approved for Open Design exploration (IA locked; visual not yet signed off) |
+| **Status** | Accepted on localhost; Open Design native preview synced to match |
 | **Decided on** | 2026-06-20 |
 | **Approved by** | Product owner |
 | **Living artifact** | `Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/daymark-visual-design.html` |
 | **Target packet (on promotion)** | `02-approved-for-technical-review/homepage-product-marketing-visual-system-2026-06-18/` (same packet; nav milestone) |
 | **Homepage design version** | Still **Homepage in progress** — this is a **section milestone**, not a full-page v1 bump |
 | **Supersedes (nav only)** | Flat center links: Templates · How it works · Handoff |
+
+---
+
+## Current source-of-truth sync (2026-06-20)
+
+- `http://localhost:3001/` and `http://localhost:3001/templates` are the accepted source of truth for this nav update.
+- Rendered inspection checked both routes on desktop and the mobile hamburger accordion path.
+- Earlier Open Design markup was confusing because Direction A was statically marked active in `nav-visual-direction.html`; that was not the accepted state.
+- The locked visual state is **Direction B / Warm tint**.
+- Header is transparent at rest, then shifts to Warm tint on real nav hover/open and on scroll.
+- Products / Solutions / Resources popovers are detached, content-sized, Warm tint surfaces with a slight visible gap below the header/nav edge.
+- Popover pointer/extrusion targets the active trigger; active trigger uses underline plus chevron rotation.
+- Blank header/header-left space is not an interactive target.
+- Popover text must not clip or overflow.
+- Mobile keeps the hamburger accordion behavior.
+- This sync updates Open Design native preview and handoff notes only; no Daymark or AtlasFront code changes.
 
 ---
 
@@ -61,7 +77,7 @@ These destinations **move inside** Products / Solutions / Resources. They are no
 
 ### Unchanged (layout rules from prior handoff)
 
-- Header stays **sticky** with backdrop blur.
+- Header stays **sticky**, transparent at rest, and uses **Warm tint** on nav hover/open and scroll; no Frost/glass blur treatment.
 - Marketing column alignment: brand left; **nav cluster viewport-centered** separately from brand (see prior packet README).
 - **≤980px:** center mega triggers hidden; grouped links live in **hamburger** (extend current mobile nav pattern).
 - Brand, Sign in, and Create your site remain in the bar on small screens; Create your site may hide from bar per existing mobile rules — **do not regress** locked mobile CTA behavior without explicit review.
@@ -132,11 +148,11 @@ Column header suggestion: **LEARN & TRUST**.
 
 ## Visual direction (Open Design)
 
-- **Surface:** Light mega-panel on **calm/premium** Daymark marketing system — same tokens as current header (`--bg`, `--surface`, `--border`, `--accent-strong`). Do **not** default to competitor-dark panels unless product owner explicitly requests a dark nav treatment.
+- **Surface:** **Direction B / Warm tint** is locked. Popovers use the Warm tint surface (`--surface-tint`) and the same warm border/shadow as localhost; do not describe Frost glass, white panels, or competitor-dark panels as the chosen state.
 - **Pattern:** Wix-style **bold title + muted description** per row is a good fit; Shopify-style column headers optional.
 - **Coming soon:** Muted text + small **Coming soon** badge/pill; no hover “clickable” affordance.
-- **Active trigger:** Chevron or underline on open top-level item (design choice).
-- **Panel width:** Full-bleed below header or aligned to marketing container — design to decide; must not clip at 1440px laptop.
+- **Active trigger:** Underline plus chevron rotation on the open top-level item.
+- **Panel width:** Detached and content-sized: Products / Solutions / Resources are not full-bleed panels and must not clip at 1440px laptop.
 - **Motion:** Subtle open/close; respect `prefers-reduced-motion`.
 - **Accessibility (design intent):** Focusable triggers, visible focus ring, ESC closes panel, `aria-expanded` on triggers — implementation detail for port, but design should show focus states.
 
@@ -199,14 +215,14 @@ Mega-menu reorganizes discovery; it does **not** change these runtime routes.
 
 ---
 
-## After design approval (promotion → port)
+## Historical promotion / port note
 
 1. Copy [`PROMOTION-CHECKLIST.template.md`](PROMOTION-CHECKLIST.template.md) → `marketing-nav-mega-menu-2026-06-20-promotion.md`.
 2. Regenerate handoff packet (`split-open-design-handoff.mjs`) with new cache-bust (e.g. `?v=2026-06-20-nav`).
 3. Add milestone line to packet `SYNC-NOTES.md`.
 4. Ask engineering to port: extend nav config schema, mega-menu component, wire Daymark config, add `id="preview-note"` if used as anchor.
 
-**Do not port to localhost until promotion checklist is complete.**
+Superseded on 2026-06-20: localhost already contains the accepted implementation and is now the source of truth for the Open Design sync. Do not make Daymark or AtlasFront code changes from this Open Design alignment pass.
 
 ---
 
