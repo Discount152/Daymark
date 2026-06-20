@@ -1,0 +1,26 @@
+{
+  "kind": "critique-panel",
+  "score": 4,
+  "axes": {
+    "philosophy": {
+      "score": 4,
+      "notes": "Calm, trustworthy, ownership-focused auth direction aligned to the attached Daymark homepage reference."
+    },
+    "hierarchy": {
+      "score": 4,
+      "notes": "One primary form surface per route, helper panel secondary, review sections grouped for scanning."
+    },
+    "execution": {
+      "score": 4,
+      "notes": "Geist typography, 44px controls, restrained green action color, warm tint helper surface, pale grid canvas, compact saved-site preview cue, no decorative orb background."
+    },
+    "specificity": {
+      "score": 5,
+      "notes": "Route notes and mock states reflect the seven current auth/account paths and callback/template preservation constraints."
+    },
+    "restraint": {
+      "score": 4,
+      "notes": "One action accent, minimal gradients, no fake metrics, no generic feature filler."
+    }
+  }
+}

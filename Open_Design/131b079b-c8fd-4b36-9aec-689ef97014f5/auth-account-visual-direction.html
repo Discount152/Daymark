@@ -1,0 +1,1424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daymark Auth Account Visual Direction</title>
+  <style>
+    @font-face {
+      font-family: "Geist";
+      src: url("assets/geist-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: oklch(98% 0.006 239.8);
+      --surface: oklch(100% 0 89.9);
+      --fg: oklch(18% 0.024 238.6);
+      --muted: oklch(48% 0.018 242.1);
+      --border: oklch(88.1% 0.009 232.4);
+      --accent: oklch(42.7% 0.09 164.7);
+      --tint: oklch(92.9% 0.04 154.5);
+      --sky: oklch(58% 0.125 236.2);
+      --sun: oklch(72% 0.14 78.1);
+      --success: oklch(54% 0.131 149.9);
+      --danger: oklch(57.7% 0.215 27.3);
+      --soft: oklch(94.3% 0.009 232);
+      --font-display: "Geist", "Geist Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-body: "Geist", "Geist Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shadow-card: 0 18px 55px rgb(28 42 61 / 0.10);
+      --radius-card: 18px;
+      --radius-control: 6px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, color-mix(in oklch, var(--surface), transparent 42%), transparent 420px),
+        linear-gradient(color-mix(in oklch, var(--border), transparent 62%) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in oklch, var(--border), transparent 62%) 1px, transparent 1px),
+        var(--bg);
+      background-size: auto, 52px 52px, 52px 52px, auto;
+      background-position: top left, center 160px, center 160px, top left;
+      color: var(--fg);
+      font: 16px/1.55 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+    .page { min-height: 100vh; }
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid color-mix(in oklch, var(--border), transparent 18%);
+      background: color-mix(in oklch, var(--bg), white 54%);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border: 1px solid color-mix(in oklch, var(--accent), black 10%);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, color-mix(in oklch, var(--accent), white 12%), var(--accent));
+      box-shadow: 0 10px 24px color-mix(in oklch, var(--accent), transparent 78%);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      background: color-mix(in oklch, var(--surface), transparent 18%);
+      white-space: nowrap;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.72fr);
+      align-items: end;
+      gap: clamp(32px, 5vw, 72px);
+      padding: 76px 0 42px;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 800px;
+      margin-bottom: 22px;
+      font: 650 clamp(42px, 6vw, 72px)/1.02 var(--font-display);
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .lead {
+      max-width: 66ch;
+      margin-bottom: 0;
+      color: color-mix(in oklch, var(--fg), var(--muted) 40%);
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+
+    .source-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background: color-mix(in oklch, var(--surface), var(--tint) 12%);
+      box-shadow: var(--shadow-card);
+      padding: 22px;
+    }
+
+    .source-card h2 {
+      margin-bottom: 14px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .route-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .section {
+      padding: 38px 0;
+      border-top: 1px solid color-mix(in oklch, var(--border), transparent 20%);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.35fr) minmax(0, 0.65fr);
+      gap: 32px;
+      margin-bottom: 24px;
+      align-items: start;
+    }
+
+    .section-head h2 {
+      margin-bottom: 0;
+      font: 650 clamp(28px, 4vw, 40px)/1.08 var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      max-width: 68ch;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .review-card,
+    .note-card,
+    .decision-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      box-shadow: 0 12px 34px rgb(28 42 61 / 0.06);
+      padding: 22px;
+    }
+
+    .review-card h3,
+    .note-card h3,
+    .decision-card h3 {
+      margin-bottom: 12px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .clean-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .direction-board {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .state-tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: color-mix(in oklch, var(--fg), var(--muted) 32%);
+      min-height: 38px;
+      padding: 0 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 560;
+      transition: 160ms ease;
+    }
+
+    .state-tab[aria-selected="true"] {
+      border-color: color-mix(in oklch, var(--accent), black 8%);
+      background: var(--accent);
+      color: white;
+    }
+
+    .prototype-frame {
+      overflow: hidden;
+      border: 1px solid color-mix(in oklch, var(--border), black 3%);
+      border-radius: 26px;
+      background: var(--bg);
+      box-shadow: 0 32px 90px rgb(28 42 61 / 0.14);
+    }
+
+    .auth-state { display: none; }
+    .auth-state.active { display: block; }
+
+    .auth-page {
+      min-height: 720px;
+      padding: 28px;
+      background:
+        linear-gradient(180deg, color-mix(in oklch, var(--bg), white 20%), var(--bg) 52%),
+        linear-gradient(color-mix(in oklch, var(--border), transparent 68%) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in oklch, var(--border), transparent 68%) 1px, transparent 1px),
+        var(--bg);
+      background-size: auto, 44px 44px, 44px 44px, auto;
+      background-position: top left, center top, center top, top left;
+    }
+
+    .auth-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: min(1040px, 100%);
+      margin: 0 auto 34px;
+    }
+
+    .auth-header .brand {
+      font-size: 15px;
+    }
+
+    .auth-header-link {
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .auth-header-link strong {
+      color: var(--fg);
+      font-weight: 620;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .auth-grid {
+      display: grid;
+      grid-template-columns: minmax(340px, 430px) minmax(310px, 1fr);
+      align-items: stretch;
+      gap: 24px;
+      width: min(1040px, 100%);
+      margin: 0 auto;
+    }
+
+    .auth-card,
+    .helper-card {
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .auth-card {
+      background: var(--surface);
+      padding: 30px;
+    }
+
+    .auth-title {
+      margin-bottom: 8px;
+      font: 650 34px/1.08 var(--font-display);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .auth-copy {
+      margin-bottom: 26px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-control);
+      padding: 0 16px;
+      font-size: 14px;
+      font-weight: 620;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 12px 24px color-mix(in oklch, var(--accent), transparent 78%);
+    }
+
+    .button.outline {
+      border-color: var(--border);
+      background: var(--surface);
+      color: var(--fg);
+    }
+
+    .divider {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      background: var(--border);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 560;
+    }
+
+    input {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      background: color-mix(in oklch, var(--bg), white 55%);
+      color: var(--fg);
+      padding: 0 12px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: color-mix(in oklch, var(--accent), white 10%);
+      box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent), transparent 82%);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .link-row a,
+    .text-link {
+      color: var(--fg);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .message {
+      border: 1px solid color-mix(in oklch, var(--danger), white 58%);
+      border-radius: 10px;
+      background: color-mix(in oklch, var(--danger), white 92%);
+      color: color-mix(in oklch, var(--danger), black 18%);
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .notice {
+      border: 1px solid color-mix(in oklch, var(--accent), white 58%);
+      border-radius: 12px;
+      background: color-mix(in oklch, var(--tint), white 44%);
+      color: color-mix(in oklch, var(--fg), var(--accent) 26%);
+      padding: 12px;
+      font-size: 13px;
+    }
+
+    .helper-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+      background:
+        linear-gradient(145deg, color-mix(in oklch, var(--tint), white 28%), color-mix(in oklch, var(--surface), var(--tint) 20%));
+      padding: 28px;
+    }
+
+    .helper-kicker {
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .helper-card h3 {
+      margin-bottom: 12px;
+      font: 650 26px/1.12 var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .helper-card p {
+      color: color-mix(in oklch, var(--fg), var(--muted) 34%);
+      font-size: 15px;
+    }
+
+    .work-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .site-preview-card {
+      overflow: hidden;
+      margin-top: 22px;
+      border: 1px solid color-mix(in oklch, var(--border), black 2%);
+      border-radius: 18px;
+      background: color-mix(in oklch, var(--surface), var(--bg) 14%);
+      box-shadow: 0 18px 45px rgb(28 42 61 / 0.10);
+    }
+
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      background: color-mix(in oklch, var(--surface), var(--bg) 32%);
+    }
+
+    .preview-toolbar span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: color-mix(in oklch, var(--muted), white 48%);
+    }
+
+    .preview-toolbar::after {
+      content: "";
+      height: 10px;
+      flex: 1;
+      max-width: 128px;
+      margin-left: auto;
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--border), white 34%);
+    }
+
+    .preview-body {
+      padding: 16px;
+    }
+
+    .preview-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .preview-logo {
+      width: 86px;
+      height: 12px;
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--fg), white 8%);
+    }
+
+    .preview-links {
+      display: flex;
+      gap: 7px;
+    }
+
+    .preview-links span {
+      width: 28px;
+      height: 7px;
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--muted), white 46%);
+    }
+
+    .preview-hero-mini {
+      display: grid;
+      grid-template-columns: 1fr 0.72fr;
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 14px;
+    }
+
+    .preview-lines {
+      display: grid;
+      align-content: center;
+      gap: 8px;
+    }
+
+    .preview-kicker {
+      width: 72px;
+      height: 9px;
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--accent), white 12%);
+    }
+
+    .preview-title-block {
+      height: 52px;
+      border-radius: 12px;
+      background: color-mix(in oklch, var(--fg), white 8%);
+    }
+
+    .preview-line {
+      height: 8px;
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--muted), white 44%);
+    }
+
+    .preview-line.short {
+      width: 72%;
+    }
+
+    .preview-art {
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg, color-mix(in oklch, var(--sky), white 58%), color-mix(in oklch, var(--accent), white 70%));
+      min-height: 112px;
+    }
+
+    .preview-sections {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .preview-section {
+      min-height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 9px;
+    }
+
+    .preview-section::before,
+    .preview-section::after {
+      content: "";
+      display: block;
+      height: 7px;
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--muted), white 40%);
+    }
+
+    .preview-section::before {
+      width: 62%;
+      margin-bottom: 7px;
+      background: color-mix(in oklch, var(--fg), white 8%);
+    }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: 12px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid color-mix(in oklch, var(--border), transparent 18%);
+      border-radius: 12px;
+      background: color-mix(in oklch, var(--surface), transparent 14%);
+      padding: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .work-item strong {
+      display: block;
+      color: var(--fg);
+      font-size: 14px;
+    }
+
+    .status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .steps {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .num {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--accent);
+      font: 700 11px/1 var(--font-mono);
+    }
+
+    .requirements {
+      display: grid;
+      gap: 6px;
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .requirements li {
+      display: grid;
+      grid-template-columns: 14px 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .check {
+      width: 14px;
+      height: 14px;
+      border: 1px solid color-mix(in oklch, var(--accent), white 24%);
+      border-radius: 4px;
+      background: color-mix(in oklch, var(--tint), white 25%);
+    }
+
+    .page-notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .note-card {
+      display: grid;
+      gap: 12px;
+    }
+
+    .note-route {
+      width: fit-content;
+      border-radius: 999px;
+      background: var(--soft);
+      padding: 5px 9px;
+      color: var(--muted);
+      font: 12px/1.2 var(--font-mono);
+    }
+
+    .capability {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .decision-card {
+      background: color-mix(in oklch, var(--surface), var(--tint) 8%);
+    }
+
+    .recommendation {
+      display: inline-flex;
+      width: fit-content;
+      border-radius: 999px;
+      background: var(--accent);
+      color: white;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      font-size: 14px;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .spec-table th {
+      color: var(--fg);
+      font-size: 12px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .spec-table td {
+      color: var(--muted);
+    }
+
+    .spec-table tr:last-child th,
+    .spec-table tr:last-child td { border-bottom: 0; }
+
+    .footer {
+      padding: 40px 0 64px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 940px) {
+      .hero,
+      .section-head,
+      .auth-grid,
+      .review-grid,
+      .page-notes,
+      .capability,
+      .decision-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-page { padding: 20px; }
+      .auth-card,
+      .helper-card { padding: 22px; }
+      .helper-card { min-height: auto; }
+    }
+
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 20px, 1180px); }
+      .topbar-inner { align-items: flex-start; flex-direction: column; padding: 14px 0; }
+      .meta { justify-content: flex-start; }
+      .hero { padding-top: 44px; }
+      .field-row { grid-template-columns: 1fr; }
+      .auth-header { align-items: flex-start; flex-direction: column; }
+      .auth-title { font-size: 28px; }
+      .review-card,
+      .note-card,
+      .decision-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="#top" aria-label="Daymark auth visual direction">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Daymark</span>
+        </a>
+        <div class="meta">
+          <span class="pill">Open Design reference</span>
+          <span class="pill">Auth/account pages</span>
+          <span class="pill">Historical preview</span>
+          <span class="pill">Current: Daymark 0.13 + AtlasFront main 87aa6ef header</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="shell hero">
+        <div>
+          <p class="eyebrow">Visual direction</p>
+          <h1>Auth should feel like returning to saved website work.</h1>
+          <p class="lead">Historical Open Design direction for the auth/account flow. The current source of truth is repo + localhost: Daymark 0.13.0-alpha.0, AtlasFront 0.11.0-alpha.0 auth primitives, and AtlasFront main 87aa6ef as the unreleased header/logo baseline. If this preview conflicts with localhost, localhost wins.</p>
+        </div>
+        <aside class="source-card" aria-label="Inspected routes">
+          <h2>Routes reviewed</h2>
+          <ul class="route-list">
+            <li>/sign-in</li>
+            <li>/create-account</li>
+            <li>/create-account/check-email</li>
+            <li>/create-account/create-password</li>
+            <li>/create-account/profile</li>
+            <li>/forgot-password</li>
+            <li>/reset-password</li>
+            <li>/ homepage style reference + mqmis3j5-image.png</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="shell section" id="review">
+        <div class="section-head">
+          <h2>Visual Review Summary</h2>
+          <p>The current pages are functionally coherent and already use AtlasFront primitives. The design pass should make the flow feel more like Daymark workspace continuity and less like a generic centered login card.</p>
+        </div>
+        <div class="review-grid">
+          <article class="review-card">
+            <h3>What Works</h3>
+            <ul class="clean-list">
+              <li>Returning and new-user routes are separated clearly.</li>
+              <li>Google and email options exist on sign-in and account creation.</li>
+              <li>Current copy already references saved sites, drafts, previews, and handoff files.</li>
+              <li>Forms preserve callbackUrl and use shared Button, Card, Input, Label, and FormMessage primitives.</li>
+            </ul>
+          </article>
+          <article class="review-card">
+            <h3>What Feels Off</h3>
+            <ul class="clean-list">
+              <li>The centered card reads like a generic SaaS login, not a return to website work.</li>
+              <li>The full marketing header/footer add navigation weight to a transactional task.</li>
+              <li>Helper copy sits below the card, disconnected from the decision the user is making.</li>
+              <li>Verification and reset states need stronger security reassurance without sounding enterprise-heavy.</li>
+            </ul>
+          </article>
+          <article class="review-card">
+            <h3>Needs Polish</h3>
+            <ul class="clean-list">
+              <li>Make form controls a consistent 44px minimum height.</li>
+              <li>Give error, success, and security states dedicated inline notice styling.</li>
+              <li>Turn password requirements into a clearer checklist if implementation allows live validation.</li>
+              <li>Keep account copy specific but concise; use "handoff files" on create-account, not every page.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell section" id="direction">
+        <div class="section-head">
+          <h2>Proposed Auth Direction</h2>
+          <p>Desktop uses a two-column focused shell: the form stays primary, while a warm-tint helper panel gives product context. The attached homepage reference adds the subtle grid canvas and compact saved-site preview cue; mobile stacks the helper below the form and keeps the auth header simple.</p>
+        </div>
+
+        <div class="direction-board">
+          <div class="tabs" role="tablist" aria-label="Auth route states">
+            <button class="state-tab" type="button" role="tab" aria-selected="true" aria-controls="state-signin" data-state="state-signin">/sign-in</button>
+            <button class="state-tab" type="button" role="tab" aria-selected="false" aria-controls="state-create" data-state="state-create">/create-account</button>
+            <button class="state-tab" type="button" role="tab" aria-selected="false" aria-controls="state-check" data-state="state-check">check-email</button>
+            <button class="state-tab" type="button" role="tab" aria-selected="false" aria-controls="state-password" data-state="state-password">create-password</button>
+            <button class="state-tab" type="button" role="tab" aria-selected="false" aria-controls="state-profile" data-state="state-profile">profile</button>
+            <button class="state-tab" type="button" role="tab" aria-selected="false" aria-controls="state-forgot" data-state="state-forgot">forgot-password</button>
+            <button class="state-tab" type="button" role="tab" aria-selected="false" aria-controls="state-reset" data-state="state-reset">reset-password</button>
+          </div>
+
+          <div class="prototype-frame">
+            <section class="auth-state active" id="state-signin" role="tabpanel">
+              <div class="auth-page">
+                <div class="auth-header">
+                  <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span><span>Daymark</span></a>
+                  <a class="auth-header-link" href="#">New to Daymark? <strong>Create an account</strong></a>
+                </div>
+                <div class="auth-grid">
+                  <article class="auth-card">
+                    <h2 class="auth-title">Sign in to Daymark</h2>
+                    <p class="auth-copy">Return to your saved sites, drafts, and previews.</p>
+                    <p class="message">We could not sign you in. Check your email and password or try Google.</p>
+                    <a class="button outline" href="#">Continue with Google</a>
+                    <div class="divider">or</div>
+                    <form class="form-grid">
+                      <div><label for="signin-email">Email</label><input id="signin-email" type="email" value="you@example.com" /></div>
+                      <div><label for="signin-password">Password</label><input id="signin-password" type="password" value="password" /></div>
+                      <a class="button primary" href="#">Sign in with email</a>
+                    </form>
+                    <div class="link-row"><a href="#">Forgot password?</a><span>New? <a href="#">Create account</a></span></div>
+                  </article>
+                  <aside class="helper-card">
+                    <div>
+                      <p class="helper-kicker">Saved work</p>
+                      <h3>Pick up the site work you started.</h3>
+                      <p>Sign-in should feel like opening a workshop, not passing through a generic login portal.</p>
+                      <div class="site-preview-card" aria-hidden="true">
+                        <div class="preview-toolbar"><span></span><span></span><span></span></div>
+                        <div class="preview-body">
+                          <div class="preview-nav">
+                            <div class="preview-logo"></div>
+                            <div class="preview-links"><span></span><span></span><span></span></div>
+                          </div>
+                          <div class="preview-hero-mini">
+                            <div class="preview-lines">
+                              <div class="preview-kicker"></div>
+                              <div class="preview-title-block"></div>
+                              <div class="preview-line"></div>
+                              <div class="preview-line short"></div>
+                            </div>
+                            <div class="preview-art"></div>
+                          </div>
+                          <div class="preview-sections">
+                            <div class="preview-section"></div>
+                            <div class="preview-section"></div>
+                            <div class="preview-section"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="work-stack">
+                        <div class="work-item"><span class="dot"></span><span><strong>Local service site</strong>Draft setup and pages</span><span class="status">Saved</span></div>
+                        <div class="work-item"><span class="dot"></span><span><strong>Preview package</strong>Review-ready website preview</span><span class="status">Ready</span></div>
+                        <div class="work-item"><span class="dot"></span><span><strong>Handoff files</strong>Code package destination preserved</span><span class="status">Owned</span></div>
+                      </div>
+                    </div>
+                    <p class="notice">Recommendation: use an auth-only header here, not the full transparent product nav.</p>
+                  </aside>
+                </div>
+              </div>
+            </section>
+
+            <section class="auth-state" id="state-create" role="tabpanel">
+              <div class="auth-page">
+                <div class="auth-header">
+                  <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span><span>Daymark</span></a>
+                  <a class="auth-header-link" href="#">Already have an account? <strong>Sign in</strong></a>
+                </div>
+                <div class="auth-grid">
+                  <article class="auth-card">
+                    <h2 class="auth-title">Create your Daymark account</h2>
+                    <p class="auth-copy">Save your website setup, drafts, previews, and handoff files.</p>
+                    <a class="button outline" href="#">Continue with Google</a>
+                    <div class="divider">or</div>
+                    <form class="form-grid">
+                      <div><label for="create-email">Email</label><input id="create-email" type="email" placeholder="you@example.com" /></div>
+                      <a class="button primary" href="#">Continue with email</a>
+                    </form>
+                    <div class="link-row"><span></span><span>Already have an account? <a href="#">Sign in</a></span></div>
+                  </article>
+                  <aside class="helper-card">
+                    <div>
+                      <p class="helper-kicker">Why account creation</p>
+                      <h3>Your setup stays attached to you.</h3>
+                      <p>The account moment should explain preservation: selected template, callback destination, drafts, previews, and handoff files.</p>
+                      <div class="site-preview-card" aria-hidden="true">
+                        <div class="preview-toolbar"><span></span><span></span><span></span></div>
+                        <div class="preview-body">
+                          <div class="preview-nav">
+                            <div class="preview-logo"></div>
+                            <div class="preview-links"><span></span><span></span><span></span></div>
+                          </div>
+                          <div class="preview-hero-mini">
+                            <div class="preview-lines">
+                              <div class="preview-kicker"></div>
+                              <div class="preview-title-block"></div>
+                              <div class="preview-line"></div>
+                              <div class="preview-line short"></div>
+                            </div>
+                            <div class="preview-art"></div>
+                          </div>
+                          <div class="preview-sections">
+                            <div class="preview-section"></div>
+                            <div class="preview-section"></div>
+                            <div class="preview-section"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <ol class="steps">
+                        <li><span class="num">1</span><span>Enter email or continue with Google.</span></li>
+                        <li><span class="num">2</span><span>Verify ownership of the address.</span></li>
+                        <li><span class="num">3</span><span>Create a password and light profile.</span></li>
+                        <li><span class="num">4</span><span>Continue back to the original destination.</span></li>
+                      </ol>
+                    </div>
+                    <p class="notice">Use "handoff files" directly on this route; keep it shorter on sign-in.</p>
+                  </aside>
+                </div>
+              </div>
+            </section>
+
+            <section class="auth-state" id="state-check" role="tabpanel">
+              <div class="auth-page">
+                <div class="auth-header">
+                  <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span><span>Daymark</span></a>
+                  <a class="auth-header-link" href="#">Wrong address? <strong>Back to create account</strong></a>
+                </div>
+                <div class="auth-grid">
+                  <article class="auth-card">
+                    <h2 class="auth-title">Check your email</h2>
+                    <p class="auth-copy">We sent a one-time verification link. Open it on this device to continue.</p>
+                    <p class="notice">Verification protects your account and keeps the saved site work tied to the right email.</p>
+                    <div class="work-stack">
+                      <div class="work-item"><span class="dot"></span><span><strong>Verification link</strong>Expires in 24 hours</span><span class="status">Sent</span></div>
+                      <div class="work-item"><span class="dot"></span><span><strong>Return path</strong>callbackUrl remains preserved</span><span class="status">Held</span></div>
+                    </div>
+                    <div class="link-row"><a href="#">Back to create account</a><a href="#">Resend if available</a></div>
+                  </article>
+                  <aside class="helper-card">
+                    <div>
+                      <p class="helper-kicker">Security tone</p>
+                      <h3>Protective, not scary.</h3>
+                      <p>Use calm language: "verify ownership" and "bring you back to where you left off." Avoid enterprise-heavy compliance framing.</p>
+                    </div>
+                    <p class="notice">Current development-only verification link should remain a local dev affordance, not product copy.</p>
+                  </aside>
+                </div>
+              </div>
+            </section>
+
+            <section class="auth-state" id="state-password" role="tabpanel">
+              <div class="auth-page">
+                <div class="auth-header">
+                  <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span><span>Daymark</span></a>
+                  <a class="auth-header-link" href="#">Need to restart? <strong>Back to create account</strong></a>
+                </div>
+                <div class="auth-grid">
+                  <article class="auth-card">
+                    <h2 class="auth-title">Create a password</h2>
+                    <p class="auth-copy">Finish setting up your Daymark account.</p>
+                    <form class="form-grid">
+                      <div><label for="new-password">Password</label><input id="new-password" type="password" value="password" /></div>
+                      <div><label for="confirm-password">Confirm password</label><input id="confirm-password" type="password" value="password" /></div>
+                      <ul class="requirements" aria-label="Password requirements">
+                        <li><span class="check"></span><span>At least 8 characters</span></li>
+                        <li><span class="check"></span><span>Includes a number or symbol</span></li>
+                        <li><span class="check"></span><span>Does not match your email</span></li>
+                      </ul>
+                      <a class="button primary" href="#">Create a password</a>
+                    </form>
+                  </article>
+                  <aside class="helper-card">
+                    <div>
+                      <p class="helper-kicker">Account security</p>
+                      <h3>A quiet checklist is enough.</h3>
+                      <p>Keep requirements visible near the field. Prefer a live checklist if AtlasFront adds that primitive; static text is acceptable for the first pass.</p>
+                    </div>
+                    <p class="notice">Do not change password policy or onboarding behavior.</p>
+                  </aside>
+                </div>
+              </div>
+            </section>
+
+            <section class="auth-state" id="state-profile" role="tabpanel">
+              <div class="auth-page">
+                <div class="auth-header">
+                  <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span><span>Daymark</span></a>
+                  <a class="auth-header-link" href="#">Almost done</a>
+                </div>
+                <div class="auth-grid">
+                  <article class="auth-card">
+                    <h2 class="auth-title">Set up your profile</h2>
+                    <p class="auth-copy">We will bring you back to where you left off.</p>
+                    <form class="form-grid">
+                      <div><label for="display-name">Your name</label><input id="display-name" value="Alex Morgan" /></div>
+                      <div><label for="workspace-name">Workspace or business name (optional)</label><input id="workspace-name" placeholder="Studio, shop, practice, etc." /></div>
+                      <div><label for="role-intent">What are you building? (optional)</label><input id="role-intent" placeholder="Local service site, portfolio, etc." /></div>
+                      <a class="button primary" href="#">Set up your profile</a>
+                    </form>
+                  </article>
+                  <aside class="helper-card">
+                    <div>
+                      <p class="helper-kicker">Keep it light</p>
+                      <h3>This is not onboarding.</h3>
+                      <p>Profile setup should ask only what the current app already asks. The job is identity and workspace labeling, not a long survey.</p>
+                    </div>
+                    <p class="notice">Optional fields should look optional and low-pressure.</p>
+                  </aside>
+                </div>
+              </div>
+            </section>
+
+            <section class="auth-state" id="state-forgot" role="tabpanel">
+              <div class="auth-page">
+                <div class="auth-header">
+                  <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span><span>Daymark</span></a>
+                  <a class="auth-header-link" href="#">Remembered it? <strong>Back to sign in</strong></a>
+                </div>
+                <div class="auth-grid">
+                  <article class="auth-card">
+                    <h2 class="auth-title">Forgot password?</h2>
+                    <p class="auth-copy">Enter your email and we will send reset instructions if an account exists.</p>
+                    <form class="form-grid">
+                      <div><label for="forgot-email">Email</label><input id="forgot-email" type="email" placeholder="you@example.com" /></div>
+                      <a class="button primary" href="#">Send reset link</a>
+                    </form>
+                    <p class="notice">Safe confirmation copy: If an account exists, we sent a reset link.</p>
+                    <div class="link-row"><a href="#">Back to sign in</a></div>
+                  </article>
+                  <aside class="helper-card">
+                    <div>
+                      <p class="helper-kicker">Recovery</p>
+                      <h3>Stay helpful without confirming account existence.</h3>
+                      <p>The page can still feel Daymark-specific by referencing saved site work and previews, while the success message stays generic for safety.</p>
+                    </div>
+                    <p class="notice">Preserve callbackUrl so users return to their original destination.</p>
+                  </aside>
+                </div>
+              </div>
+            </section>
+
+            <section class="auth-state" id="state-reset" role="tabpanel">
+              <div class="auth-page">
+                <div class="auth-header">
+                  <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span><span>Daymark</span></a>
+                  <a class="auth-header-link" href="#">After saving, continue to Daymark</a>
+                </div>
+                <div class="auth-grid">
+                  <article class="auth-card">
+                    <h2 class="auth-title">Create a new password</h2>
+                    <p class="auth-copy">Choose a strong password for your Daymark account.</p>
+                    <form class="form-grid">
+                      <div><label for="reset-new-password">New password</label><input id="reset-new-password" type="password" value="password" /></div>
+                      <div><label for="reset-confirm-password">Confirm new password</label><input id="reset-confirm-password" type="password" value="password" /></div>
+                      <ul class="requirements" aria-label="Password requirements">
+                        <li><span class="check"></span><span>At least 8 characters</span></li>
+                        <li><span class="check"></span><span>Includes a number or symbol</span></li>
+                        <li><span class="check"></span><span>Does not match your email</span></li>
+                      </ul>
+                      <a class="button primary" href="#">Create new password</a>
+                    </form>
+                    <div class="link-row"><a href="#">Back to sign in</a></div>
+                  </article>
+                  <aside class="helper-card">
+                    <div>
+                      <p class="helper-kicker">Reset completion</p>
+                      <h3>Make the next step explicit.</h3>
+                      <p>After a successful reset, show a clear success state and route back to sign in or the preserved destination according to current behavior.</p>
+                    </div>
+                    <p class="notice">The bare /reset-password URL redirects without a token; design the token state from the component source.</p>
+                  </aside>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell section" id="system">
+        <div class="section-head">
+          <h2>System Rules</h2>
+          <p>The direction stays inside the existing product-marketing language: soft blue canvas, green primary actions, warm tint context panel, Geist type, and restrained motion.</p>
+        </div>
+        <table class="spec-table">
+          <tbody>
+            <tr><th>Layout</th><td>Desktop: auth-only header, max 1040px grid, 430px form card, flexible helper panel. Mobile: stack form first, helper below, route switch remains near header and below form.</td></tr>
+            <tr><th>Spacing</th><td>Page padding 28px desktop, 20px mobile; 24px grid gap; Card padding 30px desktop, 22px mobile; controls 44px minimum height.</td></tr>
+            <tr><th>Typography</th><td>Geist throughout. H1 34px / 1.08 on desktop, 28px mobile. Body 15-16px / 1.5. UI labels 13px medium with normal case.</td></tr>
+            <tr><th>Visual Motif</th><td>Reuse the homepage's pale blue grid canvas and small website-preview blocks inside the helper panel. Do not bring over the full hero scene or marketing nav.</td></tr>
+            <tr><th>Color</th><td>Use bg #f5f9fc, white form surface, warm tint helper surface, Daymark green for primary actions, danger only for actual error states.</td></tr>
+            <tr><th>Buttons</th><td>Google stays outline. Email action is primary green. Route switch and forgot password remain text links with underline offset.</td></tr>
+            <tr><th>Forms</th><td>Keep AtlasFront Input/Label/FormMessage, add auth-specific spacing and 44px touch target sizing through shared classes or component props.</td></tr>
+            <tr><th>States</th><td>Inline error notices above forms, safe generic reset confirmation, warm-tint security notices for verification and password routes.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="shell section" id="pages">
+        <div class="section-head">
+          <h2>Page-by-page Notes</h2>
+          <p>These notes preserve current behavior and route meaning while describing the visual polish engineering should apply later.</p>
+        </div>
+        <div class="page-notes">
+          <article class="note-card">
+            <span class="note-route">/sign-in</span>
+            <h3>Returning users</h3>
+            <ul class="clean-list">
+              <li>Keep Google first, then email/password sign-in.</li>
+              <li>Show forgot-password link close to password context.</li>
+              <li>Use the helper panel to say "Return to your saved sites, drafts, and previews."</li>
+              <li>Error state should be inline and specific without expanding the card height too aggressively.</li>
+            </ul>
+          </article>
+          <article class="note-card">
+            <span class="note-route">/create-account</span>
+            <h3>New users</h3>
+            <ul class="clean-list">
+              <li>Keep Google and email choices.</li>
+              <li>Use direct reassurance: "Save your website setup, drafts, previews, and handoff files."</li>
+              <li>Route switch should be visible in header and below form on mobile.</li>
+              <li>Do not imply hosting or export behavior beyond current product claims.</li>
+            </ul>
+          </article>
+          <article class="note-card">
+            <span class="note-route">/create-account/check-email</span>
+            <h3>Email verification</h3>
+            <ul class="clean-list">
+              <li>Lead with "Check your email" and a plain explanation of the one-time link.</li>
+              <li>Explain protection: verification keeps saved site work attached to the right account.</li>
+              <li>Keep back/resend affordances only if present in the current app.</li>
+              <li>Development-only link UI should stay clearly separate from product copy.</li>
+            </ul>
+          </article>
+          <article class="note-card">
+            <span class="note-route">/create-account/create-password</span>
+            <h3>Password creation</h3>
+            <ul class="clean-list">
+              <li>Keep password and confirm password, matching current component behavior.</li>
+              <li>Place requirements directly below the first password field.</li>
+              <li>Static requirements are acceptable; live checklist is preferred if AtlasFront adds it.</li>
+              <li>Security copy should be calm and short.</li>
+            </ul>
+          </article>
+          <article class="note-card">
+            <span class="note-route">/create-account/profile</span>
+            <h3>Light profile setup</h3>
+            <ul class="clean-list">
+              <li>Keep display name required and current optional workspace/building fields.</li>
+              <li>Make optional labels visibly low-pressure.</li>
+              <li>Do not turn this into onboarding or template questioning.</li>
+              <li>Continue action should say what it does and preserve destination.</li>
+            </ul>
+          </article>
+          <article class="note-card">
+            <span class="note-route">/forgot-password</span>
+            <h3>Reset request</h3>
+            <ul class="clean-list">
+              <li>Use one email field and a primary "Send reset link" action.</li>
+              <li>Confirmation copy must remain generic: if an account exists, a link was sent.</li>
+              <li>Keep the back-to-sign-in link visible.</li>
+              <li>Make the helper panel about recovering access to saved work, not account existence.</li>
+            </ul>
+          </article>
+          <article class="note-card">
+            <span class="note-route">/reset-password</span>
+            <h3>New password after reset</h3>
+            <ul class="clean-list">
+              <li>Design the token-present state; the bare URL currently redirects to forgot-password.</li>
+              <li>Keep new password, confirm password, requirements, and one clear submit action.</li>
+              <li>After success, show a simple next state based on current app behavior.</li>
+              <li>Do not add extra security claims.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell section" id="atlasfront">
+        <div class="section-head">
+          <h2>AtlasFront Capability Check</h2>
+          <p>Post-ship status: the auth visual system now ships through AtlasFront 0.11.0 auth primitives. Treat this older HTML as review context only, not as the implementation target.</p>
+        </div>
+        <div class="capability">
+          <article class="review-card">
+            <h3>Shipped AtlasFront primitives</h3>
+            <ul class="clean-list">
+              <li>Button: primary, outline, ghost route links.</li>
+              <li>Input and Label: email, password, profile fields.</li>
+              <li>Card: form surface and local development notice surfaces.</li>
+              <li>FormMessage: inline error and status copy.</li>
+              <li>Container: focused max-width page structure.</li>
+              <li>BuilderHeroShowcaseSection preview vocabulary: toolbar, site-card blocks, preview sections, and file/save cues.</li>
+              <li>Product marketing tokens: background, warm tint, green actions, Geist font, radius system.</li>
+            </ul>
+          </article>
+          <article class="review-card">
+            <h3>Historical stop-list, now superseded</h3>
+            <ul class="clean-list">
+              <li>Auth split shell now ships through AtlasFront auth visual primitives.</li>
+              <li>Desktop helper rail is the shipped large-screen treatment.</li>
+              <li>Mobile compact helper summary is the shipped small-screen treatment.</li>
+              <li>Password, verification, reset, and profile states should follow localhost behavior.</li>
+              <li>Future design work should extend AtlasFront auth primitives rather than porting this HTML.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell section" id="decisions">
+        <div class="section-head">
+          <h2>Decision Points</h2>
+          <p>Recommended defaults are selected to keep the pages calm, trustworthy, modern, and connected to the Daymark homepage without making auth feel like a marketing page.</p>
+        </div>
+        <div class="decision-grid">
+          <article class="decision-card">
+            <span class="recommendation">Recommend</span>
+            <h3>Header</h3>
+            <p>Use a simpler auth-only header. The transparent product header is too navigational for account tasks.</p>
+          </article>
+          <article class="decision-card">
+            <span class="recommendation">Recommend</span>
+            <h3>Layout</h3>
+            <p>Pair the form with a lightweight product helper panel. Avoid centered-only and avoid a full product preview that competes with the form.</p>
+          </article>
+          <article class="decision-card">
+            <span class="recommendation">Prefer</span>
+            <h3>Password Rules</h3>
+            <p>Use a live checklist if AtlasFront adds the primitive. Static text remains acceptable for first implementation.</p>
+          </article>
+          <article class="decision-card">
+            <span class="recommendation">Use sparingly</span>
+            <h3>Handoff Files</h3>
+            <p>Mention "handoff files" directly on create-account and helper copy. Keep sign-in shorter: saved sites, drafts, previews.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell footer">
+      Historical Open Design reference only. Current implementation lives in Daymark 0.13.0-alpha.0 with AtlasFront 0.11.0-alpha.0 auth visual primitives; current header/logo behavior follows unreleased AtlasFront main 87aa6ef. Localhost wins on conflicts.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".state-tab"));
+      var panels = Array.prototype.slice.call(document.querySelectorAll(".auth-state"));
+
+      function activate(id) {
+        tabs.forEach(function (tab) {
+          var selected = tab.getAttribute("data-state") === id;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+        });
+        panels.forEach(function (panel) {
+          panel.classList.toggle("active", panel.id === id);
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          activate(tab.getAttribute("data-state"));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

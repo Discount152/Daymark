@@ -11,10 +11,11 @@
     "zip"
   ],
   "createdAt": "2026-06-19T15:29:12.374Z",
-  "updatedAt": "2026-06-20T00:40:23.6799781+02:00",
+  "updatedAt": "2026-06-20T21:00:30+02:00",
   "metadata": {
     "inferred": true,
     "reconciled": true,
-    "navSync": "Direction B / Warm tint is the locked state. Direction A Frost glass is retained only as a rejected comparison label."
+    "navSync": "Direction B / Warm tint is the locked state. Direction A Frost glass is retained only as a rejected comparison label.",
+    "headerLogoStandard": "Use homepage brand treatment as the default Daymark header/logo standard. Current verified Daymark target is preset-scoped: 80px header band, 34px mark, 100px/24px desktop insets, 16px mobile inset. AtlasFront main 87aa6ef is the unreleased header/logo baseline. See header-logo-visual-standard.md."
   }
 }

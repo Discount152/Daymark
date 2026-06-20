@@ -12,11 +12,12 @@
   ],
   "primary": true,
   "createdAt": "2026-06-16T13:51:26.044Z",
-  "updatedAt": "2026-06-20T00:40:23.6799781+02:00",
+  "updatedAt": "2026-06-20T21:00:30+02:00",
   "metadata": {
     "identifier": "daymark-visual-design",
     "artifactType": "text/html",
     "inferred": false,
-    "navSync": "Aligned 2026-06-20 to accepted localhost Warm tint / Direction B nav: transparent rest, Warm tint hover/open/scroll, detached content-sized popovers, trigger pointer, mobile accordion unchanged."
+    "navSync": "Aligned 2026-06-20 to accepted localhost Warm tint / Direction B nav: transparent rest, Warm tint hover/open/scroll, detached content-sized popovers, trigger pointer, mobile accordion unchanged.",
+    "headerLogoStandard": "Homepage brand treatment is canonical. Current repo/localhost target uses the daymarkProductMarketing preset: 80px header band, 34px mark, 100px desktop brand left, 24px desktop right inset, 16px mobile inset. AtlasFront main 87aa6ef is the unreleased header/logo baseline; no AtlasFront release tag contains it yet. See header-logo-visual-standard.md."
   }
 }

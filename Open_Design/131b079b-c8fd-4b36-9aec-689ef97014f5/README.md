@@ -8,6 +8,9 @@ Do **not** add or restore `index.html` in this folder. Open Design previously in
 | ---- | ---- |
 | `daymark-visual-design.html` | Full homepage Open Design PoC — primary native preview artifact |
 | `nav-visual-direction.html` | Nav/header-only reference — Warm tint direction comparison (Direction B locked; A rejected) |
+| `auth-account-visual-direction.html` | Historical auth/account visual direction reference only — superseded by shipped localhost implementation |
+| `auth-account-cursor-handoff.md` | Current auth/account reference note for shipped auth primitives and unreleased header/logo baseline |
+| `header-logo-visual-standard.md` | Locked Daymark header/logo visual standard: homepage brand treatment is the default |
 | `assets/geist-latin.woff2` | Geist variable font (v1.7.2) — loaded via `@font-face` so O.D./HTML preview matches localhost |
 | `daymark-site-element-map.html` | Reference diagram — not shippable |
 | `_stale-index-do-not-use.html` | Archived duplicate — ignore |
@@ -32,6 +35,10 @@ Do **not** add or restore `index.html` in this folder. Open Design previously in
 **Promotion:** active packet **`homepage-product-marketing-visual-system-2026-06-18`** — see `CURRENT-HOMEPAGE.md`.
 
 **Nav mega-menu (v1, synced 2026-06-20):** localhost `/` and `/templates` are the accepted source of truth for this nav update. Native preview files have been aligned to Direction B / Warm tint: transparent header at rest, Warm tint on nav hover/open and scroll, detached content-sized Warm tint popovers, trigger-targeted pointer, underline + chevron active state, non-interactive blank header space, no clipping, and existing mobile hamburger accordion behavior.
+
+**Auth/account visual system (shipped 2026-06-20):** repo + localhost are ahead of the older Open Design auth previews. Current source of truth is Daymark `0.13.0-alpha.0` (`main` e48796b, release target db94583). Auth/account pages ship through AtlasFront `0.11.0-alpha.0` auth visual primitives: separate `/sign-in` and `/create-account` entry points, email verification/password/profile flow, password reset, desktop full helper rail, and mobile compact helper summary. The newer header/logo alignment baseline is AtlasFront main `87aa6ef` and is not included in any AtlasFront release tag yet. Do not treat `auth-account-visual-direction.html` or `auth-account-visual-direction-2.html` as current implementation; if they conflict with localhost, localhost wins.
+
+**Header/logo visual standard (locked 2026-06-20):** homepage brand treatment is the default for all Daymark pages unless explicitly overridden. Use the homepage 34px mark, green-to-blue gradient, 12px radius, 11px brand gap, foreground wordmark, and homepage container alignment. Current Daymark-specific target is an `80px` header band, top edge at `0`, vertically centered contents, `100px` desktop brand left, `24px` desktop right inset, and `16px` mobile side inset. Auth/account pages remain auth-only, but their logo treatment and brand positioning match the homepage. These values belong to the `daymarkProductMarketing` visual preset, not AtlasFront universal defaults. See `header-logo-visual-standard.md`.
 
 **Surface port rules:** [`../../design-handoffs/open-design/SURFACE-PORT-RULES.md`](../../design-handoffs/open-design/SURFACE-PORT-RULES.md) — label sections **light / on-dark / special**; on-dark blocks (e.g. `#hosting-handoff` `.ownership`) must use scoped CSS and flat copy-column structure; do not assume a shared light-surface section head on localhost.
 
