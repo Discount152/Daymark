@@ -68,3 +68,5 @@ Boundary commits (last commit of each bucket) are marked **[tag]**.
 | 8246b7a | 2026-06-20 | feat(auth): apply auth visual system to account routes | Feature | 0.13.0-alpha.0 | auth-visual-system | Medium | AtlasFront auth primitives wired across account routes |
 | f7fab27 | 2026-06-20 | fix(auth): compact helper rail on mobile | Fix | 0.13.0-alpha.0 | auth-visual-system | Low | Mobile compact helper summary; desktop helper rail preserved |
 | db94583 | 2026-06-20 | chore(release): cut daymark v0.13.0-alpha.0 | Governance | 0.13.0-alpha.0 | docs-governance | Low | **[tag]** 0.13.0; release cut |
+| e48796b | 2026-06-20 | docs(releases): align daymark v0.13.0 tag commit | Docs | 0.13.1-alpha.0 | docs-governance | Low | Follow-up after 0.13.0 release tag |
+| 4480e9b | 2026-06-21 | docs(open-design): sync header logo baseline to AtlasFront 87aa6ef | Docs | 0.13.1-alpha.0 | open-design | Low | Reference sync only; no Daymark source changes |

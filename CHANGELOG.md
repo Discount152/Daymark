@@ -6,6 +6,14 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 
 ## [Unreleased]
 
+## [0.13.1-alpha.0] - 2026-06-21
+
+### Changed
+- **AtlasFront compatibility** — requires **`atlasfront-v0.11.1-alpha.0`** (`1192447`) for the formally tagged preset-driven header/logo/nav baseline. No Daymark source changes in this patch; Daymark-specific header/logo values remain scoped through the `daymarkProductMarketing` visual preset.
+
+### Docs
+- Open Design reference sync for header/logo baseline (`4480e9b`).
+
 ## [0.13.0-alpha.0] - 2026-06-20
 
 ### Added

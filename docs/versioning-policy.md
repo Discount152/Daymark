@@ -64,7 +64,7 @@ Each inventory commit gets one primary change type: `Feature`, `Enhancement`, `F
 - Old versions live in tags and the changelog, never by editing historical commits.
 - Bump `version` only when cutting a release.
 
-Current Daymark release: **`0.13.0-alpha.0`** (email/password accounts, split create-account flow, and AtlasFront auth visual system).
+Current Daymark release: **`0.13.1-alpha.0`** (AtlasFront `atlasfront-v0.11.1-alpha.0` compatibility for header/logo/nav baseline).
 
 ---
 

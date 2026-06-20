@@ -106,7 +106,7 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 
 ## Status
 
-**Current release:** `0.13.0-alpha.0` - email/password accounts, split create-account flow, and AtlasFront auth visual system (requires AtlasFront `atlasfront-v0.11.0-alpha.0`). See [`CHANGELOG.md`](CHANGELOG.md) and [`docs/dependency-compatibility.md`](docs/dependency-compatibility.md).
+**Current release:** `0.13.1-alpha.0` - AtlasFront `atlasfront-v0.11.1-alpha.0` compatibility for header/logo/nav baseline (requires AtlasFront `atlasfront-v0.11.1-alpha.0`). See [`CHANGELOG.md`](CHANGELOG.md) and [`docs/dependency-compatibility.md`](docs/dependency-compatibility.md).
 
 **Phase 1 self-service ingestion and workspace (wizard, site manager, folders, redo setup, publish, in-Daymark preview) — shipped.**
 
