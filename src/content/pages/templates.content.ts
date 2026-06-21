@@ -1,16 +1,12 @@
-import { getSiteArchetype } from "@/platform/onboarding/site-archetypes";
 import type { SiteArchetypeId } from "@/platform/onboarding/onboarding-types";
 import { buildNewSiteSetupPath } from "@/platform/onboarding/new-site-setup-path";
-import type { TemplateStartingPointItem } from "@atlasfront/core/components/sections/product-marketing/product-marketing.types";
-
-const REASSURANCE =
-  "You can change sections, wording, and direction after setup.";
 
 /** Public marketing labels — may differ from wizard registry names. */
 const PUBLIC_TEMPLATE_COPY: Record<
   SiteArchetypeId,
   { title: string; description: string }
-> = {  "studio-portfolio": {
+> = {
+  "studio-portfolio": {
     title: "Portfolio / studio",
     description:
       "Show work, packages, and a clear path to inquire—without locking the layout.",
@@ -46,55 +42,18 @@ export function getPublicTemplateTitle(archetypeId: SiteArchetypeId): string {
   return PUBLIC_TEMPLATE_COPY[archetypeId].title;
 }
 
-const TEMPLATE_ORDER: readonly SiteArchetypeId[] = [
-  "studio-portfolio",
-  "service-business",
-  "local-business",
-  "product-brand",
-  "personal-brand",
-  "landing-page",
-];
-
-function buildTemplateStartingPoint(
-  archetypeId: SiteArchetypeId,
-): TemplateStartingPointItem {
-  const archetype = getSiteArchetype(archetypeId);
-  const publicCopy = PUBLIC_TEMPLATE_COPY[archetypeId];
-
-  return {
-    id: archetypeId,
-    title: publicCopy.title,
-    description: publicCopy.description,
-    bestFor: archetype.bestFor,
-    startsWith: archetype.pageSummary,
-    reassurance: REASSURANCE,
-    primaryCta: {
-      label: "Use this template",
-      href: buildNewSiteSetupPath(archetypeId),
-      icon: "arrow-right",
-    },
-  };
-}
-
 export const templatesPageContent = {
   intro: {
-    kicker: "Starting points",
-    title: "Choose a starting point, then shape it your way.",
+    kicker: "Starter templates",
+    title: "Browse starter templates, then preview each direction.",
     description:
-      "Each option below is a refined first draft—not a finished site or a box you are stuck in. Pick the closest fit, walk through setup, and customize sections afterward.",
-  },
-  gallery: {
-    kicker: "Refined directions",
-    title: "Pick the closest fit.",
-    description:
-      "Six high-quality shapes mapped to the get-started wizard. You can still change copy, sections, and structure after setup.",
-    items: TEMPLATE_ORDER.map(buildTemplateStartingPoint),
+      "Each card is a starting point—not a finished site or a hosted website. Click a template to open its showroom, then start setup when you are ready to customize and generate your export.",
   },
   nextSteps: {
     kicker: "What happens next",
     title: "Setup still guides the details.",
     body:
-      "Use this template chooser to pick a direction, then sign in and answer a few setup questions. Daymark generates an editable draft you can preview inside the product—no final hosting on Daymark, and export package generation is not live yet.",
+      "Preview a template in its showroom, then sign in and answer a few setup questions. Daymark generates an editable draft you can customize—no final hosting on Daymark, and export package generation is not live yet.",
     primaryCta: {
       label: "Start setup",
       href: buildNewSiteSetupPath(),

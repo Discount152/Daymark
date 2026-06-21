@@ -1,4 +1,9 @@
-import type { TemplateRegistryEntry } from "@/platform/templates/template-registry.types";
+import type { TemplateImageMode } from "@/platform/templates/template-registry.types";
+
+export type TemplatePreviewSource = {
+  sectionNeeds: readonly string[];
+  imageMode: TemplateImageMode;
+};
 
 export function formatTemplateTag(tag: string): string {
   const words = tag.split("-").filter(Boolean);
@@ -16,7 +21,7 @@ export function formatTemplateTag(tag: string): string {
 }
 
 export function getShowroomPreviewPanels(
-  entry: TemplateRegistryEntry,
+  entry: TemplatePreviewSource,
 ): readonly string[] {
   const limit =
     entry.imageMode === "minimal"
@@ -29,7 +34,7 @@ export function getShowroomPreviewPanels(
 }
 
 export function getShowroomPreviewLayout(
-  entry: TemplateRegistryEntry,
+  entry: TemplatePreviewSource,
 ): "minimal" | "practical" | "balanced" | "image-led" {
   return entry.imageMode;
 }

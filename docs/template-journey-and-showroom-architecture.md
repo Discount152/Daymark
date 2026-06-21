@@ -1,10 +1,12 @@
 # Template journey and showroom architecture
 
-**Status:** Phase B showroom routes scaffolded — gallery refresh, carousel, and registry wiring to homepage still pending.
+**Status:** Phase C gallery refresh implemented — homepage carousel wiring still pending.
 
 **Registry module:** [`src/platform/templates/`](../src/platform/templates/) — single source of truth for template metadata.
 
 **Showroom routes:** [`src/app/(daymark)/templates/[templateSlug]/page.tsx`](../src/app/(daymark)/templates/[templateSlug]/page.tsx) — public `/templates/[templateSlug]` pages powered by the registry (v1 text/structure preview stage; no runtime Open Design images).
+
+**Gallery:** [`src/app/(daymark)/templates/page.tsx`](../src/app/(daymark)/templates/page.tsx) — registry-driven gallery with left filter scaffold and click-through cards to showrooms.
 
 **Related:** [`templates-page-implementation-handoff.md`](templates-page-implementation-handoff.md), [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md), [`account-creation-flow.md`](account-creation-flow.md), [`../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-visual-matrix.md`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-visual-matrix.md), AtlasFront Phase 2A (`MediaHeroSection`, `EditorialMediaMosaic`, `SiteHeader` customer-site variants).
 
@@ -29,7 +31,7 @@ This document answers routing, click behavior, metadata, wizard mapping, and imp
 
 | Layer | What exists today |
 | ----- | ----------------- |
-| **Public `/templates`** | Marketing gallery using AtlasFront `TemplateGallerySection`; cards link to `/app/sites/new?template={archetypeId}` |
+| **Public `/templates`** | Registry-driven gallery with left filter scaffold, preview-dominant click-through cards → `/templates/[templateSlug]` showrooms |
 | **Homepage template belt** | Six cards with `Use template` → wizard; marketing ids (e.g. `local-service`) map to wizard archetype ids (e.g. `service-business`) in `product-home.content.ts` |
 | **Wizard** | `/app/sites/new?template=` preserves chosen archetype (`parse-template-search-param.ts`); `recommendArchetype()` when no template param |
 | **Generated draft** | Archetype-specific **section composition** via `build-onboarding-draft.ts` — not full AtlasFront recipe pages |
@@ -38,6 +40,7 @@ This document answers routing, click behavior, metadata, wizard mapping, and imp
 | **Open Design matrix** | Phase 1B visual direction + Phase 2A gap alignment in `Open_Design/.../template-visual-matrix.md` |
 | **Template registry (Phase A)** | `src/platform/templates/` — slugs, archetype ids, filter tags, preview asset refs, showroom/use-template paths |
 | **Template showrooms (Phase B)** | `/templates/[templateSlug]` — registry-powered public showroom scaffold with structure-only preview stage; CTAs to wizard preselect |
+| **Template gallery (Phase C)** | `/templates` — registry-driven grid, filter scaffold, whole-card links to showrooms (no card buttons) |
 
 **Known gap:** Wizard branch personalization exists, but all archetypes still seed from the same **registered editor section types** (`hero`, `page-hero`, `marketing-cta`, etc.). Starter sites are distinguishable in copy/sections order, not yet full recipe-level layouts (see [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md)).
 
@@ -279,16 +282,15 @@ Each page:
 
 ---
 
-## Non-goals (still pending after Phase B scaffold)
+## Non-goals (still pending after Phase C)
 
-- `/templates` gallery refresh and filter UI
-- Homepage carousel implementation
-- Wiring homepage / gallery cards to showroom URLs (Phase C/D)
+- Homepage carousel implementation and wiring belt cards to showrooms (Phase D)
 - Wizard logic changes
 - Starter site creation changes
 - New AtlasFront components (Phase 2B+)
-- Runtime Open Design image serving (preview stage is structure-only placeholders)
+- Runtime Open Design image serving (gallery/showroom preview stages remain placeholders)
 - Motion media
+- Multi-select / URL query filter state (Phase C uses simple single-select per group)
 
 ---
 
@@ -308,10 +310,12 @@ Each page:
 5. **`Use this template`** CTAs link to `/app/sites/new?template={archetypeId}` via registry paths (auth callback unchanged).
 6. **Deferred:** homepage `Preview`/carousel links to showrooms; final preview imagery; legacy `simple-offer` → `single-offer` redirect.
 
-### Phase C — Gallery refresh
+### Phase C — Gallery refresh ✅ (registry gallery + filter scaffold)
 
-7. Redesign **`/templates`** as image-dominant, click-through grid (3-wide desktop).
-8. Add **filter menu** once registry tags exist.
+7. **`/templates`** refreshed as preview-dominant, click-through grid (3-wide desktop) using registry metadata.
+8. **Filter menu** scaffold added with simple single-select client-side filtering by registry tags.
+
+**Deferred:** homepage carousel; homepage `simple-offer` → `single-offer` migration; final preview imagery; filter URL state / multi-select.
 
 ### Phase D — Homepage carousel
 
@@ -341,4 +345,4 @@ Each page:
 
 ## Verification note
 
-Phase B adds public showroom routes and a structure-only preview stage. No gallery refresh, homepage carousel, wizard changes, AtlasFront edits, or Open Design asset moves.
+Phase C refreshes `/templates` with registry-driven cards linking to showrooms. No homepage carousel, wizard changes, AtlasFront edits, or Open Design asset moves.

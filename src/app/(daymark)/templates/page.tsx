@@ -1,19 +1,26 @@
 import { Container } from "@atlasfront/core/components/layout/container";
 import { MarketingCtaSection } from "@atlasfront/core/components/sections/marketing-cta-section";
-import { TemplateGallerySection } from "@atlasfront/core/components/sections/product-marketing/template-gallery-section";
 import type { Metadata } from "next";
 import { templatesPageContent } from "@/content/pages/templates.content";
+import {
+  buildTemplateFilterGroups,
+  buildTemplateGalleryItems,
+} from "@/features/templates/template-gallery-utils";
+import { TemplateGallery } from "@/features/templates/template-gallery";
 import { buildPageMetadata } from "@/lib/metadata";
+import { getAllTemplates } from "@/platform/templates/template-registry";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Templates — Choose a starting point",
+  title: "Templates — Browse starter templates",
   description:
-    "Browse refined Daymark starting points for portfolios, local businesses, personal brands, and single-offer pages. Pick a direction, then customize after setup.",
+    "Browse Daymark starter templates for portfolios, local businesses, personal brands, and single-offer pages. Preview each direction, then customize and generate your export when ready.",
   pathname: "/templates",
 });
 
 export default function TemplatesPage() {
-  const { intro, gallery, nextSteps } = templatesPageContent;
+  const { intro, nextSteps } = templatesPageContent;
+  const galleryItems = buildTemplateGalleryItems(getAllTemplates());
+  const filterGroups = buildTemplateFilterGroups(galleryItems);
 
   return (
     <div className="flex flex-col">
@@ -25,7 +32,7 @@ export default function TemplatesPage() {
           <p className="af-marketing-kicker">{intro.kicker}</p>
           <h1
             id="templates-intro-title"
-            className="af-marketing-display-flow max-w-[14ch] text-balance font-semibold text-foreground"
+            className="af-marketing-display-flow max-w-[16ch] text-balance font-semibold text-foreground"
           >
             {intro.title}
           </h1>
@@ -35,13 +42,28 @@ export default function TemplatesPage() {
         </Container>
       </section>
 
-      <TemplateGallerySection
-        id="template-gallery"
-        kicker={gallery.kicker}
-        title={gallery.title}
-        description={gallery.description}
-        items={[...gallery.items]}
-      />
+      <section
+        className="py-12 sm:py-16"
+        aria-labelledby="template-gallery-title"
+      >
+        <Container size="marketing" className="space-y-8">
+          <div className="space-y-2">
+            <p className="af-marketing-kicker">Template gallery</p>
+            <h2
+              id="template-gallery-title"
+              className="text-2xl font-semibold text-foreground sm:text-3xl"
+            >
+              Preview a direction, then start from the showroom.
+            </h2>
+            <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+              Cards link to template showrooms—no card buttons, no checkout, no
+              booking, and no claim that Daymark hosts your final website.
+            </p>
+          </div>
+
+          <TemplateGallery items={galleryItems} filterGroups={filterGroups} />
+        </Container>
+      </section>
 
       <MarketingCtaSection
         variant="product-marketing"
