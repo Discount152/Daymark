@@ -111,6 +111,7 @@ Daymark is the **self-service website builder product**. It is built on the **At
 - [`solutions/marketing-header-nav-reference.md`](solutions/marketing-header-nav-reference.md) — marketing header/nav + logo baseline reference (`0.13.1` / AtlasFront `0.11.1`)
 - Product homepage: `src/app/(daymark)/page.tsx`, `src/content/pages/product-home.content.ts` — AtlasFront product-marketing sections + `daymarkProductMarketing` preset
 - Templates starting points: `src/app/(daymark)/templates/page.tsx`, `src/content/pages/templates.content.ts` — [`templates-page-implementation-handoff.md`](templates-page-implementation-handoff.md)
+- **Future (not started):** [`future-motion-media-system.md`](future-motion-media-system.md) — optional customer-site motion media capability note
 - AtlasFront reference: [`../AtlasFront/docs/product-marketing-visual-system.md`](../AtlasFront/docs/product-marketing-visual-system.md) (linked `@atlasfront/core`)
 
 ### Working on preview / export model

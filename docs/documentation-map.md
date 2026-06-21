@@ -44,6 +44,7 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | [`releases/daymark-release-ledger.md`](releases/daymark-release-ledger.md) | **Release ledger** — retroactive release buckets + verification |
 | [`releases/daymark-commit-inventory.md`](releases/daymark-commit-inventory.md) | **Commit inventory** — every non-merge commit classified |
 | [`dependency-compatibility.md`](dependency-compatibility.md) | **Compatibility matrix** — Daymark ↔ AtlasFront (`@atlasfront/core`) |
+| [`future-motion-media-system.md`](future-motion-media-system.md) | **Future capability** — optional customer-site motion media (not authorized; static templates first) |
 | [`solutions/marketing-header-nav-reference.md`](solutions/marketing-header-nav-reference.md) | Marketing header/nav behavior, wiring, Open Design roles, QA (`0.13.1` baseline) |
 | [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md) | Get-started wizard architecture and branch steps |
 | [`solutions/site-manager.md`](solutions/site-manager.md) | Delete, duplicate, folders |
