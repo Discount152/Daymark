@@ -3,32 +3,8 @@
  * (homepage-product-marketing-visual-system-2026-06-18).
  *
  * Composed with AtlasFront product-marketing sections; copy stays in Daymark.
+ * Template carousel metadata comes from the template registry (Phase D).
  */
-
-import { buildNewSiteSetupPath } from "@/platform/onboarding/new-site-setup-path";
-import type { SiteArchetypeId } from "@/platform/onboarding/onboarding-types";
-
-/**
- * Open Design / marketing belt ids (e.g. `local-service`) differ from wizard
- * archetype ids (e.g. `service-business`). CTAs must use wizard ids.
- */
-const MARKETING_TEMPLATE_TO_ARCHETYPE = {
-  "local-service": "service-business",
-  "portfolio-studio": "studio-portfolio",
-  "local-storefront": "local-business",
-  "simple-offer": "landing-page",
-  "personal-brand": "personal-brand",
-  "product-showcase": "product-brand",
-} as const satisfies Record<string, SiteArchetypeId>;
-
-type MarketingTemplateId = keyof typeof MARKETING_TEMPLATE_TO_ARCHETYPE;
-
-function buildUseTemplateCta(marketingId: MarketingTemplateId) {
-  return {
-    label: "Use template",
-    href: buildNewSiteSetupPath(MARKETING_TEMPLATE_TO_ARCHETYPE[marketingId]),
-  } as const;
-}
 
 export const productHomeContent = {
   hero: {
@@ -56,57 +32,7 @@ export const productHomeContent = {
     kicker: "Starting points",
     title: "Choose the closest real website shape.",
     description:
-      "The homepage sells outcomes first: six useful templates for local services, studios, shops, product showcases, single offers, and personal brands.",
-    items: [
-      {
-        id: "local-service",
-        title: "Local service",
-        description:
-          "Clear offer, trust markers, service area, and contact path for appointment-led businesses.",
-        startsLabel: "Starts with five sections",
-        useTemplate: buildUseTemplateCta("local-service"),
-      },
-      {
-        id: "portfolio-studio",
-        title: "Portfolio studio",
-        description:
-          "Project led, with a compact bio, selected work, services, and a strong inquiry route.",
-        startsLabel: "Built for client review",
-        useTemplate: buildUseTemplateCta("portfolio-studio"),
-      },
-      {
-        id: "local-storefront",
-        title: "Local storefront",
-        description:
-          "Hours, location, product highlights, seasonal notes, and a simple visit-or-order action.",
-        startsLabel: "Made for quick updates",
-        useTemplate: buildUseTemplateCta("local-storefront"),
-      },
-      {
-        id: "simple-offer",
-        title: "Simple offer",
-        description:
-          "A focused page for a product, service package, waitlist, course, or small launch.",
-        startsLabel: "One promise, one path",
-        useTemplate: buildUseTemplateCta("simple-offer"),
-      },
-      {
-        id: "personal-brand",
-        title: "Personal brand",
-        description:
-          "Bio, proof, links, featured writing, and a direct way to start the next conversation.",
-        startsLabel: "Designed for credibility",
-        useTemplate: buildUseTemplateCta("personal-brand"),
-      },
-      {
-        id: "product-showcase",
-        title: "Product showcase",
-        description:
-          "Product highlights, customer proof, and a clear inquiry path for makers and brands.",
-        startsLabel: "Built for catalog-style offers",
-        useTemplate: buildUseTemplateCta("product-showcase"),
-      },
-    ],
+      "Preview starter directions for local services, studios, shops, product showcases, single offers, and personal brands—then open a showroom before setup.",
   },
   guidedFlow: {
     kicker: "Guided creation",
@@ -203,8 +129,8 @@ export const productHomeContent = {
         description: "Hours, location, highlights, and updates.",
       },
       {
-        id: "simple-offer",
-        title: "Simple offer",
+        id: "single-offer",
+        title: "Single offer",
         description: "One promise, a short proof path, and a clear action.",
       },
       {

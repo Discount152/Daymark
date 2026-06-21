@@ -1,12 +1,14 @@
 # Template journey and showroom architecture
 
-**Status:** Phase C gallery refresh implemented — homepage carousel wiring still pending.
+**Status:** Phase D homepage carousel implemented — wizard/starter differentiation still pending.
 
 **Registry module:** [`src/platform/templates/`](../src/platform/templates/) — single source of truth for template metadata.
 
 **Showroom routes:** [`src/app/(daymark)/templates/[templateSlug]/page.tsx`](../src/app/(daymark)/templates/[templateSlug]/page.tsx) — public `/templates/[templateSlug]` pages powered by the registry (v1 text/structure preview stage; no runtime Open Design images).
 
 **Gallery:** [`src/app/(daymark)/templates/page.tsx`](../src/app/(daymark)/templates/page.tsx) — registry-driven gallery with left filter scaffold and click-through cards to showrooms.
+
+**Homepage carousel:** [`src/features/templates/homepage-template-carousel.tsx`](../src/features/templates/homepage-template-carousel.tsx) — registry-driven three-up focus carousel on `/` with showroom + wizard links.
 
 **Related:** [`templates-page-implementation-handoff.md`](templates-page-implementation-handoff.md), [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md), [`account-creation-flow.md`](account-creation-flow.md), [`../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-visual-matrix.md`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-visual-matrix.md), AtlasFront Phase 2A (`MediaHeroSection`, `EditorialMediaMosaic`, `SiteHeader` customer-site variants).
 
@@ -32,7 +34,7 @@ This document answers routing, click behavior, metadata, wizard mapping, and imp
 | Layer | What exists today |
 | ----- | ----------------- |
 | **Public `/templates`** | Registry-driven gallery with left filter scaffold, preview-dominant click-through cards → `/templates/[templateSlug]` showrooms |
-| **Homepage template belt** | Six cards with `Use template` → wizard; marketing ids (e.g. `local-service`) map to wizard archetype ids (e.g. `service-business`) in `product-home.content.ts` |
+| **Homepage template carousel (Phase D)** | `/` three-up focus carousel — registry metadata, manual arrows, overlay CTAs → showrooms + wizard preselect; legacy `simple-offer` removed from homepage belt |
 | **Wizard** | `/app/sites/new?template=` preserves chosen archetype (`parse-template-search-param.ts`); `recommendArchetype()` when no template param |
 | **Generated draft** | Archetype-specific **section composition** via `build-onboarding-draft.ts` — not full AtlasFront recipe pages |
 | **Owner preview** | `/sites/[siteSlug]` — user's published snapshot preview (not a template showroom) |
@@ -69,7 +71,7 @@ This document answers routing, click behavior, metadata, wizard mapping, and imp
 
 Use **one registry** mapping `templateSlug` ↔ `SiteArchetypeId` ↔ marketing/homepage belt ids ↔ Open Design matrix names. Avoid duplicating maps in `product-home.content.ts` and `templates.content.ts` long term.
 
-**Legacy marketing id:** Homepage belt still uses `simple-offer` as a card id in `product-home.content.ts`; the registry public slug is **`single-offer`**. Phase B should add redirects or migrate homepage ids — do not alias silently at runtime until product confirms.
+**Legacy marketing id:** Homepage belt and audience examples now use registry slug **`single-offer`**. The old homepage-only map in `product-home.content.ts` was removed; no public `/templates/simple-offer` route.
 
 ### Authenticated product routes (unchanged role)
 
@@ -282,13 +284,12 @@ Each page:
 
 ---
 
-## Non-goals (still pending after Phase C)
+## Non-goals (still pending after Phase D)
 
-- Homepage carousel implementation and wiring belt cards to showrooms (Phase D)
 - Wizard logic changes
 - Starter site creation changes
 - New AtlasFront components (Phase 2B+)
-- Runtime Open Design image serving (gallery/showroom preview stages remain placeholders)
+- Runtime Open Design image serving (homepage/gallery/showroom preview stages remain placeholders)
 - Motion media
 - Multi-select / URL query filter state (Phase C uses simple single-select per group)
 
@@ -317,15 +318,18 @@ Each page:
 
 **Deferred:** homepage carousel; homepage `simple-offer` → `single-offer` migration; final preview imagery; filter URL state / multi-select.
 
-### Phase D — Homepage carousel
+### Phase D — Homepage carousel ✅ (three-up focus carousel)
 
-9. Replace current belt with **three-up focus carousel** (overlay copy, arrow navigation, transitions).
+9. Homepage **`/`** uses registry-driven **three-up focus carousel** (`HomepageTemplateCarousel`) with manual arrows, overlay copy/CTAs, preview-stage cards, and links to showrooms + wizard preselect.
+10. Homepage **`simple-offer`** migrated to registry slug **`single-offer`**; legacy marketing belt map removed from `product-home.content.ts`.
+
+**Deferred:** final preview imagery; optional redirect for any external links still pointing at `simple-offer`.
 
 ### Phase E — Wizard / starter differentiation (product depth)
 
-10. Deepen **per-archetype generated drafts** toward matrix section rhythms.
-11. Integrate AtlasFront customer-site primitives per template phase (Phase 2B Local Service / Storefront, etc.) as AtlasFront lands them.
-12. Optional future: recipe-embed or live preview in showroom (evaluate performance and honesty boundaries first).
+11. Deepen **per-archetype generated drafts** toward matrix section rhythms.
+12. Integrate AtlasFront customer-site primitives per template phase (Phase 2B Local Service / Storefront, etc.) as AtlasFront lands them.
+13. Optional future: recipe-embed or live preview in showroom (evaluate performance and honesty boundaries first).
 
 **Do not start Phase 2B AtlasFront component work inside this documentation sprint.**
 
@@ -345,4 +349,4 @@ Each page:
 
 ## Verification note
 
-Phase C refreshes `/templates` with registry-driven cards linking to showrooms. No homepage carousel, wizard changes, AtlasFront edits, or Open Design asset moves.
+Phase D adds the homepage registry carousel. No wizard changes, AtlasFront edits, or Open Design asset moves.
