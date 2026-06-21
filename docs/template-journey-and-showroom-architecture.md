@@ -1,6 +1,8 @@
 # Template journey and showroom architecture
 
-**Status:** Planning only — no runtime implementation authorized by this document.
+**Status:** Phase A registry contract implemented — showroom, gallery, carousel, and wizard wiring still pending.
+
+**Registry module:** [`src/platform/templates/`](../src/platform/templates/) — single source of truth for template metadata (no pages or wizard behavior changes yet).
 
 **Related:** [`templates-page-implementation-handoff.md`](templates-page-implementation-handoff.md), [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md), [`account-creation-flow.md`](account-creation-flow.md), [`../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-visual-matrix.md`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-visual-matrix.md), AtlasFront Phase 2A (`MediaHeroSection`, `EditorialMediaMosaic`, `SiteHeader` customer-site variants).
 
@@ -32,6 +34,7 @@ This document answers routing, click behavior, metadata, wizard mapping, and imp
 | **Owner preview** | `/sites/[siteSlug]` — user's published snapshot preview (not a template showroom) |
 | **AtlasFront recipes** | `/recipes/*` on AtlasFront — framework reference only; not Daymark customer journey |
 | **Open Design matrix** | Phase 1B visual direction + Phase 2A gap alignment in `Open_Design/.../template-visual-matrix.md` |
+| **Template registry (Phase A)** | `src/platform/templates/` — slugs, archetype ids, filter tags, preview asset refs, showroom/use-template paths; **not yet consumed** by homepage, `/templates`, wizard, or showrooms |
 
 **Known gap:** Wizard branch personalization exists, but all archetypes still seed from the same **registered editor section types** (`hero`, `page-hero`, `marketing-cta`, etc.). Starter sites are distinguishable in copy/sections order, not yet full recipe-level layouts (see [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md)).
 
@@ -59,6 +62,8 @@ This document answers routing, click behavior, metadata, wizard mapping, and imp
 | `single-offer` | `landing-page` | Single-offer landing page |
 
 Use **one registry** mapping `templateSlug` ↔ `SiteArchetypeId` ↔ marketing/homepage belt ids ↔ Open Design matrix names. Avoid duplicating maps in `product-home.content.ts` and `templates.content.ts` long term.
+
+**Legacy marketing id:** Homepage belt still uses `simple-offer` as a card id in `product-home.content.ts`; the registry public slug is **`single-offer`**. Phase B should add redirects or migrate homepage ids — do not alias silently at runtime until product confirms.
 
 ### Authenticated product routes (unchanged role)
 
@@ -271,27 +276,29 @@ Each page:
 
 ---
 
-## Non-goals (this planning sprint and near-term implementation)
+## Non-goals (still pending after Phase A)
 
 - Homepage carousel implementation
 - `/templates` filter UI
 - `/templates/[templateSlug]` route implementation
 - Wizard logic changes
-- Template registry code module
+- Wiring homepage / gallery / wizard to consume the registry (Phase B+)
 - New AtlasFront components (Phase 2B+)
 - New Daymark runtime components beyond planned marketing/showroom pages
 - Motion media
-- Open Design asset edits (reference only)
+- Open Design asset edits or copying (registry references paths only; `previewAsset.runtimeReady` is `false`)
 
 ---
 
 ## Recommended implementation sequence
 
-### Phase A — Metadata and routing contract (Daymark docs + types first)
+### Phase A — Metadata and routing contract ✅ (Daymark types + registry)
 
-1. Add **`template registry`** module (single source): slugs, archetype ids, tags, assets, CTAs.
-2. Document slug ↔ archetype ↔ matrix alignment (this doc + registry).
-3. Add redirects/aliases if any public slug differs from legacy links.
+1. **`template registry`** module at `src/platform/templates/` — single source: slugs, archetype ids, tags, Open Design preview asset refs, showroom/use-template paths.
+2. Slug ↔ archetype ↔ matrix alignment documented here and enforced in unit tests.
+3. **Deferred:** redirects/aliases for legacy homepage id `simple-offer` → public slug `single-offer`.
+
+**What Phase A does not do:** create pages, change wizard behavior, generate starter sites, or serve preview images from `/public`. Preview metadata points at repo-relative Open Design matrix PNGs for showroom implementation to decide final asset strategy.
 
 ### Phase B — Showroom pages (highest customer value)
 
@@ -324,11 +331,12 @@ Each page:
 2. **Homepage card click vs `Preview`:** Confirm both go to showroom (recommended).
 3. **Signed-out `Use template`:** Always `/create-account` first vs optional anonymous wizard start — current flow favors account creation; confirm unchanged.
 4. **Filter taxonomy:** Final labels and whether multi-select vs single-select per dimension.
-5. **Showroom URL permanence:** Commit to marketing slugs (`portfolio-studio`) vs wizard ids — recommend marketing slugs with internal map only.
-6. **When to promote Open Design matrix from `Open_Design/` to approved handoff packet** for showroom implementation sign-off.
+5. **Showroom URL permanence:** Commit to marketing slugs (`portfolio-studio`) vs wizard ids — recommend marketing slugs with internal map only (Phase A registry uses marketing slugs).
+6. **Legacy slug alias:** Homepage marketing id `simple-offer` vs registry/showroom slug `single-offer` — redirect vs migrate belt ids?
+7. **When to promote Open Design matrix from `Open_Design/` to approved handoff packet** for showroom implementation sign-off.
 
 ---
 
 ## Verification note
 
-This sprint adds documentation only. No runtime, AtlasFront, or Open Design asset changes.
+Phase A adds the registry module and tests only. No showroom routes, gallery refresh, homepage carousel, wizard changes, AtlasFront edits, or Open Design asset moves.
