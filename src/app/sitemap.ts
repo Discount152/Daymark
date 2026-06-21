@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site.config";
 import { getServices } from "@/features/services/data/get-services";
+import { getAllTemplates } from "@/platform/templates/template-registry";
 
 const STATIC_PATHS = [
   "/",
@@ -13,6 +14,7 @@ const STATIC_PATHS = [
   "/team",
   "/privacy",
   "/terms",
+  "/templates",
 ] as const;
 
 /** Sitemap URLs use `siteConfig.url` (`NEXT_PUBLIC_SITE_URL`). Rebuild after changing production origin. */
@@ -32,5 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   );
 
-  return [...staticEntries, ...serviceEntries];
+  const templateShowroomEntries: MetadataRoute.Sitemap = getAllTemplates().map(
+    (entry) => ({
+      url: `${base}${entry.showroomPath}`,
+      lastModified,
+    }),
+  );
+
+  return [...staticEntries, ...serviceEntries, ...templateShowroomEntries];
 }

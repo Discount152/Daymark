@@ -76,7 +76,7 @@ export function DaymarkProductShell({ children }: DaymarkProductShellProps) {
   }
 
   const isProductMarketingSurface =
-    pathname === "/" || pathname === "/templates";
+    pathname === "/" || pathname.startsWith("/templates");
 
   return (
     <DaymarkStandardShell isProductMarketingSurface={isProductMarketingSurface}>

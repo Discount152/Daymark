@@ -1,8 +1,10 @@
 # Template journey and showroom architecture
 
-**Status:** Phase A registry contract implemented — showroom, gallery, carousel, and wizard wiring still pending.
+**Status:** Phase B showroom routes scaffolded — gallery refresh, carousel, and registry wiring to homepage still pending.
 
-**Registry module:** [`src/platform/templates/`](../src/platform/templates/) — single source of truth for template metadata (no pages or wizard behavior changes yet).
+**Registry module:** [`src/platform/templates/`](../src/platform/templates/) — single source of truth for template metadata.
+
+**Showroom routes:** [`src/app/(daymark)/templates/[templateSlug]/page.tsx`](../src/app/(daymark)/templates/[templateSlug]/page.tsx) — public `/templates/[templateSlug]` pages powered by the registry (v1 text/structure preview stage; no runtime Open Design images).
 
 **Related:** [`templates-page-implementation-handoff.md`](templates-page-implementation-handoff.md), [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md), [`account-creation-flow.md`](account-creation-flow.md), [`../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-visual-matrix.md`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-visual-matrix.md), AtlasFront Phase 2A (`MediaHeroSection`, `EditorialMediaMosaic`, `SiteHeader` customer-site variants).
 
@@ -34,7 +36,8 @@ This document answers routing, click behavior, metadata, wizard mapping, and imp
 | **Owner preview** | `/sites/[siteSlug]` — user's published snapshot preview (not a template showroom) |
 | **AtlasFront recipes** | `/recipes/*` on AtlasFront — framework reference only; not Daymark customer journey |
 | **Open Design matrix** | Phase 1B visual direction + Phase 2A gap alignment in `Open_Design/.../template-visual-matrix.md` |
-| **Template registry (Phase A)** | `src/platform/templates/` — slugs, archetype ids, filter tags, preview asset refs, showroom/use-template paths; **not yet consumed** by homepage, `/templates`, wizard, or showrooms |
+| **Template registry (Phase A)** | `src/platform/templates/` — slugs, archetype ids, filter tags, preview asset refs, showroom/use-template paths |
+| **Template showrooms (Phase B)** | `/templates/[templateSlug]` — registry-powered public showroom scaffold with structure-only preview stage; CTAs to wizard preselect |
 
 **Known gap:** Wizard branch personalization exists, but all archetypes still seed from the same **registered editor section types** (`hero`, `page-hero`, `marketing-cta`, etc.). Starter sites are distinguishable in copy/sections order, not yet full recipe-level layouts (see [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md)).
 
@@ -276,17 +279,16 @@ Each page:
 
 ---
 
-## Non-goals (still pending after Phase A)
+## Non-goals (still pending after Phase B scaffold)
 
+- `/templates` gallery refresh and filter UI
 - Homepage carousel implementation
-- `/templates` filter UI
-- `/templates/[templateSlug]` route implementation
+- Wiring homepage / gallery cards to showroom URLs (Phase C/D)
 - Wizard logic changes
-- Wiring homepage / gallery / wizard to consume the registry (Phase B+)
+- Starter site creation changes
 - New AtlasFront components (Phase 2B+)
-- New Daymark runtime components beyond planned marketing/showroom pages
+- Runtime Open Design image serving (preview stage is structure-only placeholders)
 - Motion media
-- Open Design asset edits or copying (registry references paths only; `previewAsset.runtimeReady` is `false`)
 
 ---
 
@@ -300,11 +302,11 @@ Each page:
 
 **What Phase A does not do:** create pages, change wizard behavior, generate starter sites, or serve preview images from `/public`. Preview metadata points at repo-relative Open Design matrix PNGs for showroom implementation to decide final asset strategy.
 
-### Phase B — Showroom pages (highest customer value)
+### Phase B — Showroom pages ✅ (v1 scaffold)
 
-4. Implement **`/templates/[templateSlug]`** static/showroom routes using registry + matrix visuals.
-5. Wire **`Use this template`** consistently (auth callback preserves `?template=`).
-6. Point homepage `Preview` and future carousel to showrooms (when carousel ships).
+4. **`/templates/[templateSlug]`** routes implemented using registry metadata + structure-only preview stage (`src/features/templates/`).
+5. **`Use this template`** CTAs link to `/app/sites/new?template={archetypeId}` via registry paths (auth callback unchanged).
+6. **Deferred:** homepage `Preview`/carousel links to showrooms; final preview imagery; legacy `simple-offer` → `single-offer` redirect.
 
 ### Phase C — Gallery refresh
 
@@ -339,4 +341,4 @@ Each page:
 
 ## Verification note
 
-Phase A adds the registry module and tests only. No showroom routes, gallery refresh, homepage carousel, wizard changes, AtlasFront edits, or Open Design asset moves.
+Phase B adds public showroom routes and a structure-only preview stage. No gallery refresh, homepage carousel, wizard changes, AtlasFront edits, or Open Design asset moves.
