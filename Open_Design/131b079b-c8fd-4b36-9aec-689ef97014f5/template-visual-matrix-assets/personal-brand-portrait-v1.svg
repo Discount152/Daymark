@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Abstract personal brand portrait and workspace">
+  <rect width="1200" height="800" fill="#eef5f8"/>
+  <rect x="116" y="86" width="968" height="628" rx="34" fill="#ffffff"/>
+  <rect x="172" y="144" width="392" height="512" rx="34" fill="#d8e8df"/>
+  <circle cx="368" cy="318" r="92" fill="#40524b"/>
+  <path d="M238 604 C260 486 298 432 368 432 C438 432 476 486 498 604 Z" fill="#819883"/>
+  <rect x="638" y="168" width="338" height="56" rx="28" fill="#22302b"/>
+  <rect x="638" y="266" width="420" height="34" rx="17" fill="#84948a"/>
+  <rect x="638" y="324" width="356" height="34" rx="17" fill="#84948a"/>
+  <rect x="638" y="416" width="178" height="72" rx="22" fill="#1f6f4a"/>
+  <rect x="638" y="544" width="150" height="70" rx="18" fill="#eef0dc"/>
+  <rect x="822" y="544" width="150" height="70" rx="18" fill="#e4eee7"/>
+</svg>

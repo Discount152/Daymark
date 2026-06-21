@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daymark Template Visual Matrix - Phase 1B</title>
+  <style>
+    :root {
+      --page-bg: oklch(97% 0.012 205);
+      --surface: oklch(100% 0 0);
+      --surface-soft: oklch(95% 0.018 150);
+      --ink: oklch(20% 0.018 165);
+      --muted: oklch(48% 0.016 165);
+      --line: oklch(88% 0.012 170);
+      --accent: oklch(45% 0.11 153);
+      --accent-strong: oklch(36% 0.12 153);
+      --warm: oklch(93% 0.04 155);
+      --sky: oklch(93% 0.022 220);
+      --sun: oklch(91% 0.07 88);
+      --font-display: "Geist", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { background: var(--page-bg); }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(36, 87, 66, 0.045) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(36, 87, 66, 0.045) 1px, transparent 1px),
+        var(--page-bg);
+      background-size: 38px 38px;
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page {
+      width: min(1520px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 38px 0 72px;
+    }
+
+    .matrix-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 34px;
+      align-items: end;
+      padding: 28px 0 36px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 920px;
+      margin-bottom: 0;
+      font-family: var(--font-display);
+      font-size: clamp(42px, 5.4vw, 76px);
+      line-height: 1.01;
+      letter-spacing: -0.03em;
+      font-weight: 680;
+    }
+
+    .intro {
+      max-width: 78ch;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .scope-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: color-mix(in oklch, var(--surface) 82%, var(--warm));
+      padding: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .scope-card b {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .matrix {
+      display: grid;
+      gap: 32px;
+      margin-top: 34px;
+    }
+
+    .template-card {
+      --site-bg: #fbfcfa;
+      --site-ink: #17201d;
+      --site-muted: rgba(23, 32, 29, 0.66);
+      --site-line: rgba(23, 32, 29, 0.12);
+      --site-accent: #2f7856;
+      --site-accent-ink: #ffffff;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: 0 22px 60px rgba(22, 54, 44, 0.08);
+    }
+
+    .template-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      gap: 24px;
+      align-items: start;
+      padding: 26px;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in oklch, var(--surface) 86%, var(--sky));
+    }
+
+    .template-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.5vw, 36px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 680;
+    }
+
+    .template-summary {
+      max-width: 78ch;
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .action-card {
+      border: 1px solid color-mix(in oklch, var(--accent) 28%, var(--line));
+      border-radius: 8px;
+      background: #fff;
+      padding: 13px 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .action-card b {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .frame-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 22px;
+      padding: 24px;
+      align-items: start;
+    }
+
+    .frame {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #eef4f2;
+      box-shadow: 0 20px 46px rgba(19, 43, 34, 0.10);
+    }
+
+    .frame-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(23, 32, 29, 0.10);
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .viewport {
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+      background: var(--site-bg);
+      color: var(--site-ink);
+      font-family: var(--font-body);
+    }
+
+    .mobile .viewport {
+      min-height: 610px;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 58px;
+      padding: 0 28px;
+      color: var(--site-ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .site-mark {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 auto;
+      border-radius: 7px;
+      background: var(--site-accent);
+      box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.13);
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 14px;
+      color: var(--site-muted);
+      font-size: 12px;
+    }
+
+    .customer-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid color-mix(in srgb, var(--site-accent), #000 16%);
+      border-radius: 7px;
+      background: var(--site-accent);
+      color: var(--site-accent-ink);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .secondary-link {
+      color: var(--site-muted);
+      font-size: 12px;
+    }
+
+    .next-teaser {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      border-top: 1px solid var(--site-line);
+      background: color-mix(in srgb, var(--site-bg) 90%, white);
+    }
+
+    .teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--site-line);
+    }
+
+    .teaser-item {
+      min-height: 72px;
+      padding: 12px;
+      background: color-mix(in srgb, var(--site-bg) 88%, white);
+      color: var(--site-muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .teaser-item b {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--site-ink);
+      font-size: 12px;
+    }
+
+    .fallback-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+      gap: 18px;
+      padding: 0 24px 22px;
+    }
+
+    .asset-note,
+    .fallback-note {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 14px;
+    }
+
+    .asset-note {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    .asset-note img {
+      width: 150px;
+      aspect-ratio: 3 / 2;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .asset-note b,
+    .fallback-note b,
+    .capability b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .asset-note p,
+    .fallback-note p,
+    .capability {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .fallback-note {
+      background:
+        linear-gradient(90deg, rgba(47, 120, 86, 0.08) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(47, 120, 86, 0.08) 1px, transparent 1px),
+        color-mix(in oklch, var(--surface) 82%, var(--surface-soft));
+      background-size: 22px 22px;
+    }
+
+    .rhythm-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1px;
+      margin: 0 24px 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--line);
+    }
+
+    .rhythm-strip span {
+      display: grid;
+      place-items: center;
+      min-height: 52px;
+      padding: 8px;
+      background: #fff;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .capability {
+      margin: 0 24px 24px;
+      border: 1px solid color-mix(in oklch, var(--sun) 62%, var(--line));
+      border-radius: 8px;
+      background: color-mix(in oklch, var(--sun) 24%, #fff);
+      padding: 12px 14px;
+    }
+
+    /* 1. Portfolio / studio */
+    .portfolio {
+      --site-bg: #f7f3ec;
+      --site-ink: #1d1b18;
+      --site-muted: rgba(29, 27, 24, 0.62);
+      --site-line: rgba(29, 27, 24, 0.12);
+      --site-accent: #433d31;
+    }
+
+    .portfolio .site-header {
+      border-bottom: 1px solid var(--site-line);
+    }
+
+    .portfolio .desktop-portfolio {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      min-height: 462px;
+    }
+
+    .portfolio .work-image {
+      position: relative;
+      min-height: 462px;
+    }
+
+    .portfolio .work-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .portfolio .caption-stack {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      left: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .portfolio .caption-stack span {
+      min-height: 56px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 6px;
+      background: rgba(247, 243, 236, 0.82);
+      padding: 10px;
+      color: rgba(29, 27, 24, 0.76);
+      font-size: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .portfolio .portfolio-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 462px;
+      padding: 40px 42px 120px;
+    }
+
+    .portfolio h3 {
+      margin-bottom: 18px;
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: clamp(42px, 5vw, 66px);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      font-weight: 500;
+    }
+
+    .portfolio .portfolio-copy p {
+      max-width: 38ch;
+      margin-bottom: 22px;
+      color: var(--site-muted);
+      font-size: 15px;
+    }
+
+    .portfolio .next-teaser {
+      left: 54%;
+    }
+
+    .portfolio .mobile .site-header {
+      border-bottom: 0;
+    }
+
+    .portfolio .mobile .work-image {
+      min-height: 284px;
+    }
+
+    .portfolio .mobile .portfolio-copy {
+      min-height: auto;
+      padding: 20px 18px 106px;
+    }
+
+    .portfolio .mobile h3 {
+      font-size: 36px;
+      line-height: 1.02;
+    }
+
+    .portfolio .mobile .next-teaser {
+      left: 0;
+    }
+
+    .portfolio .mobile .teaser-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* 2. Local service */
+    .service {
+      --site-bg: #eef5ef;
+      --site-ink: #17241e;
+      --site-muted: rgba(23, 36, 30, 0.68);
+      --site-line: rgba(23, 36, 30, 0.13);
+      --site-accent: #2e7455;
+    }
+
+    .service .desktop-service {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 20px;
+      min-height: 462px;
+      padding: 28px 28px 112px;
+    }
+
+    .service .service-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--site-line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.76);
+      padding: 24px;
+    }
+
+    .service h3 {
+      margin-bottom: 13px;
+      font-family: var(--font-display);
+      font-size: 42px;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    .service .service-panel p {
+      color: var(--site-muted);
+      font-size: 14px;
+    }
+
+    .service .service-media {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      min-height: 334px;
+    }
+
+    .service .service-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .service .trust-band {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      left: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .service .trust-band span,
+    .storefront .visit-card,
+    .product .detail-chip,
+    .personal .offer-chip,
+    .offer .benefit-chip {
+      border: 1px solid rgba(255, 255, 255, 0.44);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.84);
+      padding: 10px;
+      color: var(--site-muted);
+      font-size: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .service .trust-band b,
+    .storefront .visit-card b,
+    .product .detail-chip b,
+    .personal .offer-chip b,
+    .offer .benefit-chip b {
+      display: block;
+      color: var(--site-ink);
+      font-size: 12px;
+    }
+
+    .service .mobile .service-panel {
+      margin: 16px;
+      padding: 20px;
+    }
+
+    .service .mobile h3 {
+      font-size: 34px;
+    }
+
+    .service .mobile .service-media {
+      min-height: 230px;
+      margin: 0 16px;
+    }
+
+    .service .mobile .trust-band {
+      position: static;
+      grid-template-columns: 1fr;
+      margin: 12px 16px 0;
+    }
+
+    .service .mobile .trust-band span {
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    /* 3. Local storefront */
+    .storefront {
+      --site-bg: #fff6e6;
+      --site-ink: #241d16;
+      --site-muted: rgba(36, 29, 22, 0.66);
+      --site-line: rgba(36, 29, 22, 0.13);
+      --site-accent: #755128;
+      --site-accent-ink: #fff8ed;
+    }
+
+    .storefront .site-header {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      color: #fffaf0;
+      background: linear-gradient(180deg, rgba(22, 16, 10, 0.54), transparent);
+    }
+
+    .storefront .site-nav {
+      color: rgba(255, 250, 240, 0.78);
+    }
+
+    .storefront .place-hero {
+      min-height: 462px;
+      padding: 310px 28px 112px;
+      background-image: linear-gradient(180deg, rgba(20, 14, 8, 0.08), rgba(20, 14, 8, 0.54)), var(--storefront-img);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .storefront h3 {
+      max-width: 620px;
+      margin-bottom: 14px;
+      color: #fffaf0;
+      font-family: var(--font-display);
+      font-size: 46px;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    .storefront .visit-band {
+      position: absolute;
+      right: 24px;
+      bottom: 96px;
+      left: 24px;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .storefront .visit-card {
+      min-height: 74px;
+    }
+
+    .storefront .mobile .site-header {
+      position: relative;
+      color: var(--site-ink);
+      background: transparent;
+    }
+
+    .storefront .mobile .place-hero {
+      min-height: 246px;
+      padding: 0;
+    }
+
+    .storefront .mobile h3 {
+      color: var(--site-ink);
+      font-size: 34px;
+    }
+
+    .storefront .mobile .mobile-store-copy {
+      padding: 18px 18px 132px;
+    }
+
+    .storefront .mobile .visit-band {
+      right: 16px;
+      bottom: 0;
+      left: 16px;
+      grid-template-columns: 1fr;
+      transform: translateY(48px);
+    }
+
+    .storefront .mobile .next-teaser {
+      display: none;
+    }
+
+    /* 4. Product showcase */
+    .product {
+      --site-bg: #f8f8f0;
+      --site-ink: #1e2118;
+      --site-muted: rgba(30, 33, 24, 0.64);
+      --site-line: rgba(30, 33, 24, 0.13);
+      --site-accent: #647048;
+    }
+
+    .product .product-stage {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr 0.72fr;
+      gap: 18px;
+      min-height: 462px;
+      padding: 28px 28px 110px;
+      align-items: stretch;
+    }
+
+    .product .product-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .product h3 {
+      margin-bottom: 14px;
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: 48px;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      font-weight: 500;
+    }
+
+    .product .product-copy p {
+      color: var(--site-muted);
+      font-size: 14px;
+    }
+
+    .product .lookbook-image {
+      overflow: hidden;
+      border-radius: 8px;
+      min-height: 330px;
+    }
+
+    .product .lookbook-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product .detail-rail {
+      display: grid;
+      align-content: center;
+      gap: 10px;
+    }
+
+    .product .detail-chip {
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .product .mobile .product-stage {
+      display: block;
+      min-height: 550px;
+      padding: 18px 18px 118px;
+    }
+
+    .product .mobile h3 {
+      font-size: 36px;
+    }
+
+    .product .mobile .lookbook-image {
+      min-height: 240px;
+      margin: 18px 0 12px;
+    }
+
+    .product .mobile .detail-rail {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* 5. Personal brand */
+    .personal {
+      --site-bg: #edf7f8;
+      --site-ink: #18242b;
+      --site-muted: rgba(24, 36, 43, 0.64);
+      --site-line: rgba(24, 36, 43, 0.13);
+      --site-accent: #315f6d;
+    }
+
+    .personal .intro-stage {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 0;
+      min-height: 462px;
+    }
+
+    .personal .portrait-panel {
+      position: relative;
+      overflow: hidden;
+      margin: 24px 0 110px 24px;
+      border-radius: 8px;
+    }
+
+    .personal .portrait-panel img {
+      width: 100%;
+      height: 100%;
+      min-height: 328px;
+      object-fit: cover;
+    }
+
+    .personal .personal-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 34px 38px 128px;
+    }
+
+    .personal h3 {
+      max-width: 520px;
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+      font-size: 48px;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    .personal .personal-copy p {
+      max-width: 42ch;
+      color: var(--site-muted);
+      font-size: 14px;
+    }
+
+    .personal .offer-rail {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .personal .offer-chip {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .personal .mobile .intro-stage {
+      display: flex;
+      flex-direction: column;
+      min-height: 550px;
+    }
+
+    .personal .mobile .portrait-panel {
+      min-height: 246px;
+      margin: 14px 16px 0;
+    }
+
+    .personal .mobile .personal-copy {
+      padding: 18px 18px 118px;
+    }
+
+    .personal .mobile h3 {
+      font-size: 34px;
+    }
+
+    .personal .mobile .offer-rail {
+      grid-template-columns: 1fr;
+      margin-top: 14px;
+    }
+
+    /* 6. Single offer */
+    .offer {
+      --site-bg: #f2f8ed;
+      --site-ink: #172115;
+      --site-muted: rgba(23, 33, 21, 0.64);
+      --site-line: rgba(23, 33, 21, 0.13);
+      --site-accent: #2e7844;
+    }
+
+    .offer .offer-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 22px;
+      min-height: 462px;
+      padding: 38px 34px 116px;
+      align-items: center;
+    }
+
+    .offer h3 {
+      max-width: 620px;
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+      font-size: 58px;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      font-weight: 760;
+    }
+
+    .offer .offer-copy p {
+      max-width: 44ch;
+      color: var(--site-muted);
+      font-size: 15px;
+    }
+
+    .offer .offer-system {
+      display: grid;
+      grid-template-columns: 1fr 0.82fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .offer .offer-image {
+      overflow: hidden;
+      border-radius: 8px;
+      min-height: 290px;
+    }
+
+    .offer .offer-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .offer .benefit-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .offer .benefit-chip {
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .offer .mobile .offer-stage {
+      display: block;
+      min-height: 550px;
+      padding: 18px 18px 120px;
+    }
+
+    .offer .mobile h3 {
+      font-size: 42px;
+    }
+
+    .offer .mobile .offer-system {
+      grid-template-columns: 1fr;
+      margin-top: 18px;
+    }
+
+    .offer .mobile .offer-image {
+      min-height: 190px;
+    }
+
+    .mobile .site-header {
+      min-height: 54px;
+      padding: 0 16px;
+    }
+
+    .mobile .site-nav {
+      display: none;
+    }
+
+    .mobile .customer-button {
+      width: 100%;
+    }
+
+    .mobile .teaser-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 1180px) {
+      .matrix-header,
+      .template-head,
+      .frame-grid,
+      .fallback-row {
+        grid-template-columns: 1fr;
+      }
+
+      .frame.mobile {
+        width: min(330px, 100%);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        width: min(100% - 20px, 1520px);
+        padding-top: 20px;
+      }
+
+      .template-head,
+      .frame-grid,
+      .fallback-row {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .rhythm-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-left: 14px;
+        margin-right: 14px;
+      }
+
+      .capability {
+        margin-left: 14px;
+        margin-right: 14px;
+      }
+
+      .asset-note {
+        grid-template-columns: 1fr;
+      }
+
+      .asset-note img {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="matrix-header">
+      <div>
+        <p class="eyebrow">Phase 1B art-direction board</p>
+        <h1>Six credible customer-site starting points.</h1>
+        <p class="intro">A refined first-viewport matrix for Daymark's six future customer-site templates. Each direction shows desktop, mobile, v2 reference imagery, no-image fallback, primary visitor action, and the start of the next section. This is not implementation code and not a set of full pages.</p>
+      </div>
+      <aside class="scope-card">
+        <b>Scope boundary</b>
+        Frames represent the owner's website, not Daymark. Generated images are fictional, text-free art-direction references. Unsupported visual patterns are called out as AtlasFront primitive gaps.
+      </aside>
+    </header>
+
+    <section class="matrix" aria-label="Six template visual matrix">
+      <article class="template-card portfolio" id="portfolio-studio">
+        <header class="template-head">
+          <div>
+            <p class="eyebrow">Portfolio / studio</p>
+            <h2 class="template-title">Editorial work first, biography later.</h2>
+            <p class="template-summary">The first viewport behaves like a small gallery wall: one dominant visual work moment, useful captions, and a calm inquiry path after the work has earned attention.</p>
+          </div>
+          <div class="action-card">Primary visitor action <b>Inquire about a project</b></div>
+        </header>
+
+        <div class="frame-grid">
+          <section class="frame desktop" aria-label="Portfolio desktop first viewport">
+            <div class="frame-label"><span>Desktop first viewport</span><span>Image-led editorial</span></div>
+            <div class="viewport">
+              <div class="site-header">
+                <div class="site-brand"><span class="site-mark"></span><span>Northline Studio</span></div>
+                <nav class="site-nav"><span>Work</span><span>Studio</span><span>Inquire</span></nav>
+              </div>
+              <div class="desktop-portfolio">
+                <figure class="work-image">
+                  <img src="template-visual-matrix-assets/portfolio-studio-hero-v2.png" alt="Expressive mural work in progress with blank process sheets and studio materials.">
+                  <figcaption class="caption-stack">
+                    <span>Project title prompt<br>Discipline, year, material</span>
+                    <span>Supporting work prompt<br>Owner adds real caption</span>
+                  </figcaption>
+                </figure>
+                <div class="portfolio-copy">
+                  <h3>Selected work with room to breathe.</h3>
+                  <p>Large work appears before long biography. Captions are designed as metadata, not decoration.</p>
+                  <div><a class="customer-button" href="#">Inquire about a project</a></div>
+                </div>
+              </div>
+              <div class="next-teaser">
+                <div class="teaser-grid">
+                  <div class="teaser-item"><b>Featured work</b>Add strongest project first.</div>
+                  <div class="teaser-item"><b>Specialty</b>Describe real project type.</div>
+                  <div class="teaser-item"><b>Studio note</b>Short context, not a bio wall.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="frame mobile" aria-label="Portfolio mobile first viewport">
+            <div class="frame-label"><span>Mobile first viewport</span><span>Work first</span></div>
+            <div class="viewport">
+              <div class="site-header"><div class="site-brand"><span class="site-mark"></span><span>Northline</span></div></div>
+              <figure class="work-image">
+                <img src="template-visual-matrix-assets/portfolio-studio-hero-v2.png" alt="Expressive mural work in progress with blank process sheets and studio materials.">
+              </figure>
+              <div class="portfolio-copy">
+                <h3>Selected work, then inquiry.</h3>
+                <p>The image is the first content, not a support card.</p>
+                <a class="customer-button" href="#">Start an inquiry</a>
+              </div>
+              <div class="next-teaser">
+                <div class="teaser-grid">
+                  <div class="teaser-item"><b>Work slot</b>Project title prompt</div>
+                  <div class="teaser-item"><b>Caption</b>Discipline prompt</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="fallback-row">
+          <div class="asset-note">
+            <img src="template-visual-matrix-assets/portfolio-studio-hero-v2.png" alt="Portfolio / studio v2 generated reference showing a mural and creative process wall.">
+            <p><b>V2 media treatment</b>3:2 editorial creative-process image, used as a dominant work-led mood reference. It demonstrates composition and cropping only; the owner must replace it with real work.</p>
+          </div>
+          <div class="fallback-note"><p><b>No-image fallback</b>Large labeled work slot, two supporting work prompts, project-title fields, and caption guidance. The page still reads as a work-led portfolio without fake completed projects.</p></div>
+        </div>
+        <div class="rhythm-strip" aria-label="Portfolio section rhythm"><span>Visual work hero</span><span>Featured work</span><span>Specialties</span><span>Studio context</span><span>Proof if supplied</span><span>Inquiry CTA</span></div>
+        <p class="capability"><b>AtlasFront capability note</b>Existing GalleryGrid/GalleryCard can support later work lists. Gap: `EditorialMediaMosaic`, because the first viewport needs a dominant work-led composition with captions, not a uniform gallery.</p>
+      </article>
+
+      <article class="template-card service" id="local-service">
+        <header class="template-head">
+          <div>
+            <p class="eyebrow">Local service site</p>
+            <h2 class="template-title">A practical service promise with contact always visible.</h2>
+            <p class="template-summary">This direction feels dependable through a service memo, real-work imagery, and an action band that names what the owner still needs to supply.</p>
+          </div>
+          <div class="action-card">Primary visitor action <b>Request an estimate</b></div>
+        </header>
+
+        <div class="frame-grid">
+          <section class="frame desktop" aria-label="Local service desktop first viewport">
+            <div class="frame-label"><span>Desktop first viewport</span><span>Trust plus action</span></div>
+            <div class="viewport">
+              <div class="site-header">
+                <div class="site-brand"><span class="site-mark"></span><span>Rowan Home Services</span></div>
+                <nav class="site-nav"><span>Services</span><span>Process</span><span>Contact</span></nav>
+              </div>
+              <div class="desktop-service">
+                <div class="service-panel">
+                  <div>
+                    <p class="eyebrow">Service-led starter</p>
+                    <h3>Clear help for real home projects.</h3>
+                    <p>State what the business does, where it works, and how visitors should start without implying quote automation or booking.</p>
+                  </div>
+                  <div class="cta-row"><a class="customer-button" href="#">Request an estimate</a> <span class="secondary-link">Owner chooses phone, email, or external link.</span></div>
+                </div>
+                <div class="service-media">
+                  <img src="template-visual-matrix-assets/local-service-hero-v2.png" alt="Hands repairing and painting interior trim with unbranded work materials.">
+                  <div class="trust-band">
+                    <span><b>Services</b>Add 3 to 6 real services.</span>
+                    <span><b>Service area</b>Owner adds region.</span>
+                    <span><b>Trust prompt</b>Use supplied proof only.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="next-teaser">
+                <div class="teaser-grid">
+                  <div class="teaser-item"><b>Service card</b>Owner-added service.</div>
+                  <div class="teaser-item"><b>Process</b>Plain next step.</div>
+                  <div class="teaser-item"><b>Contact</b>Supported path only.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="frame mobile" aria-label="Local service mobile first viewport">
+            <div class="frame-label"><span>Mobile first viewport</span><span>Action visible</span></div>
+            <div class="viewport">
+              <div class="site-header"><div class="site-brand"><span class="site-mark"></span><span>Rowan</span></div></div>
+              <div class="service-panel">
+                <h3>Home project help, clearly stated.</h3>
+                <p>Offer, service area, and estimate action stay above the fold.</p>
+                <a class="customer-button" href="#">Ask about availability</a>
+              </div>
+              <div class="service-media"><img src="template-visual-matrix-assets/local-service-hero-v2.png" alt="Hands repairing and painting interior trim with unbranded work materials."></div>
+              <div class="trust-band">
+                <span><b>Area</b>Owner adds region.</span>
+                <span><b>Proof</b>Real details only.</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="fallback-row">
+          <div class="asset-note">
+            <img src="template-visual-matrix-assets/local-service-hero-v2.png" alt="Local service v2 generated reference showing practical repair and paint work.">
+            <p><b>V2 media treatment</b>3:2 active repair/paint context image, used to show practical work materials and human effort. No licenses, guarantees, reviews, or service-area claims are implied.</p>
+          </div>
+          <div class="fallback-note"><p><b>No-image fallback</b>Service memo plus three structured prompts carry the layout: services, service area, and supported contact path. Photography is helpful but not required.</p></div>
+        </div>
+        <div class="rhythm-strip" aria-label="Local service section rhythm"><span>Service promise</span><span>Trust/action band</span><span>Services</span><span>Process</span><span>Proof if supplied</span><span>Contact CTA</span></div>
+        <p class="capability"><b>AtlasFront capability note</b>Existing HeroSection, ServicesList/ServiceCard, Card, Button, Badge, and FaqList help. Gaps: `MediaHeroSection` for image-plus-action rhythm and `TrustActionBand` for reusable service-area/trust/contact prompts.</p>
+      </article>
+
+      <article class="template-card storefront" id="local-storefront" style="--storefront-img: url('template-visual-matrix-assets/local-storefront-hero-v2.png');">
+        <header class="template-head">
+          <div>
+            <p class="eyebrow">Local storefront</p>
+            <h2 class="template-title">Place-led, with visit planning built into the hero.</h2>
+            <p class="template-summary">The storefront direction is warmer and more useful than the service site: image, hours prompts, visitor notes, and action are designed as one first-viewport system.</p>
+          </div>
+          <div class="action-card">Primary visitor action <b>Plan a visit</b></div>
+        </header>
+
+        <div class="frame-grid">
+          <section class="frame desktop" aria-label="Local storefront desktop first viewport">
+            <div class="frame-label"><span>Desktop first viewport</span><span>Place-led</span></div>
+            <div class="viewport">
+              <div class="site-header">
+                <div class="site-brand"><span class="site-mark"></span><span>Cornerline Shop</span></div>
+                <nav class="site-nav"><span>Visit</span><span>Offerings</span><span>Contact</span></nav>
+              </div>
+              <div class="place-hero">
+                <h3>Everything visitors need before they arrive.</h3>
+                <a class="customer-button" href="#">Plan a visit</a>
+              </div>
+              <div class="visit-band">
+                <div class="visit-card"><b>Hours</b>Owner adds real hours.</div>
+                <div class="visit-card"><b>Location mode</b>Address or service area.</div>
+                <div class="visit-card"><b>Before visiting</b>Owner adds guidance.</div>
+                <div class="visit-card"><b>Action</b>Directions only if supplied.</div>
+              </div>
+              <div class="next-teaser">
+                <div class="teaser-grid">
+                  <div class="teaser-item"><b>Offerings</b>Menu, services, or categories.</div>
+                  <div class="teaser-item"><b>Visit note</b>Parking or appointment prompt.</div>
+                  <div class="teaser-item"><b>Contact</b>Call or owner path.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="frame mobile" aria-label="Local storefront mobile first viewport">
+            <div class="frame-label"><span>Mobile first viewport</span><span>Useful first</span></div>
+            <div class="viewport">
+              <div class="site-header"><div class="site-brand"><span class="site-mark"></span><span>Cornerline</span></div></div>
+              <div class="place-hero"></div>
+              <div class="mobile-store-copy">
+                <h3>Plan your visit.</h3>
+                <a class="customer-button" href="#">Contact the shop</a>
+              </div>
+              <div class="visit-band">
+                <div class="visit-card"><b>Hours</b>Add real hours.</div>
+                <div class="visit-card"><b>Location</b>Address or service area.</div>
+                <div class="visit-card"><b>Visitor note</b>Owner supplied only.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="fallback-row">
+          <div class="asset-note">
+            <img src="template-visual-matrix-assets/local-storefront-hero-v2.png" alt="Local storefront v2 generated reference showing a blank-sign shop entrance and warm interior.">
+            <p><b>V2 media treatment</b>3:2 storefront threshold image, used full-bleed behind visitor planning. It shows visit atmosphere only, not a real location, business, address, or hours.</p>
+          </div>
+          <div class="fallback-note"><p><b>No-image fallback</b>The visit-information band becomes the visual anchor. Hours, address, directions, and public location remain labeled prompts until supplied by the owner.</p></div>
+        </div>
+        <div class="rhythm-strip" aria-label="Local storefront section rhythm"><span>Location hero</span><span>Visit info</span><span>Offerings</span><span>Visit guidance</span><span>Proof if supplied</span><span>Visit CTA</span></div>
+        <p class="capability"><b>AtlasFront capability note</b>Existing Card, Button, Badge, GalleryGrid, and FaqList help. Gaps: `MediaHeroSection` and `VisitInfoBand`, because hours/location/action need structured reusable behavior and no-address support.</p>
+      </article>
+
+      <article class="template-card product" id="product-showcase">
+        <header class="template-head">
+          <div>
+            <p class="eyebrow">Product showcase</p>
+            <h2 class="template-title">A tactile lookbook, not a shop.</h2>
+            <p class="template-summary">The product template should feel desirable through material hierarchy and detail staging, while never showing carts, prices, inventory, shipping, or checkout behavior.</p>
+          </div>
+          <div class="action-card">Primary visitor action <b>Ask about the collection</b></div>
+        </header>
+
+        <div class="frame-grid">
+          <section class="frame desktop" aria-label="Product showcase desktop first viewport">
+            <div class="frame-label"><span>Desktop first viewport</span><span>Tactile lookbook</span></div>
+            <div class="viewport">
+              <div class="site-header">
+                <div class="site-brand"><span class="site-mark"></span><span>Arco Objects</span></div>
+                <nav class="site-nav"><span>Objects</span><span>Materials</span><span>Inquire</span></nav>
+              </div>
+              <div class="product-stage">
+                <div class="product-copy">
+                  <p class="eyebrow">Small collection</p>
+                  <h3>Objects explained through material and use.</h3>
+                  <p>Visitors can understand the product and ask for details without ecommerce patterns.</p>
+                  <a class="customer-button" href="#">Request product details</a>
+                </div>
+                <figure class="lookbook-image"><img src="template-visual-matrix-assets/product-showcase-hero-v2.png" alt="Unbranded sculptural desk lamps with blank packaging and material samples."></figure>
+                <div class="detail-rail">
+                  <div class="detail-chip"><b>Material prompt</b>Owner adds real detail.</div>
+                  <div class="detail-chip"><b>Use case</b>Describe context, not claims.</div>
+                  <div class="detail-chip"><b>Inquiry</b>External stockist only if supplied.</div>
+                </div>
+              </div>
+              <div class="next-teaser">
+                <div class="teaser-grid">
+                  <div class="teaser-item"><b>Collection</b>Non-commerce product cards.</div>
+                  <div class="teaser-item"><b>Details</b>Materials and process.</div>
+                  <div class="teaser-item"><b>Maker story</b>Owner-supplied context.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="frame mobile" aria-label="Product showcase mobile first viewport">
+            <div class="frame-label"><span>Mobile first viewport</span><span>Product first</span></div>
+            <div class="viewport">
+              <div class="site-header"><div class="site-brand"><span class="site-mark"></span><span>Arco</span></div></div>
+              <div class="product-stage">
+                <div class="product-copy">
+                  <h3>Details before commerce.</h3>
+                  <p>Image, material prompts, and inquiry stay together.</p>
+                  <a class="customer-button" href="#">Ask about it</a>
+                </div>
+                <figure class="lookbook-image"><img src="template-visual-matrix-assets/product-showcase-hero-v2.png" alt="Unbranded sculptural desk lamps with blank packaging and material samples."></figure>
+                <div class="detail-rail">
+                  <div class="detail-chip"><b>Material</b>Owner adds detail.</div>
+                  <div class="detail-chip"><b>Inquiry</b>Supported path.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="fallback-row">
+          <div class="asset-note">
+            <img src="template-visual-matrix-assets/product-showcase-hero-v2.png" alt="Product showcase v2 generated reference showing a premium lamp family.">
+            <p><b>V2 media treatment</b>3:2 product-family lookbook image, cropped as a tactile stage with detail rail. It suggests considered materials without implying carts, price, stock, shipping, or checkout.</p>
+          </div>
+          <div class="fallback-note"><p><b>No-image fallback</b>Use product silhouette slots, material prompts, and collection placeholders. No price, stock, shipping, or checkout labels appear.</p></div>
+        </div>
+        <div class="rhythm-strip" aria-label="Product showcase section rhythm"><span>Product hero</span><span>Collection</span><span>Materials</span><span>Use cases</span><span>Proof if supplied</span><span>Inquiry CTA</span></div>
+        <p class="capability"><b>AtlasFront capability note</b>Existing GalleryGrid/GalleryCard can list objects later. Gaps: `MediaHeroSection` and `MediaDetailStage`, because the first viewport needs staged media, material chips, and inquiry framing without ecommerce behavior.</p>
+      </article>
+
+      <article class="template-card personal" id="personal-brand">
+        <header class="template-head">
+          <div>
+            <p class="eyebrow">Personal brand</p>
+            <h2 class="template-title">Portrait, offer rail, and contact path in one human frame.</h2>
+            <p class="template-summary">This route is warm and direct, but avoids coach-template tropes. It introduces a person, shows what can be explored next, and keeps contact obvious.</p>
+          </div>
+          <div class="action-card">Primary visitor action <b>Start a conversation</b></div>
+        </header>
+
+        <div class="frame-grid">
+          <section class="frame desktop" aria-label="Personal brand desktop first viewport">
+            <div class="frame-label"><span>Desktop first viewport</span><span>Identity-led</span></div>
+            <div class="viewport">
+              <div class="site-header">
+                <div class="site-brand"><span class="site-mark"></span><span>Mira Vale</span></div>
+                <nav class="site-nav"><span>Offers</span><span>Resources</span><span>Contact</span></nav>
+              </div>
+              <div class="intro-stage">
+                <figure class="portrait-panel"><img src="template-visual-matrix-assets/personal-brand-portrait-v2.png" alt="Fictional independent professional working with a small model in a material studio."></figure>
+                <div class="personal-copy">
+                  <p class="eyebrow">Independent practice</p>
+                  <h3>Clear thinking, useful resources, direct conversation.</h3>
+                  <p>A concise introduction with modular offer and resource paths. Credentials, recommendations, and social reach appear only when real.</p>
+                  <a class="customer-button" href="#">Start a conversation</a>
+                  <div class="offer-rail">
+                    <div class="offer-chip"><b>Offer</b>Owner-supplied service.</div>
+                    <div class="offer-chip"><b>Resource</b>Real link or remove.</div>
+                    <div class="offer-chip"><b>Contact</b>Chosen path only.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="next-teaser">
+                <div class="teaser-grid">
+                  <div class="teaser-item"><b>Who they help</b>Plain audience prompt.</div>
+                  <div class="teaser-item"><b>Offers</b>Short owner-provided modules.</div>
+                  <div class="teaser-item"><b>Story</b>Philosophy, not a long bio.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="frame mobile" aria-label="Personal brand mobile first viewport">
+            <div class="frame-label"><span>Mobile first viewport</span><span>Human compact</span></div>
+            <div class="viewport">
+              <div class="site-header"><div class="site-brand"><span class="site-mark"></span><span>Mira Vale</span></div></div>
+              <div class="intro-stage">
+                <figure class="portrait-panel"><img src="template-visual-matrix-assets/personal-brand-portrait-v2.png" alt="Fictional independent professional working with a small model in a material studio."></figure>
+                <div class="personal-copy">
+                  <h3>Useful work, direct contact.</h3>
+                  <p>Portrait or identity, then a short offer rail.</p>
+                  <a class="customer-button" href="#">Get in touch</a>
+                  <div class="offer-rail">
+                    <div class="offer-chip"><b>Offer</b>Owner supplied.</div>
+                    <div class="offer-chip"><b>Resource</b>Optional real link.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="fallback-row">
+          <div class="asset-note">
+            <img src="template-visual-matrix-assets/personal-brand-portrait-v2.png" alt="Personal brand v2 generated reference showing a professional and practice artifact.">
+            <p><b>V2 media treatment</b>3:2 practice-led portrait image, used to show a person with a point of view and a meaningful artifact. It contains no credentials, awards, publication marks, audience signals, or social proof.</p>
+          </div>
+          <div class="fallback-note"><p><b>No-image fallback</b>Use an initials or identity panel with offer/resource cards. The first viewport still feels personal without a generated or owner portrait.</p></div>
+        </div>
+        <div class="rhythm-strip" aria-label="Personal brand section rhythm"><span>Intro hero</span><span>Who they help</span><span>Offers/resources</span><span>Story</span><span>Proof if supplied</span><span>Contact CTA</span></div>
+        <p class="capability"><b>AtlasFront capability note</b>Existing Card, Button, Badge, GalleryGrid, and FaqList help later sections. Gap: `ProfileIntroSection`, because the first viewport combines portrait/identity, offer links, and contact path as one reusable pattern.</p>
+      </article>
+
+      <article class="template-card offer" id="single-offer">
+        <header class="template-head">
+          <div>
+            <p class="eyebrow">Single-offer landing page</p>
+            <h2 class="template-title">One decision path, with the next objection already visible.</h2>
+            <p class="template-summary">This is the most campaign-like template, but it stays honest: one CTA, benefit framing, objection prompts, and no scarcity, automation, timers, payments, or guaranteed outcomes.</p>
+          </div>
+          <div class="action-card">Primary visitor action <b>Request details</b></div>
+        </header>
+
+        <div class="frame-grid">
+          <section class="frame desktop" aria-label="Single offer desktop first viewport">
+            <div class="frame-label"><span>Desktop first viewport</span><span>Focused action</span></div>
+            <div class="viewport">
+              <div class="site-header">
+                <div class="site-brand"><span class="site-mark"></span><span>Field Notes Intensive</span></div>
+                <nav class="site-nav"><span>Offer</span><span>Questions</span><span>Contact</span></nav>
+              </div>
+              <div class="offer-stage">
+                <div class="offer-copy">
+                  <p class="eyebrow">One focused offer</p>
+                  <h3>One clear reason to take the next step.</h3>
+                  <p>The composition supports a single action while making room for benefit and objection prompts before the visitor scrolls.</p>
+                  <a class="customer-button" href="#">Request details</a>
+                  <span class="secondary-link">External action only if the owner supplies it.</span>
+                </div>
+                <div class="offer-system">
+                  <figure class="offer-image"><img src="template-visual-matrix-assets/single-offer-hero-v2.png" alt="Bold blank campaign materials arranged with bright color blocks and ribbon."></figure>
+                  <div class="benefit-stack">
+                    <div class="benefit-chip"><b>Benefit</b>Owner adds real benefit.</div>
+                    <div class="benefit-chip"><b>Objection</b>FAQ prompt appears early.</div>
+                    <div class="benefit-chip"><b>Action</b>One repeated CTA.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="next-teaser">
+                <div class="teaser-grid">
+                  <div class="teaser-item"><b>Problem</b>Plain context, no claims.</div>
+                  <div class="teaser-item"><b>What visitors get</b>Owner-provided details.</div>
+                  <div class="teaser-item"><b>Questions</b>Objection handling.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="frame mobile" aria-label="Single offer mobile first viewport">
+            <div class="frame-label"><span>Mobile first viewport</span><span>CTA preserved</span></div>
+            <div class="viewport">
+              <div class="site-header"><div class="site-brand"><span class="site-mark"></span><span>Field Notes</span></div></div>
+              <div class="offer-stage">
+                <div class="offer-copy">
+                  <h3>One offer. One next step.</h3>
+                  <p>Benefit framing appears before the image, so the mobile view is not media-dependent.</p>
+                  <a class="customer-button" href="#">Request details</a>
+                </div>
+                <div class="offer-system">
+                  <figure class="offer-image"><img src="template-visual-matrix-assets/single-offer-hero-v2.png" alt="Bold blank campaign materials arranged with bright color blocks and ribbon."></figure>
+                  <div class="benefit-stack">
+                    <div class="benefit-chip"><b>Question</b>Owner adds honest FAQ.</div>
+                    <div class="benefit-chip"><b>Action</b>Same CTA repeats.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="fallback-row">
+          <div class="asset-note">
+            <img src="template-visual-matrix-assets/single-offer-hero-v2.png" alt="Single-offer v2 generated reference showing blank campaign kit materials.">
+            <p><b>V2 media treatment</b>3:2 campaign-kit support image with strong color and shape. It is deliberately secondary so the page works without photography.</p>
+          </div>
+          <div class="fallback-note"><p><b>No-image fallback</b>Offer summary, benefit blocks, action block, and objection prompts carry the whole first viewport. No timers, scarcity, funnels, analytics, or payments.</p></div>
+        </div>
+        <div class="rhythm-strip" aria-label="Single offer section rhythm"><span>Offer hero</span><span>Problem</span><span>What visitors get</span><span>Benefits/FAQ</span><span>Proof if supplied</span><span>Repeat CTA</span></div>
+        <p class="capability"><b>AtlasFront capability note</b>Existing HeroSection, Card, Button, Badge, FaqList, and MarketingCtaSection help. Gap: `OfferDecisionStack`, because the first viewport needs benefit, objection, and CTA modules locked to one decision path.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

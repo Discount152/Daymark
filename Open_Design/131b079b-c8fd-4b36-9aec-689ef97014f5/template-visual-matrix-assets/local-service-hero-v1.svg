@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Abstract local service workspace scene">
+  <rect width="1200" height="800" fill="#eef5f2"/>
+  <rect x="96" y="96" width="1008" height="608" rx="30" fill="#ffffff"/>
+  <rect x="156" y="152" width="420" height="496" rx="20" fill="#dce9df"/>
+  <rect x="206" y="214" width="320" height="74" rx="16" fill="#1f6f4a"/>
+  <rect x="206" y="324" width="126" height="220" rx="18" fill="#c2d4c5"/>
+  <rect x="366" y="324" width="160" height="220" rx="18" fill="#eef0dc"/>
+  <path d="M236 544 L302 410 L408 544 Z" fill="#6f7e72"/>
+  <circle cx="444" cy="396" r="42" fill="#f0cd81"/>
+  <rect x="634" y="166" width="380" height="70" rx="18" fill="#ecf4ef"/>
+  <rect x="634" y="268" width="380" height="70" rx="18" fill="#ecf4ef"/>
+  <rect x="634" y="370" width="380" height="70" rx="18" fill="#ecf4ef"/>
+  <rect x="634" y="496" width="220" height="78" rx="22" fill="#1f6f4a"/>
+  <circle cx="982" cy="582" r="52" fill="#d7e8da"/>
+  <path d="M956 582 L978 606 L1014 552" fill="none" stroke="#1f6f4a" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
