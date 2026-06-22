@@ -12,10 +12,10 @@ import { TemplateCarouselCard } from "./template-carousel-card";
 import {
   applyCarouselTrackTranslate,
   CAROUSEL_DESKTOP_BREAKPOINT_PX,
+  CAROUSEL_DESKTOP_BELT_MOTION_CLASS,
   CAROUSEL_MOBILE_BELT_MOTION_CLASS,
   clampCarouselIndex,
-  getCarouselDesktopSlotKey,
-  getCarouselRelativeSlot,
+  getCarouselTranslateX,
   getDefaultCarouselFocusIndex,
   getMobileCarouselTranslateX,
   isCarouselCardTabReachable,
@@ -152,10 +152,110 @@ function DesktopCarouselBelt({
   prefersReducedMotion: boolean;
   controls: CarouselControlsProps;
 }) {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const dragStartRef = useRef({ x: 0, y: 0, didSwipe: false });
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+  const dragStartRef = useRef<DragState>({
+    x: 0,
+    y: 0,
+    baseX: 0,
+    didSwipe: false,
+  });
   const draggingRef = useRef(false);
   const suppressNextClickRef = useRef(false);
+  const hasCenteredRef = useRef(false);
+  const baseXRef = useRef(0);
+  const viewportWidthRef = useRef(0);
+  const focusIndexRef = useRef(focusIndex);
+  const [isTrackReady, setIsTrackReady] = useState(false);
+  /** Visual role lags logical focus so scale/opacity do not jump before the belt glides. */
+  const [visualFocusIndex, setVisualFocusIndex] = useState(focusIndex);
+
+  useEffect(() => {
+    focusIndexRef.current = focusIndex;
+  }, [focusIndex]);
+
+  const syncVisualFocus = useCallback(() => {
+    setVisualFocusIndex(focusIndexRef.current);
+  }, []);
+
+  const centerTrack = useCallback(
+    (animate: boolean) => {
+      const viewport = viewportRef.current;
+      const track = trackRef.current;
+      const activeCard = cardRefs.current[focusIndex];
+      if (!viewport || !track || !activeCard) {
+        return;
+      }
+
+      const nextX = getCarouselTranslateX(
+        viewport.clientWidth,
+        activeCard.offsetLeft,
+        activeCard.offsetWidth,
+      );
+
+      baseXRef.current = nextX;
+
+      const shouldAnimate =
+        animate !== false && hasCenteredRef.current && !prefersReducedMotion;
+
+      applyCarouselTrackTranslate(track, nextX, shouldAnimate);
+      hasCenteredRef.current = true;
+      setIsTrackReady(true);
+
+      if (!shouldAnimate || prefersReducedMotion) {
+        syncVisualFocus();
+      }
+    },
+    [focusIndex, prefersReducedMotion, syncVisualFocus],
+  );
+
+  useLayoutEffect(() => {
+    centerTrack(true);
+  }, [focusIndex, items.length, centerTrack]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || prefersReducedMotion) {
+      return;
+    }
+
+    const handleTransitionEnd = (event: TransitionEvent) => {
+      if (event.target !== track || event.propertyName !== "transform") {
+        return;
+      }
+
+      syncVisualFocus();
+    };
+
+    track.addEventListener("transitionend", handleTransitionEnd);
+    return () => track.removeEventListener("transitionend", handleTransitionEnd);
+  }, [prefersReducedMotion, syncVisualFocus]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) {
+      return;
+    }
+
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) {
+        return;
+      }
+
+      const nextWidth = Math.round(entry.contentRect.width);
+      if (nextWidth === viewportWidthRef.current) {
+        return;
+      }
+
+      viewportWidthRef.current = nextWidth;
+      centerTrack(false);
+    });
+    viewportWidthRef.current = Math.round(viewport.clientWidth);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [centerTrack]);
 
   const goToIndex = useCallback(
     (index: number) => {
@@ -174,8 +274,14 @@ function DesktopCarouselBelt({
       dragStartRef.current = {
         x: event.clientX,
         y: event.clientY,
+        baseX: baseXRef.current,
         didSwipe: false,
       };
+
+      const track = trackRef.current;
+      if (track) {
+        track.style.transition = "none";
+      }
 
       try {
         event.currentTarget.setPointerCapture(event.pointerId);
@@ -201,6 +307,13 @@ function DesktopCarouselBelt({
       ) {
         dragStartRef.current.didSwipe = true;
       }
+
+      if (dragStartRef.current.didSwipe) {
+        const track = trackRef.current;
+        if (track) {
+          track.style.transform = `translateX(${dragStartRef.current.baseX + dx}px)`;
+        }
+      }
     },
     [],
   );
@@ -212,6 +325,10 @@ function DesktopCarouselBelt({
       }
 
       draggingRef.current = false;
+      const track = trackRef.current;
+      if (track) {
+        track.style.transition = prefersReducedMotion ? "none" : "";
+      }
 
       const dx = clientX - dragStartRef.current.x;
       const dy = clientY - dragStartRef.current.y;
@@ -227,9 +344,12 @@ function DesktopCarouselBelt({
 
       if (swipeDelta !== 0) {
         goToIndex(focusIndex + swipeDelta);
+        return;
       }
+
+      centerTrack(!prefersReducedMotion);
     },
-    [focusIndex, goToIndex],
+    [focusIndex, goToIndex, prefersReducedMotion, centerTrack],
   );
 
   const handleClickCapture = useCallback(
@@ -262,7 +382,7 @@ function DesktopCarouselBelt({
         />
 
         <div
-          ref={stageRef}
+          ref={viewportRef}
           className="relative overflow-hidden touch-pan-y pb-[46px] pt-10 [mask-image:linear-gradient(90deg,transparent,black_9%,black_91%,transparent)]"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
@@ -270,25 +390,28 @@ function DesktopCarouselBelt({
           onPointerCancel={(event) => finishSwipe(event.clientX, event.clientY)}
           onClickCapture={handleClickCapture}
         >
-          <div className="relative mx-auto min-h-[calc(clamp(232px,24vw,320px)*1.5)] w-full">
-            {items.map((item, index) => {
-              const relativeSlot = getCarouselRelativeSlot(index, focusIndex);
-              const slotKey = getCarouselDesktopSlotKey(relativeSlot);
-              const isCenter = slotKey === "center";
-
-              return (
-                <TemplateCarouselCard
-                  key={item.slug}
-                  item={item}
-                  isFocused={isCenter}
-                  isTabReachable={isCarouselCardTabReachable(index, focusIndex)}
-                  onRecenter={() => goToIndex(index)}
-                  prefersReducedMotion={prefersReducedMotion}
-                  layout="desktop"
-                  desktopSlotKey={slotKey}
-                />
-              );
-            })}
+          <div
+            ref={trackRef}
+            className={`flex w-max items-center gap-[30px] will-change-transform motion-reduce:transition-none ${
+              isTrackReady ? "opacity-100" : "opacity-0"
+            } ${
+              prefersReducedMotion ? "" : CAROUSEL_DESKTOP_BELT_MOTION_CLASS
+            }`}
+          >
+            {items.map((item, index) => (
+              <TemplateCarouselCard
+                key={item.slug}
+                ref={(node) => {
+                  cardRefs.current[index] = node;
+                }}
+                item={item}
+                isFocused={index === visualFocusIndex}
+                isTabReachable={isCarouselCardTabReachable(index, focusIndex)}
+                onRecenter={() => goToIndex(index)}
+                prefersReducedMotion={prefersReducedMotion}
+                layout="desktop"
+              />
+            ))}
           </div>
         </div>
 

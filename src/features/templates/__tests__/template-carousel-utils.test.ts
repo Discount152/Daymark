@@ -1,18 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   applyCarouselTrackTranslate,
-  buildCarouselDesktopSlotTransform,
   buildHomepageTemplateCarouselItems,
   CAROUSEL_DEFAULT_FOCUS_SLUG,
   clampCarouselIndex,
-  getCarouselDesktopSlotKey,
-  getCarouselRelativeSlot,
   getCarouselTranslateX,
   getDefaultCarouselFocusIndex,
   getHorizontalSwipeDelta,
   getMobileCarouselTranslateX,
   isCarouselCardTabReachable,
-  isCarouselDesktopSlotVisible,
   isHorizontalSwipeIntent,
   resolveCarouselSwipeGesture,
   isCarouselCardLinkTarget,
@@ -143,27 +139,5 @@ describe("template carousel utils", () => {
         target: linkTarget,
       }),
     ).toBe(true);
-  });
-
-  it("maps relative card indices to desktop visual slots", () => {
-    expect(getCarouselRelativeSlot(4, 2)).toBe(2);
-    expect(getCarouselDesktopSlotKey(0)).toBe("center");
-    expect(getCarouselDesktopSlotKey(-1)).toBe("left");
-    expect(getCarouselDesktopSlotKey(1)).toBe("right");
-    expect(getCarouselDesktopSlotKey(-2)).toBe("farLeft");
-    expect(getCarouselDesktopSlotKey(2)).toBe("farRight");
-    expect(getCarouselDesktopSlotKey(-3)).toBe("hidden");
-    expect(isCarouselDesktopSlotVisible(2)).toBe(true);
-    expect(isCarouselDesktopSlotVisible(3)).toBe(false);
-  });
-
-  it("builds combined slot transforms for card-level motion", () => {
-    expect(buildCarouselDesktopSlotTransform("center")).toContain("scale(1.2)");
-    expect(buildCarouselDesktopSlotTransform("left")).toContain(
-      "calc(-1 * (100% + 30px))",
-    );
-    expect(buildCarouselDesktopSlotTransform("right")).toContain(
-      "calc(1 * (100% + 30px))",
-    );
   });
 });

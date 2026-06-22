@@ -7,7 +7,10 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 ## [Unreleased]
 
 ### Changed
-- Homepage desktop template carousel — slot-based card motion (position, scale, opacity, and emphasis transition together per card) replacing track-translate + role-swap mechanics.
+- Homepage template carousel belt motion — visual focus (scale/opacity) syncs after track glide completes (`33074d6` baseline).
+
+### Reverted
+- Squarespace-inspired slot-based desktop carousel attempt (`00d5399`) — layout rejected; restored track-translate belt.
 
 ## [0.13.1-alpha.0] - 2026-06-21
 

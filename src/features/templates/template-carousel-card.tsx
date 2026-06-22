@@ -4,11 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { forwardRef } from "react";
 import {
-  buildCarouselDesktopSlotTransform,
+  CAROUSEL_CARD_MOTION_CLASS,
   CAROUSEL_CUE_MOTION_CLASS,
-  CAROUSEL_DESKTOP_SLOT_MOTION_CLASS,
-  CAROUSEL_DESKTOP_SLOT_STYLES,
-  type CarouselDesktopSlotKey,
   type HomepageTemplateCarouselItem,
 } from "./template-carousel-utils";
 
@@ -20,8 +17,6 @@ type TemplateCarouselCardProps = {
   prefersReducedMotion: boolean;
   layout: "desktop" | "mobile";
   mobileCardWidth?: number;
-  /** When set, desktop card uses slot-based absolute positioning instead of flex belt sizing. */
-  desktopSlotKey?: CarouselDesktopSlotKey;
 };
 
 function ViewTemplateCue({ visible }: { visible: boolean }) {
@@ -62,49 +57,24 @@ export const TemplateCarouselCard = forwardRef<
     prefersReducedMotion,
     layout,
     mobileCardWidth,
-    desktopSlotKey,
   },
   ref,
 ) {
   const router = useRouter();
-  const isDesktopSlot = layout === "desktop" && desktopSlotKey !== undefined;
-  const slotStyle = isDesktopSlot
-    ? CAROUSEL_DESKTOP_SLOT_STYLES[desktopSlotKey]
-    : null;
 
-  const transitionClass = prefersReducedMotion
-    ? ""
-    : isDesktopSlot
-      ? CAROUSEL_DESKTOP_SLOT_MOTION_CLASS
-      : "transition-[transform,opacity,filter,box-shadow] duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
+  const transitionClass = prefersReducedMotion ? "" : CAROUSEL_CARD_MOTION_CLASS;
 
   const desktopSurfaceClass =
-    layout === "desktop" && !isDesktopSlot
+    layout === "desktop"
       ? isFocused
         ? "z-[5] scale-[1.2] opacity-100 shadow-[0_40px_110px_rgba(20,60,48,0.22),0_12px_32px_rgba(28,42,61,0.14)] saturate-100 motion-reduce:hover:scale-[1.2] hover:scale-[1.225]"
         : "z-[1] scale-[0.8] opacity-[0.46] saturate-[0.82] shadow-md"
-      : layout === "desktop" && isDesktopSlot
-        ? (slotStyle?.shadowClass ?? "")
-        : "z-[1] scale-100 opacity-100 saturate-100 shadow-md";
+      : "z-[1] scale-100 opacity-100 saturate-100 shadow-md";
 
   const sizeClass =
     layout === "mobile"
       ? "h-full min-h-[320px] shrink-0"
-      : isDesktopSlot
-        ? "absolute left-1/2 top-1/2 aspect-[4/5] w-[clamp(232px,24vw,320px)]"
-        : "aspect-[4/5] w-[clamp(232px,24vw,320px)] shrink-0";
-
-  const slotInlineStyle =
-    isDesktopSlot && slotStyle
-      ? {
-          transform: buildCarouselDesktopSlotTransform(desktopSlotKey),
-          opacity: slotStyle.opacity,
-          zIndex: slotStyle.zIndex,
-          filter: `saturate(${slotStyle.saturate})`,
-          pointerEvents:
-            desktopSlotKey === "hidden" ? ("none" as const) : undefined,
-        }
-      : undefined;
+      : "aspect-[4/5] w-[clamp(232px,24vw,320px)] shrink-0";
 
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (!isFocused) {
@@ -125,12 +95,11 @@ export const TemplateCarouselCard = forwardRef<
       tabIndex={isTabReachable ? 0 : -1}
       aria-hidden={isTabReachable ? undefined : true}
       aria-label={`${item.name} template — open showroom preview`}
-      style={{
-        ...(layout === "mobile" && mobileCardWidth
+      style={
+        layout === "mobile" && mobileCardWidth
           ? { width: mobileCardWidth }
-          : undefined),
-        ...slotInlineStyle,
-      }}
+          : undefined
+      }
       className={`group relative isolate block origin-center overflow-hidden rounded-[22px] bg-muted text-white no-underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-5 focus-visible:outline-[oklch(51%_0.13_168)] ${sizeClass} ${transitionClass} ${desktopSurfaceClass} ${
         !isFocused && isTabReachable ? "focus-visible:opacity-85" : ""
       }`}
