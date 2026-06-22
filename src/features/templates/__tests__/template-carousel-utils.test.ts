@@ -1,14 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   buildHomepageTemplateCarouselItems,
-  CAROUSEL_CENTER_SLOT_INDEX,
+  clampCarouselIndex,
   getCarouselTranslateX,
-  getCarouselWindow,
   getHorizontalSwipeDelta,
-  getVisibleCarouselSlots,
+  getMobileCarouselTranslateX,
+  isCarouselCardTabReachable,
   isHorizontalSwipeIntent,
   stepCarouselIndex,
-  wrapCarouselIndex,
 } from "../template-carousel-utils";
 import { getAllTemplates } from "@/platform/templates/template-registry";
 
@@ -37,46 +36,30 @@ describe("template carousel utils", () => {
     }
   });
 
-  it("wraps carousel indexes circularly", () => {
-    expect(wrapCarouselIndex(-1, 6)).toBe(5);
-    expect(wrapCarouselIndex(6, 6)).toBe(0);
-    expect(stepCarouselIndex(0, 1, 6)).toBe(1);
-    expect(stepCarouselIndex(0, -1, 6)).toBe(5);
+  it("clamps carousel indexes at the ends instead of wrapping", () => {
+    expect(clampCarouselIndex(-1, 6)).toBe(0);
+    expect(clampCarouselIndex(6, 6)).toBe(5);
+    expect(stepCarouselIndex(0, -1, 6)).toBe(0);
+    expect(stepCarouselIndex(5, 1, 6)).toBe(5);
+    expect(stepCarouselIndex(2, 1, 6)).toBe(3);
   });
 
-  it("returns a three-card window around the focused template", () => {
-    const window = getCarouselWindow(items, 0);
-
-    expect(window).not.toBeNull();
-    expect(window?.current.slug).toBe("portfolio-studio");
-    expect(window?.previous.slug).toBe("single-offer");
-    expect(window?.next.slug).toBe("local-service");
+  it("marks only the focused card and immediate neighbors as tab reachable", () => {
+    expect(isCarouselCardTabReachable(1, 2)).toBe(true);
+    expect(isCarouselCardTabReachable(3, 2)).toBe(true);
+    expect(isCarouselCardTabReachable(2, 2)).toBe(true);
+    expect(isCarouselCardTabReachable(0, 2)).toBe(false);
+    expect(isCarouselCardTabReachable(5, 2)).toBe(false);
   });
 
-  it("exposes exactly three visible slots for circular rendering", () => {
-    const first = getVisibleCarouselSlots(items, 0);
-    expect(first).toHaveLength(3);
-    expect(first?.[0].position).toBe("left");
-    expect(first?.[1].position).toBe("center");
-    expect(first?.[2].position).toBe("right");
-    expect(first?.[0].item.slug).toBe("single-offer");
-    expect(first?.[1].item.slug).toBe("portfolio-studio");
-    expect(first?.[2].item.slug).toBe("local-service");
-    expect(first?.[1].slotIndex).toBe(CAROUSEL_CENTER_SLOT_INDEX);
-
-    const last = getVisibleCarouselSlots(items, items.length - 1);
-    expect(last?.[0].item.slug).toBe("personal-brand");
-    expect(last?.[1].item.slug).toBe("single-offer");
-    expect(last?.[2].item.slug).toBe("portfolio-studio");
-  });
-
-  it("advances the focused window with next/previous steps", () => {
-    const nextWindow = getCarouselWindow(items, stepCarouselIndex(0, 1, items.length));
-    expect(nextWindow?.current.slug).toBe("local-service");
-  });
-
-  it("centers the active card within the viewport", () => {
+  it("centers the active desktop card within the viewport", () => {
     expect(getCarouselTranslateX(900, 400, 300)).toBe(-100);
+  });
+
+  it("positions the mobile track by card width and gap", () => {
+    expect(getMobileCarouselTranslateX(0, 320)).toEqual(0);
+    expect(getMobileCarouselTranslateX(1, 320)).toBe(-336);
+    expect(getMobileCarouselTranslateX(2, 390)).toBe(-812);
   });
 
   it("detects horizontal swipe intent and direction", () => {

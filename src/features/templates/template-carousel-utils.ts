@@ -12,33 +12,17 @@ export type HomepageTemplateCarouselItem = TemplateGalleryItem & {
   previewHeight: number;
 };
 
-export type CarouselWindow<T> = {
-  previous: T;
-  current: T;
-  next: T;
-  previousIndex: number;
-  currentIndex: number;
-  nextIndex: number;
-};
-
-export type CarouselVisibleSlot<T> = {
-  item: T;
-  position: "left" | "center" | "right";
-  itemIndex: number;
-  slotIndex: 0 | 1 | 2;
-};
-
 export const CAROUSEL_SWIPE_THRESHOLD_PX = 50;
 export const CAROUSEL_SWIPE_AXIS_LOCK_PX = 6;
-/** Center slot index in the three-card visible window. */
-export const CAROUSEL_CENTER_SLOT_INDEX = 1;
+export const CAROUSEL_MOBILE_CARD_GAP_PX = 16;
+export const CAROUSEL_DESKTOP_BREAKPOINT_PX = 768;
 
-export function wrapCarouselIndex(index: number, total: number): number {
-  if (total === 0) {
+export function clampCarouselIndex(index: number, total: number): number {
+  if (total <= 0) {
     return 0;
   }
 
-  return ((index % total) + total) % total;
+  return Math.max(0, Math.min(total - 1, index));
 }
 
 export function stepCarouselIndex(
@@ -46,60 +30,15 @@ export function stepCarouselIndex(
   delta: -1 | 1,
   total: number,
 ): number {
-  return wrapCarouselIndex(currentIndex + delta, total);
+  return clampCarouselIndex(currentIndex + delta, total);
 }
 
-export function getCarouselWindow<T>(
-  items: readonly T[],
-  currentIndex: number,
-): CarouselWindow<T> | null {
-  if (items.length === 0) {
-    return null;
-  }
-
-  const total = items.length;
-  const current = wrapCarouselIndex(currentIndex, total);
-
-  return {
-    previous: items[wrapCarouselIndex(current - 1, total)] as T,
-    current: items[current] as T,
-    next: items[wrapCarouselIndex(current + 1, total)] as T,
-    previousIndex: wrapCarouselIndex(current - 1, total),
-    currentIndex: current,
-    nextIndex: wrapCarouselIndex(current + 1, total),
-  };
-}
-
-/** Three visible slots (previous, focused, next) for circular carousel rendering. */
-export function getVisibleCarouselSlots<T>(
-  items: readonly T[],
-  currentIndex: number,
-): CarouselVisibleSlot<T>[] | null {
-  const window = getCarouselWindow(items, currentIndex);
-  if (!window) {
-    return null;
-  }
-
-  return [
-    {
-      item: window.previous,
-      position: "left",
-      itemIndex: window.previousIndex,
-      slotIndex: 0,
-    },
-    {
-      item: window.current,
-      position: "center",
-      itemIndex: window.currentIndex,
-      slotIndex: 1,
-    },
-    {
-      item: window.next,
-      position: "right",
-      itemIndex: window.nextIndex,
-      slotIndex: 2,
-    },
-  ];
+/** Focused card and immediate neighbors may receive keyboard focus. */
+export function isCarouselCardTabReachable(
+  cardIndex: number,
+  focusIndex: number,
+): boolean {
+  return Math.abs(cardIndex - focusIndex) <= 1;
 }
 
 export function getCarouselTranslateX(
@@ -108,6 +47,18 @@ export function getCarouselTranslateX(
   cardWidth: number,
 ): number {
   return viewportWidth / 2 - (cardOffsetLeft + cardWidth / 2);
+}
+
+export function getMobileCarouselTranslateX(
+  focusIndex: number,
+  cardWidth: number,
+  gap = CAROUSEL_MOBILE_CARD_GAP_PX,
+): number {
+  if (focusIndex <= 0) {
+    return 0;
+  }
+
+  return -focusIndex * (cardWidth + gap);
 }
 
 export function getHorizontalSwipeDelta(

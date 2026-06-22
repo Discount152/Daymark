@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Daymark — Homepage Template Carousel Visual Direction</title>
+<style>
+  :root {
+    --bg: oklch(98% 0.006 230);
+    --surface: oklch(100% 0 0);
+    --surface-soft: oklch(95% 0.01 225);
+    --surface-tint: oklch(93% 0.04 155);
+    --fg: oklch(18% 0.024 240);
+    --muted: oklch(48% 0.018 240);
+    --border: oklch(88% 0.009 235);
+    --accent: oklch(51% 0.13 168);
+    --accent-strong: oklch(42% 0.14 168);
+    --sky: oklch(58% 0.13 235);
+    --sun: oklch(72% 0.14 78);
+    --font-display: "Geist", "Aptos Display", "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-body: "Geist", "Aptos", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    --shadow-soft: 0 24px 80px rgba(28, 42, 61, 0.12);
+    --shadow-card: 0 18px 55px rgba(28, 42, 61, 0.10);
+    --shadow-lift: 0 40px 110px rgba(20, 60, 48, 0.22), 0 12px 32px rgba(28, 42, 61, 0.14);
+    --radius-xl: 28px;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @font-face {
+    font-family: "Geist";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("./assets/geist-latin.woff2") format("woff2");
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--fg); }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background:
+      radial-gradient(circle at 18% 8%, color-mix(in oklch, var(--sky), transparent 86%), transparent 38%),
+      radial-gradient(circle at 88% 0%, color-mix(in oklch, var(--surface-tint), transparent 72%), transparent 40%),
+      linear-gradient(180deg, var(--bg), color-mix(in oklch, var(--bg), white 40%));
+  }
+
+  /* visually-hidden: position announcement without a visible indicator */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .grid-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(color-mix(in oklch, var(--sky), transparent 92%) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklch, var(--sky), transparent 92%) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(circle at 50% 22%, black, transparent 78%);
+    mask-image: radial-gradient(circle at 50% 22%, black, transparent 78%);
+  }
+  .wrap { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 0 28px 120px; }
+
+  .doc-head { padding: 64px 0 40px; max-width: 760px; }
+  .doc-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-strong);
+    background: color-mix(in oklch, var(--surface-tint), transparent 30%);
+    border: 1px solid color-mix(in oklch, var(--accent), transparent 76%);
+    padding: 7px 12px; border-radius: 999px;
+  }
+  .doc-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .doc-head h1 {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5vw, 56px); line-height: 1.02; letter-spacing: -0.03em;
+    margin: 22px 0 14px;
+  }
+  .doc-head p { color: var(--muted); font-size: 17px; line-height: 1.6; margin: 0; max-width: 60ch; }
+  .doc-meta {
+    margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px;
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+  }
+  .doc-meta span { background: var(--surface); border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px; }
+
+  .panel {
+    background: color-mix(in oklch, var(--surface), transparent 8%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    margin-top: 28px;
+    overflow: hidden;
+  }
+  .panel-label {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 20px 28px; border-bottom: 1px solid var(--border);
+    background: color-mix(in oklch, var(--surface), white 30%);
+  }
+  .panel-label .lead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .panel-label .num { font-family: var(--font-mono); font-size: 12px; color: var(--accent-strong); letter-spacing: 0.16em; }
+  .panel-label h2 { font-family: var(--font-display); font-size: 19px; letter-spacing: -0.01em; margin: 0; }
+  .panel-label .hint { font-size: 12.5px; color: var(--muted); font-family: var(--font-mono); }
+
+  .stage {
+    padding: 14px 0 30px;
+    background:
+      radial-gradient(circle at 50% 0%, color-mix(in oklch, var(--surface-tint), transparent 60%), transparent 60%);
+  }
+  .section-head { text-align: center; max-width: 640px; margin: 26px auto 6px; padding: 0 24px; }
+  .section-kicker {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent-strong); margin: 0 0 12px;
+  }
+  .section-head h3 {
+    font-family: var(--font-display); font-size: clamp(28px, 3.6vw, 44px);
+    line-height: 1.0; letter-spacing: -0.03em; margin: 0 0 14px; max-width: 16ch; margin-inline: auto;
+  }
+  .section-head p { color: var(--muted); font-size: 16px; line-height: 1.58; margin: 0 auto; max-width: 52ch; }
+
+  .belt {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 34px 18px 22px;
+  }
+  .belt-viewport {
+    position: relative;
+    overflow: hidden;
+    padding: 40px 0 46px;
+    touch-action: pan-y;   /* keep vertical page scroll; JS handles horizontal swipe */
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent);
+  }
+  .belt-track {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: max-content;
+    will-change: transform;
+    transition: transform 540ms var(--ease-calm);
+  }
+  .tcard {
+    --card-w: clamp(232px, 24vw, 320px);
+    position: relative;
+    flex: 0 0 auto;
+    width: var(--card-w);
+    aspect-ratio: 4 / 5;
+    border-radius: 22px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    background: var(--surface-soft);
+    box-shadow: var(--shadow-card);
+    transform: scale(0.8);
+    opacity: 0.46;
+    filter: saturate(0.82);
+    transform-origin: center center;
+    transition:
+      transform 540ms var(--ease-calm),
+      opacity 540ms var(--ease-calm),
+      filter 540ms var(--ease-calm),
+      box-shadow 540ms var(--ease-calm);
+    isolation: isolate;
+  }
+  .tcard-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 0;
+  }
+  .tcard-veil {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(to top, rgba(8, 22, 30, 0.78) 0%, rgba(8, 22, 30, 0.30) 26%, rgba(8, 22, 30, 0) 52%);
+    transition: opacity 360ms var(--ease-calm);
+  }
+  .tcard-meta {
+    position: absolute; z-index: 2; left: 0; right: 0; bottom: 0;
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 22px 22px 20px;
+  }
+  .tcard-name {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(17px, 1.5vw, 21px); letter-spacing: -0.01em; line-height: 1.1;
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
+  }
+  .tcard-cue {
+    display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    padding: 7px 12px; border-radius: 999px;
+    opacity: 0; transform: translateY(6px);
+    transition: opacity 360ms var(--ease-calm), transform 360ms var(--ease-calm), background 200ms var(--ease-calm);
+  }
+  .tcard-cue svg { width: 13px; height: 13px; }
+
+  /* active state — pushed forward, larger, in focus */
+  .tcard.is-active {
+    transform: scale(1.2);
+    opacity: 1;
+    filter: none;
+    box-shadow: var(--shadow-lift);
+    z-index: 5;
+  }
+  .tcard.is-active .tcard-cue { opacity: 1; transform: translateY(0); }
+  .tcard.is-active:hover { transform: scale(1.225); }
+  .tcard.is-active:hover .tcard-cue { background: rgba(255, 255, 255, 0.24); }
+
+  /* keyboard focus — whole card reads as selected */
+  .tcard:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 5px;
+  }
+  .tcard:not(.is-active):focus-visible { opacity: 0.85; }
+
+  /* ---- arrow controls — the only visible carousel navigation ---- */
+  .belt-arrow {
+    --size: 58px;
+    width: var(--size); height: var(--size);
+    display: grid; place-items: center;       /* centres the glyph perfectly */
+    padding: 0; margin: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--fg);
+    background: color-mix(in oklch, var(--surface), transparent 8%);
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(28, 42, 61, 0.14);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition:
+      transform 220ms var(--ease-calm),
+      background 220ms var(--ease-calm),
+      color 220ms var(--ease-calm),
+      border-color 220ms var(--ease-calm),
+      box-shadow 220ms var(--ease-calm),
+      opacity 220ms var(--ease-calm);
+    position: relative; z-index: 6;
+  }
+  .belt-arrow svg { width: 24px; height: 24px; display: block; }
+  .belt-arrow:hover:not([disabled]) {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 16px 38px rgba(20, 60, 48, 0.30);
+  }
+  .belt-arrow:active:not([disabled]) { transform: translateY(0) scale(0.97); }
+  .belt-arrow:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .belt-arrow[disabled] { opacity: 0.34; cursor: default; box-shadow: none; }
+
+  /* ===========================================================
+     MOBILE direction — single full-bleed card, arrows only.
+     No visible dot / progress row.
+     =========================================================== */
+  .mobile-stage { display: flex; justify-content: center; padding: 40px 24px 44px; }
+  .phone {
+    width: 340px; max-width: 100%;
+    border-radius: 44px;
+    padding: 14px;
+    background: linear-gradient(160deg, #1b2530, #0c1218);
+    box-shadow: var(--shadow-soft), inset 0 0 0 2px rgba(255, 255, 255, 0.04);
+  }
+  .phone-screen {
+    position: relative;
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--bg);
+    aspect-ratio: 9 / 19;
+    display: flex;
+    flex-direction: column;
+  }
+  .phone-notch {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 108px; height: 26px; border-radius: 999px; background: #0c1218; z-index: 9;
+  }
+  .phone-head { padding: 44px 22px 12px; }
+  .phone-head .k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-strong); margin: 0 0 6px; }
+  .phone-head .t { font-family: var(--font-display); font-size: 22px; letter-spacing: -0.02em; line-height: 1.05; margin: 0; }
+  .m-belt { position: relative; flex: 1; padding: 8px 18px 14px; overflow: hidden; }
+  .m-viewport { position: relative; height: 100%; overflow: hidden; border-radius: 22px; touch-action: pan-y; }
+  .m-track { display: flex; height: 100%; width: max-content; will-change: transform; transition: transform 520ms var(--ease-calm); }
+  .m-card {
+    position: relative; flex: 0 0 auto; width: var(--m-w, 268px); height: 100%;
+    border-radius: 22px; overflow: hidden; text-decoration: none; color: #fff;
+    box-shadow: var(--shadow-card);
+  }
+  .m-card + .m-card { margin-left: 16px; }
+  .m-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .m-card .v { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,22,30,0.8) 0%, rgba(8,22,30,0.25) 30%, transparent 55%); }
+  .m-card .meta { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; display: flex; flex-direction: column; gap: 10px; z-index: 2; }
+  .m-card .nm { font-family: var(--font-display); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; text-shadow: 0 1px 12px rgba(0,0,0,0.4); }
+  .m-card .cue {
+    align-self: flex-start; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.34); border-radius: 999px; padding: 6px 11px;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .m-card .cue svg { width: 12px; height: 12px; }
+  .m-card:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  .m-controls { display: flex; align-items: center; justify-content: center; gap: 56px; padding: 16px 22px 24px; }
+  .m-arrow {
+    width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+    background: var(--surface); border: 1px solid var(--border); color: var(--fg);
+    box-shadow: 0 8px 20px rgba(28,42,61,0.12);
+    transition: background 200ms var(--ease-calm), color 200ms var(--ease-calm), transform 200ms var(--ease-calm);
+  }
+  .m-arrow svg { width: 20px; height: 20px; }
+  .m-arrow:hover:not([disabled]) { background: var(--accent); color: #fff; }
+  .m-arrow:active:not([disabled]) { transform: scale(0.95); }
+  .m-arrow[disabled] { opacity: 0.34; cursor: default; }
+
+  /* ===========================================================
+     NOTES — implementation direction for engineering.
+     =========================================================== */
+  .notes { padding: 8px 28px 34px; }
+  .notes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .note {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 22px 22px 20px;
+  }
+  .note h4 {
+    font-family: var(--font-display); font-size: 15.5px; letter-spacing: -0.01em; margin: 0 0 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .note h4 .ix { font-family: var(--font-mono); font-size: 11px; color: var(--accent-strong); border: 1px solid color-mix(in oklch, var(--accent), transparent 74%); border-radius: 6px; padding: 2px 7px; }
+  .note p { margin: 0 0 10px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+  .note p:last-child { margin-bottom: 0; }
+  .note ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.62; }
+  .note li { margin-bottom: 6px; }
+  .note li:last-child { margin-bottom: 0; }
+  .note code, .kbd {
+    font-family: var(--font-mono); font-size: 12.5px;
+    background: color-mix(in oklch, var(--surface-soft), transparent 30%);
+    border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; color: var(--fg);
+  }
+  .note strong { color: var(--fg); font-weight: 600; }
+  .note.span2 { grid-column: 1 / -1; }
+  .note.flag { border-color: color-mix(in oklch, var(--accent), transparent 55%); background: color-mix(in oklch, var(--surface-tint), transparent 55%); }
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li { position: relative; padding-left: 28px; margin-bottom: 10px; color: var(--fg); font-size: 14px; line-height: 1.55; }
+  .checklist li::before {
+    content: ""; position: absolute; left: 0; top: 2px; width: 17px; height: 17px; border-radius: 5px;
+    background: var(--accent);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 17px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 17px no-repeat;
+  }
+  .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .swatch { font-family: var(--font-mono); font-size: 11px; color: var(--muted); border: 1px solid var(--border); border-radius: 7px; padding: 5px 9px; display: inline-flex; align-items: center; gap: 7px; }
+  .swatch i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.08); }
+
+  @media (max-width: 720px) {
+    .notes-grid { grid-template-columns: 1fr; }
+    .panel-label { flex-direction: column; align-items: flex-start; }
+    .belt { padding: 24px 4px 16px; }
+    .tcard { --card-w: clamp(180px, 56vw, 240px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .belt-track, .m-track,
+    .tcard, .tcard-cue, .belt-arrow, .m-arrow { transition: none !important; }
+    .tcard.is-active:hover { transform: scale(1.2); }
+  }
+</style>
+</head>
+<body>
+<div class="grid-canvas" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <header class="doc-head">
+    <span class="doc-tag">Open Design handoff · visual direction</span>
+    <h1>Homepage template carousel</h1>
+    <p>A premium, image-led discovery belt that replaces the old content-card marquee. The focused card sits dead-centre, runs large like a showroom poster, and the whole tile is one link into the template's showroom page. Navigation is arrows on desktop and swipe on tablet/mobile, plus the focused-card state — no dot or progress row. Visual direction only; engineering implements against the live registry.</p>
+    <div class="doc-meta">
+      <span>Surface: homepage · light</span>
+      <span>Scope: #template-showcase belt only</span>
+      <span>Imagery: approved *-v2.png matrix</span>
+      <span>Links: /templates/[slug]</span>
+    </div>
+  </header>
+
+  <!-- ===================== DESKTOP ===================== -->
+  <section class="panel">
+    <div class="panel-label">
+      <div class="lead"><span class="num">01</span><h2>Desktop direction</h2></div>
+      <span class="hint">arrows + swipe · no autoplay · no dots · whole card → showroom</span>
+    </div>
+    <div class="stage">
+      <div class="section-head">
+        <p class="section-kicker">Starting points</p>
+        <h3>Choose the closest real website shape.</h3>
+        <p>Six template directions, shown as real visual previews. Pick the one nearest your site and start from a finished shape.</p>
+      </div>
+
+      <div class="belt" id="deck"
+           role="group" aria-roledescription="carousel" aria-label="Template starting points">
+        <button class="belt-arrow" data-dir="prev" type="button" aria-label="Previous template">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+
+        <div class="belt-viewport">
+          <div class="belt-track" id="deck-track"></div>
+        </div>
+
+        <button class="belt-arrow" data-dir="next" type="button" aria-label="Next template">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <p class="sr-only" id="deck-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MOBILE ===================== -->
+  <section class="panel">
+    <div class="panel-label">
+      <div class="lead"><span class="num">02</span><h2>Mobile direction</h2></div>
+      <span class="hint">one full-bleed card · swipe to browse · tap → showroom · no dots</span>
+    </div>
+    <div class="mobile-stage">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-head">
+            <p class="k">Starting points</p>
+            <p class="t">Pick a website shape.</p>
+          </div>
+          <div class="m-belt" id="mdeck"
+               role="group" aria-roledescription="carousel" aria-label="Template starting points (mobile)">
+            <div class="m-viewport"><div class="m-track" id="mdeck-track"></div></div>
+          </div>
+          <div class="m-controls">
+            <button class="m-arrow" data-dir="prev" type="button" aria-label="Previous template">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="m-arrow" data-dir="next" type="button" aria-label="Next template">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          <p class="sr-only" id="mdeck-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NOTES ===================== -->
+  <section class="panel">
+    <div class="panel-label">
+      <div class="lead"><span class="num">03</span><h2>Implementation direction for engineering</h2></div>
+      <span class="hint">visual + interaction spec · registry-driven</span>
+    </div>
+    <div class="notes">
+      <div class="notes-grid">
+
+        <div class="note">
+          <h4><span class="ix">A</span>True centring</h4>
+          <p>The belt is a <strong>symmetric flex track</strong>. The active card is centred by translating the track so its centre lands on the viewport centre:</p>
+          <p><code>translateX = viewportCenter − (activeCard.offsetLeft + activeCard.offsetWidth/2)</code></p>
+          <p>Because <code>offsetLeft</code>/<code>offsetWidth</code> read the unscaled layout box, the <code>scale()</code> on cards never throws the maths off. No left padding, no margin hacks — the focused card is mathematically centred at every index, including the ends (edge fade masks the gap).</p>
+        </div>
+
+        <div class="note">
+          <h4><span class="ix">B</span>Centre / side size relationship</h4>
+          <p>One base card size; presence comes from transform, not from re-flowing widths.</p>
+          <ul>
+            <li>Base card: <code>clamp(232px, 24vw, 320px)</code>, aspect <code>4 / 5</code> (portrait poster).</li>
+            <li>Active: <code>scale(1.2)</code>, full opacity, lifted shadow, <code>z-index</code> on top.</li>
+            <li>Side: <code>scale(0.8)</code>, opacity <code>0.46</code>, slight desaturation, tucked behind.</li>
+            <li>Effective ratio ≈ <strong>1.5× larger</strong> centre vs sides.</li>
+          </ul>
+        </div>
+
+        <div class="note">
+          <h4><span class="ix">C</span>Full-bleed image card</h4>
+          <p>Each card is a single <code>&lt;a&gt;</code> with an <code>&lt;img object-fit:cover&gt;</code> filling it edge to edge. No preview panel, no description box, no footer.</p>
+          <p>The only overlay is a bottom veil gradient carrying a <strong>minimal name label</strong> and a subtle <em>View template</em> cue (cue shown on the <strong>centred card only</strong>). 22px radius keeps it poster-like.</p>
+        </div>
+
+        <div class="note">
+          <h4><span class="ix">D</span>Click behaviour</h4>
+          <p>The entire tile is the interactive object — image, veil and label all live <em>inside</em> the anchor. <strong>No buttons</strong>, no isolated click region.</p>
+          <ul>
+            <li><strong>Centred card:</strong> click / tap anywhere → <code>/templates/[templateSlug]</code>.</li>
+            <li><strong>Side cards:</strong> click / tap anywhere → <strong>recenter / focus that card first</strong> (same calm motion). They do <em>not</em> navigate immediately; once centred, that card becomes the active showroom link.</li>
+          </ul>
+          <p>The explicit <em>Use this template</em> action stays on the showroom page, never on the card.</p>
+        </div>
+
+        <div class="note">
+          <h4><span class="ix">E</span>Arrow controls</h4>
+          <p>The arrows are the <strong>only visible navigation</strong> (besides the focused-card state). Soft frosted circles, 58px, 1px hairline border, sitting left and right of the belt and <strong>vertically centred</strong> to the card row. Glyphs are optically centred with <code>display:grid; place-items:center</code> + an inline SVG chevron — this removes the old below-centre baseline drift.</p>
+          <p>Rest = translucent surface; hover = solid Daymark green, white glyph, 2px lift; disabled at the ends at 34% opacity. They never look like browser-default controls and stay subordinate to the imagery.</p>
+        </div>
+
+        <div class="note flag">
+          <h4><span class="ix">F</span>No progress indicator</h4>
+          <p><strong>Removed by request.</strong> There is no dot row, pagination, progress pill, scroll bar, numbered slide counter, or any active-position indicator beneath the cards — and it is <strong>not</strong> replaced by another visible indicator.</p>
+          <p>Navigation relies only on the <strong>left/right arrows</strong> and the <strong>visual focused-card state</strong>. Screen-reader position rides a visually-hidden <code>aria-live</code> status, so there is no visible dot row on desktop or mobile.</p>
+        </div>
+
+        <div class="note">
+          <h4><span class="ix">G</span>Motion &amp; focus transition</h4>
+          <p>Manual only — <strong>no auto-scroll, no autoplay</strong>. On an arrow press, a side-card click, <em>or</em> a swipe: the active card scales down and settles to the side as the next card scales up and slides to centre.</p>
+          <ul>
+            <li>Feel: calm, gliding, confident — no spin/flip/bounce.</li>
+            <li>Timing: <strong>~520–540ms</strong>.</li>
+            <li>Easing: <code>cubic-bezier(0.22, 1, 0.36, 1)</code> (ease-out settle).</li>
+            <li>Animate <code>transform</code> + <code>opacity</code> only (GPU-friendly).</li>
+          </ul>
+        </div>
+
+        <div class="note">
+          <h4><span class="ix">H</span>Reduced-motion fallback</h4>
+          <p>Under <code>prefers-reduced-motion: reduce</code>, drop all track and card transitions. Index changes <strong>snap instantly</strong> to the new centred state — the active card is still larger and centred, it just doesn't animate between positions. No hover scale jump.</p>
+        </div>
+
+        <div class="note span2">
+          <h4><span class="ix">I</span>Accessibility</h4>
+          <ul>
+            <li>Belt: <code>role="group"</code> + <code>aria-roledescription="carousel"</code>.</li>
+            <li>Each card: descriptive <code>aria-label</code> (e.g. "Portfolio / Studio template — open showroom preview").</li>
+            <li>Whole-card <code>:focus-visible</code> ring (3px accent + offset) so keyboard focus reads as selected; side cards stay tab-reachable.</li>
+            <li>Arrows are real labelled buttons; <span class="kbd">←</span> <span class="kbd">→</span> move the belt when it is focused.</li>
+            <li>Position is announced through a <strong>visually-hidden <code>aria-live="polite"</code> status</strong> ("Template 3 of 6: Local Storefront focused") — accessibility without a visible dot row.</li>
+          </ul>
+        </div>
+
+        <div class="note span2">
+          <h4><span class="ix">J</span>Touch / swipe — tablet &amp; mobile</h4>
+          <p>On touch (tablet / mobile) the <strong>primary interaction is swiping</strong>, not arrows: drag left/right, the track follows the finger, then snaps to the next/previous card. The focused card stays the active one.</p>
+          <ul>
+            <li><strong>Swipe to browse; tap the focused card</strong> → <code>/templates/[templateSlug]</code>.</li>
+            <li>Arrows still render for accessibility / discoverability, but touch must not fall back to arrow-only or click-only progression.</li>
+            <li>Built on pointer events with <code>touch-action: pan-y</code> so <strong>vertical page scroll is never blocked</strong>.</li>
+            <li>A completed swipe suppresses the trailing click so it <strong>can't open the showroom by accident</strong> (threshold ~50px, horizontal-dominant).</li>
+            <li>No tiny tap targets; and still <strong>no dots / progress</strong> — swipe gets no hidden indicator that becomes visible.</li>
+          </ul>
+        </div>
+
+        <div class="note span2">
+          <h4><span class="ix">✓</span>engineering build checklist</h4>
+          <ul class="checklist">
+            <li>Use runtime-ready copies of the visual-matrix imagery (copy the <code>*-v2.png</code> files into a runtime-served location) or a documented safe image strategy — owner-supplied previews override later.</li>
+            <li>Replace the gray-gradient <code>.template-preview</code> placeholders with that imagery.</li>
+            <li>Make the <strong>centred</strong> card a full-card link to <code>/templates/[templateSlug]</code> (image-first), driven by the template registry — do not hardcode.</li>
+            <li>Make <strong>side</strong> cards recenter/focus first instead of navigating; only the centred card links out.</li>
+            <li>Remove visible card buttons (<em>Preview</em> / <em>Use template</em>), the status tag, and the starts-label.</li>
+            <li>Remove the separate white description box.</li>
+            <li><strong>Remove the bottom dot / progress indicator entirely</strong> — navigation is arrows + focused-card state only (position may be announced via a hidden <code>aria-live</code> region; no visible dots, even on mobile).</li>
+            <li>Enlarge the cards and centre the focused card correctly (Note A); shrink + set back the side cards (Note B).</li>
+            <li>Keep manual arrow navigation (Note G) with the reduced-motion fallback (Note H).</li>
+            <li>Add touch/pointer <strong>swipe</strong> on tablet/mobile (Note J): finger-follow + snap, <code>touch-action: pan-y</code> (no vertical-scroll blocking), swipe-then-tap must not open the showroom, no tiny tap targets, no hidden dots.</li>
+            <li>Keep the redesigned arrow controls with grid-centred SVG glyphs (Note E).</li>
+            <li>Preserve registry-based links to <code>/templates/[templateSlug]</code> and the slug <code>single-offer</code> (not <code>simple-offer</code>); current markup also links <code>product-brand</code> — use <code>product-showcase</code>. Keep <code>/app/sites/new?template={archetypeId}</code> on the <em>showroom</em> page only.</li>
+          </ul>
+        </div>
+
+        <div class="note">
+          <h4><span class="ix">↪</span>Journey &amp; registry</h4>
+          <p>Homepage card → <code>/templates/[templateSlug]</code> → showroom → <em>Use this template</em> → <code>/app/sites/new?template={archetypeId}</code>.</p>
+          <div class="swatch-row" style="flex-direction:column;align-items:flex-start;gap:6px;margin-top:10px">
+            <span class="swatch">Portfolio / Studio → /templates/portfolio-studio</span>
+            <span class="swatch">Local Service → /templates/local-service</span>
+            <span class="swatch">Local Storefront → /templates/local-storefront</span>
+            <span class="swatch">Product Showcase → /templates/product-showcase</span>
+            <span class="swatch">Personal Brand → /templates/personal-brand</span>
+            <span class="swatch">Single-offer Landing → /templates/single-offer</span>
+          </div>
+        </div>
+
+        <div class="note">
+          <h4><span class="ix">!</span>Guardrails</h4>
+          <p>The belt is a <strong>visual preview only</strong>. Labels stay minimal; no card copy may imply Daymark hosts sites, or that checkout, booking, maps, analytics, automations, contact delivery, uploads, or CMS behaviour exist.</p>
+          <div class="swatch-row">
+            <span class="swatch"><i style="background:var(--accent)"></i>accent / CTA &amp; arrow hover</span>
+            <span class="swatch"><i style="background:var(--surface-tint)"></i>warm tint surfaces</span>
+            <span class="swatch"><i style="background:var(--sky)"></i>sky · canvas glow</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  (function () {
+    var TEMPLATES = [
+      { slug: "portfolio-studio",  name: "Portfolio / Studio",     img: "template-visual-matrix-assets/portfolio-studio-hero-v2.png",  alt: "Expressive mural and process work in a studio — editorial portfolio direction." },
+      { slug: "local-service",     name: "Local Service",          img: "template-visual-matrix-assets/local-service-hero-v2.png",     alt: "Hands repairing and painting interior trim — practical local-service direction." },
+      { slug: "local-storefront",  name: "Local Storefront",       img: "template-visual-matrix-assets/local-storefront-hero-v2.png",  alt: "Bright blank-sign storefront threshold with a warm interior — place-led direction." },
+      { slug: "product-showcase",  name: "Product Showcase",       img: "template-visual-matrix-assets/product-showcase-hero-v2.png",  alt: "Unbranded sculptural lamps with material samples — lookbook product direction." },
+      { slug: "personal-brand",    name: "Personal Brand",         img: "template-visual-matrix-assets/personal-brand-portrait-v2.png", alt: "An independent professional working with a small model — personal-brand direction." },
+      { slug: "single-offer",      name: "Single-offer Landing",   img: "template-visual-matrix-assets/single-offer-hero-v2.png",      alt: "Blank campaign-kit materials and bold color blocks — single-offer landing direction." }
+    ];
+    var START = 2;
+    var CUE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
+
+    /* ---------- desktop coverflow ---------- */
+    function buildDesktop() {
+      var belt = document.getElementById("deck");
+      if (!belt) return;
+      var viewport = belt.querySelector(".belt-viewport");
+      var track = document.getElementById("deck-track");
+      var status = document.getElementById("deck-status");
+      var prevBtn = belt.querySelector('[data-dir="prev"]');
+      var nextBtn = belt.querySelector('[data-dir="next"]');
+      var index = START;
+      var cards = [];
+      var baseX = 0; // current centred translateX — the origin a swipe drags from
+
+      TEMPLATES.forEach(function (t) {
+        var a = document.createElement("a");
+        a.className = "tcard";
+        a.href = "/templates/" + t.slug;
+        a.setAttribute("data-slug", t.slug);
+        a.setAttribute("aria-label", t.name + " template — open showroom preview");
+        a.innerHTML =
+          '<img class="tcard-img" src="' + t.img + '" alt="' + t.alt + '" loading="lazy" draggable="false" />' +
+          '<div class="tcard-veil"></div>' +
+          '<div class="tcard-meta">' +
+            '<span class="tcard-name">' + t.name + '</span>' +
+            '<span class="tcard-cue">View template ' + CUE_SVG + '</span>' +
+          '</div>';
+        track.appendChild(a);
+        cards.push(a);
+      });
+
+      function center(animate) {
+        var active = cards[index];
+        if (!active) return;
+        var x = (viewport.clientWidth / 2) - (active.offsetLeft + active.offsetWidth / 2);
+        baseX = x;
+        if (animate === false) {
+          var prevT = track.style.transition;
+          track.style.transition = "none";
+          track.style.transform = "translateX(" + x + "px)";
+          void track.offsetWidth; /* force reflow so the next animated change still transitions */
+          track.style.transition = prevT;
+        } else {
+          track.style.transform = "translateX(" + x + "px)";
+        }
+      }
+      function paint() {
+        cards.forEach(function (c, i) { c.classList.toggle("is-active", i === index); });
+        prevBtn.toggleAttribute("disabled", index <= 0);
+        nextBtn.toggleAttribute("disabled", index >= cards.length - 1);
+        if (status) status.textContent = "Template " + (index + 1) + " of " + cards.length + ": " + TEMPLATES[index].name + " focused";
+      }
+      function go(i, animate) {
+        index = Math.max(0, Math.min(cards.length - 1, i));
+        paint();
+        center(animate);
+      }
+
+      prevBtn.addEventListener("click", function () { go(index - 1); });
+      nextBtn.addEventListener("click", function () { go(index + 1); });
+      belt.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
+      });
+      /* side-card click recentres that card first rather than navigating away */
+      cards.forEach(function (c, i) {
+        c.addEventListener("click", function (e) {
+          if (i !== index) { e.preventDefault(); go(i); }
+        });
+      });
+
+      /* tablet / mobile (and mouse-drag): swipe to browse, tap focused card to enter showroom */
+      var dragX = 0, dragY = 0, dragging = false, didSwipe = false;
+      viewport.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        dragging = true; didSwipe = false; dragX = e.clientX; dragY = e.clientY;
+        track.style.transition = "none";
+        try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      viewport.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        var dx = e.clientX - dragX, dy = e.clientY - dragY;
+        if (!didSwipe && Math.abs(dx) <= Math.abs(dy)) return; /* vertical intent -> page scroll */
+        if (Math.abs(dx) > 6) didSwipe = true;
+        if (didSwipe) track.style.transform = "translateX(" + (baseX + dx) + "px)";
+      });
+      function endSwipe(e) {
+        if (!dragging) return;
+        dragging = false;
+        track.style.transition = "";
+        var dx = e.clientX - dragX, dy = e.clientY - dragY;
+        if (didSwipe && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+          go(dx < 0 ? index + 1 : index - 1);
+        } else {
+          go(index);
+        }
+      }
+      viewport.addEventListener("pointerup", endSwipe);
+      viewport.addEventListener("pointercancel", endSwipe);
+      viewport.addEventListener("click", function (e) {
+        if (didSwipe) { e.preventDefault(); e.stopPropagation(); didSwipe = false; }
+      }, true);
+
+      window.addEventListener("resize", function () { center(false); });
+      paint();
+      center(false);
+      window.addEventListener("load", function () { center(false); });
+      if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { center(false); }); }
+    }
+
+    /* ---------- mobile single-card ---------- */
+    function buildMobile() {
+      var belt = document.getElementById("mdeck");
+      if (!belt) return;
+      var viewport = belt.querySelector(".m-viewport");
+      var track = document.getElementById("mdeck-track");
+      var status = document.getElementById("mdeck-status");
+      var controls = belt.parentElement.querySelector(".m-controls");
+      var prevBtn = controls.querySelector('[data-dir="prev"]');
+      var nextBtn = controls.querySelector('[data-dir="next"]');
+      var index = 0;
+      var cards = [];
+      var baseX = 0; // current translateX — the origin a swipe drags from
+
+      function cardW() { return viewport.clientWidth; }
+
+      TEMPLATES.forEach(function (t) {
+        var a = document.createElement("a");
+        a.className = "m-card";
+        a.href = "/templates/" + t.slug;
+        a.setAttribute("aria-label", t.name + " template — open showroom preview");
+        a.style.width = cardW() + "px";
+        a.innerHTML =
+          '<img src="' + t.img + '" alt="' + t.alt + '" loading="lazy" draggable="false" />' +
+          '<div class="v"></div>' +
+          '<div class="meta"><span class="nm">' + t.name + '</span>' +
+          '<span class="cue">View template ' + CUE_SVG + '</span></div>';
+        track.appendChild(a);
+        cards.push(a);
+      });
+
+      function size() { cards.forEach(function (c) { c.style.width = cardW() + "px"; }); }
+      function move(animate) {
+        var w = cardW() + 16;
+        baseX = -index * w;
+        if (animate === false) {
+          var p = track.style.transition; track.style.transition = "none";
+          track.style.transform = "translateX(" + (-index * w) + "px)";
+          void track.offsetWidth; track.style.transition = p;
+        } else {
+          track.style.transform = "translateX(" + (-index * w) + "px)";
+        }
+      }
+      function paint() {
+        prevBtn.toggleAttribute("disabled", index <= 0);
+        nextBtn.toggleAttribute("disabled", index >= cards.length - 1);
+        if (status) status.textContent = "Template " + (index + 1) + " of " + cards.length + ": " + TEMPLATES[index].name + " focused";
+      }
+      function go(i, animate) { index = Math.max(0, Math.min(cards.length - 1, i)); paint(); move(animate); }
+
+      prevBtn.addEventListener("click", function () { go(index - 1); });
+      nextBtn.addEventListener("click", function () { go(index + 1); });
+
+      /* swipe left/right to browse; tap the focused (on-screen) card to enter the showroom */
+      var dragX = 0, dragY = 0, dragging = false, didSwipe = false;
+      viewport.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        dragging = true; didSwipe = false; dragX = e.clientX; dragY = e.clientY;
+        track.style.transition = "none";
+        try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      viewport.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        var dx = e.clientX - dragX, dy = e.clientY - dragY;
+        if (!didSwipe && Math.abs(dx) <= Math.abs(dy)) return; /* vertical intent -> page scroll */
+        if (Math.abs(dx) > 6) didSwipe = true;
+        if (didSwipe) track.style.transform = "translateX(" + (baseX + dx) + "px)";
+      });
+      function endSwipe(e) {
+        if (!dragging) return;
+        dragging = false;
+        track.style.transition = "";
+        var dx = e.clientX - dragX, dy = e.clientY - dragY;
+        if (didSwipe && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+          go(dx < 0 ? index + 1 : index - 1);
+        } else {
+          go(index);
+        }
+      }
+      viewport.addEventListener("pointerup", endSwipe);
+      viewport.addEventListener("pointercancel", endSwipe);
+      viewport.addEventListener("click", function (e) {
+        if (didSwipe) { e.preventDefault(); e.stopPropagation(); didSwipe = false; }
+      }, true);
+
+      window.addEventListener("resize", function () { size(); move(false); });
+      /* the on-screen mobile card is the active one → tapping it opens the showroom */
+
+      size(); paint(); move(false);
+      window.addEventListener("load", function () { size(); move(false); });
+    }
+
+    buildDesktop();
+    buildMobile();
+  })();
+</script>
+</body>
+</html>

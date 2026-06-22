@@ -4,17 +4,18 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
 } from "react";
 import { Container } from "@atlasfront/core/components/layout/container";
 import { TemplateCarouselCard } from "./template-carousel-card";
 import {
-  CAROUSEL_CENTER_SLOT_INDEX,
+  CAROUSEL_DESKTOP_BREAKPOINT_PX,
+  clampCarouselIndex,
   getCarouselTranslateX,
   getHorizontalSwipeDelta,
-  getVisibleCarouselSlots,
+  getMobileCarouselTranslateX,
+  isCarouselCardTabReachable,
   isHorizontalSwipeIntent,
   stepCarouselIndex,
   type HomepageTemplateCarouselItem,
@@ -28,11 +29,22 @@ type HomepageTemplateCarouselProps = {
   items: HomepageTemplateCarouselItem[];
 };
 
+type DragState = {
+  x: number;
+  y: number;
+  baseX: number;
+  didSwipe: boolean;
+};
+
 function CarouselChevron({
   direction,
+  size = "md",
 }: {
   direction: "previous" | "next";
+  size?: "md" | "sm";
 }) {
+  const iconClass = size === "sm" ? "size-5" : "size-6";
+
   return (
     <svg
       viewBox="0 0 24 24"
@@ -42,7 +54,7 @@ function CarouselChevron({
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
-      className="size-6"
+      className={iconClass}
     >
       {direction === "previous" ? (
         <path d="M15 6l-6 6 6 6" />
@@ -55,59 +67,110 @@ function CarouselChevron({
 
 function CarouselArrow({
   direction,
+  disabled,
   onClick,
+  size = "md",
 }: {
   direction: "previous" | "next";
+  disabled: boolean;
   onClick: () => void;
+  size?: "md" | "sm";
 }) {
   const label =
     direction === "previous" ? "Show previous template" : "Show next template";
+  const sizeClass = size === "sm" ? "size-[46px]" : "size-[58px]";
 
   return (
     <button
       type="button"
       onClick={onClick}
+      disabled={disabled}
       aria-label={label}
-      className="relative z-[6] flex size-[58px] shrink-0 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 hover:scale-[1.04] hover:border-transparent hover:bg-foreground hover:text-background hover:shadow-lg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[oklch(51%_0.13_168)] active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100"
+      className={`relative z-[6] flex ${sizeClass} shrink-0 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-sm backdrop-blur-sm transition enabled:hover:-translate-y-0.5 enabled:hover:scale-[1.04] enabled:hover:border-transparent enabled:hover:bg-primary enabled:hover:text-primary-foreground enabled:hover:shadow-[0_16px_38px_rgba(20,60,48,0.30)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[oklch(51%_0.13_168)] enabled:active:translate-y-0 enabled:active:scale-[0.97] disabled:cursor-default disabled:opacity-[0.34] disabled:shadow-none motion-reduce:transition-none motion-reduce:enabled:hover:translate-y-0 motion-reduce:enabled:hover:scale-100`}
     >
-      <CarouselChevron direction={direction} />
+      <CarouselChevron direction={direction} size={size} />
     </button>
   );
 }
 
-export function HomepageTemplateCarousel({
-  id = "template-showcase",
-  kicker,
-  title,
-  description,
-  items,
-}: HomepageTemplateCarouselProps) {
-  const [focusIndex, setFocusIndex] = useState(0);
-  const [translateX, setTranslateX] = useState(0);
+function usePrefersReducedMotion() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setPrefersReducedMotion(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  return prefersReducedMotion;
+}
+
+function useMobileCarouselLayout() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia(
+      `(max-width: ${CAROUSEL_DESKTOP_BREAKPOINT_PX - 1}px)`,
+    );
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  return isMobile;
+}
+
+type CarouselControlsProps = {
+  focusIndex: number;
+  itemCount: number;
+  focusedName: string;
+  onPrevious: () => void;
+  onNext: () => void;
+  onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void;
+  isAtStart: boolean;
+  isAtEnd: boolean;
+};
+
+function DesktopCarouselBelt({
+  items,
+  focusIndex,
+  setFocusIndex,
+  prefersReducedMotion,
+  controls,
+}: {
+  items: HomepageTemplateCarouselItem[];
+  focusIndex: number;
+  setFocusIndex: (index: number) => void;
+  prefersReducedMotion: boolean;
+  controls: CarouselControlsProps;
+}) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<Array<HTMLDivElement | null>>([null, null, null]);
-  const dragStartRef = useRef({ x: 0, y: 0, baseX: 0, didSwipe: false });
+  const cardRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+  const dragStartRef = useRef<DragState>({
+    x: 0,
+    y: 0,
+    baseX: 0,
+    didSwipe: false,
+  });
   const draggingRef = useRef(false);
-
-  const visibleSlots = useMemo(
-    () => getVisibleCarouselSlots(items, focusIndex),
-    [items, focusIndex],
-  );
+  const [translateX, setTranslateX] = useState(0);
 
   const recenterTrack = useCallback(
     (animate: boolean) => {
       const viewport = viewportRef.current;
-      const centerCard = cardRefs.current[CAROUSEL_CENTER_SLOT_INDEX];
-      if (!viewport || !centerCard) {
+      const activeCard = cardRefs.current[focusIndex];
+      if (!viewport || !activeCard) {
         return;
       }
 
       const nextX = getCarouselTranslateX(
         viewport.clientWidth,
-        centerCard.offsetLeft,
-        centerCard.offsetWidth,
+        activeCard.offsetLeft,
+        activeCard.offsetWidth,
       );
 
       if (!animate || prefersReducedMotion) {
@@ -126,20 +189,12 @@ export function HomepageTemplateCarousel({
 
       setTranslateX(nextX);
     },
-    [prefersReducedMotion],
+    [focusIndex, prefersReducedMotion],
   );
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setPrefersReducedMotion(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
 
   useLayoutEffect(() => {
     recenterTrack(true);
-  }, [focusIndex, items.length, visibleSlots, recenterTrack]);
+  }, [focusIndex, items.length, recenterTrack]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -154,27 +209,14 @@ export function HomepageTemplateCarousel({
     return () => observer.disconnect();
   }, [recenterTrack]);
 
-  const showPrevious = useCallback(() => {
-    setFocusIndex((current) => stepCarouselIndex(current, -1, items.length));
-  }, [items.length]);
-
-  const showNext = useCallback(() => {
-    setFocusIndex((current) => stepCarouselIndex(current, 1, items.length));
-  }, [items.length]);
-
-  const handleKeyDown = useCallback(
-    (event: React.KeyboardEvent<HTMLElement>) => {
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        showPrevious();
-      }
-
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        showNext();
+  const goToIndex = useCallback(
+    (index: number, animate = true) => {
+      setFocusIndex(clampCarouselIndex(index, items.length));
+      if (!animate || prefersReducedMotion) {
+        requestAnimationFrame(() => recenterTrack(false));
       }
     },
-    [showNext, showPrevious],
+    [items.length, prefersReducedMotion, recenterTrack, setFocusIndex],
   );
 
   const handlePointerDown = useCallback(
@@ -248,29 +290,13 @@ export function HomepageTemplateCarousel({
       const swipeDelta = didSwipe ? getHorizontalSwipeDelta(dx, dy) : 0;
 
       if (swipeDelta !== 0) {
-        setFocusIndex((current) =>
-          stepCarouselIndex(current, swipeDelta, items.length),
-        );
+        goToIndex(focusIndex + swipeDelta);
         return;
       }
 
       recenterTrack(!prefersReducedMotion);
     },
-    [items.length, prefersReducedMotion, recenterTrack],
-  );
-
-  const handlePointerUp = useCallback(
-    (event: React.PointerEvent<HTMLDivElement>) => {
-      finishSwipe(event.clientX, event.clientY);
-    },
-    [finishSwipe],
-  );
-
-  const handlePointerCancel = useCallback(
-    (event: React.PointerEvent<HTMLDivElement>) => {
-      finishSwipe(event.clientX, event.clientY);
-    },
-    [finishSwipe],
+    [focusIndex, goToIndex, prefersReducedMotion, recenterTrack],
   );
 
   const handleClickCapture = useCallback(
@@ -284,18 +310,363 @@ export function HomepageTemplateCarousel({
     [],
   );
 
-  if (items.length === 0 || !visibleSlots) {
+  return (
+    <div
+      className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-2 sm:gap-3 sm:px-4"
+      role="group"
+      aria-roledescription="carousel"
+      aria-label="Template starting points"
+      tabIndex={0}
+      onKeyDown={controls.onKeyDown}
+    >
+      <CarouselArrow
+        direction="previous"
+        disabled={controls.isAtStart}
+        onClick={controls.onPrevious}
+      />
+
+      <div
+        ref={viewportRef}
+        className="relative overflow-hidden py-8 touch-pan-y [mask-image:linear-gradient(90deg,transparent,black_9%,black_91%,transparent)]"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={(event) => finishSwipe(event.clientX, event.clientY)}
+        onPointerCancel={(event) => finishSwipe(event.clientX, event.clientY)}
+        onClickCapture={handleClickCapture}
+      >
+        <p className="sr-only" aria-live="polite">
+          Template {controls.focusIndex + 1} of {controls.itemCount}:{" "}
+          {controls.focusedName} focused
+        </p>
+
+        <div
+          ref={trackRef}
+          className={`flex w-max items-center gap-[30px] will-change-transform ${
+            prefersReducedMotion
+              ? ""
+              : "transition-transform duration-[540ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+          }`}
+          style={{ transform: `translateX(${translateX}px)` }}
+        >
+          {items.map((item, index) => (
+            <TemplateCarouselCard
+              key={item.slug}
+              ref={(node) => {
+                cardRefs.current[index] = node;
+              }}
+              item={item}
+              isFocused={index === focusIndex}
+              isTabReachable={isCarouselCardTabReachable(index, focusIndex)}
+              onRecenter={() => goToIndex(index)}
+              prefersReducedMotion={prefersReducedMotion}
+              layout="desktop"
+            />
+          ))}
+        </div>
+      </div>
+
+      <CarouselArrow
+        direction="next"
+        disabled={controls.isAtEnd}
+        onClick={controls.onNext}
+      />
+    </div>
+  );
+}
+
+function MobileCarouselBelt({
+  items,
+  focusIndex,
+  setFocusIndex,
+  prefersReducedMotion,
+  controls,
+}: {
+  items: HomepageTemplateCarouselItem[];
+  focusIndex: number;
+  setFocusIndex: (index: number) => void;
+  prefersReducedMotion: boolean;
+  controls: CarouselControlsProps;
+}) {
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragStartRef = useRef<DragState>({
+    x: 0,
+    y: 0,
+    baseX: 0,
+    didSwipe: false,
+  });
+  const draggingRef = useRef(false);
+  const [cardWidth, setCardWidth] = useState(0);
+  const [translateX, setTranslateX] = useState(0);
+
+  const syncMobilePosition = useCallback(
+    (animate: boolean) => {
+      const viewport = viewportRef.current;
+      if (!viewport) {
+        return;
+      }
+
+      const width = viewport.clientWidth;
+      setCardWidth(width);
+      const nextX = getMobileCarouselTranslateX(focusIndex, width);
+
+      if (!animate || prefersReducedMotion) {
+        const track = trackRef.current;
+        if (track) {
+          track.style.transition = "none";
+        }
+        setTranslateX(nextX);
+        requestAnimationFrame(() => {
+          if (track) {
+            track.style.transition = "";
+          }
+        });
+        return;
+      }
+
+      setTranslateX(nextX);
+    },
+    [focusIndex, prefersReducedMotion],
+  );
+
+  useLayoutEffect(() => {
+    syncMobilePosition(true);
+  }, [focusIndex, items.length, syncMobilePosition]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) {
+      return;
+    }
+
+    const observer = new ResizeObserver(() => {
+      syncMobilePosition(false);
+    });
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [syncMobilePosition]);
+
+  const goToIndex = useCallback(
+    (index: number) => {
+      setFocusIndex(clampCarouselIndex(index, items.length));
+    },
+    [items.length, setFocusIndex],
+  );
+
+  const handlePointerDown = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
+      }
+
+      draggingRef.current = true;
+      dragStartRef.current = {
+        x: event.clientX,
+        y: event.clientY,
+        baseX: translateX,
+        didSwipe: false,
+      };
+
+      const track = trackRef.current;
+      if (track) {
+        track.style.transition = "none";
+      }
+
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        /* pointer capture may fail in some browsers */
+      }
+    },
+    [translateX],
+  );
+
+  const handlePointerMove = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      if (!draggingRef.current) {
+        return;
+      }
+
+      const dx = event.clientX - dragStartRef.current.x;
+      const dy = event.clientY - dragStartRef.current.y;
+
+      if (
+        !dragStartRef.current.didSwipe &&
+        isHorizontalSwipeIntent(dx, dy)
+      ) {
+        dragStartRef.current.didSwipe = true;
+      }
+
+      if (dragStartRef.current.didSwipe) {
+        setTranslateX(dragStartRef.current.baseX + dx);
+      }
+    },
+    [],
+  );
+
+  const finishSwipe = useCallback(
+    (clientX: number, clientY: number) => {
+      if (!draggingRef.current) {
+        return;
+      }
+
+      draggingRef.current = false;
+      const track = trackRef.current;
+      if (track) {
+        track.style.transition = prefersReducedMotion ? "none" : "";
+      }
+
+      const dx = clientX - dragStartRef.current.x;
+      const dy = clientY - dragStartRef.current.y;
+      const didSwipe = dragStartRef.current.didSwipe;
+      dragStartRef.current.didSwipe = false;
+
+      const swipeDelta = didSwipe ? getHorizontalSwipeDelta(dx, dy) : 0;
+
+      if (swipeDelta !== 0) {
+        goToIndex(focusIndex + swipeDelta);
+        return;
+      }
+
+      syncMobilePosition(!prefersReducedMotion);
+    },
+    [focusIndex, goToIndex, prefersReducedMotion, syncMobilePosition],
+  );
+
+  const handleClickCapture = useCallback(
+    (event: React.MouseEvent<HTMLDivElement>) => {
+      if (dragStartRef.current.didSwipe) {
+        event.preventDefault();
+        event.stopPropagation();
+        dragStartRef.current.didSwipe = false;
+      }
+    },
+    [],
+  );
+
+  return (
+    <div
+      role="group"
+      aria-roledescription="carousel"
+      aria-label="Template starting points"
+      tabIndex={0}
+      onKeyDown={controls.onKeyDown}
+      className="space-y-4 px-2"
+    >
+      <div
+        ref={viewportRef}
+        className="relative min-h-[320px] overflow-hidden rounded-[22px] touch-pan-y"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={(event) => finishSwipe(event.clientX, event.clientY)}
+        onPointerCancel={(event) => finishSwipe(event.clientX, event.clientY)}
+        onClickCapture={handleClickCapture}
+      >
+        <p className="sr-only" aria-live="polite">
+          Template {controls.focusIndex + 1} of {controls.itemCount}:{" "}
+          {controls.focusedName} focused
+        </p>
+
+        <div
+          ref={trackRef}
+          className={`flex h-full min-h-[320px] items-stretch gap-4 will-change-transform ${
+            prefersReducedMotion
+              ? ""
+              : "transition-transform duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+          }`}
+          style={{ transform: `translateX(${translateX}px)` }}
+        >
+          {items.map((item, index) => (
+            <TemplateCarouselCard
+              key={item.slug}
+              item={item}
+              isFocused={index === focusIndex}
+              isTabReachable={index === focusIndex}
+              onRecenter={() => goToIndex(index)}
+              prefersReducedMotion={prefersReducedMotion}
+              layout="mobile"
+              mobileCardWidth={cardWidth || undefined}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="flex items-center justify-center gap-14 pb-2">
+        <CarouselArrow
+          direction="previous"
+          disabled={controls.isAtStart}
+          onClick={controls.onPrevious}
+          size="sm"
+        />
+        <CarouselArrow
+          direction="next"
+          disabled={controls.isAtEnd}
+          onClick={controls.onNext}
+          size="sm"
+        />
+      </div>
+    </div>
+  );
+}
+
+export function HomepageTemplateCarousel({
+  id = "template-showcase",
+  kicker,
+  title,
+  description,
+  items,
+}: HomepageTemplateCarouselProps) {
+  const [focusIndex, setFocusIndex] = useState(0);
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const isMobile = useMobileCarouselLayout();
+
+  const isAtStart = focusIndex <= 0;
+  const isAtEnd = focusIndex >= items.length - 1;
+  const focusedItem = items[focusIndex];
+
+  const showPrevious = useCallback(() => {
+    setFocusIndex((current) => stepCarouselIndex(current, -1, items.length));
+  }, [items.length]);
+
+  const showNext = useCallback(() => {
+    setFocusIndex((current) => stepCarouselIndex(current, 1, items.length));
+  }, [items.length]);
+
+  const handleKeyDown = useCallback(
+    (event: React.KeyboardEvent<HTMLElement>) => {
+      if (event.key === "ArrowLeft" && !isAtStart) {
+        event.preventDefault();
+        showPrevious();
+      }
+
+      if (event.key === "ArrowRight" && !isAtEnd) {
+        event.preventDefault();
+        showNext();
+      }
+    },
+    [isAtEnd, isAtStart, showNext, showPrevious],
+  );
+
+  if (items.length === 0 || !focusedItem) {
     return null;
   }
 
-  const focusedItem = items[focusIndex];
+  const controls: CarouselControlsProps = {
+    focusIndex,
+    itemCount: items.length,
+    focusedName: focusedItem.name,
+    onPrevious: showPrevious,
+    onNext: showNext,
+    onKeyDown: handleKeyDown,
+    isAtStart,
+    isAtEnd,
+  };
 
   return (
     <section
       id={id}
       className="af-marketing-section-tight border-b border-border bg-background py-12 sm:py-16"
       aria-labelledby={`${id}-title`}
-      aria-roledescription="carousel"
     >
       <Container size="marketing" className="space-y-8">
         <div className="space-y-4">
@@ -311,54 +682,23 @@ export function HomepageTemplateCarousel({
           </p>
         </div>
 
-        <div
-          className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-2 sm:gap-3 sm:px-4"
-          role="group"
-          aria-label="Template starting points"
-          onKeyDown={handleKeyDown}
-        >
-          <CarouselArrow direction="previous" onClick={showPrevious} />
-
-          <div
-            ref={viewportRef}
-            className="relative overflow-hidden py-8 touch-pan-y [mask-image:linear-gradient(90deg,transparent,black_9%,black_91%,transparent)]"
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerCancel}
-            onClickCapture={handleClickCapture}
-          >
-            <p className="sr-only" aria-live="polite">
-              Template {focusIndex + 1} of {items.length}: {focusedItem.name}{" "}
-              focused
-            </p>
-
-            <div
-              ref={trackRef}
-              className={`flex w-max items-center gap-[30px] will-change-transform ${
-                prefersReducedMotion
-                  ? ""
-                  : "transition-transform duration-[540ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-              }`}
-              style={{ transform: `translateX(${translateX}px)` }}
-            >
-              {visibleSlots.map((slot) => (
-                <TemplateCarouselCard
-                  key={`${slot.item.slug}-${slot.position}`}
-                  ref={(node) => {
-                    cardRefs.current[slot.slotIndex] = node;
-                  }}
-                  item={slot.item}
-                  isFocused={slot.itemIndex === focusIndex}
-                  onFocusRequest={() => setFocusIndex(slot.itemIndex)}
-                  prefersReducedMotion={prefersReducedMotion}
-                />
-              ))}
-            </div>
-          </div>
-
-          <CarouselArrow direction="next" onClick={showNext} />
-        </div>
+        {isMobile ? (
+          <MobileCarouselBelt
+            items={items}
+            focusIndex={focusIndex}
+            setFocusIndex={setFocusIndex}
+            prefersReducedMotion={prefersReducedMotion}
+            controls={controls}
+          />
+        ) : (
+          <DesktopCarouselBelt
+            items={items}
+            focusIndex={focusIndex}
+            setFocusIndex={setFocusIndex}
+            prefersReducedMotion={prefersReducedMotion}
+            controls={controls}
+          />
+        )}
 
         <p className="text-center text-xs text-muted-foreground">
           Preview a starter direction in the showroom, then choose it when you

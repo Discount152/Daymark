@@ -5,13 +5,22 @@ import type { HomepageTemplateCarouselItem } from "./template-carousel-utils";
 type TemplateCarouselCardProps = {
   item: HomepageTemplateCarouselItem;
   isFocused: boolean;
-  onFocusRequest: () => void;
+  isTabReachable: boolean;
+  onRecenter: () => void;
   prefersReducedMotion: boolean;
+  layout: "desktop" | "mobile";
+  mobileCardWidth?: number;
 };
 
-function ViewTemplateCue() {
+function ViewTemplateCue({ visible }: { visible: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2 self-start rounded-full border border-white/35 bg-white/15 px-3 py-1.5 text-[11px] font-medium uppercase tracking-wider text-white backdrop-blur-sm">
+    <span
+      className={`inline-flex items-center gap-2 self-start rounded-full border border-white/35 bg-white/15 px-3 py-1.5 text-[11px] font-medium uppercase tracking-wider text-white backdrop-blur-sm ${
+        visible
+          ? "opacity-100 translate-y-0 group-hover:bg-white/24"
+          : "opacity-0 translate-y-1.5 pointer-events-none"
+      } transition-[opacity,transform,background] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none`}
+    >
       View template
       <svg
         viewBox="0 0 24 24"
@@ -30,23 +39,59 @@ function ViewTemplateCue() {
 }
 
 export const TemplateCarouselCard = forwardRef<
-  HTMLDivElement,
+  HTMLAnchorElement,
   TemplateCarouselCardProps
 >(function TemplateCarouselCard(
-  { item, isFocused, onFocusRequest, prefersReducedMotion },
+  {
+    item,
+    isFocused,
+    isTabReachable,
+    onRecenter,
+    prefersReducedMotion,
+    layout,
+    mobileCardWidth,
+  },
   ref,
 ) {
   const transitionClass = prefersReducedMotion
     ? ""
     : "transition-[transform,opacity,filter,box-shadow] duration-[540ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
 
-  const surfaceClass = isFocused
-    ? "z-[5] scale-[1.2] opacity-100 shadow-[0_40px_110px_rgba(20,60,48,0.22),0_12px_32px_rgba(28,42,61,0.14)] saturate-100"
-    : "z-[1] scale-[0.8] opacity-[0.46] saturate-[0.82] shadow-md";
+  const desktopSurfaceClass =
+    layout === "desktop"
+      ? isFocused
+        ? "z-[5] scale-[1.2] opacity-100 shadow-[0_40px_110px_rgba(20,60,48,0.22),0_12px_32px_rgba(28,42,61,0.14)] saturate-100 motion-reduce:hover:scale-[1.2] hover:scale-[1.225]"
+        : "z-[1] scale-[0.8] opacity-[0.46] saturate-[0.82] shadow-md"
+      : "z-[1] scale-100 opacity-100 saturate-100 shadow-md";
 
-  const cardShell = (
-    <div
-      className={`relative aspect-[4/5] w-[clamp(232px,24vw,320px)] shrink-0 overflow-hidden rounded-[22px] bg-muted ${transitionClass} ${surfaceClass}`}
+  const sizeClass =
+    layout === "mobile"
+      ? "h-full min-h-[320px] shrink-0"
+      : "aspect-[4/5] w-[clamp(232px,24vw,320px)] shrink-0";
+
+  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!isFocused) {
+      event.preventDefault();
+      onRecenter();
+    }
+  };
+
+  return (
+    <Link
+      ref={ref}
+      href={item.showroomPath}
+      onClick={handleClick}
+      tabIndex={isTabReachable ? 0 : -1}
+      aria-hidden={isTabReachable ? undefined : true}
+      aria-label={`${item.name} template — open showroom preview`}
+      style={
+        layout === "mobile" && mobileCardWidth
+          ? { width: mobileCardWidth }
+          : undefined
+      }
+      className={`group relative block overflow-hidden rounded-[22px] bg-muted text-white no-underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[oklch(51%_0.13_168)] ${sizeClass} ${transitionClass} ${desktopSurfaceClass} ${
+        !isFocused && isTabReachable ? "focus-visible:opacity-85" : ""
+      }`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- static public JPEG previews with explicit dimensions */}
       <img
@@ -63,43 +108,12 @@ export const TemplateCarouselCard = forwardRef<
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(8,22,30,0.78)] via-[rgba(8,22,30,0.3)] to-transparent"
       />
-      {isFocused ? (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex flex-col gap-3 px-[22px] pb-5 pt-8">
-          <p className="text-lg font-semibold leading-tight tracking-tight text-white drop-shadow-sm">
-            {item.name}
-          </p>
-          <ViewTemplateCue />
-        </div>
-      ) : null}
-    </div>
-  );
-
-  if (isFocused) {
-    return (
-      <div ref={ref} className="relative shrink-0">
-        <Link
-          href={item.showroomPath}
-          className={`group block rounded-[22px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[oklch(51%_0.13_168)] ${transitionClass}`}
-          aria-label={`${item.name} template — open showroom preview`}
-        >
-          {cardShell}
-        </Link>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex flex-col gap-3 px-[22px] pb-5 pt-8">
+        <p className="text-lg font-semibold leading-tight tracking-tight text-white drop-shadow-sm">
+          {item.name}
+        </p>
+        <ViewTemplateCue visible={isFocused} />
       </div>
-    );
-  }
-
-  return (
-    <div ref={ref} className="relative shrink-0">
-      <button
-        type="button"
-        onClick={onFocusRequest}
-        onFocus={onFocusRequest}
-        tabIndex={0}
-        className={`block rounded-[22px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[oklch(51%_0.13_168)] ${transitionClass}`}
-        aria-label={`Show ${item.name} template`}
-      >
-        {cardShell}
-      </button>
-    </div>
+    </Link>
   );
 });
