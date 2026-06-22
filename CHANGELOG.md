@@ -6,6 +6,9 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 
 ## [Unreleased]
 
+### Changed
+- Homepage template carousel motion — final minor timing/easing pass (680ms desktop belt, calm ease-out settle) after product-owner review; temporary dev comparison route removed.
+
 ## [0.13.1-alpha.0] - 2026-06-21
 
 ### Changed

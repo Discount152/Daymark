@@ -73,7 +73,7 @@ describe("template carousel utils", () => {
   it("applies belt translate directly on the track element", () => {
     const track = {
       style: {
-        transition: "transform 720ms ease",
+        transition: "transform 680ms ease",
         transform: "",
       },
       offsetWidth: 1,
