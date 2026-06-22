@@ -89,7 +89,7 @@ export const TemplateCarouselCard = forwardRef<
           ? { width: mobileCardWidth }
           : undefined
       }
-      className={`group relative block overflow-hidden rounded-[22px] bg-muted text-white no-underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[oklch(51%_0.13_168)] ${sizeClass} ${transitionClass} ${desktopSurfaceClass} ${
+      className={`group relative isolate block overflow-hidden rounded-[22px] bg-muted text-white no-underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-5 focus-visible:outline-[oklch(51%_0.13_168)] ${sizeClass} ${transitionClass} ${desktopSurfaceClass} ${
         !isFocused && isTabReachable ? "focus-visible:opacity-85" : ""
       }`}
     >
@@ -106,7 +106,7 @@ export const TemplateCarouselCard = forwardRef<
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(8,22,30,0.78)] via-[rgba(8,22,30,0.3)] to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(8,22,30,0.78)] via-[rgba(8,22,30,0.30)_26%] to-transparent"
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex flex-col gap-3 px-[22px] pb-5 pt-8">
         <p className="text-lg font-semibold leading-tight tracking-tight text-white drop-shadow-sm">

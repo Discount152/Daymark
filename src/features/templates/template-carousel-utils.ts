@@ -81,6 +81,22 @@ export function isHorizontalSwipeIntent(
   return Math.abs(deltaX) > axisLock && Math.abs(deltaX) > Math.abs(deltaY);
 }
 
+/** Completed swipe gestures must suppress the trailing click on card links. */
+export function shouldSuppressClickAfterSwipe(didSwipe: boolean): boolean {
+  return didSwipe;
+}
+
+export function resolveCarouselSwipeGesture(
+  deltaX: number,
+  deltaY: number,
+  didSwipe: boolean,
+): { swipeDelta: -1 | 0 | 1; suppressNextClick: boolean } {
+  return {
+    swipeDelta: didSwipe ? getHorizontalSwipeDelta(deltaX, deltaY) : 0,
+    suppressNextClick: shouldSuppressClickAfterSwipe(didSwipe),
+  };
+}
+
 export function buildHomepageTemplateCarouselItems(
   entries: readonly TemplateRegistryEntry[],
 ): HomepageTemplateCarouselItem[] {

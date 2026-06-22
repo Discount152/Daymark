@@ -13,10 +13,10 @@ import {
   CAROUSEL_DESKTOP_BREAKPOINT_PX,
   clampCarouselIndex,
   getCarouselTranslateX,
-  getHorizontalSwipeDelta,
   getMobileCarouselTranslateX,
   isCarouselCardTabReachable,
   isHorizontalSwipeIntent,
+  resolveCarouselSwipeGesture,
   stepCarouselIndex,
   type HomepageTemplateCarouselItem,
 } from "./template-carousel-utils";
@@ -86,7 +86,7 @@ function CarouselArrow({
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className={`relative z-[6] flex ${sizeClass} shrink-0 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-sm backdrop-blur-sm transition enabled:hover:-translate-y-0.5 enabled:hover:scale-[1.04] enabled:hover:border-transparent enabled:hover:bg-primary enabled:hover:text-primary-foreground enabled:hover:shadow-[0_16px_38px_rgba(20,60,48,0.30)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[oklch(51%_0.13_168)] enabled:active:translate-y-0 enabled:active:scale-[0.97] disabled:cursor-default disabled:opacity-[0.34] disabled:shadow-none motion-reduce:transition-none motion-reduce:enabled:hover:translate-y-0 motion-reduce:enabled:hover:scale-100`}
+      className={`relative z-[6] grid ${sizeClass} shrink-0 place-items-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-[0_10px_30px_rgba(28,42,61,0.14)] backdrop-blur-[10px] transition enabled:hover:-translate-y-0.5 enabled:hover:scale-[1.04] enabled:hover:border-transparent enabled:hover:bg-primary enabled:hover:text-primary-foreground enabled:hover:shadow-[0_16px_38px_rgba(20,60,48,0.30)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[oklch(51%_0.13_168)] enabled:active:translate-y-0 enabled:active:scale-[0.97] disabled:cursor-default disabled:opacity-[0.34] disabled:shadow-none motion-reduce:transition-none motion-reduce:enabled:hover:translate-y-0 motion-reduce:enabled:hover:scale-100`}
     >
       <CarouselChevron direction={direction} size={size} />
     </button>
@@ -157,6 +157,7 @@ function DesktopCarouselBelt({
     didSwipe: false,
   });
   const draggingRef = useRef(false);
+  const suppressNextClickRef = useRef(false);
   const [translateX, setTranslateX] = useState(0);
 
   const recenterTrack = useCallback(
@@ -287,7 +288,12 @@ function DesktopCarouselBelt({
       const didSwipe = dragStartRef.current.didSwipe;
       dragStartRef.current.didSwipe = false;
 
-      const swipeDelta = didSwipe ? getHorizontalSwipeDelta(dx, dy) : 0;
+      const { swipeDelta, suppressNextClick } = resolveCarouselSwipeGesture(
+        dx,
+        dy,
+        didSwipe,
+      );
+      suppressNextClickRef.current = suppressNextClick;
 
       if (swipeDelta !== 0) {
         goToIndex(focusIndex + swipeDelta);
@@ -301,18 +307,20 @@ function DesktopCarouselBelt({
 
   const handleClickCapture = useCallback(
     (event: React.MouseEvent<HTMLDivElement>) => {
-      if (dragStartRef.current.didSwipe) {
-        event.preventDefault();
-        event.stopPropagation();
-        dragStartRef.current.didSwipe = false;
+      if (!suppressNextClickRef.current) {
+        return;
       }
+
+      event.preventDefault();
+      event.stopPropagation();
+      suppressNextClickRef.current = false;
     },
     [],
   );
 
   return (
     <div
-      className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-2 sm:gap-3 sm:px-4"
+      className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-[18px] pb-[22px] pt-[34px]"
       role="group"
       aria-roledescription="carousel"
       aria-label="Template starting points"
@@ -327,18 +335,13 @@ function DesktopCarouselBelt({
 
       <div
         ref={viewportRef}
-        className="relative overflow-hidden py-8 touch-pan-y [mask-image:linear-gradient(90deg,transparent,black_9%,black_91%,transparent)]"
+        className="relative overflow-hidden touch-pan-y pb-[46px] pt-10 [mask-image:linear-gradient(90deg,transparent,black_9%,black_91%,transparent)]"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={(event) => finishSwipe(event.clientX, event.clientY)}
         onPointerCancel={(event) => finishSwipe(event.clientX, event.clientY)}
         onClickCapture={handleClickCapture}
       >
-        <p className="sr-only" aria-live="polite">
-          Template {controls.focusIndex + 1} of {controls.itemCount}:{" "}
-          {controls.focusedName} focused
-        </p>
-
         <div
           ref={trackRef}
           className={`flex w-max items-center gap-[30px] will-change-transform ${
@@ -370,6 +373,11 @@ function DesktopCarouselBelt({
         disabled={controls.isAtEnd}
         onClick={controls.onNext}
       />
+
+      <p className="sr-only" aria-live="polite">
+        Template {controls.focusIndex + 1} of {controls.itemCount}:{" "}
+        {controls.focusedName} focused
+      </p>
     </div>
   );
 }
@@ -396,6 +404,7 @@ function MobileCarouselBelt({
     didSwipe: false,
   });
   const draggingRef = useRef(false);
+  const suppressNextClickRef = useRef(false);
   const [cardWidth, setCardWidth] = useState(0);
   const [translateX, setTranslateX] = useState(0);
 
@@ -521,7 +530,12 @@ function MobileCarouselBelt({
       const didSwipe = dragStartRef.current.didSwipe;
       dragStartRef.current.didSwipe = false;
 
-      const swipeDelta = didSwipe ? getHorizontalSwipeDelta(dx, dy) : 0;
+      const { swipeDelta, suppressNextClick } = resolveCarouselSwipeGesture(
+        dx,
+        dy,
+        didSwipe,
+      );
+      suppressNextClickRef.current = suppressNextClick;
 
       if (swipeDelta !== 0) {
         goToIndex(focusIndex + swipeDelta);
@@ -535,11 +549,13 @@ function MobileCarouselBelt({
 
   const handleClickCapture = useCallback(
     (event: React.MouseEvent<HTMLDivElement>) => {
-      if (dragStartRef.current.didSwipe) {
-        event.preventDefault();
-        event.stopPropagation();
-        dragStartRef.current.didSwipe = false;
+      if (!suppressNextClickRef.current) {
+        return;
       }
+
+      event.preventDefault();
+      event.stopPropagation();
+      suppressNextClickRef.current = false;
     },
     [],
   );
@@ -562,11 +578,6 @@ function MobileCarouselBelt({
         onPointerCancel={(event) => finishSwipe(event.clientX, event.clientY)}
         onClickCapture={handleClickCapture}
       >
-        <p className="sr-only" aria-live="polite">
-          Template {controls.focusIndex + 1} of {controls.itemCount}:{" "}
-          {controls.focusedName} focused
-        </p>
-
         <div
           ref={trackRef}
           className={`flex h-full min-h-[320px] items-stretch gap-4 will-change-transform ${
@@ -605,6 +616,11 @@ function MobileCarouselBelt({
           size="sm"
         />
       </div>
+
+      <p className="sr-only" aria-live="polite">
+        Template {controls.focusIndex + 1} of {controls.itemCount}:{" "}
+        {controls.focusedName} focused
+      </p>
     </div>
   );
 }
@@ -700,10 +716,6 @@ export function HomepageTemplateCarousel({
           />
         )}
 
-        <p className="text-center text-xs text-muted-foreground">
-          Preview a starter direction in the showroom, then choose it when you
-          are ready to begin setup. Daymark does not host your final website.
-        </p>
       </Container>
     </section>
   );

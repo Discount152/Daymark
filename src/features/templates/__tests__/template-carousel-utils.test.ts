@@ -7,6 +7,8 @@ import {
   getMobileCarouselTranslateX,
   isCarouselCardTabReachable,
   isHorizontalSwipeIntent,
+  resolveCarouselSwipeGesture,
+  shouldSuppressClickAfterSwipe,
   stepCarouselIndex,
 } from "../template-carousel-utils";
 import { getAllTemplates } from "@/platform/templates/template-registry";
@@ -68,5 +70,22 @@ describe("template carousel utils", () => {
     expect(getHorizontalSwipeDelta(-80, 4)).toBe(1);
     expect(getHorizontalSwipeDelta(80, 4)).toBe(-1);
     expect(getHorizontalSwipeDelta(20, 4)).toBe(0);
+  });
+
+  it("suppresses trailing clicks after completed swipe gestures", () => {
+    expect(shouldSuppressClickAfterSwipe(true)).toBe(true);
+    expect(shouldSuppressClickAfterSwipe(false)).toBe(false);
+
+    expect(
+      resolveCarouselSwipeGesture(-80, 4, true).suppressNextClick,
+    ).toBe(true);
+    expect(resolveCarouselSwipeGesture(-80, 4, true).swipeDelta).toBe(1);
+    expect(
+      resolveCarouselSwipeGesture(-12, 4, true).suppressNextClick,
+    ).toBe(true);
+    expect(resolveCarouselSwipeGesture(-12, 4, true).swipeDelta).toBe(0);
+    expect(
+      resolveCarouselSwipeGesture(0, 0, false).suppressNextClick,
+    ).toBe(false);
   });
 });
