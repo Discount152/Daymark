@@ -62,6 +62,10 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | Doc | Role |
 | --- | ---- |
 | [`sprint-decision-checklist.md`](sprint-decision-checklist.md) | Before every sprint |
+| [`workflow/universal-milestone-contributor-loop-protocol.md`](workflow/universal-milestone-contributor-loop-protocol.md) | **contributor milestone loop** — project-agnostic long-workflow standard |
+| [`workflow/milestone-packet-template.md`](workflow/milestone-packet-template.md) | Milestone packet template — start every milestone |
+| [`workflow/contributor-milestone-state-template.md`](workflow/contributor-milestone-state-template.md) | `CONTRIBUTOR_MILESTONE_STATE.md` template — persistent loop state |
+| [`workflow/milestone-summary-template.md`](workflow/milestone-summary-template.md) | Final milestone summary template — required completion artifact |
 | [`daymark-sprint-report-template.md`](daymark-sprint-report-template.md) | After every Daymark sprint — report section formats |
 | [`implementation-rules.md`](implementation-rules.md) | Implementation boundaries |
 | [`framework-backlog.md`](framework-backlog.md) | Backlog status |
