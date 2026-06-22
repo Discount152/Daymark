@@ -46,6 +46,9 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | [`dependency-compatibility.md`](dependency-compatibility.md) | **Compatibility matrix** — Daymark ↔ AtlasFront (`@atlasfront/core`) |
 | [`future-motion-media-system.md`](future-motion-media-system.md) | **Future capability** — optional customer-site motion media (not authorized; static templates first) |
 | [`template-journey-and-showroom-architecture.md`](template-journey-and-showroom-architecture.md) | Template journey phases A–D: registry, showrooms, gallery, homepage carousel |
+| [`template-browsing-showroom-surface-repair-plan.md`](template-browsing-showroom-surface-repair-plan.md) | **Direction locked** — template browsing/showroom repair plan (carousel, gallery, showroom) |
+| [`runs/2026-06-22-external-template-browsing-direction-feasibility-review.md`](runs/2026-06-22-external-template-browsing-direction-feasibility-review.md) | external feasibility review for locked browsing repair direction |
+| [`runs/2026-06-22-template-browsing-repair-direction-locked-summary.md`](runs/2026-06-22-template-browsing-repair-direction-locked-summary.md) | Milestone closeout — browsing repair direction locked |
 | [`solutions/marketing-header-nav-reference.md`](solutions/marketing-header-nav-reference.md) | Marketing header/nav behavior, wiring, Open Design roles, QA (`0.13.1` baseline) |
 | [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md) | Get-started wizard architecture and branch steps |
 | [`solutions/site-manager.md`](solutions/site-manager.md) | Delete, duplicate, folders |

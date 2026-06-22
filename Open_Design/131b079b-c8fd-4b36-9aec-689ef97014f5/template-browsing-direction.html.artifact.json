@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "template-browsing-direction.html",
+  "entry": "template-browsing-direction.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-06-22T17:36:39.533Z",
+  "updatedAt": "2026-06-22T17:36:39.533Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Daymark — Template Browsing Direction (Carousel · Gallery · Showroom)</title>
+<style>
+  :root {
+    --bg: oklch(98% 0.006 230);
+    --surface: oklch(100% 0 0);
+    --surface-soft: oklch(95% 0.01 225);
+    --surface-tint: oklch(93% 0.04 155);
+    --fg: oklch(18% 0.024 240);
+    --muted: oklch(48% 0.018 240);
+    --border: oklch(88% 0.009 235);
+    --accent: oklch(51% 0.13 168);
+    --accent-strong: oklch(42% 0.14 168);
+    --sky: oklch(58% 0.13 235);
+    --sun: oklch(72% 0.14 78);
+    --font-display: "Geist", "Aptos Display", "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-body: "Geist", "Aptos", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    --shadow-soft: 0 24px 80px rgba(28, 42, 61, 0.12);
+    --shadow-card: 0 18px 55px rgba(28, 42, 61, 0.10);
+    --radius-xl: 28px;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @font-face {
+    font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url("./assets/geist-latin.woff2") format("woff2");
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--fg); scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: var(--font-body); color: var(--fg);
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    background:
+      radial-gradient(circle at 16% 6%, color-mix(in oklch, var(--sky), transparent 88%), transparent 38%),
+      radial-gradient(circle at 90% 0%, color-mix(in oklch, var(--surface-tint), transparent 74%), transparent 42%),
+      linear-gradient(180deg, var(--bg), color-mix(in oklch, var(--bg), white 40%));
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .grid-canvas {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(color-mix(in oklch, var(--sky), transparent 93%) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklch, var(--sky), transparent 93%) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(circle at 50% 16%, black, transparent 80%);
+    mask-image: radial-gradient(circle at 50% 16%, black, transparent 80%);
+  }
+  .wrap { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 28px 130px; }
+
+  /* ---- documentation header ---- */
+  .doc-head { padding: 60px 0 30px; max-width: 820px; }
+  .doc-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-strong); background: color-mix(in oklch, var(--surface-tint), transparent 30%);
+    border: 1px solid color-mix(in oklch, var(--accent), transparent 76%); padding: 7px 12px; border-radius: 999px;
+  }
+  .doc-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .doc-head h1 { font-family: var(--font-display); font-size: clamp(34px, 5vw, 56px); line-height: 1.02; letter-spacing: -0.03em; margin: 22px 0 14px; }
+  .doc-head p { color: var(--muted); font-size: 17px; line-height: 1.6; margin: 0; max-width: 64ch; }
+  .doc-meta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+  .doc-meta span { background: var(--surface); border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px; }
+
+  /* ---- jump nav ---- */
+  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .toc a {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-decoration: none;
+    color: var(--fg); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px;
+    transition: background 180ms var(--ease-calm), border-color 180ms var(--ease-calm), color 180ms var(--ease-calm);
+  }
+  .toc a:hover { border-color: color-mix(in oklch, var(--accent), transparent 50%); color: var(--accent-strong); }
+
+  /* ---- panels ---- */
+  .panel { background: color-mix(in oklch, var(--surface), transparent 8%); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); margin-top: 28px; overflow: hidden; scroll-margin-top: 18px; }
+  .panel-label { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 28px; border-bottom: 1px solid var(--border); background: color-mix(in oklch, var(--surface), white 30%); }
+  .panel-label .lead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .panel-label .num { font-family: var(--font-mono); font-size: 12px; color: var(--accent-strong); letter-spacing: 0.16em; }
+  .panel-label h2 { font-family: var(--font-display); font-size: 20px; letter-spacing: -0.01em; margin: 0; }
+  .panel-label .hint { font-size: 12.5px; color: var(--muted); font-family: var(--font-mono); }
+  .panel-body { padding: 30px 28px 34px; }
+  .lockline { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-strong); }
+  .lockline::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='10' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/14px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='10' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/14px no-repeat; }
+
+  .section-intro { max-width: 70ch; color: var(--muted); font-size: 15px; line-height: 1.62; margin: 14px 0 4px; }
+  .section-intro strong { color: var(--fg); font-weight: 600; }
+
+  /* ================= CAROUSEL snapshot (static) ================= */
+  .carousel-snap { display: flex; align-items: center; justify-content: center; gap: 26px; padding: 30px 0 14px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent); mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent); }
+  .snap-card { position: relative; flex: 0 0 auto; width: 232px; aspect-ratio: 4/5; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-card); }
+  .snap-card.side { transform: scale(0.82); opacity: 0.5; filter: saturate(0.82); }
+  .snap-card.focus { transform: scale(1.16); box-shadow: var(--shadow-soft); z-index: 2; }
+  .snap-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .snap-card .veil { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,22,30,0.76) 0%, rgba(8,22,30,0.2) 30%, transparent 54%); }
+  .snap-card .nm { position: absolute; left: 18px; bottom: 16px; color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 16px; letter-spacing: -0.01em; text-shadow: 0 1px 12px rgba(0,0,0,0.4); }
+  .snap-foot { text-align: center; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); margin-top: 16px; }
+  .snap-foot a { color: var(--accent-strong); }
+
+  /* ================= GALLERY (live) ================= */
+  .gallery { display: grid; grid-template-columns: 224px 1fr; gap: 26px; align-items: start; }
+  .filter-rail { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .filter-rail .rail-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; padding-left: 4px; }
+  .filter-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-family: var(--font-body); font-size: 14px; text-align: left; cursor: pointer;
+    background: transparent; border: 1px solid transparent; border-radius: 10px; padding: 9px 12px; color: var(--fg);
+    transition: background 160ms var(--ease-calm), border-color 160ms var(--ease-calm), color 160ms var(--ease-calm);
+  }
+  .filter-btn .count { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+  .filter-btn:hover { background: color-mix(in oklch, var(--surface-tint), transparent 55%); }
+  .filter-btn[aria-pressed="true"] { background: color-mix(in oklch, var(--surface-tint), transparent 28%); border-color: color-mix(in oklch, var(--accent), transparent 64%); color: var(--accent-strong); font-weight: 550; }
+  .filter-btn[aria-pressed="true"] .count { color: var(--accent-strong); }
+  .filter-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .gcard {
+    position: relative; display: block; aspect-ratio: 4/5; border-radius: var(--radius-lg); overflow: hidden;
+    text-decoration: none; color: #fff; background: var(--surface-soft); box-shadow: var(--shadow-card);
+    transition: transform 260ms var(--ease-calm), box-shadow 260ms var(--ease-calm); isolation: isolate;
+  }
+  .gcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 420ms var(--ease-calm); }
+  .gcard .veil { position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(8,22,30,0.8) 0%, rgba(8,22,30,0.26) 32%, transparent 56%); }
+  .gcard .meta { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 18px 18px 16px; }
+  .gcard .nm { display: block; font-family: var(--font-display); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; text-shadow: 0 1px 12px rgba(0,0,0,0.4); }
+  .gcard .cap { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,0.84); }
+  .gcard .facet { position: absolute; z-index: 2; top: 14px; left: 14px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: rgba(8,22,30,0.42); border: 1px solid rgba(255,255,255,0.28); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 5px 9px; border-radius: 999px; }
+  .gcard:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+  .gcard:hover img { transform: scale(1.05); }
+  .gcard:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .gcard[hidden] { display: none; }
+
+  /* ================= SHOWROOM (representative) ================= */
+  .showroom { display: grid; gap: 22px; }
+  .show-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .crumb { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .crumb b { color: var(--fg); font-weight: 600; }
+  .show-head h3 { font-family: var(--font-display); font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.02em; line-height: 1.04; margin: 10px 0 8px; }
+  .show-head p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 52ch; }
+  .show-actions { display: flex; gap: 10px; align-items: center; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); font-weight: 550; font-size: 14px; letter-spacing: 0.01em; color: #fff; background: var(--accent); border: 1px solid transparent; border-radius: 6px; padding: 11px 18px; text-decoration: none; box-shadow: 0 10px 26px rgba(20,60,48,0.24); transition: transform 160ms var(--ease-calm), box-shadow 160ms var(--ease-calm), background 160ms var(--ease-calm); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(20,60,48,0.3); }
+  .btn-ghost { display: inline-flex; align-items: center; font-size: 14px; color: var(--fg); text-decoration: none; border: 1px solid color-mix(in oklch, var(--fg), transparent 84%); border-radius: 6px; padding: 11px 16px; transition: border-color 160ms var(--ease-calm), background 160ms var(--ease-calm); }
+  .btn-ghost:hover { border-color: color-mix(in oklch, var(--fg), transparent 64%); background: color-mix(in oklch, var(--surface-tint), transparent 60%); }
+
+  /* guided-demo browser frame */
+  .demo-frame { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-card); }
+  .demo-bar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--border); background: color-mix(in oklch, var(--surface-soft), white 30%); }
+  .demo-bar .dot { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in oklch, var(--fg), transparent 80%); }
+  .demo-bar .addr { margin-left: 10px; flex: 1; max-width: 360px; height: 22px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; padding: 0 10px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+  .demo-tag { margin-left: auto; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-strong); }
+  .demo-scroll { max-height: 560px; overflow-y: auto; }
+  /* demo customer-site sections (medium depth, honest placeholders) */
+  .d-hero { position: relative; aspect-ratio: 16/9; }
+  .d-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .d-hero .d-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 30px; background: linear-gradient(to top, rgba(8,22,30,0.66), rgba(8,22,30,0.06) 60%, transparent); }
+  .d-hero h4 { margin: 0; color: #fff; font-family: var(--font-display); font-size: clamp(22px, 3.2vw, 34px); letter-spacing: -0.02em; line-height: 1.05; max-width: 18ch; text-shadow: 0 1px 14px rgba(0,0,0,0.4); }
+  .d-hero .pill { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: #0c1a16; background: color-mix(in oklch, var(--surface-tint), white 8%); border-radius: 6px; padding: 9px 14px; }
+  .d-sec { padding: 26px 30px; border-top: 1px solid var(--border); }
+  .d-klabel { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-strong); margin: 0 0 14px; }
+  .d-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .d-slot { aspect-ratio: 4/3; border-radius: 10px; background: color-mix(in oklch, var(--surface-soft), white 18%); border: 1px dashed color-mix(in oklch, var(--fg), transparent 80%); display: grid; place-items: center; text-align: center; font-size: 12px; color: var(--muted); padding: 10px; }
+  .d-textrow { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; align-items: start; }
+  .d-textrow h5 { margin: 0 0 8px; font-family: var(--font-display); font-size: 18px; letter-spacing: -0.01em; }
+  .d-line { height: 11px; border-radius: 999px; background: color-mix(in oklch, var(--surface-soft), white 6%); margin-bottom: 9px; }
+  .d-line.s { width: 62%; }
+  .d-inquiry { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: color-mix(in oklch, var(--surface-tint), transparent 62%); }
+  .d-inquiry .f { height: 38px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); }
+  .d-inquiry .send { align-self: flex-start; font-size: 13px; font-weight: 550; color: #fff; background: var(--accent); border-radius: 6px; padding: 9px 16px; }
+
+  .rhythm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 6px; }
+  .rhythm { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: var(--surface); }
+  .rhythm h5 { margin: 0 0 8px; font-family: var(--font-display); font-size: 15px; letter-spacing: -0.01em; }
+  .rhythm ol { margin: 0; padding-left: 0; list-style: none; counter-reset: r; display: flex; flex-wrap: wrap; gap: 6px; }
+  .rhythm li { counter-increment: r; font-family: var(--font-mono); font-size: 11px; color: var(--muted); background: color-mix(in oklch, var(--surface-soft), transparent 30%); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; }
+  .rhythm li::before { content: counter(r) " · "; color: var(--accent-strong); }
+
+  /* ---- notes ---- */
+  .notes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .note { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 22px 20px; }
+  .note.span2 { grid-column: 1 / -1; }
+  .note.flag { border-color: color-mix(in oklch, var(--accent), transparent 55%); background: color-mix(in oklch, var(--surface-tint), transparent 55%); }
+  .note.warn { border-color: color-mix(in oklch, var(--sun), transparent 50%); background: color-mix(in oklch, var(--sun), transparent 86%); }
+  .note h4 { font-family: var(--font-display); font-size: 15.5px; letter-spacing: -0.01em; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+  .note h4 .ix { font-family: var(--font-mono); font-size: 11px; color: var(--accent-strong); border: 1px solid color-mix(in oklch, var(--accent), transparent 74%); border-radius: 6px; padding: 2px 7px; }
+  .note p { margin: 0 0 10px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+  .note p:last-child { margin-bottom: 0; }
+  .note ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.62; }
+  .note li { margin-bottom: 6px; } .note li:last-child { margin-bottom: 0; }
+  .note strong { color: var(--fg); font-weight: 600; }
+  .note code { font-family: var(--font-mono); font-size: 12.5px; background: color-mix(in oklch, var(--surface-soft), transparent 30%); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; color: var(--fg); }
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li { position: relative; padding-left: 28px; margin-bottom: 10px; color: var(--fg); font-size: 14px; line-height: 1.55; }
+  .checklist li::before { content: ""; position: absolute; left: 0; top: 2px; width: 17px; height: 17px; border-radius: 5px; background: var(--accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/17px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/17px no-repeat; }
+  .nolist { list-style: none; padding: 0; margin: 0; }
+  .nolist li { position: relative; padding-left: 26px; margin-bottom: 9px; font-size: 14px; line-height: 1.5; color: var(--fg); }
+  .nolist li::before { content: "✕"; position: absolute; left: 0; top: 0; color: var(--danger, oklch(55% 0.16 25)); font-weight: 700; }
+
+  @media (max-width: 900px) {
+    .gallery { grid-template-columns: 1fr; }
+    .filter-rail { position: static; flex-direction: row; flex-wrap: wrap; }
+    .filter-rail .rail-title { width: 100%; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .notes-grid { grid-template-columns: 1fr; }
+    .d-textrow { grid-template-columns: 1fr; }
+    .rhythm-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .d-row { grid-template-columns: 1fr 1fr; }
+    .show-head { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gcard, .gcard img, .btn-primary, .filter-btn, .toc a { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="grid-canvas" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="doc-head">
+    <span class="doc-tag">Open Design handoff · template browsing direction</span>
+    <h1>Template browsing — carousel, gallery &amp; showroom</h1>
+    <p>One locked visual + interaction direction for Daymark's three customer-facing template-browsing surfaces, ahead of Phase E. Image-led, honest, and implementation-ready. Visual direction only — engineering implements the runtime later; nothing here changes app code.</p>
+    <div class="doc-meta">
+      <span>Project: Daymark</span>
+      <span>Imagery: approved *-v2.png matrix</span>
+      <span>Carousel source of truth: daymark-template-carousel-direction.html</span>
+      <span>No runtime / AtlasFront changes</span>
+    </div>
+    <nav class="toc" aria-label="Jump to surface">
+      <a href="#carousel">01 · Homepage carousel</a>
+      <a href="#gallery">02 · /templates gallery</a>
+      <a href="#showroom">03 · /templates/[slug] showroom</a>
+      <a href="#handoff">04 · engineering notes</a>
+    </nav>
+  </header>
+
+  <!-- ============== 01 CAROUSEL ============== -->
+  <section class="panel" id="carousel">
+    <div class="panel-label">
+      <div class="lead"><span class="num">01</span><h2>Homepage template carousel</h2></div>
+      <span class="lockline">Direction locked</span>
+    </div>
+    <div class="panel-body">
+      <p class="section-intro">The carousel is already locked in its own interactive handoff. Recapped here so all three surfaces read as one system; the full live demo (arrows, swipe, recenter, reduced-motion) lives in <strong>daymark-template-carousel-direction.html</strong>, and it is mirrored into the homepage <code>#template-showcase</code> section of <strong>daymark-visual-design.html</strong>.</p>
+
+      <div class="carousel-snap" aria-hidden="true">
+        <div class="snap-card side"><img src="template-visual-matrix-assets/local-service-hero-v2.png" alt="" /><div class="veil"></div><span class="nm">Local Service</span></div>
+        <div class="snap-card focus"><img src="template-visual-matrix-assets/local-storefront-hero-v2.png" alt="" /><div class="veil"></div><span class="nm">Local Storefront</span></div>
+        <div class="snap-card side"><img src="template-visual-matrix-assets/product-showcase-hero-v2.png" alt="" /><div class="veil"></div><span class="nm">Product Showcase</span></div>
+      </div>
+      <p class="snap-foot">Static snapshot of the locked layout — open <a href="daymark-template-carousel-direction.html">daymark-template-carousel-direction.html</a> for the interactive version.</p>
+
+      <div class="notes-grid" style="margin-top:26px">
+        <div class="note">
+          <h4><span class="ix">Locked</span>Visual</h4>
+          <ul>
+            <li>Full-bleed v2 matrix imagery; large centered focused card, smaller side cards set back (~1.5×).</li>
+            <li>No visible buttons, no description box, no dots / progress indicator.</li>
+            <li>Minimal name label + a "View template" cue on the focused card only.</li>
+            <li>Redesigned circular frosted arrows, glyphs optically centered, vertically centered to the belt.</li>
+          </ul>
+        </div>
+        <div class="note">
+          <h4><span class="ix">Locked</span>Interaction</h4>
+          <ul>
+            <li><strong>Focused card</strong> click/tap → <code>/templates/[templateSlug]</code>.</li>
+            <li><strong>Side card</strong> click/tap → recenter / focus first (no immediate navigation).</li>
+            <li><strong>Tablet / mobile:</strong> swipe left/right changes focus; tap the focused card opens the showroom.</li>
+            <li>Calm ~520ms motion; reduced-motion snaps instantly. Position announced via a hidden <code>aria-live</code> status — no visible dots.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 02 GALLERY ============== -->
+  <section class="panel" id="gallery">
+    <div class="panel-label">
+      <div class="lead"><span class="num">02</span><h2>/templates gallery</h2></div>
+      <span class="hint">image-led grid · left filter rail · whole card → showroom</span>
+    </div>
+    <div class="panel-body">
+      <p class="section-intro">A calm, image-dominant gallery. <strong>Try the filters</strong> on the left — the grid filters live. Cards are full-image with a minimal name + one honest line; the whole card is the link to its showroom. No buttons, no heavy footers, no hype.</p>
+
+      <div class="gallery">
+        <div class="filter-rail" role="group" aria-label="Filter templates">
+          <p class="rail-title">Browse by</p>
+          <button class="filter-btn" data-filter="all" aria-pressed="true">All templates <span class="count">6</span></button>
+          <button class="filter-btn" data-filter="local" aria-pressed="false">Local business <span class="count">2</span></button>
+          <button class="filter-btn" data-filter="creative" aria-pressed="false">Creative &amp; personal <span class="count">2</span></button>
+          <button class="filter-btn" data-filter="products" aria-pressed="false">Products &amp; offers <span class="count">2</span></button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <a class="gcard" data-facet="creative" href="/templates/portfolio-studio" aria-label="Portfolio / Studio template — open showroom">
+            <img src="template-visual-matrix-assets/portfolio-studio-hero-v2.png" alt="Expressive mural and process work in a studio." loading="lazy" />
+            <div class="veil"></div><span class="facet">Creative</span>
+            <div class="meta"><span class="nm">Portfolio / Studio</span><span class="cap">Lead with your work.</span></div>
+          </a>
+          <a class="gcard" data-facet="local" href="/templates/local-service" aria-label="Local Service template — open showroom">
+            <img src="template-visual-matrix-assets/local-service-hero-v2.png" alt="Hands repairing and painting interior trim." loading="lazy" />
+            <div class="veil"></div><span class="facet">Local</span>
+            <div class="meta"><span class="nm">Local Service</span><span class="cap">Explain the service and how to get in touch.</span></div>
+          </a>
+          <a class="gcard" data-facet="local" href="/templates/local-storefront" aria-label="Local Storefront template — open showroom">
+            <img src="template-visual-matrix-assets/local-storefront-hero-v2.png" alt="Bright blank-sign storefront threshold with a warm interior." loading="lazy" />
+            <div class="veil"></div><span class="facet">Local</span>
+            <div class="meta"><span class="nm">Local Storefront</span><span class="cap">Share the place, hours, and what you offer.</span></div>
+          </a>
+          <a class="gcard" data-facet="products" href="/templates/product-showcase" aria-label="Product Showcase template — open showroom">
+            <img src="template-visual-matrix-assets/product-showcase-hero-v2.png" alt="Unbranded sculptural lamps with material samples." loading="lazy" />
+            <div class="veil"></div><span class="facet">Products</span>
+            <div class="meta"><span class="nm">Product Showcase</span><span class="cap">Present a product line like a lookbook.</span></div>
+          </a>
+          <a class="gcard" data-facet="creative" href="/templates/personal-brand" aria-label="Personal Brand template — open showroom">
+            <img src="template-visual-matrix-assets/personal-brand-portrait-v2.png" alt="An independent professional working with a small model." loading="lazy" />
+            <div class="veil"></div><span class="facet">Personal</span>
+            <div class="meta"><span class="nm">Personal Brand</span><span class="cap">Introduce yourself and what you offer.</span></div>
+          </a>
+          <a class="gcard" data-facet="products" href="/templates/single-offer" aria-label="Single-offer Landing template — open showroom">
+            <img src="template-visual-matrix-assets/single-offer-hero-v2.png" alt="Blank campaign-kit materials and bold color blocks." loading="lazy" />
+            <div class="veil"></div><span class="facet">Offer</span>
+            <div class="meta"><span class="nm">Single-offer Landing</span><span class="cap">Focus the page on one clear offer.</span></div>
+          </a>
+        </div>
+      </div>
+      <p class="sr-only" id="galleryStatus" role="status" aria-live="polite"></p>
+
+      <div class="notes-grid" style="margin-top:26px">
+        <div class="note">
+          <h4><span class="ix">A</span>Layout &amp; responsive</h4>
+          <ul>
+            <li>Desktop: 224px sticky left filter rail + 3-column image grid (4:5 cards).</li>
+            <li>Tablet (≤900px): filter rail becomes a horizontal chip row above a 2-column grid.</li>
+            <li>Mobile (≤560px): single-column grid; filter chips wrap; no horizontal scroll.</li>
+            <li>Cards stay image-dominant at every width — never collapse into text rows.</li>
+          </ul>
+        </div>
+        <div class="note">
+          <h4><span class="ix">B</span>Card &amp; copy</h4>
+          <ul>
+            <li>Whole card is the link → <code>/templates/[templateSlug]</code>. No visible buttons, no footer block.</li>
+            <li>Overlay = template name + one honest visitor-intent line + a small facet chip. Nothing else.</li>
+            <li>Copy is plain, never hype: "Lead with your work", not "Stunning award-winning portfolios".</li>
+          </ul>
+        </div>
+        <div class="note">
+          <h4><span class="ix">C</span>Hover / focus</h4>
+          <ul>
+            <li>Hover: 4px lift + gentle image zoom (1.05) + deeper shadow.</li>
+            <li>Keyboard: cards are real links in DOM order; <code>:focus-visible</code> = 3px accent ring + offset.</li>
+            <li>Filters are real buttons with <code>aria-pressed</code>; result count announced via a hidden <code>aria-live</code> status.</li>
+          </ul>
+        </div>
+        <div class="note">
+          <h4><span class="ix">D</span>Filtering</h4>
+          <ul>
+            <li>Facets group the six honestly: Local business (2), Creative &amp; personal (2), Products &amp; offers (2), plus All.</li>
+            <li>Filtering is client-side show/hide with a calm fade; URL/route strategy is unchanged (engineering decides query vs. client filter at build time).</li>
+            <li>Empty states aren't possible with the fixed six, but engineering should still handle a "no matches" message if facets expand.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 03 SHOWROOM ============== -->
+  <section class="panel" id="showroom">
+    <div class="panel-label">
+      <div class="lead"><span class="num">03</span><h2>/templates/[templateSlug] showroom</h2></div>
+      <span class="hint">medium-depth guided demo · visual-first · one clear action</span>
+    </div>
+    <div class="panel-body">
+      <p class="section-intro">A showroom shows the chosen template <strong>at work</strong> — enough structure to understand it, <strong>not</strong> a fake finished business. Below is the representative direction for one template; all six follow the same shell with their own matrix image and section rhythm.</p>
+
+      <div class="showroom">
+        <div class="show-head">
+          <div>
+            <p class="crumb">Templates / <b>Portfolio / Studio</b></p>
+            <h3>Portfolio / Studio</h3>
+            <p>An image-led template that puts your work first, with room for a short bio, selected projects, and a clear way to start an inquiry.</p>
+          </div>
+          <div class="show-actions">
+            <a class="btn-ghost" href="/templates">All templates</a>
+            <a class="btn-primary" href="/app/sites/new?template=portfolio-studio">
+              Use this template
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="demo-frame">
+          <div class="demo-bar" aria-hidden="true">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="addr">your-studio-name.example</span>
+            <span class="demo-tag">Guided demo · template at work</span>
+          </div>
+          <div class="demo-scroll">
+            <div class="d-hero">
+              <img src="template-visual-matrix-assets/portfolio-studio-hero-v2.png" alt="Studio process work used as the template's hero image." />
+              <div class="d-overlay">
+                <span class="pill">Your studio name</span>
+                <h4>A short headline about the work you make.</h4>
+              </div>
+            </div>
+            <div class="d-sec">
+              <p class="d-klabel">Featured work</p>
+              <div class="d-row">
+                <div class="d-slot">Project image<br>+ short caption</div>
+                <div class="d-slot">Project image<br>+ short caption</div>
+                <div class="d-slot">Project image<br>+ short caption</div>
+              </div>
+            </div>
+            <div class="d-sec">
+              <div class="d-textrow">
+                <div>
+                  <p class="d-klabel">About the studio</p>
+                  <h5>A few honest lines about your practice.</h5>
+                  <div class="d-line"></div><div class="d-line"></div><div class="d-line s"></div>
+                </div>
+                <div>
+                  <p class="d-klabel">Start an inquiry</p>
+                  <div class="d-inquiry">
+                    <div class="f"></div><div class="f"></div>
+                    <span class="send">Send inquiry</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notes-grid">
+          <div class="note">
+            <h4><span class="ix">E</span>What "medium-depth" means</h4>
+            <ul>
+              <li>Real hero image (from the matrix) + a handful of labeled, honest placeholder sections — enough to feel the template working.</li>
+              <li>Placeholders read as prompts ("Add 3–6 projects", "A few honest lines"), never as finished fake content.</li>
+              <li>Demo is clearly chrome-framed and tagged "Guided demo · template at work" so no one mistakes it for a live published site.</li>
+            </ul>
+          </div>
+          <div class="note">
+            <h4><span class="ix">F</span>The one action</h4>
+            <ul>
+              <li><strong>Use this template</strong> is the single primary action (Daymark green, 6px radius), → <code>/app/sites/new?template={archetypeId}</code>.</li>
+              <li>Secondary "All templates" returns to the gallery. No competing CTAs, no "buy / book / sign up".</li>
+              <li>This is the only surface that carries the explicit "Use this template" action — the carousel and gallery never do.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-intro" style="margin-bottom:14px">Each template reuses the same showroom shell with its own matrix image and a medium-depth section rhythm (trimmed from the approved visual matrix; "proof" sections appear only if the owner supplies real proof):</p>
+          <div class="rhythm-grid">
+            <div class="rhythm"><h5>Portfolio / Studio</h5><ol><li>work hero</li><li>featured work</li><li>specialties</li><li>studio context</li><li>inquiry</li></ol></div>
+            <div class="rhythm"><h5>Local Service</h5><ol><li>service promise</li><li>trust / action</li><li>services</li><li>process</li><li>contact</li></ol></div>
+            <div class="rhythm"><h5>Local Storefront</h5><ol><li>location hero</li><li>visit info</li><li>offerings</li><li>visit guidance</li><li>visit CTA</li></ol></div>
+            <div class="rhythm"><h5>Product Showcase</h5><ol><li>product hero</li><li>collection</li><li>materials</li><li>use cases</li><li>inquiry</li></ol></div>
+            <div class="rhythm"><h5>Personal Brand</h5><ol><li>intro hero</li><li>who they help</li><li>offers</li><li>story</li><li>contact</li></ol></div>
+            <div class="rhythm"><h5>Single-offer Landing</h5><ol><li>offer hero</li><li>problem</li><li>what you get</li><li>benefits</li><li>one CTA</li></ol></div>
+          </div>
+        </div>
+
+        <div class="note warn span2">
+          <h4><span class="ix">!</span>Do not invent (all three surfaces)</h4>
+          <ul class="nolist">
+            <li>Testimonials, reviews, ratings, awards, client logos, follower/customer counts.</li>
+            <li>Checkout, cart, prices, booking, reservations, maps, addresses, hours as real data.</li>
+            <li>Hosting/“we host your site”, AI generation, analytics, automations, integrations, uploads, CMS behavior.</li>
+            <li>Any claim that a demo or <code>/sites/*</code> preview is a finished, published, hosted public business.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 04 ENGINEERING NOTES ============== -->
+  <section class="panel" id="handoff">
+    <div class="panel-label">
+      <div class="lead"><span class="num">04</span><h2>Implementation notes for engineering</h2></div>
+      <span class="hint">preserve at runtime · visual handoff only</span>
+    </div>
+    <div class="panel-body">
+      <div class="notes-grid">
+        <div class="note span2 flag">
+          <h4><span class="ix">✓</span>Preserve during runtime implementation</h4>
+          <ul class="checklist">
+            <li>Use the approved <code>*-v2.png</code> matrix imagery (runtime-ready copies in a served location) across carousel, gallery, and showroom — no gray placeholders.</li>
+            <li>Carousel: keep the locked behavior from <code>daymark-template-carousel-direction.html</code> — focused-card → showroom, side-card recenter-first, swipe on touch, no dots, redesigned arrows, reduced-motion snap.</li>
+            <li>Gallery: image-led 4:5 cards, whole card → <code>/templates/[templateSlug]</code>, minimal overlay (name + one line + facet chip), no buttons, no footer blocks, left filter rail, responsive 3→2→1 columns.</li>
+            <li>Showroom: medium-depth guided demo (real hero + honest labeled placeholders), single "Use this template" action → <code>/app/sites/new?template={archetypeId}</code>, framed + tagged as a demo.</li>
+            <li>Keep keyboard/focus order natural; <code>:focus-visible</code> rings; filter buttons expose <code>aria-pressed</code>; announce results / carousel position via hidden <code>aria-live</code> (never visible dots).</li>
+            <li>Reuse existing AtlasFront primitives where they already cover these patterns (e.g. template belt/track, media hero) rather than re-inventing CSS.</li>
+            <li>Honest, non-hype copy everywhere; placeholders stay prompts, not fake content.</li>
+          </ul>
+        </div>
+        <div class="note">
+          <h4><span class="ix">↪</span>Routes &amp; slugs (unchanged)</h4>
+          <p>Journey stays: carousel/gallery card → <code>/templates/[templateSlug]</code> → showroom → <em>Use this template</em> → <code>/app/sites/new?template={archetypeId}</code>.</p>
+          <ul>
+            <li>Public slugs: <code>portfolio-studio</code>, <code>local-service</code>, <code>local-storefront</code>, <code>product-showcase</code>, <code>personal-brand</code>, <code>single-offer</code>.</li>
+            <li>Use <code>single-offer</code> (not <code>simple-offer</code>) and <code>product-showcase</code> (not <code>product-brand</code>) for links.</li>
+            <li>Per product-owner decision, a <code>simple-offer → single-offer</code> alias/redirect is <strong>deferred</strong> — add only if implementation later proves it's needed. Do not change route strategy now.</li>
+          </ul>
+        </div>
+        <div class="note">
+          <h4><span class="ix">?</span>Open design questions</h4>
+          <ul>
+            <li>Gallery filtering: client-side show/hide vs. a query param — engineering's call at build time; visual direction is agnostic.</li>
+            <li>Whether the showroom guided demo is a static composed mock or a lightweight render of the real template recipe — both satisfy "medium depth"; confirm before Phase E.</li>
+            <li>Facet taxonomy if the template set grows beyond six (the current 3 groups assume six).</li>
+          </ul>
+        </div>
+        <div class="note span2">
+          <h4><span class="ix">⌖</span>Scope guardrails</h4>
+          <p>This lane is visual/handoff only. No Daymark <code>src/</code> or AtlasFront edits, no runtime repairs, no route-strategy or hosting/export-model changes, no Phase E start. <code>/sites/*</code> previews are not treated as finished hosted public websites. The three source files of record are this handoff, <code>daymark-template-carousel-direction.html</code> (carousel), and the homepage mirror in <code>daymark-visual-design.html</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // Gallery filtering — client-side show/hide with an accessible result count.
+  (function () {
+    var grid = document.getElementById("galleryGrid");
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".gcard"));
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+    var status = document.getElementById("galleryStatus");
+
+    function apply(filter) {
+      var shown = 0;
+      cards.forEach(function (c) {
+        var match = filter === "all" || c.getAttribute("data-facet") === filter;
+        c.hidden = !match;
+        if (match) shown++;
+      });
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-filter") === filter ? "true" : "false");
+      });
+      if (status) {
+        var label = filter === "all" ? "all templates" : filter;
+        status.textContent = "Showing " + shown + " template" + (shown === 1 ? "" : "s") + " — " + label + ".";
+      }
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () { apply(b.getAttribute("data-filter")); });
+    });
+    apply("all");
+  })();
+</script>
+</body>
+</html>

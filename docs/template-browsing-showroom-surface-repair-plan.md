@@ -1,6 +1,12 @@
 # Template Browsing And Showroom Surface Repair Plan
 
-**Status:** Planning document — no runtime implementation authorized by this doc alone.
+**Status:** **Direction locked** — 2026-06-22. No runtime implementation authorized by this doc alone.
+
+**Locked handoff:** [`Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-browsing-direction.html`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-browsing-direction.html)
+
+**Feasibility review:** [`runs/2026-06-22-external-template-browsing-direction-feasibility-review.md`](runs/2026-06-22-external-template-browsing-direction-feasibility-review.md)
+
+**Closeout summary:** [`runs/2026-06-22-template-browsing-repair-direction-locked-summary.md`](runs/2026-06-22-template-browsing-repair-direction-locked-summary.md)
 
 **Related:** [`runs/2026-06-22-phase-d-homepage-carousel-retrospective-summary.md`](runs/2026-06-22-phase-d-homepage-carousel-retrospective-summary.md), [`template-journey-and-showroom-architecture.md`](template-journey-and-showroom-architecture.md), [`templates-page-implementation-handoff.md`](templates-page-implementation-handoff.md)
 
@@ -15,6 +21,37 @@ Define a concrete repair path for Daymark’s three customer-facing template dis
 Phases A–D wired registry metadata, routes, and scaffold UI. User review and Open Design direction show the surfaces are **functionally connected but visually and experientially not ready** for top-of-funnel self-service browsing.
 
 This plan separates product decisions already made, implementation needs, Open Design needs, open questions, deferred work, and a recommended milestone sequence.
+
+---
+
+## Direction Locked (2026-06-22)
+
+Product owner, Open Design, and external lanes are complete. Implementation may proceed per the sequence below.
+
+### Locked product decisions
+
+- Use **v2 template visual matrix PNGs** as the approved visual source (promote optimized runtime copies — do not serve raw Open Design paths).
+- **Gallery cards:** image-led, **4:5** aspect, minimal overlay (name + one honest line + facet chip); **no heavy footer blocks**; **no card buttons**.
+- **Carousel cards:** full-bleed imagery; **no buttons, description boxes, footers, or dots**.
+- **Showroom:** **medium-depth guided demos** — static, registry-keyed, honest placeholder sections; **one primary Use this template** action; no fake complete business sites or invented claims.
+- **Carousel interaction:** side-card click/tap **recenters first**; **focused card** opens showroom; **mobile/tablet swipe** changes focus; reduced-motion snap behavior.
+- **Slugs:** preserve `single-offer` and `product-showcase`; defer `simple-offer` → `single-offer` alias/redirect until later unless implementation requires it.
+- **Phase E blocked** until carousel, gallery, showroom repairs and full journey QA pass.
+
+### Locked Open Design direction
+
+Unified handoff: `Open_Design/.../template-browsing-direction.html` — full-bleed v2 imagery, large centered focused carousel, set-back side cards, redesigned centered-glyph arrows, gallery 3-column 4:5 grid with live filters, showroom medium-depth guided demo. Carousel live interaction detail also in `daymark-template-carousel-direction.html` (referenced by unified handoff).
+
+### Locked external implementation order
+
+1. Asset and registry preparation (optimized `public/images/templates/` copies + registry metadata)
+2. Homepage carousel repair
+3. `/templates` gallery repair (four browse facets: All, Local business, Creative & personal, Products & offers)
+4. Showroom repair (static guided demos)
+5. Full journey QA
+6. Reconsider Phase E
+
+Build in Daymark; **do not** force AtlasFront `TemplateShowcaseSection` into this role.
 
 ---
 
@@ -140,41 +177,40 @@ This plan separates product decisions already made, implementation needs, Open D
 
 ## Product Decisions Already Made
 
+*(Locked 2026-06-22 — see Direction Locked section.)*
+
 - Homepage carousel, `/templates`, and showrooms all need **major rework** before Phase E.
 - **Phase E is blocked** until browsing/showroom repair path is implemented and reviewed.
-- Template browsing uses **marketing slugs** (`/templates/portfolio-studio`, etc.) mapped via registry to wizard archetype ids.
+- Template browsing uses **marketing slugs** mapped via registry to wizard archetype ids.
 - Showrooms and gallery stay **public**; sign-in required for site creation, not for viewing.
 - **`/sites/*` is owner preview/export verification**, not template showroom or public hosting.
-- Homepage carousel cards: **real matrix imagery**, full-bleed, **no visible buttons or description boxes** on cards.
-- Focused carousel card: **whole card → showroom**; side cards: **recenter/focus first**.
-- Carousel: arrow redesign + **swipe on mobile/tablet**; manual navigation only (no autoplay/dots).
-- `/templates`: **grid, three wide on desktop**, left filter menu, **image-dominant cards**, **no card buttons**, card click → showroom.
-- Showrooms: demonstrate selected template **“at work”** with honest claims — no fake reviews, clients, checkout, booking, hosting, AI, or integrations.
-- Open Design owns visual/aesthetic direction; engineering owns planning, implementation, verification.
-- Registry (Phase A) remains single source of truth — repairs should extend registry/preview components, not duplicate maps.
+- **v2 matrix PNGs** approved as visual source; runtime copies under Daymark `public/` path.
+- Homepage carousel: full-bleed imagery, no card chrome/buttons; side-card recenter; focused card → showroom; swipe + arrows; no autoplay/dots.
+- `/templates`: three-wide desktop grid, left filter rail, **4:5 image-dominant cards**, minimal overlay, four browse facets, whole-card → showroom.
+- Showrooms: **medium-depth guided demo**, honest language, one primary **Use this template**.
+- Open Design owns visual direction; engineering owns implementation and verification.
+- Registry remains single source of truth for slugs, paths, and extended preview metadata.
 
 ---
 
 ## Open Design Direction To Preserve
 
-Read-only references (do not edit in implementation milestones without Open Design role):
+**Primary unified handoff (locked):**
 
-| Artifact | Relevance |
+| Artifact | Role |
 | --- | --- |
-| `Open_Design/.../daymark-template-carousel-direction.html` | Homepage belt: centering math, full-bleed `<img>`, side-card focus-first, frosted arrows, swipe mobile, no dots/buttons/description boxes |
-| `Open_Design/.../template-carousel-visual-direction.html` | Companion carousel visual direction |
-| `Open_Design/.../template-visual-matrix.md` | Matrix naming, section rhythms, Phase 2A gap alignment for all six templates |
-| Registry `openDesignAssetPath` + matrix PNGs under `template-visual-matrix-assets/` | Intended preview imagery source when promoted |
+| [`Open_Design/.../template-browsing-direction.html`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-browsing-direction.html) | All three surfaces — carousel recap, gallery 4:5 grid, showroom guided demo |
+| [`Open_Design/.../daymark-template-carousel-direction.html`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/daymark-template-carousel-direction.html) | Full carousel interaction demo (arrows, swipe, recenter, reduced-motion) |
+| [`Open_Design/.../template-visual-matrix.md`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-visual-matrix.md) | Matrix naming, section rhythms |
+| v2 PNGs under `template-visual-matrix-assets/` | Source art for runtime promotion |
 
-**Carousel direction highlights to preserve in runtime repair:**
+**Do not use stale drafts** (`template-carousel-visual-direction.html`) as implementation source when unified handoff exists.
 
-- Transform-based centering (not padding/grid hacks)
-- Single anchor per focused card; image `object-fit: cover` edge-to-edge
-- Side-card click → focus transition, not immediate navigation
-- 58px frosted arrow controls, SVG chevrons, vertically centered to belt
-- Swipe on tablet/mobile; `aria-live` for position (no visible dot row)
+**Carousel highlights:** transform centering, single showroom link on focused card, side-card recenter, frosted centered-glyph arrows, swipe, `aria-live`, no dots/buttons/footers.
 
-**Gallery/showroom:** Matrix-first visual language from `template-visual-matrix.md` should inform card and showroom preview stages even where carousel HTML does not specify every pixel.
+**Gallery highlights:** 4:5 cards, sticky left filter rail, three-column desktop grid, minimal overlay, four browse facets.
+
+**Showroom highlights:** medium-depth guided demo, browser-chrome framing optional, honest placeholder sections, one primary CTA.
 
 ---
 
@@ -182,64 +218,51 @@ Read-only references (do not edit in implementation milestones without Open Desi
 
 ### Shared / cross-surface
 
-1. **Preview asset strategy** — Decide how matrix PNGs (or approved handoff copies) become runtime-safe URLs; flip or gate `runtimeReady` per asset in registry.
-2. **Shared preview component layer** — Replace or branch `TemplateGalleryCardPreview` into matrix-image mode vs legacy structure scaffold (carousel + gallery + possibly showroom hero).
-3. **Registry-driven paths only** — Keep slug/archetype/showroom/use-template paths in registry helpers.
-4. **Honest copy audit** — Re-verify CTAs and disclaimers after visual repair.
-5. **Tests** — Extend unit tests for carousel focus-first logic, swipe handlers, and preview asset selection; browser QA on `/`, `/templates`, all six showrooms.
+1. **Preview asset promotion** — Optimize v2 PNGs to WebP/AVIF under `public/images/templates/`; add runtime URLs, dimensions, alt, facets, overlay lines to registry; keep `openDesignAssetPath` as traceability only.
+2. **Shared preview component layer** — Replace structure-only `TemplateGalleryCardPreview` with matrix-image components.
+3. **Registry-driven paths only** — Extend registry metadata; keep slug/archetype/showroom/use-template paths.
+4. **Honest copy audit** — Re-verify CTAs after visual repair.
+5. **Tests and browser QA** — Per external review checklist.
 
-### Homepage carousel (likely Milestone 3)
+### Homepage carousel (Milestone 2 after asset prep)
 
-- Rebuild layout: transform/translate belt centering per Open Design direction
-- Remove card footer, buttons, and description boxes from carousel cards
-- Implement side-card focus-first interaction (click/tap/keyboard)
-- Redesign arrow controls
-- Add touch swipe for mobile/tablet
-- Wire matrix images when asset strategy allows
-- Retain accessibility: `aria-live`, focus rings, keyboard arrows, `motion-reduce`
+- Transform-based belt; remove card footer/buttons
+- Side-card buttons for focus-first (not nested in link)
+- Redesigned arrows; touch swipe with `touch-action: pan-y`
+- Full-bleed promoted matrix images
+- Accessibility: `aria-live`, keyboard, `motion-reduce`
 
-### `/templates` gallery (likely Milestone 4)
+### `/templates` gallery (Milestone 3)
 
-- Image-dominant cards with matrix fill (minimal or no text overlay per PO sign-off)
-- Confirm desktop three-column grid at standard desktop breakpoint (not only `xl`)
-- Keep left filter aside; whole-card link to showroom
-- Align hover/focus states with marketing visual system
-- Optional: minimal title overlay inside image (PO question)
+- 4:5 image-dominant cards; minimal overlay; no footer blocks
+- Four browse facets (replace five tag groups)
+- Three-column desktop grid; sticky left filter rail
+- Client-side filtering for fixed six-template catalog
 
-### Showroom pages (likely Milestone 5)
+### Showroom pages (Milestone 4)
 
-- Replace wireframe preview stage with matrix-led or recipe-aligned visual demo
-- Clarify above-the-fold hierarchy: visual demo before metadata walls
-- Keep **Use this template** + breadcrumb; preserve honest starter-direction disclaimer
-- Ensure clear visual distinction from `/sites/[siteSlug]` owner preview
-- Evaluate performance if moving toward embed/live preview (may be v2)
+- Static registry-keyed guided demos (not recipe embed or `/sites/*`)
+- Medium-depth visual demo with honest placeholder sections
+- One primary **Use this template**; secondary browse link
+- Typed demo data module separate from identity registry when needed
 
 ---
 
 ## Open Design Needs
 
-| Need | Notes |
-| --- | --- |
-| Carousel direction sign-off | HTML artifacts exist locally; confirm they are the implementation source-of-truth vs `design-handoffs/` packet |
-| Gallery card visual spec | Image-only vs minimal label; hover state; aspect ratio; filter aside spacing at desktop |
-| Showroom preview spec | Static full-width matrix screenshot vs multi-section scroll mock vs embedded recipe frame |
-| Matrix asset promotion | Which PNGs are approved for runtime; alt text; any crop variants for carousel vs grid vs showroom |
-| Arrow + swipe motion | Duration/easing tokens aligned with Daymark marketing motion (respect `motion-reduce`) |
-| Tablet breakpoint behavior | When swipe replaces vs supplements arrows |
-
-If gallery/showroom visual specs are incomplete, run an **Open Design repair direction milestone** before engineering gallery/showroom implementation.
+**Status: complete (2026-06-22).** Unified handoff committed with this direction lock. No further Open Design milestone required before carousel implementation unless PO requests visual revision.
 
 ---
 
-## Product-Owner Questions
+## Product-Owner Questions — Resolved
 
-Simple language; answer before or during the first implementation milestone for each surface:
-
-1. **Preview images:** Are the existing Open Design matrix PNGs approved for runtime, or do they need a handoff promotion step first?
-2. **Gallery cards:** Image only with no text on the card, or a small template name overlay on the image?
-3. **Showroom demo v1:** Is a large static matrix image enough to show the template “at work,” or do we need a taller multi-section visual?
-4. **Legacy links:** Should external `simple-offer` links redirect to `single-offer`, or leave as-is?
-5. **Carousel side cards:** Confirm second tap on an already-focused side card does not navigate (focus only until centered)?
+| Question | Resolution |
+| --- | --- |
+| Preview images | v2 matrix PNGs approved; promote optimized runtime copies |
+| Gallery card text | Minimal overlay: name + one honest line + facet chip |
+| Showroom demo v1 | Medium-depth guided demo (static, registry-keyed) |
+| Legacy `simple-offer` links | Defer alias/redirect |
+| Side-card behavior | Recenter/focus first; focused card navigates to showroom |
 
 ---
 
@@ -257,22 +280,18 @@ Simple language; answer before or during the first implementation milestone for 
 
 ## Recommended Milestone Sequence
 
-**Phase E remains blocked until step 6 completes.**
+**Phase E remains blocked until step 5 completes.**
 
 | Order | Milestone | contributor | Goal |
 | --- | --- | --- | --- |
-| **1** | **Open Design — template surface repair direction** | Open Design | Sign off carousel (existing HTML), add gallery grid + showroom preview specs if gaps remain; record decisions in handoff/decision docs |
-| **2** | **engineering — homepage carousel runtime repair** | engineering | Implement Open Design carousel direction against live registry; matrix images if PO approves assets |
-| **3** | **engineering — `/templates` gallery runtime repair** | engineering | Image-dominant three-wide grid, matrix cards, filter aside preserved |
-| **4** | **engineering — showroom page runtime repair** | engineering | Visual demo stage showing template “at work”; tighten hierarchy; honest CTAs |
-| **5** | **Review — full template browsing journey** | engineering + PO | Browser QA `/` → `/templates` → each showroom → Use template path; accessibility and mobile swipe |
-| **6** | **Reconsider Phase E** | engineering | Only after step 5 passes — wizard/starter differentiation |
+| **1** | **Asset and registry preparation** | engineering | Promote optimized v2 images; extend registry preview metadata + tests |
+| **2** | **Homepage carousel runtime repair** | engineering | Locked focus-first full-bleed carousel per Open Design |
+| **3** | **`/templates` gallery runtime repair** | engineering | 4:5 cards, four facets, image-dominant grid |
+| **4** | **Showroom page runtime repair** | engineering | Static guided demos per template |
+| **5** | **Full template browsing journey review** | engineering + PO | QA `/` → `/templates` → showrooms → wizard preselect |
+| **6** | **Reconsider Phase E** | engineering | Wizard/starter differentiation — only after step 5 |
 
-**Dependency notes:**
-
-- Milestone 2 can start when carousel Open Design direction is signed off (likely ready).
-- Milestones 3–4 may depend on Milestone 1 for gallery/showroom pixels.
-- Shared preview asset work should be planned in Milestone 2 or a thin pre-milestone spike to avoid three different image pipelines.
+external targeted review recommended after each implementation milestone.
 
 ---
 
@@ -287,4 +306,4 @@ Simple language; answer before or during the first implementation milestone for 
 
 ---
 
-*Planning milestone — 2026-06-22. No runtime changes authorized by this document alone.*
+*Direction locked — 2026-06-22. Implementation milestones authorized per sequence above; no runtime changes in the direction-lock milestone itself.*
