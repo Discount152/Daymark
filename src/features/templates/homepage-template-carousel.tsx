@@ -166,18 +166,7 @@ function DesktopCarouselBelt({
   const hasCenteredRef = useRef(false);
   const baseXRef = useRef(0);
   const viewportWidthRef = useRef(0);
-  const focusIndexRef = useRef(focusIndex);
   const [isTrackReady, setIsTrackReady] = useState(false);
-  /** Visual role lags logical focus so scale/opacity do not jump before the belt glides. */
-  const [visualFocusIndex, setVisualFocusIndex] = useState(focusIndex);
-
-  useEffect(() => {
-    focusIndexRef.current = focusIndex;
-  }, [focusIndex]);
-
-  const syncVisualFocus = useCallback(() => {
-    setVisualFocusIndex(focusIndexRef.current);
-  }, []);
 
   const centerTrack = useCallback(
     (animate: boolean) => {
@@ -202,35 +191,13 @@ function DesktopCarouselBelt({
       applyCarouselTrackTranslate(track, nextX, shouldAnimate);
       hasCenteredRef.current = true;
       setIsTrackReady(true);
-
-      if (!shouldAnimate || prefersReducedMotion) {
-        syncVisualFocus();
-      }
     },
-    [focusIndex, prefersReducedMotion, syncVisualFocus],
+    [focusIndex, prefersReducedMotion],
   );
 
   useLayoutEffect(() => {
     centerTrack(true);
   }, [focusIndex, items.length, centerTrack]);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || prefersReducedMotion) {
-      return;
-    }
-
-    const handleTransitionEnd = (event: TransitionEvent) => {
-      if (event.target !== track || event.propertyName !== "transform") {
-        return;
-      }
-
-      syncVisualFocus();
-    };
-
-    track.addEventListener("transitionend", handleTransitionEnd);
-    return () => track.removeEventListener("transitionend", handleTransitionEnd);
-  }, [prefersReducedMotion, syncVisualFocus]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -405,7 +372,7 @@ function DesktopCarouselBelt({
                   cardRefs.current[index] = node;
                 }}
                 item={item}
-                isFocused={index === visualFocusIndex}
+                isFocused={index === focusIndex}
                 isTabReachable={isCarouselCardTabReachable(index, focusIndex)}
                 onRecenter={() => goToIndex(index)}
                 prefersReducedMotion={prefersReducedMotion}

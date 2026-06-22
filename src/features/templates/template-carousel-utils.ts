@@ -20,8 +20,7 @@ export const CAROUSEL_DESKTOP_BREAKPOINT_PX = 768;
 export const CAROUSEL_DEFAULT_FOCUS_SLUG = "local-storefront";
 
 /**
- * Premium belt/card motion — final PO pass: slightly tighter timing with a
- * calm ease-out settle on the current homepage baseline (not Open Design 540ms).
+ * Premium belt/card motion — synchronized focus + track transitions (680ms).
  */
 export const CAROUSEL_BELT_MOTION_DURATION_MS = 680;
 export const CAROUSEL_MOBILE_BELT_MOTION_DURATION_MS = 620;

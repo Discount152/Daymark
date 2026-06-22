@@ -7,7 +7,7 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 ## [Unreleased]
 
 ### Changed
-- Homepage template carousel belt motion — visual focus (scale/opacity) syncs after track glide completes (`33074d6` baseline).
+- Homepage template carousel — card focus (scale/opacity/shadow/cue) now starts on the same frame as belt movement; removed delayed `visualFocusIndex` sync.
 
 ### Reverted
 - Squarespace-inspired slot-based desktop carousel attempt (`00d5399`) — layout rejected; restored track-translate belt.
