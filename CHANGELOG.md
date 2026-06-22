@@ -7,7 +7,7 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 ## [Unreleased]
 
 ### Changed
-- Homepage template carousel motion — final minor timing/easing pass (680ms desktop belt, calm ease-out settle) after product-owner review; temporary dev comparison route removed.
+- Homepage template carousel belt motion — visual focus (scale/opacity) now syncs after the track glide completes so cards travel as one physical belt without mid-motion snap.
 
 ## [0.13.1-alpha.0] - 2026-06-21
 
