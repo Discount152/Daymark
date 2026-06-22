@@ -7,7 +7,7 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 ## [Unreleased]
 
 ### Changed
-- Homepage template carousel belt motion — visual focus (scale/opacity) now syncs after the track glide completes so cards travel as one physical belt without mid-motion snap.
+- Homepage desktop template carousel — slot-based card motion (position, scale, opacity, and emphasis transition together per card) replacing track-translate + role-swap mechanics.
 
 ## [0.13.1-alpha.0] - 2026-06-21
 

@@ -15,7 +15,9 @@ export type HomepageTemplateCarouselItem = TemplateGalleryItem & {
 export const CAROUSEL_SWIPE_THRESHOLD_PX = 50;
 export const CAROUSEL_SWIPE_AXIS_LOCK_PX = 6;
 export const CAROUSEL_MOBILE_CARD_GAP_PX = 16;
+export const CAROUSEL_DESKTOP_CARD_GAP_PX = 30;
 export const CAROUSEL_DESKTOP_BREAKPOINT_PX = 768;
+export const CAROUSEL_DESKTOP_VISIBLE_SLOT_RADIUS = 2;
 /** Matches Open Design demo default (`START = 2`). */
 export const CAROUSEL_DEFAULT_FOCUS_SLUG = "local-storefront";
 
@@ -38,6 +40,144 @@ export const CAROUSEL_CARD_MOTION_CLASS =
   "transition-[transform,opacity,filter,box-shadow] duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
 export const CAROUSEL_CUE_MOTION_CLASS =
   "transition-[opacity,transform,background] duration-[440ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+
+/** Desktop slot carousel — position, scale, opacity, and emphasis on each card. */
+export const CAROUSEL_DESKTOP_SLOT_MOTION_CLASS =
+  "transition-[transform,opacity,filter,box-shadow] duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+
+export type CarouselDesktopSlotKey =
+  | "farLeft"
+  | "left"
+  | "center"
+  | "right"
+  | "farRight"
+  | "hidden";
+
+export type CarouselDesktopSlotStyle = {
+  xFactor: number;
+  yPercent: number;
+  scale: number;
+  opacity: number;
+  zIndex: number;
+  saturate: number;
+  shadowClass: string;
+};
+
+export const CAROUSEL_DESKTOP_SLOT_STYLES: Record<
+  CarouselDesktopSlotKey,
+  CarouselDesktopSlotStyle
+> = {
+  farLeft: {
+    xFactor: -2,
+    yPercent: 4,
+    scale: 0.75,
+    opacity: 0.28,
+    zIndex: 1,
+    saturate: 0.78,
+    shadowClass: "shadow-md",
+  },
+  left: {
+    xFactor: -1,
+    yPercent: 2,
+    scale: 0.8,
+    opacity: 0.46,
+    zIndex: 2,
+    saturate: 0.82,
+    shadowClass: "shadow-md",
+  },
+  center: {
+    xFactor: 0,
+    yPercent: 0,
+    scale: 1.2,
+    opacity: 1,
+    zIndex: 5,
+    saturate: 1,
+    shadowClass:
+      "shadow-[0_40px_110px_rgba(20,60,48,0.22),0_12px_32px_rgba(28,42,61,0.14)]",
+  },
+  right: {
+    xFactor: 1,
+    yPercent: 2,
+    scale: 0.8,
+    opacity: 0.46,
+    zIndex: 2,
+    saturate: 0.82,
+    shadowClass: "shadow-md",
+  },
+  farRight: {
+    xFactor: 2,
+    yPercent: 4,
+    scale: 0.75,
+    opacity: 0.28,
+    zIndex: 1,
+    saturate: 0.78,
+    shadowClass: "shadow-md",
+  },
+  hidden: {
+    xFactor: 0,
+    yPercent: 0,
+    scale: 0.7,
+    opacity: 0,
+    zIndex: 0,
+    saturate: 0.78,
+    shadowClass: "shadow-none",
+  },
+};
+
+export function getCarouselRelativeSlot(
+  cardIndex: number,
+  focusIndex: number,
+): number {
+  return cardIndex - focusIndex;
+}
+
+export function getCarouselDesktopSlotKey(
+  relativeIndex: number,
+): CarouselDesktopSlotKey {
+  if (relativeIndex < -CAROUSEL_DESKTOP_VISIBLE_SLOT_RADIUS) {
+    return "hidden";
+  }
+
+  if (relativeIndex === -2) {
+    return "farLeft";
+  }
+
+  if (relativeIndex === -1) {
+    return "left";
+  }
+
+  if (relativeIndex === 0) {
+    return "center";
+  }
+
+  if (relativeIndex === 1) {
+    return "right";
+  }
+
+  if (relativeIndex === 2) {
+    return "farRight";
+  }
+
+  return "hidden";
+}
+
+export function isCarouselDesktopSlotVisible(relativeIndex: number): boolean {
+  return Math.abs(relativeIndex) <= CAROUSEL_DESKTOP_VISIBLE_SLOT_RADIUS;
+}
+
+export function buildCarouselDesktopSlotTransform(
+  slot: CarouselDesktopSlotKey,
+  gap = CAROUSEL_DESKTOP_CARD_GAP_PX,
+): string {
+  const config = CAROUSEL_DESKTOP_SLOT_STYLES[slot];
+
+  const translateX =
+    config.xFactor === 0
+      ? "0px"
+      : `calc(${config.xFactor} * (100% + ${gap}px))`;
+
+  return `translate(-50%, -50%) translateX(${translateX}) translateY(${config.yPercent}%) scale(${config.scale})`;
+}
 
 export function getDefaultCarouselFocusIndex(
   items: readonly { slug: string }[],
