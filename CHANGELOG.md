@@ -7,7 +7,7 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 ## [Unreleased]
 
 ### Changed
-- Homepage template carousel — card focus (scale/opacity/shadow/cue) now starts on the same frame as belt movement; removed delayed `visualFocusIndex` sync.
+- Homepage template carousel — desktop card focus uses split motion timing (680ms scale/belt, 420ms opacity/filter emphasis, 280ms cue) with inline transform/opacity/filter so emphasis ramps during the slide instead of after it; removed delayed `visualFocusIndex` sync.
 
 ### Reverted
 - Squarespace-inspired slot-based desktop carousel attempt (`00d5399`) — layout rejected; restored track-translate belt.

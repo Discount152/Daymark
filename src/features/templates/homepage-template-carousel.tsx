@@ -231,6 +231,22 @@ function DesktopCarouselBelt({
     [items.length, setFocusIndex],
   );
 
+  const handleKeyDown = useCallback(
+    (event: React.KeyboardEvent<HTMLElement>) => {
+      if (event.key === "ArrowLeft" && !controls.isAtStart) {
+        event.preventDefault();
+        goToIndex(focusIndex - 1);
+        return;
+      }
+
+      if (event.key === "ArrowRight" && !controls.isAtEnd) {
+        event.preventDefault();
+        goToIndex(focusIndex + 1);
+      }
+    },
+    [controls.isAtEnd, controls.isAtStart, focusIndex, goToIndex],
+  );
+
   const handlePointerDown = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
       if (!shouldStartCarouselPointerDrag(event.nativeEvent)) {
@@ -339,13 +355,13 @@ function DesktopCarouselBelt({
       aria-roledescription="carousel"
       aria-label="Template starting points"
       tabIndex={0}
-      onKeyDown={controls.onKeyDown}
+      onKeyDown={handleKeyDown}
     >
       <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-[18px] pb-[22px] pt-[34px]">
         <CarouselArrow
           direction="previous"
           disabled={controls.isAtStart}
-          onClick={controls.onPrevious}
+          onClick={() => goToIndex(focusIndex - 1)}
         />
 
         <div
@@ -385,7 +401,7 @@ function DesktopCarouselBelt({
         <CarouselArrow
           direction="next"
           disabled={controls.isAtEnd}
-          onClick={controls.onNext}
+          onClick={() => goToIndex(focusIndex + 1)}
         />
       </div>
 

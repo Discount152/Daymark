@@ -24,9 +24,13 @@ export const CAROUSEL_DEFAULT_FOCUS_SLUG = "local-storefront";
  */
 export const CAROUSEL_BELT_MOTION_DURATION_MS = 680;
 export const CAROUSEL_MOBILE_BELT_MOTION_DURATION_MS = 620;
-export const CAROUSEL_CARD_MOTION_DURATION_MS = 680;
-export const CAROUSEL_CUE_MOTION_DURATION_MS = 440;
+export const CAROUSEL_CARD_SCALE_MOTION_DURATION_MS = 680;
+export const CAROUSEL_CARD_EMPHASIS_MOTION_DURATION_MS = 420;
+export const CAROUSEL_CUE_MOTION_DURATION_MS = 280;
+/** Belt + card scale — calm glide. */
 export const CAROUSEL_MOTION_EASE_CSS = "cubic-bezier(0.22,1,0.36,1)";
+/** Opacity/filter/shadow/cue — front-loaded so focus reads early in the slide. */
+export const CAROUSEL_EMPHASIS_MOTION_EASE_CSS = "cubic-bezier(0.35,0.95,0.45,1)";
 
 /** Tailwind-safe motion classes (full literals for JIT scanning). */
 export const CAROUSEL_DESKTOP_BELT_MOTION_CLASS =
@@ -35,8 +39,25 @@ export const CAROUSEL_MOBILE_BELT_MOTION_CLASS =
   "transition-transform duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
 export const CAROUSEL_CARD_MOTION_CLASS =
   "transition-[transform,opacity,filter,box-shadow] duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
+export const CAROUSEL_CARD_SCALE_MOTION_CLASS =
+  "transition-transform duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+export const CAROUSEL_CARD_EMPHASIS_MOTION_CLASS =
+  "transition-[opacity,filter,box-shadow] duration-[420ms] ease-[cubic-bezier(0.35,0.95,0.45,1)] motion-reduce:transition-none";
 export const CAROUSEL_CUE_MOTION_CLASS =
-  "transition-[opacity,transform,background] duration-[440ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+  "transition-[opacity,transform,background] duration-[280ms] ease-[cubic-bezier(0.35,0.95,0.45,1)] motion-reduce:transition-none";
+
+export const CAROUSEL_DESKTOP_FOCUSED_SCALE = 1.2;
+export const CAROUSEL_DESKTOP_SIDE_SCALE = 0.8;
+export const CAROUSEL_DESKTOP_SIDE_OPACITY = 0.46;
+export const CAROUSEL_DESKTOP_SIDE_SATURATE = 0.82;
+export const CAROUSEL_DESKTOP_FOCUSED_SHADOW =
+  "0 40px 110px rgba(20, 60, 48, 0.22), 0 12px 32px rgba(28, 42, 61, 0.14)";
+export const CAROUSEL_DESKTOP_SIDE_SHADOW =
+  "0 4px 6px -1px rgba(28, 42, 61, 0.1), 0 2px 4px -2px rgba(28, 42, 61, 0.1)";
+export const CAROUSEL_DESKTOP_FOCUSED_FILTER =
+  "saturate(1) drop-shadow(0 28px 56px rgba(20, 60, 48, 0.22))";
+export const CAROUSEL_DESKTOP_SIDE_FILTER =
+  "saturate(0.82) drop-shadow(0 4px 10px rgba(28, 42, 61, 0.12))";
 
 export function getDefaultCarouselFocusIndex(
   items: readonly { slug: string }[],

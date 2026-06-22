@@ -6,6 +6,15 @@ import { forwardRef } from "react";
 import {
   CAROUSEL_CARD_MOTION_CLASS,
   CAROUSEL_CUE_MOTION_CLASS,
+  CAROUSEL_CARD_EMPHASIS_MOTION_DURATION_MS,
+  CAROUSEL_CARD_SCALE_MOTION_DURATION_MS,
+  CAROUSEL_DESKTOP_FOCUSED_FILTER,
+  CAROUSEL_DESKTOP_FOCUSED_SCALE,
+  CAROUSEL_DESKTOP_SIDE_FILTER,
+  CAROUSEL_DESKTOP_SIDE_OPACITY,
+  CAROUSEL_DESKTOP_SIDE_SCALE,
+  CAROUSEL_EMPHASIS_MOTION_EASE_CSS,
+  CAROUSEL_MOTION_EASE_CSS,
   type HomepageTemplateCarouselItem,
 } from "./template-carousel-utils";
 
@@ -24,8 +33,8 @@ function ViewTemplateCue({ visible }: { visible: boolean }) {
     <span
       className={`inline-flex items-center gap-2 self-start rounded-full border border-white/35 bg-white/15 px-3 py-1.5 text-[11px] font-medium uppercase tracking-wider text-white backdrop-blur-sm ${
         visible
-          ? "opacity-100 translate-y-0 group-hover:bg-white/24"
-          : "opacity-0 translate-y-1.5 pointer-events-none"
+          ? "translate-y-0 opacity-100 group-hover:bg-white/24"
+          : "pointer-events-none translate-y-1 opacity-0"
       } ${CAROUSEL_CUE_MOTION_CLASS}`}
     >
       View template
@@ -61,15 +70,40 @@ export const TemplateCarouselCard = forwardRef<
   ref,
 ) {
   const router = useRouter();
+  const isDesktop = layout === "desktop";
 
-  const transitionClass = prefersReducedMotion ? "" : CAROUSEL_CARD_MOTION_CLASS;
+  const transitionClass = prefersReducedMotion
+    ? ""
+    : isDesktop
+      ? ""
+      : CAROUSEL_CARD_MOTION_CLASS;
 
-  const desktopSurfaceClass =
-    layout === "desktop"
-      ? isFocused
-        ? "z-[5] scale-[1.2] opacity-100 shadow-[0_40px_110px_rgba(20,60,48,0.22),0_12px_32px_rgba(28,42,61,0.14)] saturate-100 motion-reduce:hover:scale-[1.2] hover:scale-[1.225]"
-        : "z-[1] scale-[0.8] opacity-[0.46] saturate-[0.82] shadow-md"
-      : "z-[1] scale-100 opacity-100 saturate-100 shadow-md";
+  const desktopSurfaceClass = isDesktop
+    ? isFocused
+      ? "motion-reduce:hover:scale-[1.2] hover:scale-[1.225]"
+      : ""
+    : "z-[1] scale-100 opacity-100 saturate-100 shadow-md";
+
+  const desktopFocusStyle = isDesktop
+    ? {
+        transform: `scale(${isFocused ? CAROUSEL_DESKTOP_FOCUSED_SCALE : CAROUSEL_DESKTOP_SIDE_SCALE})`,
+        opacity: isFocused ? 1 : CAROUSEL_DESKTOP_SIDE_OPACITY,
+        filter: isFocused
+          ? CAROUSEL_DESKTOP_FOCUSED_FILTER
+          : CAROUSEL_DESKTOP_SIDE_FILTER,
+        boxShadow: "none",
+        zIndex: isFocused ? 5 : 1,
+        ...(prefersReducedMotion
+          ? {}
+          : {
+              transition: [
+                `transform ${CAROUSEL_CARD_SCALE_MOTION_DURATION_MS}ms ${CAROUSEL_MOTION_EASE_CSS}`,
+                `opacity ${CAROUSEL_CARD_EMPHASIS_MOTION_DURATION_MS}ms ${CAROUSEL_EMPHASIS_MOTION_EASE_CSS}`,
+                `filter ${CAROUSEL_CARD_EMPHASIS_MOTION_DURATION_MS}ms ${CAROUSEL_EMPHASIS_MOTION_EASE_CSS}`,
+              ].join(", "),
+            }),
+      }
+    : undefined;
 
   const sizeClass =
     layout === "mobile"
@@ -95,11 +129,12 @@ export const TemplateCarouselCard = forwardRef<
       tabIndex={isTabReachable ? 0 : -1}
       aria-hidden={isTabReachable ? undefined : true}
       aria-label={`${item.name} template — open showroom preview`}
-      style={
-        layout === "mobile" && mobileCardWidth
+      style={{
+        ...(layout === "mobile" && mobileCardWidth
           ? { width: mobileCardWidth }
-          : undefined
-      }
+          : undefined),
+        ...desktopFocusStyle,
+      }}
       className={`group relative isolate block origin-center overflow-hidden rounded-[22px] bg-muted text-white no-underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-5 focus-visible:outline-[oklch(51%_0.13_168)] ${sizeClass} ${transitionClass} ${desktopSurfaceClass} ${
         !isFocused && isTabReachable ? "focus-visible:opacity-85" : ""
       }`}
