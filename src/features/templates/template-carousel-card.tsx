@@ -78,10 +78,8 @@ export const TemplateCarouselCard = forwardRef<
       ? ""
       : CAROUSEL_CARD_MOTION_CLASS;
 
-  const desktopSurfaceClass = isDesktop
-    ? isFocused
-      ? "motion-reduce:hover:scale-[1.2] hover:scale-[1.225]"
-      : ""
+  const surfaceClass = isDesktop
+    ? ""
     : "z-[1] scale-100 opacity-100 saturate-100 shadow-md";
 
   const desktopFocusStyle = isDesktop
@@ -135,7 +133,7 @@ export const TemplateCarouselCard = forwardRef<
           : undefined),
         ...desktopFocusStyle,
       }}
-      className={`group relative isolate block origin-center overflow-hidden rounded-[22px] bg-muted text-white no-underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-5 focus-visible:outline-[oklch(51%_0.13_168)] ${sizeClass} ${transitionClass} ${desktopSurfaceClass} ${
+      className={`group relative isolate block origin-center overflow-hidden rounded-[22px] bg-muted text-white no-underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-5 focus-visible:outline-[oklch(51%_0.13_168)] ${sizeClass} ${transitionClass} ${surfaceClass} ${
         !isFocused && isTabReachable ? "focus-visible:opacity-85" : ""
       }`}
     >

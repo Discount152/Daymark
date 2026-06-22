@@ -8,6 +8,7 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 
 ### Changed
 - Homepage template carousel — desktop card focus uses split motion timing (680ms scale/belt, 420ms opacity/filter emphasis, 280ms cue) with inline transform/opacity/filter so emphasis ramps during the slide instead of after it; removed delayed `visualFocusIndex` sync.
+- Homepage template carousel — removed hover scale on focused desktop cards; carousel-state scale only (no extra zoom on hover or keyboard focus).
 
 ### Reverted
 - Squarespace-inspired slot-based desktop carousel attempt (`00d5399`) — layout rejected; restored track-translate belt.
