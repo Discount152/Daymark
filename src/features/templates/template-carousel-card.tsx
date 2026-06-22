@@ -1,70 +1,164 @@
 import Link from "next/link";
+
+import { forwardRef } from "react";
+
 import type { HomepageTemplateCarouselItem } from "./template-carousel-utils";
-import { TemplateGalleryCardPreview } from "./template-gallery-card-preview";
+
+
 
 type TemplateCarouselCardProps = {
+
   item: HomepageTemplateCarouselItem;
-  position: "left" | "center" | "right";
+
   isFocused: boolean;
+
+  onFocusRequest: () => void;
+
+  prefersReducedMotion: boolean;
+
 };
 
-export function TemplateCarouselCard({
-  item,
-  position,
-  isFocused,
-}: TemplateCarouselCardProps) {
-  const positionClass =
-    position === "center"
-      ? "z-20 scale-100 opacity-100 shadow-lg"
-      : "z-10 scale-[0.88] opacity-80 shadow-sm motion-safe:blur-[0.2px]";
 
-  return (
-    <article
-      className={`relative flex h-full min-h-[22rem] flex-col overflow-hidden rounded-2xl border border-border bg-background transition-[transform,opacity,box-shadow] duration-300 ease-out motion-reduce:transition-none sm:min-h-[26rem] ${positionClass} ${
-        isFocused ? "border-foreground/20" : "border-border/80"
-      }`}
-      aria-hidden={!isFocused}
+
+export const TemplateCarouselCard = forwardRef<
+
+  HTMLDivElement,
+
+  TemplateCarouselCardProps
+
+>(function TemplateCarouselCard(
+
+  { item, isFocused, onFocusRequest, prefersReducedMotion },
+
+  ref,
+
+) {
+
+  const transitionClass = prefersReducedMotion
+
+    ? ""
+
+    : "transition-[transform,opacity,filter,box-shadow] duration-[540ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
+
+
+
+  const surfaceClass = isFocused
+
+    ? "z-[5] scale-[1.2] opacity-100 shadow-[0_40px_110px_rgba(20,60,48,0.22),0_12px_32px_rgba(28,42,61,0.14)] saturate-100"
+
+    : "z-[1] scale-[0.8] opacity-[0.46] saturate-[0.82] shadow-md";
+
+
+
+  const cardShell = (
+
+    <div
+
+      className={`relative aspect-[4/5] w-[clamp(232px,24vw,320px)] max-sm:w-[min(100%,320px)] shrink-0 overflow-hidden rounded-[22px] bg-muted ${transitionClass} ${surfaceClass}`}
+
     >
-      <Link
-        href={item.showroomPath}
-        className="group absolute inset-0 z-0"
-        aria-label={`Preview ${item.name} template direction`}
-        tabIndex={isFocused ? 0 : -1}
+
+      {/* eslint-disable-next-line @next/next/no-img-element -- static public JPEG previews with explicit dimensions */}
+      <img
+
+        src={item.previewSrc}
+
+        alt={item.previewAlt}
+
+        width={item.previewWidth}
+
+        height={item.previewHeight}
+
+        loading={isFocused ? "eager" : "lazy"}
+
+        decoding="async"
+
+        draggable={false}
+
+        className="absolute inset-0 size-full object-cover"
+
       />
 
-      <div className="relative z-[1] flex min-h-0 flex-1 flex-col pointer-events-none">
-        <div className="min-h-0 flex-1 overflow-hidden">
-          <TemplateGalleryCardPreview item={item} />
+      <div
+
+        aria-hidden
+
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(8,22,30,0.78)] via-[rgba(8,22,30,0.3)] to-transparent"
+
+      />
+
+      {isFocused ? (
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] px-[22px] pb-5 pt-8">
+
+          <p className="text-lg font-semibold leading-tight tracking-tight text-white drop-shadow-sm">
+
+            {item.name}
+
+          </p>
+
         </div>
 
-        <div className="pointer-events-auto space-y-3 bg-gradient-to-t from-background via-background/95 to-transparent p-4 pt-8 sm:p-5">
-          <div className="space-y-1">
-            <h3 className="text-base font-semibold text-foreground sm:text-lg">
-              {item.name}
-            </h3>
-            <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-              {item.summary}
-            </p>
-          </div>
+      ) : null}
 
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <Link
-              href={item.showroomPath}
-              className="inline-flex min-h-10 items-center justify-center rounded-full border border-border bg-background/90 px-4 text-sm font-medium text-foreground transition hover:border-foreground/30"
-              tabIndex={isFocused ? 0 : -1}
-            >
-              Preview this template
-            </Link>
-            <Link
-              href={item.useTemplatePath}
-              className="inline-flex min-h-10 items-center justify-center rounded-full bg-foreground px-4 text-sm font-medium text-background transition hover:opacity-90"
-              tabIndex={isFocused ? 0 : -1}
-            >
-              Use this template
-            </Link>
-          </div>
-        </div>
-      </div>
-    </article>
+    </div>
+
   );
-}
+
+
+
+  if (isFocused) {
+
+    return (
+
+      <div ref={ref} className="relative shrink-0">
+
+        <Link
+
+          href={item.showroomPath}
+
+          className={`group block rounded-[22px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[oklch(51%_0.13_168)] ${transitionClass}`}
+
+          aria-label={`${item.name} template — open showroom preview`}
+
+        >
+
+          {cardShell}
+
+        </Link>
+
+      </div>
+
+    );
+
+  }
+
+
+
+  return (
+
+    <div ref={ref} className="relative shrink-0">
+
+      <button
+
+        type="button"
+
+        onClick={onFocusRequest}
+
+        className={`block rounded-[22px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[oklch(51%_0.13_168)] ${transitionClass}`}
+
+        aria-label={`Show ${item.name} template`}
+
+      >
+
+        {cardShell}
+
+      </button>
+
+    </div>
+
+  );
+
+});
+
+
