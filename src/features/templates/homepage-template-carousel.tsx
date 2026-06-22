@@ -697,20 +697,23 @@ export function HomepageTemplateCarousel({
       className="af-marketing-section-tight border-b border-border bg-background py-12 sm:py-16"
       aria-labelledby={`${id}-title`}
     >
-      <Container size="marketing" className="space-y-8">
-        <div className="space-y-4">
-          <p className="af-marketing-kicker">{kicker}</p>
-          <h2
-            id={`${id}-title`}
-            className="af-marketing-display-flow max-w-[18ch] text-balance font-semibold text-foreground"
-          >
-            {title}
-          </h2>
-          <p className="af-marketing-section-copy max-w-3xl text-muted-foreground">
-            {description}
-          </p>
-        </div>
+      <Container size="marketing" className="space-y-4">
+        <p className="af-marketing-kicker">{kicker}</p>
+        <h2
+          id={`${id}-title`}
+          className="af-marketing-display-flow max-w-[18ch] text-balance font-semibold text-foreground"
+        >
+          {title}
+        </h2>
+        <p className="af-marketing-section-copy max-w-3xl text-muted-foreground">
+          {description}
+        </p>
+      </Container>
 
+      <div
+        className="mx-auto mt-8 w-[min(1180px,calc(100%-2rem))]"
+        data-carousel-stage-root
+      >
         {isMobile ? (
           <MobileCarouselBelt
             items={items}
@@ -728,8 +731,7 @@ export function HomepageTemplateCarousel({
             controls={controls}
           />
         )}
-
-      </Container>
+      </div>
     </section>
   );
 }
