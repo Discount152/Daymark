@@ -16,6 +16,15 @@ export const CAROUSEL_SWIPE_THRESHOLD_PX = 50;
 export const CAROUSEL_SWIPE_AXIS_LOCK_PX = 6;
 export const CAROUSEL_MOBILE_CARD_GAP_PX = 16;
 export const CAROUSEL_DESKTOP_BREAKPOINT_PX = 768;
+/** Matches Open Design demo default (`START = 2`). */
+export const CAROUSEL_DEFAULT_FOCUS_SLUG = "local-storefront";
+
+export function getDefaultCarouselFocusIndex(
+  items: readonly { slug: string }[],
+): number {
+  const index = items.findIndex((item) => item.slug === CAROUSEL_DEFAULT_FOCUS_SLUG);
+  return index >= 0 ? index : 0;
+}
 
 export function clampCarouselIndex(index: number, total: number): number {
   if (total <= 0) {
@@ -81,9 +90,21 @@ export function isHorizontalSwipeIntent(
   return Math.abs(deltaX) > axisLock && Math.abs(deltaX) > Math.abs(deltaY);
 }
 
-/** Completed swipe gestures must suppress the trailing click on card links. */
-export function shouldSuppressClickAfterSwipe(didSwipe: boolean): boolean {
-  return didSwipe;
+/**
+ * Suppress trailing clicks only after a completed horizontal swipe that met
+ * the movement threshold — not after small jitter or normal card clicks.
+ */
+export function shouldSuppressClickAfterSwipe(
+  didSwipe: boolean,
+  deltaX: number,
+  deltaY: number,
+  threshold = CAROUSEL_SWIPE_THRESHOLD_PX,
+): boolean {
+  return (
+    didSwipe &&
+    Math.abs(deltaX) > threshold &&
+    Math.abs(deltaX) > Math.abs(deltaY)
+  );
 }
 
 export function resolveCarouselSwipeGesture(
@@ -91,10 +112,36 @@ export function resolveCarouselSwipeGesture(
   deltaY: number,
   didSwipe: boolean,
 ): { swipeDelta: -1 | 0 | 1; suppressNextClick: boolean } {
+  const swipeDelta = didSwipe ? getHorizontalSwipeDelta(deltaX, deltaY) : 0;
+
   return {
-    swipeDelta: didSwipe ? getHorizontalSwipeDelta(deltaX, deltaY) : 0,
-    suppressNextClick: shouldSuppressClickAfterSwipe(didSwipe),
+    swipeDelta,
+    suppressNextClick: shouldSuppressClickAfterSwipe(didSwipe, deltaX, deltaY),
   };
+}
+
+/** Mouse clicks on card links are navigation/recenter — not belt drag starts. */
+export function isCarouselCardLinkTarget(target: EventTarget | null): boolean {
+  if (!target || typeof target !== "object" || !("closest" in target)) {
+    return false;
+  }
+
+  const element = target as Element;
+  return typeof element.closest === "function" && Boolean(element.closest("a[href]"));
+}
+
+export function shouldStartCarouselPointerDrag(
+  event: Pick<PointerEvent, "pointerType" | "button" | "target">,
+): boolean {
+  if (event.pointerType === "mouse" && event.button !== 0) {
+    return false;
+  }
+
+  if (event.pointerType === "mouse" && isCarouselCardLinkTarget(event.target)) {
+    return false;
+  }
+
+  return true;
 }
 
 export function buildHomepageTemplateCarouselItems(

@@ -13,10 +13,12 @@ import {
   CAROUSEL_DESKTOP_BREAKPOINT_PX,
   clampCarouselIndex,
   getCarouselTranslateX,
+  getDefaultCarouselFocusIndex,
   getMobileCarouselTranslateX,
   isCarouselCardTabReachable,
   isHorizontalSwipeIntent,
   resolveCarouselSwipeGesture,
+  shouldStartCarouselPointerDrag,
   stepCarouselIndex,
   type HomepageTemplateCarouselItem,
 } from "./template-carousel-utils";
@@ -158,7 +160,9 @@ function DesktopCarouselBelt({
   });
   const draggingRef = useRef(false);
   const suppressNextClickRef = useRef(false);
+  const hasCenteredRef = useRef(false);
   const [translateX, setTranslateX] = useState(0);
+  const [isTrackReady, setIsTrackReady] = useState(false);
 
   const recenterTrack = useCallback(
     (animate: boolean) => {
@@ -174,7 +178,10 @@ function DesktopCarouselBelt({
         activeCard.offsetWidth,
       );
 
-      if (!animate || prefersReducedMotion) {
+      const shouldAnimate =
+        animate && hasCenteredRef.current && !prefersReducedMotion;
+
+      if (!shouldAnimate) {
         const track = trackRef.current;
         if (track) {
           track.style.transition = "none";
@@ -184,11 +191,15 @@ function DesktopCarouselBelt({
           if (track) {
             track.style.transition = "";
           }
+          setIsTrackReady(true);
         });
+        hasCenteredRef.current = true;
         return;
       }
 
       setTranslateX(nextX);
+      hasCenteredRef.current = true;
+      setIsTrackReady(true);
     },
     [focusIndex, prefersReducedMotion],
   );
@@ -211,18 +222,15 @@ function DesktopCarouselBelt({
   }, [recenterTrack]);
 
   const goToIndex = useCallback(
-    (index: number, animate = true) => {
+    (index: number) => {
       setFocusIndex(clampCarouselIndex(index, items.length));
-      if (!animate || prefersReducedMotion) {
-        requestAnimationFrame(() => recenterTrack(false));
-      }
     },
-    [items.length, prefersReducedMotion, recenterTrack, setFocusIndex],
+    [items.length, setFocusIndex],
   );
 
   const handlePointerDown = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
-      if (event.pointerType === "mouse" && event.button !== 0) {
+      if (!shouldStartCarouselPointerDrag(event.nativeEvent)) {
         return;
       }
 
@@ -320,59 +328,63 @@ function DesktopCarouselBelt({
 
   return (
     <div
-      className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-[18px] pb-[22px] pt-[34px]"
+      className="relative mx-auto w-full"
       role="group"
       aria-roledescription="carousel"
       aria-label="Template starting points"
       tabIndex={0}
       onKeyDown={controls.onKeyDown}
     >
-      <CarouselArrow
-        direction="previous"
-        disabled={controls.isAtStart}
-        onClick={controls.onPrevious}
-      />
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-[18px] pb-[22px] pt-[34px]">
+        <CarouselArrow
+          direction="previous"
+          disabled={controls.isAtStart}
+          onClick={controls.onPrevious}
+        />
 
-      <div
-        ref={viewportRef}
-        className="relative overflow-hidden touch-pan-y pb-[46px] pt-10 [mask-image:linear-gradient(90deg,transparent,black_9%,black_91%,transparent)]"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={(event) => finishSwipe(event.clientX, event.clientY)}
-        onPointerCancel={(event) => finishSwipe(event.clientX, event.clientY)}
-        onClickCapture={handleClickCapture}
-      >
         <div
-          ref={trackRef}
-          className={`flex w-max items-center gap-[30px] will-change-transform ${
-            prefersReducedMotion
-              ? ""
-              : "transition-transform duration-[540ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-          }`}
-          style={{ transform: `translateX(${translateX}px)` }}
+          ref={viewportRef}
+          className="relative overflow-hidden touch-pan-y pb-[46px] pt-10 [mask-image:linear-gradient(90deg,transparent,black_9%,black_91%,transparent)]"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={(event) => finishSwipe(event.clientX, event.clientY)}
+          onPointerCancel={(event) => finishSwipe(event.clientX, event.clientY)}
+          onClickCapture={handleClickCapture}
         >
-          {items.map((item, index) => (
-            <TemplateCarouselCard
-              key={item.slug}
-              ref={(node) => {
-                cardRefs.current[index] = node;
-              }}
-              item={item}
-              isFocused={index === focusIndex}
-              isTabReachable={isCarouselCardTabReachable(index, focusIndex)}
-              onRecenter={() => goToIndex(index)}
-              prefersReducedMotion={prefersReducedMotion}
-              layout="desktop"
-            />
-          ))}
+          <div
+            ref={trackRef}
+            className={`flex w-max items-center gap-[30px] will-change-transform motion-reduce:transition-none ${
+              isTrackReady ? "opacity-100" : "opacity-0"
+            } ${
+              prefersReducedMotion
+                ? ""
+                : "transition-[transform,opacity] duration-[540ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            }`}
+            style={{ transform: `translateX(${translateX}px)` }}
+          >
+            {items.map((item, index) => (
+              <TemplateCarouselCard
+                key={item.slug}
+                ref={(node) => {
+                  cardRefs.current[index] = node;
+                }}
+                item={item}
+                isFocused={index === focusIndex}
+                isTabReachable={isCarouselCardTabReachable(index, focusIndex)}
+                onRecenter={() => goToIndex(index)}
+                prefersReducedMotion={prefersReducedMotion}
+                layout="desktop"
+              />
+            ))}
+          </div>
         </div>
-      </div>
 
-      <CarouselArrow
-        direction="next"
-        disabled={controls.isAtEnd}
-        onClick={controls.onNext}
-      />
+        <CarouselArrow
+          direction="next"
+          disabled={controls.isAtEnd}
+          onClick={controls.onNext}
+        />
+      </div>
 
       <p className="sr-only" aria-live="polite">
         Template {controls.focusIndex + 1} of {controls.itemCount}:{" "}
@@ -464,7 +476,7 @@ function MobileCarouselBelt({
 
   const handlePointerDown = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
-      if (event.pointerType === "mouse" && event.button !== 0) {
+      if (!shouldStartCarouselPointerDrag(event.nativeEvent)) {
         return;
       }
 
@@ -632,7 +644,8 @@ export function HomepageTemplateCarousel({
   description,
   items,
 }: HomepageTemplateCarouselProps) {
-  const [focusIndex, setFocusIndex] = useState(0);
+  const defaultFocusIndex = getDefaultCarouselFocusIndex(items);
+  const [focusIndex, setFocusIndex] = useState(defaultFocusIndex);
   const prefersReducedMotion = usePrefersReducedMotion();
   const isMobile = useMobileCarouselLayout();
 

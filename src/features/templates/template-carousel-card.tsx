@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { forwardRef } from "react";
 import type { HomepageTemplateCarouselItem } from "./template-carousel-utils";
 
@@ -53,6 +56,8 @@ export const TemplateCarouselCard = forwardRef<
   },
   ref,
 ) {
+  const router = useRouter();
+
   const transitionClass = prefersReducedMotion
     ? ""
     : "transition-[transform,opacity,filter,box-shadow] duration-[540ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
@@ -73,7 +78,11 @@ export const TemplateCarouselCard = forwardRef<
     if (!isFocused) {
       event.preventDefault();
       onRecenter();
+      return;
     }
+
+    event.preventDefault();
+    router.push(item.showroomPath);
   };
 
   return (
@@ -89,7 +98,7 @@ export const TemplateCarouselCard = forwardRef<
           ? { width: mobileCardWidth }
           : undefined
       }
-      className={`group relative isolate block overflow-hidden rounded-[22px] bg-muted text-white no-underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-5 focus-visible:outline-[oklch(51%_0.13_168)] ${sizeClass} ${transitionClass} ${desktopSurfaceClass} ${
+      className={`group relative isolate block origin-center overflow-hidden rounded-[22px] bg-muted text-white no-underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-5 focus-visible:outline-[oklch(51%_0.13_168)] ${sizeClass} ${transitionClass} ${desktopSurfaceClass} ${
         !isFocused && isTabReachable ? "focus-visible:opacity-85" : ""
       }`}
     >

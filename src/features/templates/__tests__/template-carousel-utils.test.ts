@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
 import {
   buildHomepageTemplateCarouselItems,
+  CAROUSEL_DEFAULT_FOCUS_SLUG,
   clampCarouselIndex,
   getCarouselTranslateX,
+  getDefaultCarouselFocusIndex,
   getHorizontalSwipeDelta,
   getMobileCarouselTranslateX,
   isCarouselCardTabReachable,
   isHorizontalSwipeIntent,
   resolveCarouselSwipeGesture,
+  isCarouselCardLinkTarget,
+  shouldStartCarouselPointerDrag,
   shouldSuppressClickAfterSwipe,
   stepCarouselIndex,
 } from "../template-carousel-utils";
@@ -36,6 +40,13 @@ describe("template carousel utils", () => {
         /^\/app\/sites\/new\?template=[^&]+$/,
       );
     }
+  });
+
+  it("defaults focus to the Open Design starting template", () => {
+    expect(getDefaultCarouselFocusIndex(items)).toBe(2);
+    expect(items[getDefaultCarouselFocusIndex(items)]?.slug).toBe(
+      CAROUSEL_DEFAULT_FOCUS_SLUG,
+    );
   });
 
   it("clamps carousel indexes at the ends instead of wrapping", () => {
@@ -72,9 +83,10 @@ describe("template carousel utils", () => {
     expect(getHorizontalSwipeDelta(20, 4)).toBe(0);
   });
 
-  it("suppresses trailing clicks after completed swipe gestures", () => {
-    expect(shouldSuppressClickAfterSwipe(true)).toBe(true);
-    expect(shouldSuppressClickAfterSwipe(false)).toBe(false);
+  it("suppresses trailing clicks only after threshold-meeting swipes", () => {
+    expect(shouldSuppressClickAfterSwipe(true, -80, 4)).toBe(true);
+    expect(shouldSuppressClickAfterSwipe(true, -12, 4)).toBe(false);
+    expect(shouldSuppressClickAfterSwipe(false, 0, 0)).toBe(false);
 
     expect(
       resolveCarouselSwipeGesture(-80, 4, true).suppressNextClick,
@@ -82,10 +94,33 @@ describe("template carousel utils", () => {
     expect(resolveCarouselSwipeGesture(-80, 4, true).swipeDelta).toBe(1);
     expect(
       resolveCarouselSwipeGesture(-12, 4, true).suppressNextClick,
-    ).toBe(true);
+    ).toBe(false);
     expect(resolveCarouselSwipeGesture(-12, 4, true).swipeDelta).toBe(0);
     expect(
       resolveCarouselSwipeGesture(0, 0, false).suppressNextClick,
     ).toBe(false);
+  });
+
+  it("skips mouse pointer drag when the target is a card link", () => {
+    const linkTarget = {
+      closest: (selector: string) => (selector === "a[href]" ? linkTarget : null),
+    } as unknown as Element;
+
+    expect(isCarouselCardLinkTarget(linkTarget)).toBe(true);
+    expect(
+      shouldStartCarouselPointerDrag({
+        pointerType: "mouse",
+        button: 0,
+        target: linkTarget,
+      }),
+    ).toBe(false);
+
+    expect(
+      shouldStartCarouselPointerDrag({
+        pointerType: "touch",
+        button: 0,
+        target: linkTarget,
+      }),
+    ).toBe(true);
   });
 });
