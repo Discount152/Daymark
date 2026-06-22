@@ -19,6 +19,26 @@ export const CAROUSEL_DESKTOP_BREAKPOINT_PX = 768;
 /** Matches Open Design demo default (`START = 2`). */
 export const CAROUSEL_DEFAULT_FOCUS_SLUG = "local-storefront";
 
+/**
+ * Premium belt/card motion — tuned slower than Open Design 540ms baseline per
+ * product-owner feedback (680–760ms, deliberate ease-out).
+ */
+export const CAROUSEL_BELT_MOTION_DURATION_MS = 720;
+export const CAROUSEL_MOBILE_BELT_MOTION_DURATION_MS = 680;
+export const CAROUSEL_CARD_MOTION_DURATION_MS = 720;
+export const CAROUSEL_CUE_MOTION_DURATION_MS = 480;
+export const CAROUSEL_MOTION_EASE_CSS = "cubic-bezier(0.18,1,0.32,1)";
+
+/** Tailwind-safe motion classes (full literals for JIT scanning). */
+export const CAROUSEL_DESKTOP_BELT_MOTION_CLASS =
+  "transition-[transform,opacity] duration-[720ms] ease-[cubic-bezier(0.18,1,0.32,1)]";
+export const CAROUSEL_MOBILE_BELT_MOTION_CLASS =
+  "transition-transform duration-[680ms] ease-[cubic-bezier(0.18,1,0.32,1)]";
+export const CAROUSEL_CARD_MOTION_CLASS =
+  "transition-[transform,opacity,filter,box-shadow] duration-[720ms] ease-[cubic-bezier(0.18,1,0.32,1)]";
+export const CAROUSEL_CUE_MOTION_CLASS =
+  "transition-[opacity,transform,background] duration-[480ms] ease-[cubic-bezier(0.18,1,0.32,1)] motion-reduce:transition-none";
+
 export function getDefaultCarouselFocusIndex(
   items: readonly { slug: string }[],
 ): number {

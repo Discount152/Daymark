@@ -11,6 +11,8 @@ import { Container } from "@atlasfront/core/components/layout/container";
 import { TemplateCarouselCard } from "./template-carousel-card";
 import {
   CAROUSEL_DESKTOP_BREAKPOINT_PX,
+  CAROUSEL_DESKTOP_BELT_MOTION_CLASS,
+  CAROUSEL_MOBILE_BELT_MOTION_CLASS,
   clampCarouselIndex,
   getCarouselTranslateX,
   getDefaultCarouselFocusIndex,
@@ -356,9 +358,7 @@ function DesktopCarouselBelt({
             className={`flex w-max items-center gap-[30px] will-change-transform motion-reduce:transition-none ${
               isTrackReady ? "opacity-100" : "opacity-0"
             } ${
-              prefersReducedMotion
-                ? ""
-                : "transition-[transform,opacity] duration-[540ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+              prefersReducedMotion ? "" : CAROUSEL_DESKTOP_BELT_MOTION_CLASS
             }`}
             style={{ transform: `translateX(${translateX}px)` }}
           >
@@ -593,9 +593,7 @@ function MobileCarouselBelt({
         <div
           ref={trackRef}
           className={`flex h-full min-h-[320px] items-stretch gap-4 will-change-transform ${
-            prefersReducedMotion
-              ? ""
-              : "transition-transform duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            prefersReducedMotion ? "" : CAROUSEL_MOBILE_BELT_MOTION_CLASS
           }`}
           style={{ transform: `translateX(${translateX}px)` }}
         >

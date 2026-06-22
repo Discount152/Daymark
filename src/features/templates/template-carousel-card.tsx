@@ -3,7 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { forwardRef } from "react";
-import type { HomepageTemplateCarouselItem } from "./template-carousel-utils";
+import {
+  CAROUSEL_CARD_MOTION_CLASS,
+  CAROUSEL_CUE_MOTION_CLASS,
+  type HomepageTemplateCarouselItem,
+} from "./template-carousel-utils";
 
 type TemplateCarouselCardProps = {
   item: HomepageTemplateCarouselItem;
@@ -22,7 +26,7 @@ function ViewTemplateCue({ visible }: { visible: boolean }) {
         visible
           ? "opacity-100 translate-y-0 group-hover:bg-white/24"
           : "opacity-0 translate-y-1.5 pointer-events-none"
-      } transition-[opacity,transform,background] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none`}
+      } ${CAROUSEL_CUE_MOTION_CLASS}`}
     >
       View template
       <svg
@@ -58,9 +62,7 @@ export const TemplateCarouselCard = forwardRef<
 ) {
   const router = useRouter();
 
-  const transitionClass = prefersReducedMotion
-    ? ""
-    : "transition-[transform,opacity,filter,box-shadow] duration-[540ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
+  const transitionClass = prefersReducedMotion ? "" : CAROUSEL_CARD_MOTION_CLASS;
 
   const desktopSurfaceClass =
     layout === "desktop"
