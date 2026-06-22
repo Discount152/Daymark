@@ -10,6 +10,7 @@ import {
 import { Container } from "@atlasfront/core/components/layout/container";
 import { TemplateCarouselCard } from "./template-carousel-card";
 import {
+  applyCarouselTrackTranslate,
   CAROUSEL_DESKTOP_BREAKPOINT_PX,
   CAROUSEL_DESKTOP_BELT_MOTION_CLASS,
   CAROUSEL_MOBILE_BELT_MOTION_CLASS,
@@ -163,14 +164,16 @@ function DesktopCarouselBelt({
   const draggingRef = useRef(false);
   const suppressNextClickRef = useRef(false);
   const hasCenteredRef = useRef(false);
-  const [translateX, setTranslateX] = useState(0);
+  const baseXRef = useRef(0);
+  const viewportWidthRef = useRef(0);
   const [isTrackReady, setIsTrackReady] = useState(false);
 
-  const recenterTrack = useCallback(
+  const centerTrack = useCallback(
     (animate: boolean) => {
       const viewport = viewportRef.current;
+      const track = trackRef.current;
       const activeCard = cardRefs.current[focusIndex];
-      if (!viewport || !activeCard) {
+      if (!viewport || !track || !activeCard) {
         return;
       }
 
@@ -180,26 +183,12 @@ function DesktopCarouselBelt({
         activeCard.offsetWidth,
       );
 
+      baseXRef.current = nextX;
+
       const shouldAnimate =
-        animate && hasCenteredRef.current && !prefersReducedMotion;
+        animate !== false && hasCenteredRef.current && !prefersReducedMotion;
 
-      if (!shouldAnimate) {
-        const track = trackRef.current;
-        if (track) {
-          track.style.transition = "none";
-        }
-        setTranslateX(nextX);
-        requestAnimationFrame(() => {
-          if (track) {
-            track.style.transition = "";
-          }
-          setIsTrackReady(true);
-        });
-        hasCenteredRef.current = true;
-        return;
-      }
-
-      setTranslateX(nextX);
+      applyCarouselTrackTranslate(track, nextX, shouldAnimate);
       hasCenteredRef.current = true;
       setIsTrackReady(true);
     },
@@ -207,8 +196,8 @@ function DesktopCarouselBelt({
   );
 
   useLayoutEffect(() => {
-    recenterTrack(true);
-  }, [focusIndex, items.length, recenterTrack]);
+    centerTrack(true);
+  }, [focusIndex, items.length, centerTrack]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -216,12 +205,24 @@ function DesktopCarouselBelt({
       return;
     }
 
-    const observer = new ResizeObserver(() => {
-      recenterTrack(false);
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) {
+        return;
+      }
+
+      const nextWidth = Math.round(entry.contentRect.width);
+      if (nextWidth === viewportWidthRef.current) {
+        return;
+      }
+
+      viewportWidthRef.current = nextWidth;
+      centerTrack(false);
     });
+    viewportWidthRef.current = Math.round(viewport.clientWidth);
     observer.observe(viewport);
     return () => observer.disconnect();
-  }, [recenterTrack]);
+  }, [centerTrack]);
 
   const goToIndex = useCallback(
     (index: number) => {
@@ -240,7 +241,7 @@ function DesktopCarouselBelt({
       dragStartRef.current = {
         x: event.clientX,
         y: event.clientY,
-        baseX: translateX,
+        baseX: baseXRef.current,
         didSwipe: false,
       };
 
@@ -255,7 +256,7 @@ function DesktopCarouselBelt({
         /* pointer capture may fail in some browsers */
       }
     },
-    [translateX],
+    [],
   );
 
   const handlePointerMove = useCallback(
@@ -275,7 +276,10 @@ function DesktopCarouselBelt({
       }
 
       if (dragStartRef.current.didSwipe) {
-        setTranslateX(dragStartRef.current.baseX + dx);
+        const track = trackRef.current;
+        if (track) {
+          track.style.transform = `translateX(${dragStartRef.current.baseX + dx}px)`;
+        }
       }
     },
     [],
@@ -310,9 +314,9 @@ function DesktopCarouselBelt({
         return;
       }
 
-      recenterTrack(!prefersReducedMotion);
+      centerTrack(!prefersReducedMotion);
     },
-    [focusIndex, goToIndex, prefersReducedMotion, recenterTrack],
+    [focusIndex, goToIndex, prefersReducedMotion, centerTrack],
   );
 
   const handleClickCapture = useCallback(
@@ -360,7 +364,6 @@ function DesktopCarouselBelt({
             } ${
               prefersReducedMotion ? "" : CAROUSEL_DESKTOP_BELT_MOTION_CLASS
             }`}
-            style={{ transform: `translateX(${translateX}px)` }}
           >
             {items.map((item, index) => (
               <TemplateCarouselCard
@@ -417,42 +420,36 @@ function MobileCarouselBelt({
   });
   const draggingRef = useRef(false);
   const suppressNextClickRef = useRef(false);
+  const hasCenteredRef = useRef(false);
+  const baseXRef = useRef(0);
+  const viewportWidthRef = useRef(0);
   const [cardWidth, setCardWidth] = useState(0);
-  const [translateX, setTranslateX] = useState(0);
 
-  const syncMobilePosition = useCallback(
+  const moveTrack = useCallback(
     (animate: boolean) => {
       const viewport = viewportRef.current;
-      if (!viewport) {
+      const track = trackRef.current;
+      if (!viewport || !track) {
         return;
       }
 
       const width = viewport.clientWidth;
       setCardWidth(width);
       const nextX = getMobileCarouselTranslateX(focusIndex, width);
+      baseXRef.current = nextX;
 
-      if (!animate || prefersReducedMotion) {
-        const track = trackRef.current;
-        if (track) {
-          track.style.transition = "none";
-        }
-        setTranslateX(nextX);
-        requestAnimationFrame(() => {
-          if (track) {
-            track.style.transition = "";
-          }
-        });
-        return;
-      }
+      const shouldAnimate =
+        animate !== false && hasCenteredRef.current && !prefersReducedMotion;
 
-      setTranslateX(nextX);
+      applyCarouselTrackTranslate(track, nextX, shouldAnimate);
+      hasCenteredRef.current = true;
     },
     [focusIndex, prefersReducedMotion],
   );
 
   useLayoutEffect(() => {
-    syncMobilePosition(true);
-  }, [focusIndex, items.length, syncMobilePosition]);
+    moveTrack(true);
+  }, [focusIndex, items.length, moveTrack]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -460,12 +457,24 @@ function MobileCarouselBelt({
       return;
     }
 
-    const observer = new ResizeObserver(() => {
-      syncMobilePosition(false);
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) {
+        return;
+      }
+
+      const nextWidth = Math.round(entry.contentRect.width);
+      if (nextWidth === viewportWidthRef.current) {
+        return;
+      }
+
+      viewportWidthRef.current = nextWidth;
+      moveTrack(false);
     });
+    viewportWidthRef.current = Math.round(viewport.clientWidth);
     observer.observe(viewport);
     return () => observer.disconnect();
-  }, [syncMobilePosition]);
+  }, [moveTrack]);
 
   const goToIndex = useCallback(
     (index: number) => {
@@ -484,7 +493,7 @@ function MobileCarouselBelt({
       dragStartRef.current = {
         x: event.clientX,
         y: event.clientY,
-        baseX: translateX,
+        baseX: baseXRef.current,
         didSwipe: false,
       };
 
@@ -499,7 +508,7 @@ function MobileCarouselBelt({
         /* pointer capture may fail in some browsers */
       }
     },
-    [translateX],
+    [],
   );
 
   const handlePointerMove = useCallback(
@@ -519,7 +528,10 @@ function MobileCarouselBelt({
       }
 
       if (dragStartRef.current.didSwipe) {
-        setTranslateX(dragStartRef.current.baseX + dx);
+        const track = trackRef.current;
+        if (track) {
+          track.style.transform = `translateX(${dragStartRef.current.baseX + dx}px)`;
+        }
       }
     },
     [],
@@ -554,9 +566,9 @@ function MobileCarouselBelt({
         return;
       }
 
-      syncMobilePosition(!prefersReducedMotion);
+      moveTrack(!prefersReducedMotion);
     },
-    [focusIndex, goToIndex, prefersReducedMotion, syncMobilePosition],
+    [focusIndex, goToIndex, prefersReducedMotion, moveTrack],
   );
 
   const handleClickCapture = useCallback(
@@ -595,7 +607,6 @@ function MobileCarouselBelt({
           className={`flex h-full min-h-[320px] items-stretch gap-4 will-change-transform ${
             prefersReducedMotion ? "" : CAROUSEL_MOBILE_BELT_MOTION_CLASS
           }`}
-          style={{ transform: `translateX(${translateX}px)` }}
         >
           {items.map((item, index) => (
             <TemplateCarouselCard

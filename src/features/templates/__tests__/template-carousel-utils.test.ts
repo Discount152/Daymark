@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  applyCarouselTrackTranslate,
   buildHomepageTemplateCarouselItems,
   CAROUSEL_DEFAULT_FOCUS_SLUG,
   clampCarouselIndex,
@@ -67,6 +68,22 @@ describe("template carousel utils", () => {
 
   it("centers the active desktop card within the viewport", () => {
     expect(getCarouselTranslateX(900, 400, 300)).toBe(-100);
+  });
+
+  it("applies belt translate directly on the track element", () => {
+    const track = {
+      style: {
+        transition: "transform 720ms ease",
+        transform: "",
+      },
+      offsetWidth: 1,
+    } as unknown as HTMLElement;
+
+    applyCarouselTrackTranslate(track, -120, false);
+    expect(track.style.transform).toBe("translateX(-120px)");
+
+    applyCarouselTrackTranslate(track, 40, true);
+    expect(track.style.transform).toBe("translateX(40px)");
   });
 
   it("positions the mobile track by card width and gap", () => {

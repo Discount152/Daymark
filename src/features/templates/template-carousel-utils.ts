@@ -78,6 +78,27 @@ export function getCarouselTranslateX(
   return viewportWidth / 2 - (cardOffsetLeft + cardWidth / 2);
 }
 
+/**
+ * Apply belt translateX directly on the track element — matches Open Design
+ * `center()` so transform updates synchronously before paint (no React state lag).
+ */
+export function applyCarouselTrackTranslate(
+  track: HTMLElement,
+  translateX: number,
+  animate: boolean,
+): void {
+  if (animate === false) {
+    const previousTransition = track.style.transition;
+    track.style.transition = "none";
+    track.style.transform = `translateX(${translateX}px)`;
+    void track.offsetWidth;
+    track.style.transition = previousTransition;
+    return;
+  }
+
+  track.style.transform = `translateX(${translateX}px)`;
+}
+
 export function getMobileCarouselTranslateX(
   focusIndex: number,
   cardWidth: number,
