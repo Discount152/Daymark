@@ -67,7 +67,7 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | --- | ---- |
 | [`sprint-decision-checklist.md`](sprint-decision-checklist.md) | Before every sprint |
 | [`workflow/universal-milestone-contributor-loop-protocol.md`](workflow/universal-milestone-contributor-loop-protocol.md) | **contributor milestone loop (V1)** — project-agnostic long-workflow foundation |
-| [`workflow/daymark-atlasfront-contributor-loop-protocol-v2.md`](workflow/daymark-atlasfront-contributor-loop-protocol-v2.md) | **contributor loop V2 (canonical)** — project-wide operating protocol for all Daymark + AtlasFront work |
+| [`workflow/daymark-atlasfront-contributor-loop-protocol-v2.md`](workflow/daymark-atlasfront-contributor-loop-protocol-v2.md) | **contributor loop V2 + V2.1 (canonical)** — project-wide protocol; §15 Full Milestone Bundle |
 | [`workflow/milestone-packet-template.md`](workflow/milestone-packet-template.md) | Milestone packet template — start every milestone |
 | [`workflow/contributor-milestone-state-template.md`](workflow/contributor-milestone-state-template.md) | `CONTRIBUTOR_MILESTONE_STATE.md` template — persistent loop state |
 | [`workflow/milestone-summary-template.md`](workflow/milestone-summary-template.md) | Final milestone summary template — required completion artifact |

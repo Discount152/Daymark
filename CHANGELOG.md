@@ -7,6 +7,7 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 ## [Unreleased]
 
 ### Added
+- **Milestone Protocol V2.1** — Full Milestone Bundle requirement: embedded external packet, PO checklist, finding resolution rules, and branch stop signals so milestones run as one delegated operation ([`docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md`](docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md) §15).
 - **Daymark + AtlasFront Milestone Protocol V2** — project-wide operating protocol for all future product, framework, coordinated, and ad-hoc contributor milestones ([`docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md`](docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md)).
 
 ### Changed
