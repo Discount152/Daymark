@@ -1,5 +1,9 @@
 /**
  * @vitest-environment happy-dom
+ *
+ * CSS smoke test only — happy-dom does not perform full browser layout, and
+ * injected styles may set overflow-x: hidden. Live 390px browser QA on `/`
+ * (document width 375px, handoff panel in viewport) is the authoritative guard.
  */
 import fs from "node:fs";
 import path from "node:path";
