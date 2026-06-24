@@ -67,7 +67,11 @@ This document defines the **end-to-end customer journey** across all three templ
 
 ## Phase E gate
 
-Phase E planning **complete** (PO accepted 2026-06-24). Implementation plan: [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md). Next milestone: **E0 — Draft profile infrastructure** (required before E1).
+Phase E planning **complete** (PO accepted 2026-06-24). Implementation plan: [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md).
+
+**E0 — Draft profile infrastructure:** **complete** (PO accepted 2026-06-23). `ArchetypeDraftProfile` + `build-onboarding-draft.ts` consume per-archetype profiles; review screen order hero → FAQ → CTA → optional proof; proof gating preserved; no new wizard questions. Summary: [`runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md`](runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md).
+
+**Next milestone:** **E1 — Portfolio / studio starter differentiation** (first visible template-specific implementation; requires E0 — satisfied).
 
 **Future URL note:** Showroom **Use this template** currently uses registry `useTemplatePath` (`/app/sites/new?template={archetypeId}`). Product owner noted this URL may change — update registry paths and this doc when it does.
 

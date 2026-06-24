@@ -1,6 +1,6 @@
 # Template journey and showroom architecture
 
-**Status:** Template browsing repair **complete** (carousel, gallery, showroom, full journey QA — PO accepted 2026-06-24). Phase E **E0 landed** (`30156b7`); E1+ pending; E0 milestone awaiting independent engineering review + PO review.
+**Status:** Template browsing repair **complete** (carousel, gallery, showroom, full journey QA — PO accepted 2026-06-24). Phase E **E0 complete** (PO accepted 2026-06-23); **E1+ pending**.
 
 **Showroom routes:** [`src/app/(daymark)/templates/[templateSlug]/page.tsx`](../src/app/(daymark)/templates/[templateSlug]/page.tsx) — public guided-demo showrooms powered by the registry (JPEG heroes, honest placeholder sections).
 
@@ -281,11 +281,11 @@ Each page:
 
 ---
 
-## Phase E — remaining scope (E0 landed; E1–E6 pending)
+## Phase E — remaining scope (E0 complete; E1–E6 pending)
 
 Planning **complete** — [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) (PO accepted 2026-06-24).
 
-**E0 draft profile infrastructure landed** (`30156b7`) — `ArchetypeDraftProfile`, generator consumes `blueprint.type`, review summary from blueprint order. Milestone closeout pending independent engineering review + PO review.
+**E0 draft profile infrastructure complete** (PO accepted 2026-06-23) — `ArchetypeDraftProfile`, generator consumes `blueprint.type`, review summary hero → FAQ → CTA → optional proof. Closeout: [`docs/runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md`](runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md).
 
 Still out of scope until **E1–E6** land:
 
@@ -329,8 +329,8 @@ Still out of scope until **E1–E6** land:
 
 **Planning artifact:** [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) (PO accepted 2026-06-24).
 
-11. **E0 ✅** Draft profile infrastructure — `src/platform/onboarding/archetype-draft-profiles.ts` (`30156b7`; awaiting milestone closeout).
-12. **E1:** Portfolio/studio first visible differentiation (AtlasFront 2A landed; requires E0 complete).
+11. **E0 ✅** Draft profile infrastructure — `src/platform/onboarding/archetype-draft-profiles.ts` (PO accepted 2026-06-23).
+12. **E1:** Portfolio/studio first visible differentiation (AtlasFront 2A landed; E0 prerequisite satisfied).
 13. **E2–E5:** Per-template phases per AtlasFront 2B–2E primitives.
 14. Optional future: recipe-embed or live preview in showroom (evaluate performance and honesty boundaries first).
 

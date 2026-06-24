@@ -1,6 +1,6 @@
 # Phase E — Template and Starter Differentiation Plan
 
-**Status:** **Product-owner accepted (2026-06-24)** — planning complete; implementation requires separate E0+ milestones with `IMPLEMENTATION_OWNER`.  
+**Status:** **Product-owner accepted (2026-06-24)** — planning complete; **E0 complete (2026-06-23)**; E1+ require separate milestone packets with `IMPLEMENTATION_OWNER`.  
 **Project:** Coordinated Daymark + AtlasFront (E0 Daymark-first; reclassify if audit finds AtlasFront required)  
 **Gate:** Template browsing journey QA PO accepted 2026-06-24 — Phase E planning unblocked  
 **Related:** [`template-journey-and-showroom-architecture.md`](template-journey-and-showroom-architecture.md) · [`template-browsing-journey-accepted-behavior.md`](template-browsing-journey-accepted-behavior.md) · Open Design [`template-visual-matrix.md`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-visual-matrix.md)
@@ -150,17 +150,19 @@ Matrix **six-section rhythm** is the acceptance target. Proof sections remain op
 
 Phase E is **multiple implementation milestones**, not one commit. Order balances AtlasFront dependency, user-visible impact, and registry status (`portfolio-studio` = `foundation-ready` → implement first).
 
-### Phase E0 — Draft profile infrastructure (Daymark) — **required, not optional**
+### Phase E0 — Draft profile infrastructure (Daymark) — **complete (PO accepted 2026-06-23)**
 
-**Goal:** Introduce archetype-specific section composition infrastructure. **Mandatory prerequisite** for all template-specific implementation — all six registry templates currently share the same generated skeleton from `build-onboarding-draft.ts`, so E1 must not proceed without E0 in place.
+**Goal:** Introduce archetype-specific section composition infrastructure. **Mandatory prerequisite** for all template-specific implementation — satisfied.
 
-| Work | Owner | Notes |
+| Work | Owner | Status |
 | --- | --- | --- |
-| Introduce `ArchetypeDraftProfile` — ordered section specs per archetype | Daymark | New module e.g. `src/platform/onboarding/archetype-draft-profiles.ts` |
-| Refactor `build-onboarding-draft.ts` to consume profiles | Daymark | Replace monolithic `buildHomeSections` |
-| Align `site-archetypes.pageSummary` with emitted sections | Daymark | Review screen honesty |
-| Unit tests per archetype section count, order, types | Daymark | Extend `build-onboarding-draft.test.ts` |
-| Document draft profiles in architecture doc | Daymark | Update `template-journey-and-showroom-architecture.md` |
+| Introduce `ArchetypeDraftProfile` — ordered section specs per archetype | Daymark | ✅ |
+| Refactor `build-onboarding-draft.ts` to consume profiles | Daymark | ✅ |
+| Align review `pageSummary` with emitted sections (`getArchetypePageSummary`) | Daymark | ✅ |
+| Unit tests per archetype section count, order, types | Daymark | ✅ |
+| Document draft profiles in architecture doc | Daymark | ✅ |
+
+**Closeout:** [`docs/runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md`](runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md). Commits through `633e892`; repair `30156b7`.
 
 **E0 alone is not “Phase E complete.”** E0 delivers infrastructure; visible matrix-level distinction begins at E1.
 
@@ -328,8 +330,8 @@ For each template when its phase lands:
 
 **Mandatory order:**
 
-1. **E0 — Draft profile infrastructure** (required; not optional)
-2. **E1 — Portfolio starter differentiation** (first visible/template-specific implementation; AtlasFront 2A landed)
+1. **E0 — Draft profile infrastructure** ✅ (PO accepted 2026-06-23)
+2. **E1 — Portfolio starter differentiation** (first visible/template-specific implementation; AtlasFront 2A landed) — **next authorized**
 3. **E2** — local-service + local-storefront (`ActionInfoBand`, 2B)
 4. **E3** — product-showcase (`MediaDetailStage`, 2C)
 5. **E4** — personal-brand (`ProfileIntroSection`, 2D)
@@ -338,7 +340,7 @@ For each template when its phase lands:
 
 **Bundling rule:** E1 may ship in the same milestone as E0 **only** when the packet is explicitly scoped **`E0 + E1`**. E1 must not proceed without draft profile infrastructure.
 
-**Next authorized implementation milestone:** [`docs/milestones/phase-e0-draft-profile-infrastructure-packet.md`](milestones/phase-e0-draft-profile-infrastructure-packet.md) — Daymark-first; stop and reclassify as coordinated if E0 audit requires AtlasFront changes.
+**Next authorized implementation milestone:** **E1 — Portfolio / studio starter differentiation** — see § Phase E1 above. Daymark + AtlasFront coordinated; AtlasFront cut first if `@atlasfront/core` exports change. E0 prerequisite satisfied.
 
 ---
 
