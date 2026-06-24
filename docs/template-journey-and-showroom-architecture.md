@@ -281,13 +281,15 @@ Each page:
 
 ---
 
-## Non-goals (Phase E — still pending)
+## Non-goals (Phase E implementation — not yet started)
 
-- Wizard / starter site differentiation per archetype (Phase E)
-- Recipe-level generated layouts
+Planning **complete** — see [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) (PO accepted 2026-06-24). Implementation begins at **E0 — Draft profile infrastructure**.
+
+Still out of scope until E0–E6 milestones land:
+
+- Recipe-level generated layouts (in progress via phased plan)
 - Filter URL query state
 - Live iframe/recipe embed in showrooms
-- Phase E unblocks after full journey QA PO acceptance — **accepted 2026-06-24**
 
 ---
 
@@ -321,11 +323,14 @@ Each page:
 
 **Deferred:** final preview imagery; optional redirect for any external links still pointing at `simple-offer`.
 
-### Phase E — Wizard / starter differentiation (product depth)
+### Phase E — Wizard / starter differentiation (product depth) — **plan accepted; implementation E0+**
 
-11. Deepen **per-archetype generated drafts** toward matrix section rhythms.
-12. Integrate AtlasFront customer-site primitives per template phase (Phase 2B Local Service / Storefront, etc.) as AtlasFront lands them.
-13. Optional future: recipe-embed or live preview in showroom (evaluate performance and honesty boundaries first).
+**Planning artifact:** [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) (PO accepted 2026-06-24).
+
+11. **E0 (required):** Draft profile infrastructure — `ArchetypeDraftProfile`, refactor `build-onboarding-draft.ts`.
+12. **E1:** Portfolio/studio first visible differentiation (AtlasFront 2A landed).
+13. **E2–E5:** Per-template phases per AtlasFront 2B–2E primitives.
+14. Optional future: recipe-embed or live preview in showroom (evaluate performance and honesty boundaries first).
 
 **Do not start Phase 2B AtlasFront component work inside this documentation sprint.**
 

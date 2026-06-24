@@ -6,8 +6,11 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 
 ## [Unreleased]
 
+### Added
+- **Phase E template/starter differentiation plan** — PO accepted 2026-06-24; E0 draft profile infrastructure required before E1; [`docs/phase-e-template-starter-differentiation-plan.md`](docs/phase-e-template-starter-differentiation-plan.md).
+
 ### Changed
-- **Milestone Protocol V2.4** — Graph-First Repository Navigation Gate (§17): Graphify before broad grep for non-trivial source/code work; milestone evidence report; external graph-navigation review (§17.7).
+- **Milestone Protocol V2.4** — Graph-First Repository Navigation Gate (§17): Graphify before broad grep for non-trivial source/code work; milestone evidence report; external graph-navigation review (§17.7) (PO accepted 2026-06-24).
 - **Milestone Protocol V2.3** — Reference Document Sync Gate evidence requirements (§16): milestone-type search terms, expanded closeout report, engineering primary responsibility, external reference-sync review (§16.8), boundary-tag vs current-state clarification (PO accepted 2026-06-24).
 
 ## [0.14.0-alpha.0] - 2026-06-24

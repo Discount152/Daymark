@@ -45,7 +45,9 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | [`releases/daymark-commit-inventory.md`](releases/daymark-commit-inventory.md) | **Commit inventory** — every non-merge commit classified |
 | [`dependency-compatibility.md`](dependency-compatibility.md) | **Compatibility matrix** — Daymark ↔ AtlasFront (`@atlasfront/core`) |
 | [`future-motion-media-system.md`](future-motion-media-system.md) | **Future capability** — optional customer-site motion media (not authorized; static templates first) |
-| [`template-journey-and-showroom-architecture.md`](template-journey-and-showroom-architecture.md) | Template journey phases A–D: registry, showrooms, gallery, homepage carousel |
+| [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) | **Phase E plan (PO accepted)** — template/starter differentiation E0–E6; E0 required before E1 |
+| [`milestones/phase-e0-draft-profile-infrastructure-packet.md`](milestones/phase-e0-draft-profile-infrastructure-packet.md) | **Next implementation milestone** — E0 draft profile infrastructure (prepared) |
+| [`template-journey-and-showroom-architecture.md`](template-journey-and-showroom-architecture.md) | Template journey phases A–E; registry, showrooms, gallery, carousel, Phase E pointer |
 | [`homepage-template-carousel-accepted-behavior.md`](homepage-template-carousel-accepted-behavior.md) | **Accepted baseline** — homepage carousel layout, motion, scale, interaction (PO sign-off `c43aaea`) |
 | [`templates-showroom-accepted-behavior.md`](templates-showroom-accepted-behavior.md) | **Accepted baseline** — `/templates/[slug]` guided demo showroom (PO sign-off `13acc2b`) |
 | [`template-browsing-journey-accepted-behavior.md`](template-browsing-journey-accepted-behavior.md) | **Journey baseline** — full `/` → gallery → showroom → wizard path (PO pending) |

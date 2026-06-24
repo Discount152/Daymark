@@ -67,7 +67,7 @@ This document defines the **end-to-end customer journey** across all three templ
 
 ## Phase E gate
 
-Phase E (wizard/starter differentiation) is **unblocked for planning** after journey QA PO acceptance (2026-06-24).
+Phase E planning **complete** (PO accepted 2026-06-24). Implementation plan: [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md). Next milestone: **E0 — Draft profile infrastructure** (required before E1).
 
 **Future URL note:** Showroom **Use this template** currently uses registry `useTemplatePath` (`/app/sites/new?template={archetypeId}`). Product owner noted this URL may change — update registry paths and this doc when it does.
 
