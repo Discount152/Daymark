@@ -4,12 +4,23 @@ import { SITE_ARCHETYPE_IDS } from "@/platform/onboarding/onboarding-types";
 /** Section types the onboarding generator may emit (E0 baseline; E1+ may extend). */
 export type OnboardingSectionType =
   | "hero"
+  | "media-hero"
+  | "editorial-work"
+  | "specialties-preview"
+  | "studio-intro"
   | "faq-preview"
   | "marketing-cta"
   | "testimonials-preview";
 
 /** Logical role within a draft profile — used for copy and branch personalization hooks. */
-export type DraftSectionRole = "hero" | "faq" | "cta" | "testimonials";
+export type DraftSectionRole =
+  | "hero"
+  | "featured-work"
+  | "specialties"
+  | "studio-intro"
+  | "faq"
+  | "cta"
+  | "testimonials";
 
 /**
  * Declarative section slot for an archetype homepage draft.
@@ -38,22 +49,24 @@ export const DRAFT_HERO_SECTION_ID = "hero-main";
 /** Ordered summary labels matching blueprint order: hero → faq → cta → proof (optional). */
 type E0SummaryLabels = readonly [string, string, string, string];
 
+type E0DraftSectionRole = "hero" | "faq" | "cta" | "testimonials";
+
 /** Shared E0 skeleton roles and ids; summary labels and CTA variant are per archetype. */
-const E0_BASE_ROLES: readonly DraftSectionRole[] = [
+const E0_BASE_ROLES: readonly E0DraftSectionRole[] = [
   "hero",
   "faq",
   "cta",
   "testimonials",
 ] as const;
 
-const E0_TYPE_BY_ROLE: Record<DraftSectionRole, OnboardingSectionType> = {
+const E0_TYPE_BY_ROLE: Record<E0DraftSectionRole, OnboardingSectionType> = {
   hero: "hero",
   faq: "faq-preview",
   cta: "marketing-cta",
   testimonials: "testimonials-preview",
 };
 
-const E0_ID_BY_ROLE: Record<DraftSectionRole, string> = {
+const E0_ID_BY_ROLE: Record<E0DraftSectionRole, string> = {
   hero: DRAFT_HERO_SECTION_ID,
   faq: "highlights-faq",
   cta: "cta-primary",
@@ -88,6 +101,52 @@ function e0Profile(
   };
 }
 
+function studioPortfolioProfile(): ArchetypeDraftProfile {
+  return {
+    archetypeId: "studio-portfolio",
+    sections: [
+      {
+        role: "hero",
+        id: DRAFT_HERO_SECTION_ID,
+        type: "media-hero",
+        summaryLabel: "Media/work-first hero",
+      },
+      {
+        role: "featured-work",
+        id: "featured-work",
+        type: "editorial-work",
+        summaryLabel: "Featured work mosaic",
+      },
+      {
+        role: "specialties",
+        id: "studio-specialties",
+        type: "specialties-preview",
+        summaryLabel: "Specialties & creative services",
+      },
+      {
+        role: "studio-intro",
+        id: "studio-intro",
+        type: "studio-intro",
+        summaryLabel: "Studio context & working style",
+      },
+      {
+        role: "cta",
+        id: "cta-primary",
+        type: "marketing-cta",
+        summaryLabel: "Inquiry call to action",
+        variant: "row",
+      },
+      {
+        role: "testimonials",
+        id: "proof-testimonials",
+        type: "testimonials-preview",
+        summaryLabel: "Client praise (optional)",
+        requiresProof: true,
+      },
+    ],
+  };
+}
+
 const ARCHETYPE_DRAFT_PROFILES: Record<SiteArchetypeId, ArchetypeDraftProfile> = {
   "service-business": e0Profile("service-business", [
     "Service-focused hero",
@@ -101,12 +160,7 @@ const ARCHETYPE_DRAFT_PROFILES: Record<SiteArchetypeId, ArchetypeDraftProfile> =
     "Get directions / contact call to action",
     "Reviews (optional)",
   ]),
-  "studio-portfolio": e0Profile("studio-portfolio", [
-    "Work-forward hero",
-    "About your work",
-    "Inquiry call to action",
-    "Featured praise (optional)",
-  ]),
+  "studio-portfolio": studioPortfolioProfile(),
   "product-brand": e0Profile("product-brand", [
     "Product-forward hero",
     "Product questions",
@@ -130,6 +184,15 @@ const ARCHETYPE_DRAFT_PROFILES: Record<SiteArchetypeId, ArchetypeDraftProfile> =
     "Recommendations (optional)",
   ]),
 };
+
+/** Archetypes still on the shared E0 hero → faq → cta → proof skeleton. */
+export const E0_SKELETON_ARCHETYPE_IDS = SITE_ARCHETYPE_IDS.filter(
+  (id) => id !== "studio-portfolio",
+);
+
+export function isE0SkeletonArchetype(id: SiteArchetypeId): boolean {
+  return id !== "studio-portfolio";
+}
 
 export function getArchetypeDraftProfile(
   archetypeId: SiteArchetypeId,

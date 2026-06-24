@@ -194,6 +194,81 @@ function joinOfferings(items: readonly string[]): string {
   return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
 }
 
+function mosaicWorkPlaceholder(
+  slotLabel: string,
+  prompt: string,
+): Record<string, unknown> {
+  return {
+    titlePrompt: slotLabel,
+    caption: prompt,
+    noImage: {
+      label: slotLabel,
+      prompt,
+      metadataPrompt: "Add project title and year when you upload work.",
+    },
+  };
+}
+
+function buildSpecialtyItems(
+  answers: OnboardingAnswers,
+): readonly { title: string; description: string; href: string }[] {
+  if (answers.specialties.length > 0) {
+    return answers.specialties.map((specialty) => ({
+      title: specialty,
+      description: `Describe your ${specialty.toLowerCase()} work in your own words.`,
+      href: "/contact",
+    }));
+  }
+  return [
+    {
+      title: "Project type one",
+      description: "Add the first kind of work you want more of.",
+      href: "/contact",
+    },
+    {
+      title: "Project type two",
+      description: "Add another specialty or service line.",
+      href: "/contact",
+    },
+    {
+      title: "Project type three",
+      description: "Replace these placeholders with real offerings.",
+      href: "/contact",
+    },
+  ];
+}
+
+function buildStudioIntroBody(answers: OnboardingAnswers): string {
+  const parts: string[] = [];
+  if (answers.workType) {
+    parts.push(`We focus on ${answers.workType.toLowerCase()}.`);
+  } else {
+    parts.push(
+      "Introduce your studio, creative process, and what makes your work distinctive.",
+    );
+  }
+
+  if (answers.pricingDisplay === "starting-at" && answers.pricingStartingAt) {
+    parts.push(
+      `Projects typically start at ${answers.pricingStartingAt}. Update this with your real pricing structure.`,
+    );
+  } else if (answers.pricingDisplay === "custom-quote") {
+    parts.push(
+      "Projects are quoted individually based on scope. Explain your estimation process in plain language.",
+    );
+  } else if (answers.pricingDisplay === "none") {
+    parts.push(
+      "Pricing is available on inquiry. Describe how you quote projects without inventing numbers.",
+    );
+  } else {
+    parts.push(
+      "Share how you work with clients — timelines, collaboration, and what people can expect.",
+    );
+  }
+
+  return parts.join(" ");
+}
+
 function buildSectionFromBlueprint(
   blueprint: DraftSectionBlueprint,
   answers: OnboardingAnswers,
@@ -203,6 +278,76 @@ function buildSectionFromBlueprint(
   ctaLabel: string,
 ): PageSectionSchema {
   switch (blueprint.type) {
+    case "media-hero":
+      return createSectionDefault({
+        id: blueprint.id,
+        type: blueprint.type,
+        presentation: { spacing: "spacious", tone: "accent" },
+        props: {
+          eyebrow: copy.heroEyebrow,
+          title: copy.heroTitle(answers.businessName),
+          description: heroDescription,
+          primaryCta: {
+            label: ctaLabel,
+            href: "/contact",
+          },
+          noImage: {
+            label: "Featured work slot",
+            prompt:
+              "Add a hero image or featured project in the editor when you are ready.",
+            caption: "This placeholder is not real work — replace before publishing.",
+          },
+        },
+      });
+    case "editorial-work":
+      return createSectionDefault({
+        id: blueprint.id,
+        type: blueprint.type,
+        presentation: { spacing: "normal", tone: "default" },
+        props: {
+          title: "Selected work",
+          description:
+            "Replace these slots with real projects. Placeholders are not finished portfolio pieces.",
+          dominant: mosaicWorkPlaceholder(
+            "Featured project",
+            "Add your strongest project image here.",
+          ),
+          supporting: [
+            mosaicWorkPlaceholder(
+              "Supporting project A",
+              "Add a second project that shows range.",
+            ),
+            mosaicWorkPlaceholder(
+              "Supporting project B",
+              "Add a third project or detail shot.",
+            ),
+          ],
+        },
+      });
+    case "specialties-preview":
+      return createSectionDefault({
+        id: blueprint.id,
+        type: blueprint.type,
+        presentation: { spacing: "normal", tone: "muted" },
+        props: {
+          title: "Specialties & services",
+          description:
+            "List the project types you want more of. Replace starter labels with your real offerings.",
+          items: buildSpecialtyItems(answers),
+        },
+      });
+    case "studio-intro":
+      return createSectionDefault({
+        id: blueprint.id,
+        type: blueprint.type,
+        presentation: { spacing: "normal", tone: "default" },
+        props: {
+          title: "Studio & process",
+          body: buildStudioIntroBody(answers),
+          ctaHref: "/contact",
+          ctaLabel: "Learn how we work",
+        },
+      });
     case "hero":
       return createSectionDefault({
         id: blueprint.id,

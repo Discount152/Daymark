@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import {
   DRAFT_HERO_SECTION_ID,
+  E0_SKELETON_ARCHETYPE_IDS,
   getAlwaysIncludedBlueprints,
   getArchetypeDraftProfile,
   getArchetypePageSummary,
+  isE0SkeletonArchetype,
   listArchetypeDraftProfiles,
   resolveProfileSectionTypes,
   resolveProfileSummaryLabelsForDraft,
@@ -30,17 +32,40 @@ describe("archetype-draft-profiles", () => {
     for (const profile of listArchetypeDraftProfiles()) {
       expect(profile.sections[0]?.id).toBe(DRAFT_HERO_SECTION_ID);
       expect(profile.sections[0]?.role).toBe("hero");
-      expect(profile.sections[0]?.type).toBe("hero");
     }
   });
 
-  it("orders review summary hero → faq → cta → proof (optional)", () => {
-    for (const profile of listArchetypeDraftProfiles()) {
+  it("uses generic hero type for E0 skeleton archetypes and media-hero for studio-portfolio", () => {
+    for (const id of E0_SKELETON_ARCHETYPE_IDS) {
+      expect(getArchetypeDraftProfile(id).sections[0]?.type).toBe("hero");
+    }
+    expect(getArchetypeDraftProfile("studio-portfolio").sections[0]?.type).toBe(
+      "media-hero",
+    );
+  });
+
+  it("orders E0 skeleton review summary hero → faq → cta → proof (optional)", () => {
+    for (const id of E0_SKELETON_ARCHETYPE_IDS) {
+      const profile = getArchetypeDraftProfile(id);
       const roles = profile.sections.map((section) => section.role);
       expect(roles).toEqual(["hero", "faq", "cta", "testimonials"]);
       expect(profile.sections.at(-1)?.requiresProof).toBe(true);
       expect(profile.sections.at(-1)?.summaryLabel).toMatch(/\(optional\)/i);
     }
+  });
+
+  it("uses portfolio-studio rhythm for studio-portfolio profile", () => {
+    const profile = getArchetypeDraftProfile("studio-portfolio");
+    expect(profile.sections.map((section) => section.type)).toEqual([
+      "media-hero",
+      "editorial-work",
+      "specialties-preview",
+      "studio-intro",
+      "marketing-cta",
+      "testimonials-preview",
+    ]);
+    expect(profile.sections.at(-1)?.requiresProof).toBe(true);
+    expect(isE0SkeletonArchetype("studio-portfolio")).toBe(false);
   });
 
   it("derives pageSummary from blueprint summaryLabel order", () => {
@@ -82,7 +107,9 @@ describe("archetype-draft-profiles", () => {
         if (proof === "yes") {
           expect(reviewSummary).toEqual(draftLabels);
         } else {
-          expect(reviewSummary.slice(0, draftLabels.length)).toEqual(draftLabels);
+          expect(reviewSummary.slice(0, draftLabels.length)).toEqual(
+            draftLabels,
+          );
           expect(reviewSummary.at(-1)).toMatch(/\(optional\)/i);
         }
       }

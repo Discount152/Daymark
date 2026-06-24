@@ -13,9 +13,13 @@ import type {
 import { EMPTY_BRANCH_FIELDS } from "@/platform/onboarding/sanitize-onboarding-branch";
 import { getRenderModule } from "@/platform/registry/render-registry";
 import {
+  parseEditorialWorkSectionProps,
   parseFaqPreviewSectionProps,
   parseHeroSectionProps,
   parseMarketingCtaSectionProps,
+  parseMediaHeroSectionProps,
+  parseSpecialtiesPreviewSectionProps,
+  parseStudioIntroSectionProps,
   parseTestimonialsPreviewSectionProps,
 } from "@/platform/registry/parse-section-props";
 
@@ -35,7 +39,7 @@ function answersFor(
 }
 
 function findHero(
-  sections: readonly { id: string; props: Record<string, unknown> }[],
+  sections: readonly { id: string; type: string; props: Record<string, unknown> }[],
 ) {
   return sections.find((section) => section.id === ONBOARDING_FIRST_SECTION_ID);
 }
@@ -167,15 +171,44 @@ describe("buildOnboardingDraft", () => {
         pricingStartingAt: "$500",
       }),
     );
-    const hero = findHero(pages[0].sections);
+    const sections = pages[0].sections;
+    const hero = findHero(sections);
+    expect(String(hero?.type)).toBe("media-hero");
     expect(String(hero?.props.description)).toContain("photography");
 
-    const faq = pages[0].sections.find((s) => s.type === "faq-preview");
-    const items = faq?.props.items as { question: string; answer: string }[];
-    expect(items[0].answer).toContain("Brand shoots");
+    const specialties = sections.find((s) => s.type === "specialties-preview");
+    const items = specialties?.props.items as { title: string }[];
+    expect(items[0].title).toBe("Brand shoots");
 
-    const cta = pages[0].sections.find((s) => s.type === "marketing-cta");
+    const studioIntro = sections.find((s) => s.type === "studio-intro");
+    expect(String(studioIntro?.props.body)).toContain("$500");
+
+    const cta = sections.find((s) => s.type === "marketing-cta");
     expect(cta?.props.ctaLabel).toBe("Send an email");
+
+    expect(sections.some((s) => s.type === "faq-preview")).toBe(false);
+  });
+
+  it("differentiates studio-portfolio structure from E0 skeleton archetypes", () => {
+    const portfolio = buildOnboardingDraft(
+      answersFor("studio-portfolio", { proof: "later" }),
+    );
+    const service = buildOnboardingDraft(
+      answersFor("service-business", { proof: "later" }),
+    );
+
+    expect(portfolio.pages[0].sections.map((s) => s.type)).toEqual([
+      "media-hero",
+      "editorial-work",
+      "specialties-preview",
+      "studio-intro",
+      "marketing-cta",
+    ]);
+    expect(service.pages[0].sections.map((s) => s.type)).toEqual([
+      "hero",
+      "faq-preview",
+      "marketing-cta",
+    ]);
   });
 
   it("generates only registered section types with valid props for every archetype", () => {
@@ -187,6 +220,20 @@ describe("buildOnboardingDraft", () => {
         switch (section.type) {
           case "hero":
             expect(parseHeroSectionProps(section.props)).not.toBeNull();
+            break;
+          case "media-hero":
+            expect(parseMediaHeroSectionProps(section.props)).not.toBeNull();
+            break;
+          case "editorial-work":
+            expect(parseEditorialWorkSectionProps(section.props)).not.toBeNull();
+            break;
+          case "specialties-preview":
+            expect(
+              parseSpecialtiesPreviewSectionProps(section.props),
+            ).not.toBeNull();
+            break;
+          case "studio-intro":
+            expect(parseStudioIntroSectionProps(section.props)).not.toBeNull();
             break;
           case "faq-preview":
             expect(parseFaqPreviewSectionProps(section.props)).not.toBeNull();
