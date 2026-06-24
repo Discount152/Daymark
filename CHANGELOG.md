@@ -6,7 +6,8 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 
 ## [Unreleased]
 
-## [0.14.0-alpha.0] - 2026-06-24
+### Changed
+- **Milestone Protocol V2.3** — Reference Document Sync Gate evidence requirements (§16): milestone-type search terms, expanded closeout report, engineering primary responsibility, external reference-sync review (§16.8), boundary-tag vs current-state clarification.
 
 ### Added
 - **Template browsing journey QA baseline** — PO accepted full journey (`/` → gallery → showroom → wizard); [`docs/template-browsing-journey-accepted-behavior.md`](docs/template-browsing-journey-accepted-behavior.md).
