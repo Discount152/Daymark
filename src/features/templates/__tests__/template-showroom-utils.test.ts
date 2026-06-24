@@ -1,31 +1,39 @@
 import { describe, expect, it } from "vitest";
 import {
-  getShowroomPreviewLayout,
-  getShowroomPreviewPanels,
-  formatTemplateTag,
-} from "../template-showroom-utils";
+  getShowroomPreviewImageSrc,
+  getTemplateShowroomDemoConfig,
+  TEMPLATE_SHOWROOM_DEMO_BY_SLUG,
+} from "../template-showroom-demo-data";
+import { formatTemplateTag } from "../template-showroom-utils";
 import {
   getAllTemplates,
   getTemplateBySlug,
   getUseTemplatePath,
 } from "@/platform/templates/template-registry";
+import { TEMPLATE_SLUGS } from "@/platform/templates/template-registry.types";
+
+describe("template showroom demo data", () => {
+  it("defines guided demo config for all canonical slugs", () => {
+    for (const slug of TEMPLATE_SLUGS) {
+      const config = getTemplateShowroomDemoConfig(slug);
+      expect(config.heroHeadline.length).toBeGreaterThan(0);
+      expect(config.featuredSlots).toHaveLength(3);
+      expect(config.rhythmSteps.length).toBeGreaterThanOrEqual(5);
+      expect(getShowroomPreviewImageSrc(slug)).toBe(
+        `/images/templates/${slug}.jpg`,
+      );
+    }
+  });
+
+  it("does not include stale simple-offer slug", () => {
+    expect(TEMPLATE_SHOWROOM_DEMO_BY_SLUG).not.toHaveProperty("simple-offer");
+  });
+});
 
 describe("template showroom utils", () => {
   it("formats registry tags for display", () => {
     expect(formatTemplateTag("view-work")).toBe("View work");
     expect(formatTemplateTag("single-offer")).toBe("Single offer");
-  });
-
-  it("derives preview panels from registry section needs", () => {
-    const entry = getTemplateBySlug("single-offer");
-    expect(entry).toBeDefined();
-    if (!entry) {
-      return;
-    }
-
-    expect(getShowroomPreviewLayout(entry)).toBe("minimal");
-    expect(getShowroomPreviewPanels(entry).length).toBeGreaterThan(0);
-    expect(getShowroomPreviewPanels(entry).length).toBeLessThanOrEqual(3);
   });
 
   it("maps all registry templates to showroom and wizard paths", () => {

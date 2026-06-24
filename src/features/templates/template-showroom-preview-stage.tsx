@@ -1,118 +1,93 @@
 import type { TemplateRegistryEntry } from "@/platform/templates/template-registry.types";
 import {
-  getShowroomPreviewLayout,
-  getShowroomPreviewPanels,
-} from "./template-showroom-utils";
+  getShowroomPreviewImageSrc,
+  getTemplateShowroomDemoConfig,
+} from "./template-showroom-demo-data";
+import demoStyles from "./template-showroom-demo.module.css";
 
-type TemplateShowroomPreviewStageProps = {
+type TemplateShowroomGuidedDemoProps = {
   entry: TemplateRegistryEntry;
 };
 
-function PreviewPanel({
-  label,
-  className,
-}: {
-  label: string;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`flex min-h-24 flex-col justify-end rounded-lg border border-dashed border-border bg-muted/30 p-4 ${className ?? ""}`}
-    >
-      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-        Section placeholder
-      </p>
-      <p className="mt-1 text-sm text-foreground">{label}</p>
-    </div>
-  );
-}
-
-export function TemplateShowroomPreviewStage({
+export function TemplateShowroomGuidedDemo({
   entry,
-}: TemplateShowroomPreviewStageProps) {
-  const panels = getShowroomPreviewPanels(entry);
-  const layout = getShowroomPreviewLayout(entry);
-  const [heroLabel, ...bodyPanels] = panels;
-  const heroTitle = heroLabel ?? entry.shortName;
+}: TemplateShowroomGuidedDemoProps) {
+  const demo = getTemplateShowroomDemoConfig(entry.slug);
+  const previewSrc = getShowroomPreviewImageSrc(entry.slug);
 
   return (
-    <section
-      aria-labelledby="template-showroom-preview-title"
-      className="space-y-4"
-    >
-      <div className="space-y-2">
-        <h2
-          id="template-showroom-preview-title"
-          className="text-lg font-semibold text-foreground"
-        >
-          Preview stage
-        </h2>
-        <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          Structure-only preview for the {entry.shortName.toLowerCase()}{" "}
-          direction. Replace placeholders with your own copy and media in
-          Daymark—no live hosting, checkout, or contact delivery is shown here.
-        </p>
-      </div>
+    <section aria-labelledby="template-showroom-demo-title">
+      <h2 id="template-showroom-demo-title" className="sr-only">
+        Guided demo preview
+      </h2>
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
-        <div className="border-b border-border bg-muted/20 px-4 py-3">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            Starter layout shell
-          </p>
-          <p className="text-sm text-foreground">{entry.name}</p>
+      <div className={demoStyles.demoFrame}>
+        <div className={demoStyles.demoBar} aria-hidden>
+          <span className={demoStyles.demoDot} />
+          <span className={demoStyles.demoDot} />
+          <span className={demoStyles.demoDot} />
+          <span className={demoStyles.demoAddr}>your-site-name.example</span>
+          <span className={demoStyles.demoTag}>
+            Guided demo · template at work
+          </span>
         </div>
 
-        <div className="space-y-4 p-4 sm:p-6">
-          <PreviewPanel
-            label={heroTitle}
-            className={
-              layout === "minimal"
-                ? "min-h-40"
-                : layout === "image-led"
-                  ? "min-h-52 sm:min-h-64"
-                  : "min-h-44"
-            }
-          />
+        <div className={demoStyles.demoScroll}>
+          <div className={demoStyles.hero}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static public JPEG previews */}
+            <img
+              src={previewSrc}
+              alt={entry.previewAsset.alt}
+              width={entry.previewAsset.width}
+              height={entry.previewAsset.height}
+              className={demoStyles.heroImage}
+              loading="eager"
+              decoding="async"
+            />
+            <div className={demoStyles.heroOverlay}>
+              <span className={demoStyles.heroPill}>{demo.heroPill}</span>
+              <h3 className={demoStyles.heroHeadline}>{demo.heroHeadline}</h3>
+            </div>
+          </div>
 
-          {layout === "minimal" ? (
-            <div className="grid gap-4">
-              {bodyPanels.map((label) => (
-                <PreviewPanel key={label} label={label} />
+          <div className={demoStyles.section}>
+            <p className={demoStyles.sectionLabel}>{demo.featuredLabel}</p>
+            <div className={demoStyles.slotRow}>
+              {demo.featuredSlots.map((slot) => (
+                <div key={slot} className={demoStyles.slot}>
+                  {slot}
+                </div>
               ))}
             </div>
-          ) : layout === "practical" ? (
-            <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-              <div className="grid gap-4">
-                {bodyPanels.slice(0, 2).map((label) => (
-                  <PreviewPanel key={label} label={label} />
-                ))}
+          </div>
+
+          <div className={demoStyles.section}>
+            <div className={demoStyles.textRow}>
+              <div>
+                <p className={demoStyles.sectionLabel}>{demo.aboutLabel}</p>
+                <h4 className={demoStyles.textRowTitle}>{demo.aboutPrompt}</h4>
+                <div className={demoStyles.line} aria-hidden />
+                <div className={demoStyles.line} aria-hidden />
+                <div
+                  className={`${demoStyles.line} ${demoStyles.lineShort}`}
+                  aria-hidden
+                />
               </div>
-              <PreviewPanel
-                label={bodyPanels[2] ?? "Contact or inquiry area"}
-                className="min-h-full"
-              />
+              <div>
+                <p className={demoStyles.sectionLabel}>{demo.inquiryLabel}</p>
+                <div className={demoStyles.inquiry} aria-hidden>
+                  <div className={demoStyles.field} />
+                  <div className={demoStyles.field} />
+                  <span className={demoStyles.send}>{demo.inquirySendLabel}</span>
+                </div>
+              </div>
             </div>
-          ) : layout === "image-led" ? (
-            <div className="grid gap-4 sm:grid-cols-3">
-              {bodyPanels.map((label) => (
-                <PreviewPanel key={label} label={label} className="min-h-28" />
-              ))}
-            </div>
-          ) : (
-            <div className="grid gap-4 sm:grid-cols-2">
-              {bodyPanels.map((label) => (
-                <PreviewPanel key={label} label={label} />
-              ))}
-            </div>
-          )}
+          </div>
         </div>
       </div>
-
-      <p className="af-marketing-preview-note text-sm text-muted-foreground">
-        Final showroom visuals will use approved preview assets later. Open
-        Design matrix references remain planning-only (
-        <code className="text-xs">runtimeReady: false</code>).
-      </p>
     </section>
   );
 }
+
+/** @deprecated Use TemplateShowroomGuidedDemo — kept for import stability during repair */
+export const TemplateShowroomPreviewStage = TemplateShowroomGuidedDemo;
