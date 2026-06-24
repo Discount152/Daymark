@@ -48,6 +48,7 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | [`template-journey-and-showroom-architecture.md`](template-journey-and-showroom-architecture.md) | Template journey phases A–D: registry, showrooms, gallery, homepage carousel |
 | [`homepage-template-carousel-accepted-behavior.md`](homepage-template-carousel-accepted-behavior.md) | **Accepted baseline** — homepage carousel layout, motion, scale, interaction (PO sign-off `c43aaea`) |
 | [`templates-showroom-accepted-behavior.md`](templates-showroom-accepted-behavior.md) | **Accepted baseline** — `/templates/[slug]` guided demo showroom (PO sign-off `13acc2b`) |
+| [`template-browsing-journey-accepted-behavior.md`](template-browsing-journey-accepted-behavior.md) | **Journey baseline** — full `/` → gallery → showroom → wizard path (PO pending) |
 | [`template-browsing-showroom-surface-repair-plan.md`](template-browsing-showroom-surface-repair-plan.md) | **Direction locked** — template browsing/showroom repair plan (carousel, gallery, showroom) |
 | [`runs/2026-06-22-external-template-browsing-direction-feasibility-review.md`](runs/2026-06-22-external-template-browsing-direction-feasibility-review.md) | external feasibility review for locked browsing repair direction |
 | [`runs/2026-06-22-template-browsing-repair-direction-locked-summary.md`](runs/2026-06-22-template-browsing-repair-direction-locked-summary.md) | Milestone closeout — browsing repair direction locked |

@@ -1,6 +1,6 @@
 # Template Browsing And Showroom Surface Repair Plan
 
-**Status:** **Direction locked** — 2026-06-22. No runtime implementation authorized by this doc alone.
+**Status:** **Steps 1–4 complete** (PO accepted). **Step 5 — full journey QA** in progress (2026-06-24). Phase E blocked until step 5 PO acceptance.
 
 **Locked handoff:** [`Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-browsing-direction.html`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-browsing-direction.html)
 

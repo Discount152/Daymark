@@ -1,14 +1,14 @@
 # Template journey and showroom architecture
 
-**Status:** Phase D homepage carousel implemented — wizard/starter differentiation still pending.
+**Status:** Template browsing repair **complete** (carousel, gallery, showroom PO accepted 2026-06-24). Phase E remains blocked until **full journey QA** passes.
 
-**Registry module:** [`src/platform/templates/`](../src/platform/templates/) — single source of truth for template metadata.
+**Showroom routes:** [`src/app/(daymark)/templates/[templateSlug]/page.tsx`](../src/app/(daymark)/templates/[templateSlug]/page.tsx) — public guided-demo showrooms powered by the registry (JPEG heroes, honest placeholder sections).
 
-**Showroom routes:** [`src/app/(daymark)/templates/[templateSlug]/page.tsx`](../src/app/(daymark)/templates/[templateSlug]/page.tsx) — public `/templates/[templateSlug]` pages powered by the registry (v1 text/structure preview stage; no runtime Open Design images).
+**Gallery:** [`src/app/(daymark)/templates/page.tsx`](../src/app/(daymark)/templates/page.tsx) — registry-driven 4:5 image-led gallery with left filter rail and whole-card showroom links.
 
-**Gallery:** [`src/app/(daymark)/templates/page.tsx`](../src/app/(daymark)/templates/page.tsx) — registry-driven gallery with left filter scaffold and click-through cards to showrooms.
+**Homepage carousel:** [`src/features/templates/homepage-template-carousel.tsx`](../src/features/templates/homepage-template-carousel.tsx) — registry-driven focus carousel on `/` with focus-first side cards and showroom links.
 
-**Homepage carousel:** [`src/features/templates/homepage-template-carousel.tsx`](../src/features/templates/homepage-template-carousel.tsx) — registry-driven three-up focus carousel on `/` with showroom + wizard links.
+**Protected baselines:** [`homepage-template-carousel-accepted-behavior.md`](homepage-template-carousel-accepted-behavior.md), gallery commits `d486ac4`/`27e2801`, [`templates-showroom-accepted-behavior.md`](templates-showroom-accepted-behavior.md), [`template-browsing-journey-accepted-behavior.md`](template-browsing-journey-accepted-behavior.md) (after journey QA PO sign-off).
 
 **Related:** [`templates-page-implementation-handoff.md`](templates-page-implementation-handoff.md), [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md), [`account-creation-flow.md`](account-creation-flow.md), [`../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-visual-matrix.md`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-visual-matrix.md), AtlasFront Phase 2A (`MediaHeroSection`, `EditorialMediaMosaic`, `SiteHeader` customer-site variants).
 
@@ -33,16 +33,13 @@ This document answers routing, click behavior, metadata, wizard mapping, and imp
 
 | Layer | What exists today |
 | ----- | ----------------- |
-| **Public `/templates`** | Registry-driven gallery with left filter scaffold, preview-dominant click-through cards → `/templates/[templateSlug]` showrooms |
-| **Homepage template carousel (Phase D)** | `/` three-up focus carousel — registry metadata, manual arrows, overlay CTAs → showrooms + wizard preselect; legacy `simple-offer` removed from homepage belt |
-| **Wizard** | `/app/sites/new?template=` preserves chosen archetype (`parse-template-search-param.ts`); `recommendArchetype()` when no template param |
-| **Generated draft** | Archetype-specific **section composition** via `build-onboarding-draft.ts` — not full AtlasFront recipe pages |
-| **Owner preview** | `/sites/[siteSlug]` — user's published snapshot preview (not a template showroom) |
-| **AtlasFront recipes** | `/recipes/*` on AtlasFront — framework reference only; not Daymark customer journey |
-| **Open Design matrix** | Phase 1B visual direction + Phase 2A gap alignment in `Open_Design/.../template-visual-matrix.md` |
-| **Template registry (Phase A)** | `src/platform/templates/` — slugs, archetype ids, filter tags, preview asset refs, showroom/use-template paths |
-| **Template showrooms (Phase B)** | `/templates/[templateSlug]` — registry-powered public showroom scaffold with structure-only preview stage; CTAs to wizard preselect |
-| **Template gallery (Phase C)** | `/templates` — registry-driven grid, filter scaffold, whole-card links to showrooms (no card buttons) |
+| **Public `/templates`** | Registry-driven **4:5 image-led gallery** — left filter rail (4 facets), whole-card links → showrooms; JPEG previews (`d486ac4`, `27e2801`) |
+| **Homepage carousel** | `/` focus carousel — registry JPEGs, focus-first side cards, focused card → showroom; PO baseline `c43aaea` chain |
+| **Template showrooms** | `/templates/[slug]` guided demos — registry JPEG hero, honest placeholders, keyboard scroll region; PO baseline `13acc2b` chain |
+| **Wizard** | `/app/sites/new?template=` preserves chosen archetype; showroom **Use this template** → same path |
+| **Generated draft** | Archetype-specific section composition via `build-onboarding-draft.ts` — not full recipe layouts (Phase E gap) |
+| **Owner preview** | `/sites/[siteSlug]` — owner snapshot preview (not template showroom) |
+| **Template registry** | `src/platform/templates/` — slugs, archetype ids, JPEG `runtimeSrc`, showroom/use-template paths |
 
 **Known gap:** Wizard branch personalization exists, but all archetypes still seed from the same **registered editor section types** (`hero`, `page-hero`, `marketing-cta`, etc.). Starter sites are distinguishable in copy/sections order, not yet full recipe-level layouts (see [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md)).
 
@@ -93,8 +90,8 @@ Use **one registry** mapping `templateSlug` ↔ `SiteArchetypeId` ↔ marketing/
 
 ### 1. What customer-facing routes should exist?
 
-Public: `/`, `/templates`, `/templates/[templateSlug]`.  
-Authenticated: `/app/sites/new?template=` (+ sign-in/create-account handoff).  
+Public: `/`, `/templates`, `/templates/[templateSlug]`.
+Authenticated: `/app/sites/new?template=` (+ sign-in/create-account handoff).
 Owner preview: `/sites/[siteSlug]`.
 
 ### 2–3. Should `/templates` and `/templates/[templateSlug]` be public?
@@ -284,14 +281,13 @@ Each page:
 
 ---
 
-## Non-goals (still pending after Phase D)
+## Non-goals (Phase E — still pending)
 
-- Wizard logic changes
-- Starter site creation changes
-- New AtlasFront components (Phase 2B+)
-- Runtime Open Design image serving (homepage/gallery/showroom preview stages remain placeholders)
-- Motion media
-- Multi-select / URL query filter state (Phase C uses simple single-select per group)
+- Wizard / starter site differentiation per archetype (Phase E)
+- Recipe-level generated layouts
+- Filter URL query state
+- Live iframe/recipe embed in showrooms
+- Phase E unblocks only after full journey QA PO acceptance
 
 ---
 
