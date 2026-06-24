@@ -1,6 +1,6 @@
 # Template Browsing Journey — Accepted Behavior (Canonical Baseline)
 
-**Status:** Product-owner accepted (journey QA 2026-06-24).
+**Status:** Product-owner accepted (journey QA 2026-06-24, including 390px homepage recheck).
 
 **Product-owner checklist:**
 
@@ -61,6 +61,8 @@ This document defines the **end-to-end customer journey** across all three templ
 | ~900px tablet | `/`, `/templates`, sample showrooms | Usable layout; carousel + gallery readable |
 | ~390px mobile | `/`, `/templates`, sample showrooms | No horizontal overflow; single-column gallery |
 
+**390px note:** AtlasFront `#hosting-handoff` mobile overflow repaired — PO recheck passed (2026-06-24).
+
 ---
 
 ## Phase E gate
@@ -74,7 +76,7 @@ Phase E (wizard/starter differentiation) is **unblocked for planning** after jou
 ## Verification
 
 ```bash
-pnpm test   # includes template-browsing-journey.test.ts
+pnpm test   # includes template-browsing-journey.test.ts, homepage-mobile-overflow.test.ts
 pnpm typecheck
 pnpm lint
 pnpm build

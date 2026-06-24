@@ -69,6 +69,10 @@ describe("template carousel utils", () => {
     expect(isCarouselCardTabReachable(5, 2)).toBe(false);
   });
 
+  it("keeps desktop card width at registry minimum below three-slot threshold", () => {
+    expect(getDesktopCarouselCardWidth(500)).toBe(232);
+  });
+
   it("sizes desktop cards to three layout slots in the belt viewport", () => {
     expect(getDesktopCarouselCardWidth(960)).toBe(300);
     expect(getDesktopCarouselCardWidth(1200)).toBe(380);

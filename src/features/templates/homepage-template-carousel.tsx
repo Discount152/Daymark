@@ -157,7 +157,6 @@ function DesktopCarouselBelt({
 }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<Array<HTMLAnchorElement | null>>([]);
   const dragStartRef = useRef<DragState>({
     x: 0,
     y: 0,
@@ -394,9 +393,6 @@ function DesktopCarouselBelt({
             {items.map((item, index) => (
               <TemplateCarouselCard
                 key={item.slug}
-                ref={(node) => {
-                  cardRefs.current[index] = node;
-                }}
                 item={item}
                 isFocused={index === focusIndex}
                 isTabReachable={isCarouselCardTabReachable(index, focusIndex)}

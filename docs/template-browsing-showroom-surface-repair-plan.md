@@ -1,6 +1,6 @@
 # Template Browsing And Showroom Surface Repair Plan
 
-**Status:** **Steps 1–5 complete** (PO accepted 2026-06-24). Phase E unblocked for planning.
+**Status:** **Steps 1–5 complete** (PO accepted 2026-06-24, 390px recheck). Phase E unblocked for planning.
 
 **Locked handoff:** [`Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-browsing-direction.html`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-browsing-direction.html)
 
