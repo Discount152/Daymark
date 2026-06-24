@@ -8,6 +8,7 @@ import {
   filterTemplateGalleryItemsByBrowseFacet,
 } from "./template-gallery-utils";
 import { TemplateGalleryCard } from "./template-gallery-card";
+import styles from "./template-gallery.module.css";
 
 type TemplateGalleryProps = {
   items: TemplateGalleryItem[];
@@ -27,66 +28,46 @@ export function TemplateGallery({ items }: TemplateGalleryProps) {
   } shown`;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(14rem,16rem)_minmax(0,1fr)] lg:gap-10">
-      <aside
-        aria-label="Filter templates"
-        className="space-y-3 rounded-2xl border border-border bg-muted/10 p-4 sm:p-5 lg:sticky lg:top-24 lg:self-start"
+    <div className={styles.gallery}>
+      <div
+        className={styles.filterRail}
         role="group"
+        aria-label="Filter templates"
       >
-        <div className="space-y-1">
-          <h2 className="text-sm font-semibold text-foreground">Browse by</h2>
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            Filter the gallery, then open a template showroom from any card.
-          </p>
-        </div>
+        <p className={styles.railTitle}>Browse by</p>
+        {TEMPLATE_GALLERY_BROWSE_FILTERS.map((filter) => {
+          const count = countTemplateGalleryItemsByBrowseFacet(
+            items,
+            filter.id,
+          );
+          const isActive = activeBrowseFilter === filter.id;
 
-        <div className="flex flex-wrap gap-2 lg:flex-col lg:gap-1.5">
-          {TEMPLATE_GALLERY_BROWSE_FILTERS.map((filter) => {
-            const count = countTemplateGalleryItemsByBrowseFacet(
-              items,
-              filter.id,
-            );
-            const isActive = activeBrowseFilter === filter.id;
+          return (
+            <button
+              key={filter.id}
+              type="button"
+              className={styles.filterBtn}
+              aria-pressed={isActive}
+              onClick={() => setActiveBrowseFilter(filter.id)}
+            >
+              <span>{filter.label}</span>
+              <span className={styles.filterCount}>{count}</span>
+            </button>
+          );
+        })}
+      </div>
 
-            return (
-              <button
-                key={filter.id}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => setActiveBrowseFilter(filter.id)}
-                className={`inline-flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left text-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${
-                  isActive
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border bg-background text-foreground hover:border-foreground/30"
-                }`}
-              >
-                <span>{filter.label}</span>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[11px] font-medium tabular-nums ${
-                    isActive
-                      ? "bg-background/15 text-background"
-                      : "bg-muted/40 text-muted-foreground"
-                  }`}
-                >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </aside>
-
-      <div className="space-y-4">
-        <p className="text-sm text-muted-foreground" aria-hidden>
-          Click a card to preview the direction in its showroom.
-        </p>
-
+      <div className={styles.galleryMain}>
         <p className="sr-only" role="status" aria-live="polite">
           {statusMessage}
         </p>
 
         {filteredItems.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div
+            className={`${styles.galleryGrid} ${
+              filteredItems.length <= 2 ? styles.galleryGridTwoUp : ""
+            }`}
+          >
             {filteredItems.map((item) => (
               <TemplateGalleryCard key={item.slug} item={item} />
             ))}

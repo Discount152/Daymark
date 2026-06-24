@@ -12,7 +12,7 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 
 ### Changed
 - Homepage template carousel — stage centered on page (`f43a7f1`); motion and focus emphasis coordinated during slide (`5f64dd2`); carousel-state scale only, no hover/focus zoom (`c43aaea`). Canonical baseline: [`docs/homepage-template-carousel-accepted-behavior.md`](docs/homepage-template-carousel-accepted-behavior.md).
-- `/templates` gallery — image-led 4:5 cards, browse-by facet filter rail, whole-card showroom links, minimal overlay (name + honest line + facet chip); removed mock preview footer blocks.
+- `/templates` gallery — image-led 4:5 cards, browse-by facet filter rail, whole-card showroom links, minimal overlay; Open Design gallery CSS (901px/560px breakpoints); full-width card grid with filter pinned left; registry JPEG previews.
 
 ### Reverted
 - Squarespace-inspired slot-based desktop carousel attempt (`00d5399`) — layout rejected; restored track-translate belt.
