@@ -1,6 +1,6 @@
 # Template journey and showroom architecture
 
-**Status:** Template browsing repair **complete** (carousel, gallery, showroom, full journey QA — PO accepted 2026-06-24). Phase E unblocked for planning.
+**Status:** Template browsing repair **complete** (carousel, gallery, showroom, full journey QA — PO accepted 2026-06-24). Phase E **E0 landed** (`30156b7`); E1+ pending; E0 milestone awaiting external clear + PO review.
 
 **Showroom routes:** [`src/app/(daymark)/templates/[templateSlug]/page.tsx`](../src/app/(daymark)/templates/[templateSlug]/page.tsx) — public guided-demo showrooms powered by the registry (JPEG heroes, honest placeholder sections).
 
@@ -37,7 +37,7 @@ This document answers routing, click behavior, metadata, wizard mapping, and imp
 | **Homepage carousel** | `/` focus carousel — registry JPEGs, focus-first side cards, focused card → showroom; PO baseline `c43aaea` chain |
 | **Template showrooms** | `/templates/[slug]` guided demos — registry JPEG hero, honest placeholders, keyboard scroll region; PO baseline `13acc2b` chain |
 | **Wizard** | `/app/sites/new?template=` preserves chosen archetype; showroom **Use this template** → same path |
-| **Generated draft** | Archetype-specific section composition via `build-onboarding-draft.ts` — not full recipe layouts (Phase E gap) |
+| **Generated draft** | Archetype draft profiles + `build-onboarding-draft.ts` (E0 baseline skeleton; per-template matrix layouts E1+) |
 | **Owner preview** | `/sites/[siteSlug]` — owner snapshot preview (not template showroom) |
 | **Template registry** | `src/platform/templates/` — slugs, archetype ids, JPEG `runtimeSrc`, showroom/use-template paths |
 
@@ -281,13 +281,15 @@ Each page:
 
 ---
 
-## Non-goals (Phase E implementation — not yet started)
+## Phase E — remaining scope (E0 landed; E1–E6 pending)
 
-Planning **complete** — see [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) (PO accepted 2026-06-24). Implementation begins at **E0 — Draft profile infrastructure**.
+Planning **complete** — [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) (PO accepted 2026-06-24).
 
-Still out of scope until E0–E6 milestones land:
+**E0 draft profile infrastructure landed** (`30156b7`) — `ArchetypeDraftProfile`, generator consumes `blueprint.type`, review summary from blueprint order. Milestone closeout pending external + PO review.
 
-- Recipe-level generated layouts (in progress via phased plan)
+Still out of scope until **E1–E6** land:
+
+- Full per-template matrix layouts (recipe-level section rhythms)
 - Filter URL query state
 - Live iframe/recipe embed in showrooms
 
@@ -323,14 +325,12 @@ Still out of scope until E0–E6 milestones land:
 
 **Deferred:** final preview imagery; optional redirect for any external links still pointing at `simple-offer`.
 
-### Phase E — Wizard / starter differentiation (product depth) — **E0 in progress**
+### Phase E — Wizard / starter differentiation (product depth)
 
 **Planning artifact:** [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) (PO accepted 2026-06-24).
 
-**E0 (required):** `ArchetypeDraftProfile` module + `build-onboarding-draft.ts` consumes per-archetype profiles; `site-archetypes.pageSummary` sourced from profiles.
-
-11. **E0:** Draft profile infrastructure — `src/platform/onboarding/archetype-draft-profiles.ts`.
-12. **E1:** Portfolio/studio first visible differentiation (AtlasFront 2A landed; requires E0).
+11. **E0 ✅** Draft profile infrastructure — `src/platform/onboarding/archetype-draft-profiles.ts` (`30156b7`; awaiting milestone closeout).
+12. **E1:** Portfolio/studio first visible differentiation (AtlasFront 2A landed; requires E0 complete).
 13. **E2–E5:** Per-template phases per AtlasFront 2B–2E primitives.
 14. Optional future: recipe-embed or live preview in showroom (evaluate performance and honesty boundaries first).
 
