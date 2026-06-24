@@ -1,6 +1,10 @@
+// @vitest-environment happy-dom
+
 import { createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { act } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { TemplateShowroomGuidedDemo } from "../template-showroom-preview-stage";
 import {
   getFeaturedSlotElementKey,
@@ -9,6 +13,10 @@ import {
 import { getTemplateBySlug } from "@/platform/templates/template-registry";
 
 describe("TemplateShowroomGuidedDemo", () => {
+  afterEach(() => {
+    document.body.innerHTML = "";
+  });
+
   it("assigns unique keys when featured slot labels repeat", () => {
     const slug = "portfolio-studio";
     const config = getTemplateShowroomDemoConfig(slug);
@@ -24,7 +32,7 @@ describe("TemplateShowroomGuidedDemo", () => {
     ]);
   });
 
-  it("renders duplicate placeholder labels without key collisions", () => {
+  it("renders duplicate placeholder labels in static markup", () => {
     const entry = getTemplateBySlug("portfolio-studio");
     expect(entry).toBeDefined();
     if (!entry) {
@@ -38,7 +46,6 @@ describe("TemplateShowroomGuidedDemo", () => {
     expect(html).toContain("Project image + short caption");
     expect((html.match(/Project image \+ short caption/g) ?? []).length).toBe(3);
     expect(html).toContain(entry.previewAsset.runtimeSrc ?? "");
-    expect(html).toContain('tabindex="0"');
     expect(html).toContain("Guided demo scroll area for");
   });
 
@@ -54,5 +61,34 @@ describe("TemplateShowroomGuidedDemo", () => {
     );
 
     expect(html).toContain(`src="${entry.previewAsset.runtimeSrc}"`);
+  });
+
+  it("renders without React key warnings for duplicate slot labels", () => {
+    const entry = getTemplateBySlug("portfolio-studio");
+    expect(entry).toBeDefined();
+    if (!entry) {
+      return;
+    }
+
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const keyWarnings: string[] = [];
+    const originalError = console.error;
+
+    console.error = (...args: unknown[]) => {
+      const message = args.map(String).join(" ");
+      if (message.includes("key") || message.includes("unique")) {
+        keyWarnings.push(message);
+      }
+      originalError(...args);
+    };
+
+    act(() => {
+      root.render(createElement(TemplateShowroomGuidedDemo, { entry }));
+    });
+
+    console.error = originalError;
+    expect(keyWarnings).toEqual([]);
   });
 });

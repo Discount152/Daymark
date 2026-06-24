@@ -3,6 +3,7 @@ import {
   getFeaturedSlotElementKey,
   getTemplateShowroomDemoConfig,
 } from "./template-showroom-demo-data";
+import { TemplateShowroomDemoScroll } from "./template-showroom-demo-scroll";
 import demoStyles from "./template-showroom-demo.module.css";
 
 type TemplateShowroomGuidedDemoProps = {
@@ -34,11 +35,8 @@ export function TemplateShowroomGuidedDemo({
           </span>
         </div>
 
-        <div
-          className={demoStyles.demoScroll}
-          tabIndex={0}
-          role="region"
-          aria-label={`Guided demo scroll area for ${entry.name}`}
+        <TemplateShowroomDemoScroll
+          ariaLabel={`Guided demo scroll area for ${entry.name}`}
         >
           <div className={demoStyles.hero}>
             {previewSrc ? (
@@ -95,7 +93,7 @@ export function TemplateShowroomGuidedDemo({
               </div>
             </div>
           </div>
-        </div>
+        </TemplateShowroomDemoScroll>
       </div>
     </section>
   );
