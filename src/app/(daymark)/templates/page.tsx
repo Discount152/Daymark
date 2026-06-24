@@ -3,7 +3,6 @@ import { MarketingCtaSection } from "@atlasfront/core/components/sections/market
 import type { Metadata } from "next";
 import { templatesPageContent } from "@/content/pages/templates.content";
 import {
-  buildTemplateFilterGroups,
   buildTemplateGalleryItems,
 } from "@/features/templates/template-gallery-utils";
 import { TemplateGallery } from "@/features/templates/template-gallery";
@@ -20,7 +19,6 @@ export const metadata: Metadata = buildPageMetadata({
 export default function TemplatesPage() {
   const { intro, nextSteps } = templatesPageContent;
   const galleryItems = buildTemplateGalleryItems(getAllTemplates());
-  const filterGroups = buildTemplateFilterGroups(galleryItems);
 
   return (
     <div className="flex flex-col">
@@ -53,15 +51,17 @@ export default function TemplatesPage() {
               id="template-gallery-title"
               className="text-2xl font-semibold text-foreground sm:text-3xl"
             >
-              Preview a direction, then start from the showroom.
+              Image-led cards, honest copy, one click to the showroom.
             </h2>
             <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-              Cards link to template showrooms—no card buttons, no checkout, no
-              booking, and no claim that Daymark hosts your final website.
+              Browse by use case, then open a template showroom to preview the
+              direction. Cards link to showrooms only—no card buttons, no
+              checkout, no booking, and no claim that Daymark hosts your final
+              website.
             </p>
           </div>
 
-          <TemplateGallery items={galleryItems} filterGroups={filterGroups} />
+          <TemplateGallery items={galleryItems} />
         </Container>
       </section>
 

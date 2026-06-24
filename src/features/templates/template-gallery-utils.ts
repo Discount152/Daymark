@@ -1,8 +1,8 @@
 import type {
+  TemplateBrowseFacet,
   TemplateImageMode,
   TemplateRegistryEntry,
 } from "@/platform/templates/template-registry.types";
-import { formatTemplateTag } from "./template-showroom-utils";
 
 export type TemplateGalleryItem = {
   slug: TemplateRegistryEntry["slug"];
@@ -16,20 +16,25 @@ export type TemplateGalleryItem = {
   useCaseTags: readonly string[];
   sectionNeeds: readonly string[];
   imageMode: TemplateImageMode;
+  browseFacet: TemplateBrowseFacet;
+  galleryOverlayLine: string;
+  previewSrc: string | null;
+  previewAlt: string;
+  previewWidth: number;
+  previewHeight: number;
 };
 
-export type TemplateFilterGroupId =
-  | "use-case"
-  | "goal"
-  | "style"
-  | "site-structure"
-  | "image-needs";
+export type TemplateBrowseFacetFilter = "all" | TemplateBrowseFacet;
 
-export type TemplateFilterGroup = {
-  id: TemplateFilterGroupId;
+export const TEMPLATE_GALLERY_BROWSE_FILTERS: readonly {
+  id: TemplateBrowseFacetFilter;
   label: string;
-  options: readonly { value: string; label: string }[];
-};
+}[] = [
+  { id: "all", label: "All templates" },
+  { id: "local", label: "Local business" },
+  { id: "creative", label: "Creative & personal" },
+  { id: "products", label: "Products & offers" },
+] as const;
 
 export function toTemplateGalleryItem(
   entry: TemplateRegistryEntry,
@@ -46,129 +51,53 @@ export function toTemplateGalleryItem(
     useCaseTags: entry.useCaseTags,
     sectionNeeds: entry.sectionNeeds,
     imageMode: entry.imageMode,
+    browseFacet: entry.browseFacet,
+    galleryOverlayLine: entry.galleryOverlayLine,
+    previewSrc: entry.previewAsset.runtimeReady
+      ? entry.previewAsset.runtimeSrc
+      : null,
+    previewAlt: entry.previewAsset.alt,
+    previewWidth: entry.previewAsset.width,
+    previewHeight: entry.previewAsset.height,
   };
 }
 
-function uniqueSortedOptions(
-  values: readonly string[],
-): readonly { value: string; label: string }[] {
-  return [...new Set(values)]
-    .sort((a, b) => a.localeCompare(b))
-    .map((value) => ({ value, label: formatTemplateTag(value) }));
-}
-
-const IMAGE_MODE_LABELS: Record<TemplateImageMode, string> = {
-  "image-led": "Image-led",
-  balanced: "Balanced visuals",
-  practical: "Practical / info-heavy",
-  minimal: "Minimal layout",
-};
-
-const SITE_STRUCTURE_TAGS = [
-  "one-page",
-  "portfolio",
-  "services",
-  "catalog",
-  "local-place",
-  "personal",
-  "single-offer",
-  "conversion-led",
-] as const;
-
-export function getTemplateFilterTags(
+export function getTemplateGalleryFacetChipLabel(
   item: TemplateGalleryItem,
-  groupId: TemplateFilterGroupId,
-): readonly string[] {
-  switch (groupId) {
-    case "use-case":
-      return item.useCaseTags;
-    case "goal":
-      return item.goals;
-    case "style":
-      return item.styleTags;
-    case "site-structure":
-      return item.useCaseTags.filter((tag) =>
-        SITE_STRUCTURE_TAGS.includes(
-          tag as (typeof SITE_STRUCTURE_TAGS)[number],
-        ),
-      );
-    case "image-needs":
-      return [item.imageMode];
+): string {
+  switch (item.slug) {
+    case "portfolio-studio":
+      return "Creative";
+    case "personal-brand":
+      return "Personal";
+    case "local-service":
+    case "local-storefront":
+      return "Local";
+    case "product-showcase":
+      return "Products";
+    case "single-offer":
+      return "Offer";
     default:
-      return [];
+      return item.shortName;
   }
 }
 
-export function buildTemplateFilterGroups(
+export function filterTemplateGalleryItemsByBrowseFacet(
   items: readonly TemplateGalleryItem[],
-): TemplateFilterGroup[] {
-  const useCaseTags = items.flatMap((item) => item.useCaseTags);
-  const goals = items.flatMap((item) => item.goals);
-  const styleTags = items.flatMap((item) => item.styleTags);
-  const structureTags = items.flatMap((item) =>
-    getTemplateFilterTags(item, "site-structure"),
-  );
-  const imageModes = items.map((item) => item.imageMode);
-
-  return [
-    {
-      id: "use-case",
-      label: "Use case",
-      options: uniqueSortedOptions(useCaseTags),
-    },
-    {
-      id: "goal",
-      label: "Goal",
-      options: uniqueSortedOptions(goals),
-    },
-    {
-      id: "style",
-      label: "Style",
-      options: uniqueSortedOptions(styleTags),
-    },
-    {
-      id: "site-structure",
-      label: "Site structure",
-      options: uniqueSortedOptions(structureTags),
-    },
-    {
-      id: "image-needs",
-      label: "Image needs",
-      options: uniqueSortedOptions(imageModes).map((option) => ({
-        value: option.value,
-        label:
-          IMAGE_MODE_LABELS[option.value as TemplateImageMode] ?? option.label,
-      })),
-    },
-  ];
-}
-
-export function matchesTemplateGalleryFilters(
-  item: TemplateGalleryItem,
-  activeFilters: Readonly<Record<TemplateFilterGroupId, string | null>>,
-): boolean {
-  for (const group of buildTemplateFilterGroups([item])) {
-    const selected = activeFilters[group.id];
-    if (!selected) {
-      continue;
-    }
-
-    const tags = getTemplateFilterTags(item, group.id);
-    if (!tags.includes(selected)) {
-      return false;
-    }
-  }
-
-  return true;
-}
-
-export function filterTemplateGalleryItems(
-  items: readonly TemplateGalleryItem[],
-  activeFilters: Readonly<Record<TemplateFilterGroupId, string | null>>,
+  activeFilter: TemplateBrowseFacetFilter,
 ): TemplateGalleryItem[] {
-  return items.filter((item) =>
-    matchesTemplateGalleryFilters(item, activeFilters),
-  );
+  if (activeFilter === "all") {
+    return [...items];
+  }
+
+  return items.filter((item) => item.browseFacet === activeFilter);
+}
+
+export function countTemplateGalleryItemsByBrowseFacet(
+  items: readonly TemplateGalleryItem[],
+  filter: TemplateBrowseFacetFilter,
+): number {
+  return filterTemplateGalleryItemsByBrowseFacet(items, filter).length;
 }
 
 export function buildTemplateGalleryItems(
