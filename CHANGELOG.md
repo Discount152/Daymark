@@ -6,21 +6,29 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 
 ## [Unreleased]
 
+## [0.14.0-alpha.0] - 2026-06-24
+
 ### Added
-- **Template browsing journey QA baseline** — PO accepted full journey (`/` → gallery → showroom → wizard); [`docs/template-browsing-journey-accepted-behavior.md`](docs/template-browsing-journey-accepted-behavior.md) (2026-06-24).
+- **Template browsing journey QA baseline** — PO accepted full journey (`/` → gallery → showroom → wizard); [`docs/template-browsing-journey-accepted-behavior.md`](docs/template-browsing-journey-accepted-behavior.md).
 - **Milestone Protocol V2.2** — Reference Document Sync Gate (§16): mandatory reference-doc sync and stale-reference search before `MILESTONE_COMPLETE` ([`docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md`](docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md)).
-- **Milestone Protocol V2.1** — Full Milestone Bundle requirement: embedded external packet, PO checklist, finding resolution rules, and branch stop signals so milestones run as one delegated operation ([`docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md`](docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md) §15).
-- **Daymark + AtlasFront Milestone Protocol V2** — project-wide operating protocol for all future product, framework, coordinated, and ad-hoc contributor milestones ([`docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md`](docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md)).
+- **Milestone Protocol V2.1** — Full Milestone Bundle requirement ([`docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md`](docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md) §15).
+- **Daymark + AtlasFront Milestone Protocol V2** — project-wide operating protocol ([`docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md`](docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md)).
 
 ### Changed
-- Homepage template carousel — full-bleed belt with width-only desktop cards (fixed 400px height, 3 layout slots), visual-layer scale with crisp labels, matched 22px corners; PO accepted (2026-06-24).
-- AtlasFront hosting handoff panel — mobile overflow repair for 390px journey baseline; requires linked `@atlasfront/core` **`a154730`** or later at release cut (see [`docs/dependency-compatibility.md`](docs/dependency-compatibility.md)).
-- Homepage template carousel — stage centered on page (`f43a7f1`); motion and focus emphasis coordinated during slide (`5f64dd2`); carousel-state scale only, no hover/focus zoom (`c43aaea`). Canonical baseline: [`docs/homepage-template-carousel-accepted-behavior.md`](docs/homepage-template-carousel-accepted-behavior.md).
-- `/templates` gallery — image-led 4:5 cards, browse-by facet filter rail, whole-card showroom links, minimal overlay; Open Design gallery CSS (901px/560px breakpoints); full-width card grid with filter pinned left; registry JPEG previews.
-- `/templates/[templateSlug]` showroom — Open Design guided demo shell: registry JPEG hero, template-specific placeholder sections, medium-depth notes, rhythm steps, honest disclaimers, single primary **Use this template** action; keyboard-operable demo scroll. Canonical baseline: [`docs/templates-showroom-accepted-behavior.md`](docs/templates-showroom-accepted-behavior.md) (`30aefdd` → `13acc2b`, PO accepted 2026-06-24).
+- **Homepage template carousel** — full-bleed belt, width-only desktop cards (400px height, 3 layout slots), visual-layer scale with crisp labels, matched 22px corners; canonical baseline [`docs/homepage-template-carousel-accepted-behavior.md`](docs/homepage-template-carousel-accepted-behavior.md) (`169c98a`, PO accepted 2026-06-24).
+- **`/templates` gallery** — image-led 4:5 cards, browse-by facet filter rail, whole-card showroom links; Open Design gallery CSS (901px/560px breakpoints).
+- **`/templates/[templateSlug]` showroom** — Open Design guided demo shell with registry JPEG hero, template-specific sections, keyboard-operable demo scroll; canonical baseline [`docs/templates-showroom-accepted-behavior.md`](docs/templates-showroom-accepted-behavior.md) (PO accepted 2026-06-24).
+
+### Fixed
+- **390px homepage overflow** — coordinated with AtlasFront **`atlasfront-v0.12.0-alpha.0`** (`a154730`) hosting-handoff panel repair.
 
 ### Reverted
 - Squarespace-inspired slot-based desktop carousel attempt (`00d5399`) — layout rejected; restored track-translate belt.
+
+### Known limitations
+- **Use this template** wizard URL may change; current contract is registry `useTemplatePath`.
+- Export/hosting handoff package remains planned, not live.
+- Phase E (wizard/starter differentiation per archetype) unblocked for planning only.
 
 ## [0.13.1-alpha.0] - 2026-06-21
 

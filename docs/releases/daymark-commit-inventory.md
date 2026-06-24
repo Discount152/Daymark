@@ -70,3 +70,10 @@ Boundary commits (last commit of each bucket) are marked **[tag]**.
 | db94583 | 2026-06-20 | chore(release): cut daymark v0.13.0-alpha.0 | Governance | 0.13.0-alpha.0 | docs-governance | Low | **[tag]** 0.13.0; release cut |
 | e48796b | 2026-06-20 | docs(releases): align daymark v0.13.0 tag commit | Docs | 0.13.1-alpha.0 | docs-governance | Low | Follow-up after 0.13.0 release tag |
 | 4480e9b | 2026-06-21 | docs(open-design): sync header logo baseline to AtlasFront 87aa6ef | Docs | 0.13.1-alpha.0 | open-design | Low | Reference sync only; no Daymark source changes |
+| 174bcd8 | 2026-06-22 | feat(templates): add template registry contract | Feature | 0.14.0-alpha.0 | templates | Medium | Registry JPEG previews, showroom/wizard paths |
+| d486ac4 | 2026-06-23 | feat(templates): repair templates gallery | Feature | 0.14.0-alpha.0 | templates | Medium | Open Design gallery layout |
+| 30aefdd | 2026-06-23 | feat(templates): repair template showroom surfaces | Feature | 0.14.0-alpha.0 | templates | Medium | Guided demo showrooms |
+| 169c98a | 2026-06-24 | fix(templates): full-bleed carousel belt and close journey QA milestone | Fix | 0.14.0-alpha.0 | templates | Medium | Carousel belt width-only cards |
+| 9354795 | 2026-06-24 | docs(templates): add full template browsing journey QA package | Docs | 0.14.0-alpha.0 | templates | Low | Journey QA baseline docs + tests |
+| 82f82fd | 2026-06-24 | fix(templates): close journey QA after 390px hosting-handoff repair | Fix | 0.14.0-alpha.0 | templates | Medium | Coordinated AtlasFront handoff overflow closeout |
+| 33802d1 | 2026-06-24 | docs(templates): avoid self-referential hash in journey QA summary | Docs | 0.14.0-alpha.0 | templates | Low | **`[tag boundary]`** journey QA doc sync |

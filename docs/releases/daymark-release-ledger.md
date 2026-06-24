@@ -21,10 +21,11 @@ Retroactive release buckets for Daymark product capability. Tags are annotated a
 | 0.12.0-alpha.0 | daymark-v0.12.0-alpha.0 | df5c2d2 | 2026-06-20 | Enhancement | Warm tint detached nav + Open Design sync | 19c4cee..89bd3a3 | lint + typecheck + 72 tests + build green | Structural templates only; no export package |
 | 0.13.0-alpha.0 | daymark-v0.13.0-alpha.0 | db94583 | 2026-06-20 | Feature | Email/password accounts + auth visual system | df5c2d2..f7fab27 | lint + typecheck + 108 tests + build green | Production email provider not wired; no export package |
 | 0.13.1-alpha.0 | daymark-v0.13.1-alpha.0 | 4480e9b | 2026-06-21 | Compatibility | AtlasFront header/logo baseline compatibility | db94583..4480e9b | lint + typecheck + 108 tests + build green | Docs/compatibility only; no Daymark source changes |
+| 0.14.0-alpha.0 | daymark-v0.14.0-alpha.0 | 33802d1 | 2026-06-24 | Feature | Template browsing journey QA | 8f306cf..33802d1 | lint + typecheck + 156 tests + build green | Wizard URL may change; export package not live; requires AtlasFront `a154730` |
 
 ## Notes
 
-- **Latest release:** `0.13.1-alpha.0` (AtlasFront `atlasfront-v0.11.1-alpha.0` compatibility for header/logo/nav baseline). `package.json` `version` tracks this.
+- **Latest release:** `0.14.0-alpha.0` (template browsing journey — carousel, gallery, showrooms, full journey QA). Tag **`daymark-v0.14.0-alpha.0`** points at boundary commit **`33802d1`**; release-cut metadata on `main` may be one commit ahead.
 - **Tag policy:** `daymark-v0.10.0-alpha.0` points at **`2c4ffbb`** — the PR #3 merge commit on `main` (not the pre-merge release-cut commit).
-- **Unreleased:** empty after `0.13.1-alpha.0`.
+- **Unreleased:** empty after `0.14.0-alpha.0`.
 - **Range notation** `A..B` is exclusive of `A` and inclusive of `B` in git terms; here it lists the commits belonging to the bucket up to and including the tagged boundary commit `B`.
