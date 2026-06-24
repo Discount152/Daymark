@@ -25,7 +25,8 @@ Retroactive release buckets for Daymark product capability. Tags are annotated a
 
 ## Notes
 
-- **Latest release:** `0.14.0-alpha.0` (template browsing journey — carousel, gallery, showrooms, full journey QA). Tag **`daymark-v0.14.0-alpha.0`** points at boundary commit **`33802d1`**; release-cut metadata on `main` may be one commit ahead.
+- **Latest release:** `0.14.0-alpha.0` (template browsing journey — carousel, gallery, showrooms, full journey QA). Tag **`daymark-v0.14.0-alpha.0`** points at boundary commit **`33802d1`**; release-cut metadata (`package.json`, ledgers) on `main` is commit **`1a32ce3`** — one commit ahead by design.
+- **Boundary tag policy:** tags identify the last shipped capability/fix/docs commit in the bucket; the release-cut commit is intentionally **not** retagged. A tag checkout may show the previous `package.json` version while still containing all runtime changes in the bucket.
 - **Tag policy:** `daymark-v0.10.0-alpha.0` points at **`2c4ffbb`** — the PR #3 merge commit on `main` (not the pre-merge release-cut commit).
 - **Unreleased:** empty after `0.14.0-alpha.0`.
 - **Range notation** `A..B` is exclusive of `A` and inclusive of `B` in git terms; here it lists the commits belonging to the bucket up to and including the tagged boundary commit `B`.
