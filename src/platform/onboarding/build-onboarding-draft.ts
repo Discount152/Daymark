@@ -1,4 +1,9 @@
 import {
+  DRAFT_HERO_SECTION_ID,
+  getArchetypeDraftProfile,
+  type DraftSectionBlueprint,
+} from "@/platform/onboarding/archetype-draft-profiles";
+import {
   archetypeSupportsOfferings,
   type OnboardingAnswers,
   type SiteArchetypeId,
@@ -11,7 +16,7 @@ import type { SiteSchema } from "@/platform/schema/site-schema";
 
 export const ONBOARDING_HOME_PAGE_ID = "page-home";
 /** Section the editor opens to first after generation (deep-linked via `?section=`). */
-export const ONBOARDING_FIRST_SECTION_ID = "hero-main";
+export const ONBOARDING_FIRST_SECTION_ID = DRAFT_HERO_SECTION_ID;
 
 type ArchetypeCopy = {
   heroEyebrow: string;
@@ -178,11 +183,6 @@ const ARCHETYPE_COPY: Record<SiteArchetypeId, ArchetypeCopy> = {
   },
 };
 
-/** Landing pages read best with a single stacked CTA; everything else uses a row. */
-function ctaVariantFor(archetypeId: SiteArchetypeId): "stack" | "row" {
-  return archetypeId === "landing-page" ? "stack" : "row";
-}
-
 /** Human-readable list: "A", "A and B", or "A, B, and C". */
 function joinOfferings(items: readonly string[]): string {
   if (items.length === 1) {
@@ -194,15 +194,83 @@ function joinOfferings(items: readonly string[]): string {
   return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
 }
 
+function buildSectionFromBlueprint(
+  blueprint: DraftSectionBlueprint,
+  answers: OnboardingAnswers,
+  copy: ArchetypeCopy,
+  faqItems: { question: string; answer: string }[],
+  heroDescription: string,
+  ctaLabel: string,
+): PageSectionSchema {
+  switch (blueprint.role) {
+    case "hero":
+      return createSectionDefault({
+        id: blueprint.id,
+        type: "hero",
+        variant: "elevated-band",
+        presentation: { spacing: "spacious", tone: "accent" },
+        props: {
+          eyebrow: copy.heroEyebrow,
+          title: copy.heroTitle(answers.businessName),
+          description: heroDescription,
+        },
+      });
+    case "faq":
+      return createSectionDefault({
+        id: blueprint.id,
+        type: "faq-preview",
+        presentation: { spacing: "normal", tone: "muted" },
+        props: {
+          title: copy.faqTitle,
+          description:
+            "Replace these starter questions with the ones your visitors actually ask.",
+          items: faqItems,
+        },
+      });
+    case "cta":
+      return createSectionDefault({
+        id: blueprint.id,
+        type: "marketing-cta",
+        variant: blueprint.variant ?? "row",
+        presentation: { spacing: "compact", tone: "muted" },
+        props: {
+          title: copy.ctaTitle,
+          body: copy.ctaBody,
+          ctaHref: "/contact",
+          ctaLabel: ctaLabel,
+        },
+      });
+    case "testimonials":
+      return createSectionDefault({
+        id: blueprint.id,
+        type: "testimonials-preview",
+        presentation: { spacing: "normal", tone: "default" },
+        props: {
+          title: copy.testimonialsTitle,
+          description:
+            "Add your real customer quotes here. These placeholders are not real and must be replaced before publishing.",
+          idPrefix: `onboarding-${answers.archetypeId}`,
+          items: [
+            { quote: PLACEHOLDER_QUOTE_A, attribution: PLACEHOLDER_ATTRIBUTION },
+            { quote: PLACEHOLDER_QUOTE_B, attribution: PLACEHOLDER_ATTRIBUTION },
+          ],
+        },
+      });
+    default: {
+      const _exhaustive: never = blueprint.role;
+      throw new Error(`Unknown draft section role: ${String(_exhaustive)}`);
+    }
+  }
+}
+
 function buildHomeSections(answers: OnboardingAnswers): PageSectionSchema[] {
+  const profile = getArchetypeDraftProfile(answers.archetypeId);
   const copy = ARCHETYPE_COPY[answers.archetypeId];
-  const name = answers.businessName;
 
   const useOfferings =
     archetypeSupportsOfferings(answers.archetypeId) &&
     answers.offerings.length > 0;
 
-  // Hero teaser stays short; the FAQ answer lists everything.
   const HERO_OFFERINGS_LIMIT = 4;
   const heroSentence = useOfferings
     ? answers.offerings.length > HERO_OFFERINGS_LIMIT
@@ -213,7 +281,6 @@ function buildHomeSections(answers: OnboardingAnswers): PageSectionSchema[] {
     ? `We offer ${joinOfferings(answers.offerings)}.`
     : null;
 
-  // Branch answer personalizes the hero teaser and the first FAQ item (real, user-provided).
   const heroDescription = heroSentence
     ? `${heroSentence} ${copy.heroDescription}`
     : copy.heroDescription;
@@ -227,9 +294,8 @@ function buildHomeSections(answers: OnboardingAnswers): PageSectionSchema[] {
   }
 
   const branch = personalizeFromBranchAnswers(answers, copy.ctaLabel);
-  const branchHeroPrefix = branch.heroPrefix;
-  const heroDescriptionWithBranch = branchHeroPrefix
-    ? `${branchHeroPrefix} ${heroDescription}`
+  const heroDescriptionWithBranch = branch.heroPrefix
+    ? `${branch.heroPrefix} ${heroDescription}`
     : heroDescription;
 
   for (const override of branch.faqOverrides) {
@@ -243,66 +309,21 @@ function buildHomeSections(answers: OnboardingAnswers): PageSectionSchema[] {
 
   const ctaLabel = branch.ctaLabel;
 
-  const sections: PageSectionSchema[] = [
-    createSectionDefault({
-      id: ONBOARDING_FIRST_SECTION_ID,
-      type: "hero",
-      variant: "elevated-band",
-      presentation: { spacing: "spacious", tone: "accent" },
-      props: {
-        eyebrow: copy.heroEyebrow,
-        title: copy.heroTitle(name),
-        description: heroDescriptionWithBranch,
-      },
-    }),
-    createSectionDefault({
-      id: "highlights-faq",
-      type: "faq-preview",
-      presentation: { spacing: "normal", tone: "muted" },
-      props: {
-        title: copy.faqTitle,
-        description:
-          "Replace these starter questions with the ones your visitors actually ask.",
-        items: faqItems,
-      },
-    }),
-    createSectionDefault({
-      id: "cta-primary",
-      type: "marketing-cta",
-      variant: ctaVariantFor(answers.archetypeId),
-      presentation: { spacing: "compact", tone: "muted" },
-      props: {
-        title: copy.ctaTitle,
-        body: copy.ctaBody,
-        ctaHref: "/contact",
-        ctaLabel: ctaLabel,
-      },
-    }),
-  ];
-
-  // Honesty rule: only include a testimonials section when the user says they have real proof.
-  // Never auto-generate fake testimonials (user-stories.md, Validation Rules).
-  if (answers.proof === "yes") {
-    sections.push(
-      createSectionDefault({
-        id: "proof-testimonials",
-        type: "testimonials-preview",
-        presentation: { spacing: "normal", tone: "default" },
-        props: {
-          title: copy.testimonialsTitle,
-          description:
-            "Add your real customer quotes here. These placeholders are not real and must be replaced before publishing.",
-          idPrefix: `onboarding-${answers.archetypeId}`,
-          items: [
-            { quote: PLACEHOLDER_QUOTE_A, attribution: PLACEHOLDER_ATTRIBUTION },
-            { quote: PLACEHOLDER_QUOTE_B, attribution: PLACEHOLDER_ATTRIBUTION },
-          ],
-        },
-      }),
+  return profile.sections
+    .filter(
+      (blueprint) =>
+        !blueprint.requiresProof || answers.proof === "yes",
+    )
+    .map((blueprint) =>
+      buildSectionFromBlueprint(
+        blueprint,
+        answers,
+        copy,
+        faqItems,
+        heroDescriptionWithBranch,
+        ctaLabel,
+      ),
     );
-  }
-
-  return sections;
 }
 
 export type ExistingHomePageIdentity = {
@@ -336,7 +357,7 @@ export type OnboardingDraft = {
 
 /**
  * Builds a personalized, honest single-page draft from wizard answers.
- * Uses only registered section types; testimonials appear only when real proof is claimed.
+ * Section composition comes from {@link getArchetypeDraftProfile}; copy remains archetype-specific.
  */
 export function buildOnboardingDraft(answers: OnboardingAnswers): OnboardingDraft {
   const homePage = buildOnboardingHomePage(answers);

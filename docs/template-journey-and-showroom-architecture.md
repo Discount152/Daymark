@@ -323,12 +323,14 @@ Still out of scope until E0–E6 milestones land:
 
 **Deferred:** final preview imagery; optional redirect for any external links still pointing at `simple-offer`.
 
-### Phase E — Wizard / starter differentiation (product depth) — **plan accepted; implementation E0+**
+### Phase E — Wizard / starter differentiation (product depth) — **E0 in progress**
 
 **Planning artifact:** [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) (PO accepted 2026-06-24).
 
-11. **E0 (required):** Draft profile infrastructure — `ArchetypeDraftProfile`, refactor `build-onboarding-draft.ts`.
-12. **E1:** Portfolio/studio first visible differentiation (AtlasFront 2A landed).
+**E0 (required):** `ArchetypeDraftProfile` module + `build-onboarding-draft.ts` consumes per-archetype profiles; `site-archetypes.pageSummary` sourced from profiles.
+
+11. **E0:** Draft profile infrastructure — `src/platform/onboarding/archetype-draft-profiles.ts`.
+12. **E1:** Portfolio/studio first visible differentiation (AtlasFront 2A landed; requires E0).
 13. **E2–E5:** Per-template phases per AtlasFront 2B–2E primitives.
 14. Optional future: recipe-embed or live preview in showroom (evaluate performance and honesty boundaries first).
 
