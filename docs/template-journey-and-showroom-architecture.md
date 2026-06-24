@@ -1,6 +1,6 @@
 # Template journey and showroom architecture
 
-**Status:** Template browsing repair **complete** (carousel, gallery, showroom, full journey QA — PO accepted 2026-06-24). Phase E **E0 landed** (`30156b7`); E1+ pending; E0 milestone awaiting external clear + PO review.
+**Status:** Template browsing repair **complete** (carousel, gallery, showroom, full journey QA — PO accepted 2026-06-24). Phase E **E0 landed** (`30156b7`); E1+ pending; E0 milestone awaiting independent engineering review + PO review.
 
 **Showroom routes:** [`src/app/(daymark)/templates/[templateSlug]/page.tsx`](../src/app/(daymark)/templates/[templateSlug]/page.tsx) — public guided-demo showrooms powered by the registry (JPEG heroes, honest placeholder sections).
 
@@ -285,7 +285,7 @@ Each page:
 
 Planning **complete** — [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) (PO accepted 2026-06-24).
 
-**E0 draft profile infrastructure landed** (`30156b7`) — `ArchetypeDraftProfile`, generator consumes `blueprint.type`, review summary from blueprint order. Milestone closeout pending external + PO review.
+**E0 draft profile infrastructure landed** (`30156b7`) — `ArchetypeDraftProfile`, generator consumes `blueprint.type`, review summary from blueprint order. Milestone closeout pending independent engineering review + PO review.
 
 Still out of scope until **E1–E6** land:
 

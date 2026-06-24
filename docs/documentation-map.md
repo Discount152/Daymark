@@ -46,8 +46,9 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | [`dependency-compatibility.md`](dependency-compatibility.md) | **Compatibility matrix** — Daymark ↔ AtlasFront (`@atlasfront/core`) |
 | [`future-motion-media-system.md`](future-motion-media-system.md) | **Future capability** — optional customer-site motion media (not authorized; static templates first) |
 | [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) | **Phase E plan (PO accepted)** — template/starter differentiation E0–E6; E0 required before E1 |
-| [`milestones/phase-e0-draft-profile-infrastructure-packet.md`](milestones/phase-e0-draft-profile-infrastructure-packet.md) | **Phase E0 milestone packet** — draft profile infrastructure **landed** (`30156b7`); awaiting external clear + PO review; next: E1 |
-| [`runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md`](runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md) | **Phase E0 milestone summary** — graph audit, implementation, external repair evidence |
+| [`milestones/phase-e0-draft-profile-infrastructure-packet.md`](milestones/phase-e0-draft-profile-infrastructure-packet.md) | **Phase E0 milestone packet** — draft profile infrastructure **landed** (`30156b7`); awaiting independent engineering review + PO review; next: E1 |
+| [`runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md`](runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md) | **Phase E0 milestone summary** — graph audit, implementation, review repair evidence (historical external references) |
+| [`runs/2026-06-23-independent-cursor-review-gate-protocol-amendment-summary.md`](runs/2026-06-23-independent-cursor-review-gate-protocol-amendment-summary.md) | **Protocol V2.5 closeout** — Independent engineering Review Gate replaces external |
 | [`template-journey-and-showroom-architecture.md`](template-journey-and-showroom-architecture.md) | Template journey phases A–E; registry, showrooms, gallery, carousel, Phase E pointer |
 | [`homepage-template-carousel-accepted-behavior.md`](homepage-template-carousel-accepted-behavior.md) | **Accepted baseline** — homepage carousel layout, motion, scale, interaction (PO sign-off `c43aaea`) |
 | [`templates-showroom-accepted-behavior.md`](templates-showroom-accepted-behavior.md) | **Accepted baseline** — `/templates/[slug]` guided demo showroom (PO sign-off `13acc2b`) |
@@ -72,7 +73,7 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | --- | ---- |
 | [`sprint-decision-checklist.md`](sprint-decision-checklist.md) | Before every sprint |
 | [`workflow/universal-milestone-contributor-loop-protocol.md`](workflow/universal-milestone-contributor-loop-protocol.md) | **contributor milestone loop (V1)** — project-agnostic long-workflow foundation |
-| [`workflow/daymark-atlasfront-contributor-loop-protocol-v2.md`](workflow/daymark-atlasfront-contributor-loop-protocol-v2.md) | **contributor loop V2 + V2.1–V2.4 (canonical)** — §15 Full Milestone Bundle; §16 Reference Document Sync Gate; §17 Graph-First Navigation (Graphify) |
+| [`workflow/daymark-atlasfront-contributor-loop-protocol-v2.md`](workflow/daymark-atlasfront-contributor-loop-protocol-v2.md) | **contributor loop V2 + V2.1–V2.5 (canonical)** — §15 Full Milestone Bundle; §16 Reference Document Sync Gate; §17 Graph-First Navigation (Graphify); §18 Independent engineering Review Gate |
 | [`workflow/milestone-packet-template.md`](workflow/milestone-packet-template.md) | Milestone packet template — start every milestone |
 | [`workflow/contributor-milestone-state-template.md`](workflow/contributor-milestone-state-template.md) | `CONTRIBUTOR_MILESTONE_STATE.md` template — persistent loop state |
 | [`workflow/milestone-summary-template.md`](workflow/milestone-summary-template.md) | Final milestone summary template — required completion artifact |
