@@ -14,7 +14,7 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 ### Changed
 - Homepage template carousel — stage centered on page (`f43a7f1`); motion and focus emphasis coordinated during slide (`5f64dd2`); carousel-state scale only, no hover/focus zoom (`c43aaea`). Canonical baseline: [`docs/homepage-template-carousel-accepted-behavior.md`](docs/homepage-template-carousel-accepted-behavior.md).
 - `/templates` gallery — image-led 4:5 cards, browse-by facet filter rail, whole-card showroom links, minimal overlay; Open Design gallery CSS (901px/560px breakpoints); full-width card grid with filter pinned left; registry JPEG previews.
-- `/templates/[templateSlug]` showroom — Open Design guided demo shell: registry JPEG hero, template-specific placeholder sections, medium-depth notes, rhythm steps, honest disclaimers, single primary **Use this template** action.
+- `/templates/[templateSlug]` showroom — Open Design guided demo shell: registry JPEG hero, template-specific placeholder sections, medium-depth notes, rhythm steps, honest disclaimers, single primary **Use this template** action; keyboard-operable demo scroll. Canonical baseline: [`docs/templates-showroom-accepted-behavior.md`](docs/templates-showroom-accepted-behavior.md) (`30aefdd` → `13acc2b`, PO accepted 2026-06-24).
 
 ### Reverted
 - Squarespace-inspired slot-based desktop carousel attempt (`00d5399`) — layout rejected; restored track-translate belt.
