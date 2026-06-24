@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  getShowroomPreviewImageSrc,
+  getFeaturedSlotElementKey,
   getTemplateShowroomDemoConfig,
   TEMPLATE_SHOWROOM_DEMO_BY_SLUG,
 } from "../template-showroom-demo-data";
@@ -19,8 +19,8 @@ describe("template showroom demo data", () => {
       expect(config.heroHeadline.length).toBeGreaterThan(0);
       expect(config.featuredSlots).toHaveLength(3);
       expect(config.rhythmSteps.length).toBeGreaterThanOrEqual(5);
-      expect(getShowroomPreviewImageSrc(slug)).toBe(
-        `/images/templates/${slug}.jpg`,
+      expect(getFeaturedSlotElementKey(slug, 0)).toBe(
+        `${slug}-featured-slot-0`,
       );
     }
   });
@@ -43,6 +43,9 @@ describe("template showroom utils", () => {
         `/app/sites/new?template=${entry.archetypeId}`,
       );
       expect(getTemplateBySlug(entry.slug)).toEqual(entry);
+      expect(entry.previewAsset.runtimeSrc).toBe(
+        `/images/templates/${entry.slug}.jpg`,
+      );
     }
   });
 

@@ -1,10 +1,5 @@
 import type { TemplateImageMode } from "@/platform/templates/template-registry.types";
 
-export type TemplatePreviewSource = {
-  sectionNeeds: readonly string[];
-  imageMode: TemplateImageMode;
-};
-
 export function formatTemplateTag(tag: string): string {
   const words = tag.split("-").filter(Boolean);
   if (words.length === 0) {
@@ -20,21 +15,8 @@ export function formatTemplateTag(tag: string): string {
     .join(" ");
 }
 
-export function getShowroomPreviewPanels(
-  entry: TemplatePreviewSource,
-): readonly string[] {
-  const limit =
-    entry.imageMode === "minimal"
-      ? 3
-      : entry.imageMode === "practical"
-        ? 4
-        : 5;
-
-  return entry.sectionNeeds.slice(0, limit);
-}
-
-export function getShowroomPreviewLayout(
-  entry: TemplatePreviewSource,
-): "minimal" | "practical" | "balanced" | "image-led" {
-  return entry.imageMode;
-}
+/** @deprecated Wireframe-era helper — retained type only for any external imports */
+export type TemplatePreviewSource = {
+  sectionNeeds: readonly string[];
+  imageMode: TemplateImageMode;
+};

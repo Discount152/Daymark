@@ -1,6 +1,6 @@
 import type { TemplateRegistryEntry } from "@/platform/templates/template-registry.types";
 import {
-  getShowroomPreviewImageSrc,
+  getFeaturedSlotElementKey,
   getTemplateShowroomDemoConfig,
 } from "./template-showroom-demo-data";
 import demoStyles from "./template-showroom-demo.module.css";
@@ -13,7 +13,9 @@ export function TemplateShowroomGuidedDemo({
   entry,
 }: TemplateShowroomGuidedDemoProps) {
   const demo = getTemplateShowroomDemoConfig(entry.slug);
-  const previewSrc = getShowroomPreviewImageSrc(entry.slug);
+  const previewSrc = entry.previewAsset.runtimeReady
+    ? entry.previewAsset.runtimeSrc
+    : null;
 
   return (
     <section aria-labelledby="template-showroom-demo-title">
@@ -32,18 +34,25 @@ export function TemplateShowroomGuidedDemo({
           </span>
         </div>
 
-        <div className={demoStyles.demoScroll}>
+        <div
+          className={demoStyles.demoScroll}
+          tabIndex={0}
+          role="region"
+          aria-label={`Guided demo scroll area for ${entry.name}`}
+        >
           <div className={demoStyles.hero}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- static public JPEG previews */}
-            <img
-              src={previewSrc}
-              alt={entry.previewAsset.alt}
-              width={entry.previewAsset.width}
-              height={entry.previewAsset.height}
-              className={demoStyles.heroImage}
-              loading="eager"
-              decoding="async"
-            />
+            {previewSrc ? (
+              /* eslint-disable-next-line @next/next/no-img-element -- registry JPEG previews */
+              <img
+                src={previewSrc}
+                alt={entry.previewAsset.alt}
+                width={entry.previewAsset.width}
+                height={entry.previewAsset.height}
+                className={demoStyles.heroImage}
+                loading="eager"
+                decoding="async"
+              />
+            ) : null}
             <div className={demoStyles.heroOverlay}>
               <span className={demoStyles.heroPill}>{demo.heroPill}</span>
               <h3 className={demoStyles.heroHeadline}>{demo.heroHeadline}</h3>
@@ -53,8 +62,11 @@ export function TemplateShowroomGuidedDemo({
           <div className={demoStyles.section}>
             <p className={demoStyles.sectionLabel}>{demo.featuredLabel}</p>
             <div className={demoStyles.slotRow}>
-              {demo.featuredSlots.map((slot) => (
-                <div key={slot} className={demoStyles.slot}>
+              {demo.featuredSlots.map((slot, index) => (
+                <div
+                  key={getFeaturedSlotElementKey(entry.slug, index)}
+                  className={demoStyles.slot}
+                >
                   {slot}
                 </div>
               ))}
