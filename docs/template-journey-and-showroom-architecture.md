@@ -1,6 +1,6 @@
 # Template journey and showroom architecture
 
-**Status:** Template browsing repair **complete** (carousel, gallery, showroom, full journey QA — PO accepted 2026-06-24). Phase E **E0 complete** (PO accepted 2026-06-23); **E1+ pending**.
+**Status:** Template browsing repair **complete**. Phase E **E0 complete**; **E1 portfolio-studio differentiation implemented — in review**; E2+ pending.
 
 **Showroom routes:** [`src/app/(daymark)/templates/[templateSlug]/page.tsx`](../src/app/(daymark)/templates/[templateSlug]/page.tsx) — public guided-demo showrooms powered by the registry (JPEG heroes, honest placeholder sections).
 
@@ -329,9 +329,9 @@ Still out of scope until **E1–E6** land:
 
 **Planning artifact:** [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) (PO accepted 2026-06-24).
 
-11. **E0 ✅** Draft profile infrastructure — `src/platform/onboarding/archetype-draft-profiles.ts` (PO accepted 2026-06-23).
-12. **E1:** Portfolio/studio first visible differentiation (AtlasFront 2A landed; E0 prerequisite satisfied).
-13. **E2–E5:** Per-template phases per AtlasFront 2B–2E primitives.
+11. **E0 ✅** Draft profile infrastructure (PO accepted 2026-06-23).
+12. **E1 🔄** Portfolio/studio starter differentiation — `studio-portfolio` media/work rhythm (`AWAITING_INDEPENDENT_INTERNAL_REVIEW`).
+13. **E2:** Local service + storefront (`ActionInfoBand`, AtlasFront 2B).
 14. Optional future: recipe-embed or live preview in showroom (evaluate performance and honesty boundaries first).
 
 **Do not start Phase 2B AtlasFront component work inside this documentation sprint.**

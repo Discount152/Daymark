@@ -168,20 +168,18 @@ Phase E is **multiple implementation milestones**, not one commit. Order balance
 
 **Product-owner sequencing rule (2026-06-24):** E1 may be bundled only as an explicitly scoped **`E0 + E1`** milestone. E1 must not proceed without draft profile infrastructure.
 
-### Phase E1 — Portfolio / studio (`foundation-ready`, AtlasFront 2A landed)
+### Phase E1 — Portfolio / studio (`foundation-ready`, AtlasFront 2A landed) — **implemented; in review**
 
-**Goal:** First **visible, template-specific** implementation; proves Daymark ↔ AtlasFront section bridge. **Requires E0 complete** (or same milestone explicitly scoped as `E0 + E1`).
+**Goal:** First **visible, template-specific** implementation. **Requires E0 complete** ✅.
 
-| Work | Owner | Notes |
+| Work | Owner | Status |
 | --- | --- | --- |
-| Export-facing wrappers for `MediaHeroSection`, `EditorialMediaMosaic` in Daymark registry | Coordinated | AtlasFront cut if API surface changes |
-| New Daymark section types: e.g. `media-hero`, `editorial-work`, `specialties-preview`, `studio-intro` | Daymark | Map to recipe content shape |
-| Portfolio draft profile: 5–6 sections per matrix | Daymark | Opt-in keys mirror `StudioPortfolioHomepage` |
-| Editor: edit support for new text fields; media placeholders | Daymark | Read-only vs editable per near-term editor policy |
-| Tests + snapshot/render tests | Both | |
-| Update registry status note if `foundation-ready` → fully differentiated | Daymark | |
+| Consume AtlasFront `MediaHeroSection`, `EditorialMediaMosaic` via existing exports | Daymark | ✅ (no AtlasFront edits) |
+| Portfolio draft profile: media hero → editorial work → specialties → studio intro → CTA → proof | Daymark | ✅ |
+| Render registry + parsers for new section types | Daymark | ✅ |
+| Tests — portfolio vs E0 non-regression | Daymark | ✅ |
 
-**Acceptance:** PO can complete wizard for `portfolio-studio`, land in editor, and **visually distinguish** result from e.g. `local-service` without reading copy only.
+**Summary:** [`docs/runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md). Stop: `AWAITING_INDEPENDENT_INTERNAL_REVIEW`.
 
 ### Phase E2 — Local service + local storefront (AtlasFront 2B)
 
@@ -331,7 +329,7 @@ For each template when its phase lands:
 **Mandatory order:**
 
 1. **E0 — Draft profile infrastructure** ✅ (PO accepted 2026-06-23)
-2. **E1 — Portfolio starter differentiation** (first visible/template-specific implementation; AtlasFront 2A landed) — **next authorized**
+2. **E1 — Portfolio starter differentiation** ✅ implemented — **in independent review** (AtlasFront 2A via existing exports)
 3. **E2** — local-service + local-storefront (`ActionInfoBand`, 2B)
 4. **E3** — product-showcase (`MediaDetailStage`, 2C)
 5. **E4** — personal-brand (`ProfileIntroSection`, 2D)
@@ -340,7 +338,7 @@ For each template when its phase lands:
 
 **Bundling rule:** E1 may ship in the same milestone as E0 **only** when the packet is explicitly scoped **`E0 + E1`**. E1 must not proceed without draft profile infrastructure.
 
-**Next authorized implementation milestone:** **E1 — Portfolio / studio starter differentiation** — see § Phase E1 above. Daymark + AtlasFront coordinated; AtlasFront cut first if `@atlasfront/core` exports change. E0 prerequisite satisfied.
+**Next authorized implementation milestone:** **E2 — local-service + local-storefront** after E1 PO acceptance. E1 summary: [`docs/runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md).
 
 ---
 

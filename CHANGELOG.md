@@ -7,6 +7,7 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 ## [Unreleased]
 
 ### Added
+- **Phase E1 portfolio/studio starter differentiation (in review)** — `studio-portfolio` draft uses media hero, editorial work mosaic, specialties, studio intro, CTA, optional proof; AtlasFront 2A primitives via existing exports; other five archetypes retain E0 skeleton.
 - **Phase E0 draft profile infrastructure (PO accepted 2026-06-23)** — `ArchetypeDraftProfile` per archetype; `build-onboarding-draft.ts` consumes profiles; review `pageSummary` from blueprint order (hero → FAQ → CTA → optional proof); proof gating preserved ([`src/platform/onboarding/archetype-draft-profiles.ts`](src/platform/onboarding/archetype-draft-profiles.ts); summary [`docs/runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md`](docs/runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md)).
 - **Phase E template/starter differentiation plan** — PO accepted 2026-06-24; E0 draft profile infrastructure required before E1; [`docs/phase-e-template-starter-differentiation-plan.md`](docs/phase-e-template-starter-differentiation-plan.md).
 
