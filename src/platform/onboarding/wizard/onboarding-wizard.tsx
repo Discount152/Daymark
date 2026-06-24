@@ -7,6 +7,7 @@ import { FormMessage } from "@atlasfront/core/components/ui/form-message";
 import { Input } from "@atlasfront/core/components/ui/input";
 import { Label } from "@atlasfront/core/components/ui/label";
 
+import { getArchetypePageSummary } from "@/platform/onboarding/archetype-draft-profiles";
 import {
   getSiteArchetype,
   SITE_ARCHETYPE_LIST,
@@ -609,7 +610,7 @@ export function OnboardingWizard({
               Your homepage will include:
             </p>
             <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-              {getSiteArchetype(selectedArchetype).pageSummary.map((item) => (
+              {getArchetypePageSummary(selectedArchetype).map((item) => (
                 <li key={item}>• {item}</li>
               ))}
             </ul>

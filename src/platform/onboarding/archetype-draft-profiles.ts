@@ -18,7 +18,10 @@ export type DraftSectionRole = "hero" | "faq" | "cta" | "testimonials";
 export type DraftSectionBlueprint = {
   role: DraftSectionRole;
   id: string;
+  /** Registered section type emitted by the generator — single source of truth with the draft. */
   type: OnboardingSectionType;
+  /** Plain-language label for the wizard review screen; derived in blueprint order. */
+  summaryLabel: string;
   variant?: "stack" | "row";
   /** Included only when wizard proof answer is `"yes"`. */
   requiresProof?: boolean;
@@ -26,76 +29,89 @@ export type DraftSectionBlueprint = {
 
 export type ArchetypeDraftProfile = {
   archetypeId: SiteArchetypeId;
-  /** Plain-language section list for the wizard review screen. */
-  pageSummary: readonly string[];
   sections: readonly DraftSectionBlueprint[];
 };
 
 /** First section id — editor deep-link after onboarding (`?section=`). */
 export const DRAFT_HERO_SECTION_ID = "hero-main";
 
-const PROOF_OPTIONAL_SUMMARY = "Social proof (optional)";
+/** Ordered summary labels matching blueprint order: hero → faq → cta → proof (optional). */
+type E0SummaryLabels = readonly [string, string, string, string];
 
-/** Shared E0 skeleton; each archetype owns a profile instance for future section divergence. */
-const E0_BASE_BLUEPRINTS: readonly DraftSectionBlueprint[] = [
-  {
-    role: "hero",
-    id: DRAFT_HERO_SECTION_ID,
-    type: "hero",
-  },
-  {
-    role: "faq",
-    id: "highlights-faq",
-    type: "faq-preview",
-  },
-  {
-    role: "cta",
-    id: "cta-primary",
-    type: "marketing-cta",
-  },
-  {
-    role: "testimonials",
-    id: "proof-testimonials",
-    type: "testimonials-preview",
-    requiresProof: true,
-  },
+/** Shared E0 skeleton roles and ids; summary labels and CTA variant are per archetype. */
+const E0_BASE_ROLES: readonly DraftSectionRole[] = [
+  "hero",
+  "faq",
+  "cta",
+  "testimonials",
 ] as const;
+
+const E0_TYPE_BY_ROLE: Record<DraftSectionRole, OnboardingSectionType> = {
+  hero: "hero",
+  faq: "faq-preview",
+  cta: "marketing-cta",
+  testimonials: "testimonials-preview",
+};
+
+const E0_ID_BY_ROLE: Record<DraftSectionRole, string> = {
+  hero: DRAFT_HERO_SECTION_ID,
+  faq: "highlights-faq",
+  cta: "cta-primary",
+  testimonials: "proof-testimonials",
+};
+
+function buildE0Sections(
+  summaryLabels: E0SummaryLabels,
+  ctaVariant: "stack" | "row" = "row",
+): readonly DraftSectionBlueprint[] {
+  return E0_BASE_ROLES.map((role, index) => {
+    const blueprint: DraftSectionBlueprint = {
+      role,
+      id: E0_ID_BY_ROLE[role],
+      type: E0_TYPE_BY_ROLE[role],
+      summaryLabel: summaryLabels[index]!,
+      ...(role === "cta" ? { variant: ctaVariant } : {}),
+      ...(role === "testimonials" ? { requiresProof: true } : {}),
+    };
+    return blueprint;
+  });
+}
 
 function e0Profile(
   archetypeId: SiteArchetypeId,
-  pageSummary: readonly string[],
+  summaryLabels: E0SummaryLabels,
   ctaVariant: "stack" | "row" = "row",
 ): ArchetypeDraftProfile {
-  const sections = E0_BASE_BLUEPRINTS.map((blueprint) =>
-    blueprint.role === "cta" ? { ...blueprint, variant: ctaVariant } : blueprint,
-  );
-  return { archetypeId, pageSummary, sections };
+  return {
+    archetypeId,
+    sections: buildE0Sections(summaryLabels, ctaVariant),
+  };
 }
 
 const ARCHETYPE_DRAFT_PROFILES: Record<SiteArchetypeId, ArchetypeDraftProfile> = {
   "service-business": e0Profile("service-business", [
     "Service-focused hero",
     "Common questions",
-    "Customer feedback (optional)",
     "Contact call to action",
+    "Customer feedback (optional)",
   ]),
   "local-business": e0Profile("local-business", [
     "Location-forward hero",
     "Visit and hours questions",
-    "Reviews (optional)",
     "Get directions / contact call to action",
+    "Reviews (optional)",
   ]),
   "studio-portfolio": e0Profile("studio-portfolio", [
     "Work-forward hero",
     "About your work",
-    "Featured praise (optional)",
     "Inquiry call to action",
+    "Featured praise (optional)",
   ]),
   "product-brand": e0Profile("product-brand", [
     "Product-forward hero",
     "Product questions",
-    "Customer love (optional)",
     "Inquiry call to action",
+    "Customer love (optional)",
   ]),
   "landing-page": e0Profile(
     "landing-page",
@@ -103,15 +119,15 @@ const ARCHETYPE_DRAFT_PROFILES: Record<SiteArchetypeId, ArchetypeDraftProfile> =
       "One-offer hero",
       "Objection-handling questions",
       "Primary call to action",
-      PROOF_OPTIONAL_SUMMARY,
+      "Social proof (optional)",
     ],
     "stack",
   ),
   "personal-brand": e0Profile("personal-brand", [
     "Personal introduction hero",
     "About and offerings",
-    "Recommendations (optional)",
     "Get in touch call to action",
+    "Recommendations (optional)",
   ]),
 };
 
@@ -119,6 +135,15 @@ export function getArchetypeDraftProfile(
   archetypeId: SiteArchetypeId,
 ): ArchetypeDraftProfile {
   return ARCHETYPE_DRAFT_PROFILES[archetypeId];
+}
+
+/** Wizard review screen — labels in blueprint order (includes proof optional slot). */
+export function getArchetypePageSummary(
+  archetypeId: SiteArchetypeId,
+): readonly string[] {
+  return getArchetypeDraftProfile(archetypeId).sections.map(
+    (section) => section.summaryLabel,
+  );
 }
 
 /** All registered draft profiles — one per site archetype. */
@@ -141,4 +166,14 @@ export function resolveProfileSectionTypes(
   return profile.sections
     .filter((section) => !section.requiresProof || proof === "yes")
     .map((section) => section.type);
+}
+
+/** Summary labels for sections included in a generated draft (same order as types). */
+export function resolveProfileSummaryLabelsForDraft(
+  profile: ArchetypeDraftProfile,
+  proof: "yes" | "no" | "later",
+): readonly string[] {
+  return profile.sections
+    .filter((section) => !section.requiresProof || proof === "yes")
+    .map((section) => section.summaryLabel);
 }

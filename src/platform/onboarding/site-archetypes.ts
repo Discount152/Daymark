@@ -1,5 +1,5 @@
 import type { SiteArchetypeId } from "@/platform/onboarding/onboarding-types";
-import { getArchetypeDraftProfile } from "@/platform/onboarding/archetype-draft-profiles";
+import { getArchetypePageSummary } from "@/platform/onboarding/archetype-draft-profiles";
 
 /**
  * Plain-language presentation for each generated draft structure.
@@ -65,7 +65,7 @@ const SITE_ARCHETYPE_META: Record<
 function buildSiteArchetype(id: SiteArchetypeId): SiteArchetype {
   return {
     ...SITE_ARCHETYPE_META[id],
-    pageSummary: getArchetypeDraftProfile(id).pageSummary,
+    pageSummary: getArchetypePageSummary(id),
   };
 }
 

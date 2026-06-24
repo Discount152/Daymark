@@ -4,8 +4,10 @@ import {
   DRAFT_HERO_SECTION_ID,
   getAlwaysIncludedBlueprints,
   getArchetypeDraftProfile,
+  getArchetypePageSummary,
   listArchetypeDraftProfiles,
   resolveProfileSectionTypes,
+  resolveProfileSummaryLabelsForDraft,
 } from "@/platform/onboarding/archetype-draft-profiles";
 import { buildOnboardingDraft } from "@/platform/onboarding/build-onboarding-draft";
 import { SITE_ARCHETYPE_IDS } from "@/platform/onboarding/onboarding-types";
@@ -29,6 +31,61 @@ describe("archetype-draft-profiles", () => {
       expect(profile.sections[0]?.id).toBe(DRAFT_HERO_SECTION_ID);
       expect(profile.sections[0]?.role).toBe("hero");
       expect(profile.sections[0]?.type).toBe("hero");
+    }
+  });
+
+  it("orders review summary hero → faq → cta → proof (optional)", () => {
+    for (const profile of listArchetypeDraftProfiles()) {
+      const roles = profile.sections.map((section) => section.role);
+      expect(roles).toEqual(["hero", "faq", "cta", "testimonials"]);
+      expect(profile.sections.at(-1)?.requiresProof).toBe(true);
+      expect(profile.sections.at(-1)?.summaryLabel).toMatch(/\(optional\)/i);
+    }
+  });
+
+  it("derives pageSummary from blueprint summaryLabel order", () => {
+    for (const id of SITE_ARCHETYPE_IDS) {
+      const profile = getArchetypeDraftProfile(id);
+      expect(getArchetypePageSummary(id)).toEqual(
+        profile.sections.map((section) => section.summaryLabel),
+      );
+      expect(getSiteArchetype(id).pageSummary).toEqual(getArchetypePageSummary(id));
+    }
+  });
+
+  it("aligns wizard review summary order with generated draft order", () => {
+    for (const id of SITE_ARCHETYPE_IDS) {
+      const profile = getArchetypeDraftProfile(id);
+      const reviewSummary = getArchetypePageSummary(id);
+
+      for (const proof of ["yes", "no", "later"] as const) {
+        const draftLabels = resolveProfileSummaryLabelsForDraft(profile, proof);
+        const draftTypes = resolveProfileSectionTypes(profile, proof);
+        const { pages } = buildOnboardingDraft({
+          businessName: "Test Co",
+          siteType: "services",
+          visitorGoal: "contact",
+          archetypeId: id,
+          proof,
+          ...EMPTY_BRANCH_FIELDS,
+        });
+
+        expect(pages[0].sections.map((section) => section.type)).toEqual([
+          ...draftTypes,
+        ]);
+        expect(draftLabels).toEqual(
+          profile.sections
+            .filter((section) => !section.requiresProof || proof === "yes")
+            .map((section) => section.summaryLabel),
+        );
+
+        if (proof === "yes") {
+          expect(reviewSummary).toEqual(draftLabels);
+        } else {
+          expect(reviewSummary.slice(0, draftLabels.length)).toEqual(draftLabels);
+          expect(reviewSummary.at(-1)).toMatch(/\(optional\)/i);
+        }
+      }
     }
   });
 
@@ -61,18 +118,27 @@ describe("archetype-draft-profiles", () => {
     }
   });
 
-  it("matches site-archetypes pageSummary for review screen honesty", () => {
-    for (const id of SITE_ARCHETYPE_IDS) {
-      expect(getArchetypeDraftProfile(id).pageSummary).toEqual(
-        getSiteArchetype(id).pageSummary,
-      );
-    }
-  });
-
   it("matches buildOnboardingDraft section order and types per archetype", () => {
     for (const id of SITE_ARCHETYPE_IDS) {
       assertDraftMatchesProfile(id, "later");
       assertDraftMatchesProfile(id, "yes");
+    }
+  });
+
+  it("emits section types from blueprint.type (not hardcoded parallel map)", () => {
+    for (const id of SITE_ARCHETYPE_IDS) {
+      const profile = getArchetypeDraftProfile(id);
+      const { pages } = buildOnboardingDraft({
+        businessName: "Test Co",
+        siteType: "services",
+        visitorGoal: "contact",
+        archetypeId: id,
+        proof: "yes",
+        ...EMPTY_BRANCH_FIELDS,
+      });
+      const typesFromDraft = pages[0].sections.map((section) => section.type);
+      const typesFromProfile = profile.sections.map((section) => section.type);
+      expect(typesFromDraft).toEqual(typesFromProfile);
     }
   });
 });

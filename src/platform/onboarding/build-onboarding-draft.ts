@@ -202,11 +202,11 @@ function buildSectionFromBlueprint(
   heroDescription: string,
   ctaLabel: string,
 ): PageSectionSchema {
-  switch (blueprint.role) {
+  switch (blueprint.type) {
     case "hero":
       return createSectionDefault({
         id: blueprint.id,
-        type: "hero",
+        type: blueprint.type,
         variant: "elevated-band",
         presentation: { spacing: "spacious", tone: "accent" },
         props: {
@@ -215,10 +215,10 @@ function buildSectionFromBlueprint(
           description: heroDescription,
         },
       });
-    case "faq":
+    case "faq-preview":
       return createSectionDefault({
         id: blueprint.id,
-        type: "faq-preview",
+        type: blueprint.type,
         presentation: { spacing: "normal", tone: "muted" },
         props: {
           title: copy.faqTitle,
@@ -227,10 +227,10 @@ function buildSectionFromBlueprint(
           items: faqItems,
         },
       });
-    case "cta":
+    case "marketing-cta":
       return createSectionDefault({
         id: blueprint.id,
-        type: "marketing-cta",
+        type: blueprint.type,
         variant: blueprint.variant ?? "row",
         presentation: { spacing: "compact", tone: "muted" },
         props: {
@@ -240,10 +240,10 @@ function buildSectionFromBlueprint(
           ctaLabel: ctaLabel,
         },
       });
-    case "testimonials":
+    case "testimonials-preview":
       return createSectionDefault({
         id: blueprint.id,
-        type: "testimonials-preview",
+        type: blueprint.type,
         presentation: { spacing: "normal", tone: "default" },
         props: {
           title: copy.testimonialsTitle,
@@ -257,8 +257,8 @@ function buildSectionFromBlueprint(
         },
       });
     default: {
-      const _exhaustive: never = blueprint.role;
-      throw new Error(`Unknown draft section role: ${String(_exhaustive)}`);
+      const _exhaustive: never = blueprint.type;
+      throw new Error(`Unknown onboarding section type: ${String(_exhaustive)}`);
     }
   }
 }
