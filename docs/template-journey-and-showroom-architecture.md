@@ -1,6 +1,6 @@
 # Template journey and showroom architecture
 
-**Status:** Template browsing repair **complete** (carousel, gallery, showroom PO accepted 2026-06-24). Phase E remains blocked until **full journey QA** passes.
+**Status:** Template browsing repair **complete** (carousel, gallery, showroom, full journey QA — PO accepted 2026-06-24). Phase E unblocked for planning.
 
 **Showroom routes:** [`src/app/(daymark)/templates/[templateSlug]/page.tsx`](../src/app/(daymark)/templates/[templateSlug]/page.tsx) — public guided-demo showrooms powered by the registry (JPEG heroes, honest placeholder sections).
 
@@ -287,7 +287,7 @@ Each page:
 - Recipe-level generated layouts
 - Filter URL query state
 - Live iframe/recipe embed in showrooms
-- Phase E unblocks only after full journey QA PO acceptance
+- Phase E unblocks after full journey QA PO acceptance — **accepted 2026-06-24**
 
 ---
 

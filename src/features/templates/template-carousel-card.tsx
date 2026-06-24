@@ -10,9 +10,12 @@ import {
   CAROUSEL_CARD_SCALE_MOTION_DURATION_MS,
   CAROUSEL_DESKTOP_FOCUSED_FILTER,
   CAROUSEL_DESKTOP_FOCUSED_SCALE,
+  CAROUSEL_DESKTOP_CARD_HEIGHT_PX,
   CAROUSEL_DESKTOP_SIDE_FILTER,
   CAROUSEL_DESKTOP_SIDE_OPACITY,
   CAROUSEL_DESKTOP_SIDE_SCALE,
+  getDesktopCarouselVisualBorderRadius,
+  getDesktopCarouselTextInsets,
   CAROUSEL_EMPHASIS_MOTION_EASE_CSS,
   CAROUSEL_MOTION_EASE_CSS,
   type HomepageTemplateCarouselItem,
@@ -26,6 +29,7 @@ type TemplateCarouselCardProps = {
   prefersReducedMotion: boolean;
   layout: "desktop" | "mobile";
   mobileCardWidth?: number;
+  desktopCardWidth?: number;
 };
 
 function ViewTemplateCue({ visible }: { visible: boolean }) {
@@ -66,6 +70,7 @@ export const TemplateCarouselCard = forwardRef<
     prefersReducedMotion,
     layout,
     mobileCardWidth,
+    desktopCardWidth,
   },
   ref,
 ) {
@@ -82,22 +87,58 @@ export const TemplateCarouselCard = forwardRef<
     ? ""
     : "z-[1] scale-100 opacity-100 saturate-100 shadow-md";
 
-  const desktopFocusStyle = isDesktop
+  const desktopLinkStyle = isDesktop
     ? {
-        transform: `scale(${isFocused ? CAROUSEL_DESKTOP_FOCUSED_SCALE : CAROUSEL_DESKTOP_SIDE_SCALE})`,
+        width: desktopCardWidth,
+        height: CAROUSEL_DESKTOP_CARD_HEIGHT_PX,
         opacity: isFocused ? 1 : CAROUSEL_DESKTOP_SIDE_OPACITY,
+        zIndex: isFocused ? 5 : 1,
+        ...(prefersReducedMotion
+          ? {}
+          : {
+              transition: `opacity ${CAROUSEL_CARD_EMPHASIS_MOTION_DURATION_MS}ms ${CAROUSEL_EMPHASIS_MOTION_EASE_CSS}`,
+            }),
+      }
+    : undefined;
+
+  const desktopScale = isFocused
+    ? CAROUSEL_DESKTOP_FOCUSED_SCALE
+    : CAROUSEL_DESKTOP_SIDE_SCALE;
+
+  const desktopVisualStyle = isDesktop
+    ? {
+        transform: `scale(${desktopScale})`,
+        borderRadius: `${getDesktopCarouselVisualBorderRadius(desktopScale)}px`,
         filter: isFocused
           ? CAROUSEL_DESKTOP_FOCUSED_FILTER
           : CAROUSEL_DESKTOP_SIDE_FILTER,
         boxShadow: "none",
-        zIndex: isFocused ? 5 : 1,
         ...(prefersReducedMotion
           ? {}
           : {
               transition: [
                 `transform ${CAROUSEL_CARD_SCALE_MOTION_DURATION_MS}ms ${CAROUSEL_MOTION_EASE_CSS}`,
-                `opacity ${CAROUSEL_CARD_EMPHASIS_MOTION_DURATION_MS}ms ${CAROUSEL_EMPHASIS_MOTION_EASE_CSS}`,
                 `filter ${CAROUSEL_CARD_EMPHASIS_MOTION_DURATION_MS}ms ${CAROUSEL_EMPHASIS_MOTION_EASE_CSS}`,
+                `border-radius ${CAROUSEL_CARD_SCALE_MOTION_DURATION_MS}ms ${CAROUSEL_MOTION_EASE_CSS}`,
+              ].join(", "),
+            }),
+      }
+    : undefined;
+
+  const desktopTextInsetStyle = isDesktop
+    ? {
+        ...getDesktopCarouselTextInsets(
+          desktopCardWidth ?? 0,
+          CAROUSEL_DESKTOP_CARD_HEIGHT_PX,
+          desktopScale,
+        ),
+        ...(prefersReducedMotion
+          ? {}
+          : {
+              transition: [
+                `left ${CAROUSEL_CARD_SCALE_MOTION_DURATION_MS}ms ${CAROUSEL_MOTION_EASE_CSS}`,
+                `right ${CAROUSEL_CARD_SCALE_MOTION_DURATION_MS}ms ${CAROUSEL_MOTION_EASE_CSS}`,
+                `bottom ${CAROUSEL_CARD_SCALE_MOTION_DURATION_MS}ms ${CAROUSEL_MOTION_EASE_CSS}`,
               ].join(", "),
             }),
       }
@@ -106,7 +147,7 @@ export const TemplateCarouselCard = forwardRef<
   const sizeClass =
     layout === "mobile"
       ? "h-full min-h-[320px] shrink-0"
-      : "aspect-[4/5] w-[clamp(232px,24vw,320px)] shrink-0";
+      : "shrink-0";
 
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (!isFocused) {
@@ -131,28 +172,36 @@ export const TemplateCarouselCard = forwardRef<
         ...(layout === "mobile" && mobileCardWidth
           ? { width: mobileCardWidth }
           : undefined),
-        ...desktopFocusStyle,
+        ...desktopLinkStyle,
       }}
-      className={`group relative isolate block origin-center overflow-hidden rounded-[22px] bg-muted text-white no-underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-5 focus-visible:outline-[oklch(51%_0.13_168)] ${sizeClass} ${transitionClass} ${surfaceClass} ${
+      className={`group relative isolate block text-white no-underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-5 focus-visible:outline-[oklch(51%_0.13_168)] ${isDesktop ? "overflow-visible bg-transparent" : "overflow-hidden rounded-[22px] bg-muted"} ${sizeClass} ${transitionClass} ${surfaceClass} ${
         !isFocused && isTabReachable ? "focus-visible:opacity-85" : ""
       }`}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- static public JPEG previews with explicit dimensions */}
-      <img
-        src={item.previewSrc}
-        alt={item.previewAlt}
-        width={item.previewWidth}
-        height={item.previewHeight}
-        loading={isFocused ? "eager" : "lazy"}
-        decoding="async"
-        draggable={false}
-        className="absolute inset-0 size-full object-cover"
-      />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(8,22,30,0.78)] via-[rgba(8,22,30,0.30)_26%] to-transparent"
-      />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex flex-col gap-3 px-[22px] pb-5 pt-8">
+        className={`absolute inset-0 origin-center overflow-hidden ${isDesktop ? "" : "rounded-[22px]"}`}
+        style={desktopVisualStyle}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- static public JPEG previews with explicit dimensions */}
+        <img
+          src={item.previewSrc}
+          alt=""
+          width={item.previewWidth}
+          height={item.previewHeight}
+          loading={isFocused ? "eager" : "lazy"}
+          decoding="async"
+          draggable={false}
+          className="absolute inset-0 size-full object-cover"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(8,22,30,0.78)] via-[rgba(8,22,30,0.30)_26%] to-transparent" />
+      </div>
+      <div
+        className={`pointer-events-none absolute z-[2] flex flex-col gap-3 px-[22px] pb-5 pt-8 ${
+          isDesktop ? "" : "inset-x-0 bottom-0"
+        }`}
+        style={desktopTextInsetStyle}
+      >
         <p className="text-lg font-semibold leading-tight tracking-tight text-white drop-shadow-sm">
           {item.name}
         </p>

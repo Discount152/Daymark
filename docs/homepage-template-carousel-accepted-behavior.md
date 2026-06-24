@@ -1,6 +1,6 @@
 # Homepage Template Carousel — Accepted Behavior (Canonical Baseline)
 
-**Status:** Product-owner accepted after `c43aaea` (2026-06-23).
+**Status:** Product-owner accepted after `c43aaea` (2026-06-23); layout belt/card scale updated per journey QA (2026-06-24).
 
 **Product-owner statement:** *"This is exactly what we've been reaching for."*
 
@@ -14,22 +14,27 @@ This document is the **solid baseline** for the homepage template carousel. Futu
 
 ## Layout / Stage
 
-- Carousel stage is **centered on the page** within `#template-showcase` (belt wrapper is a sibling of the left-aligned marketing header container — see `f43a7f1`).
-- Active card remains **centered in the carousel stage**.
+- Carousel **belt is full-bleed** across the page width within `#template-showcase` (header copy remains in marketing container; belt is a sibling — see `f43a7f1`).
+- Desktop stage wrapper uses **`w-full`** (no `1180px` cap) — PO direction 2026-06-24.
+- Active card remains **centered in the carousel viewport**.
 - Default focus: **Local Storefront** (registry index 2, `local-storefront`).
 - Carousel lives only on the homepage template showcase surface.
 - `/dev/template-carousel-compare` remains **deleted** — do not restore without explicit approval.
 
 ---
 
-## Card Scale
+## Card scale and size
 
-**Accepted — carousel-state scaling only:**
+**Desktop layout:** fixed height **400px** (original max portrait height at acceptance). **Width only** widens with the belt viewport — `(viewport − 2×30px gap) ÷ 3` layout slots so **three cards** remain visible (not five). Image emphasis uses `scale()` on an inner visual layer; **title and cue stay unscaled** so focused text stays crisp.
 
-| State | Scale |
+**Accepted — carousel-state scaling (visual layer only):**
+
+| State | Visual layer scale |
 | --- | --- |
-| Focused (center) card | inline `scale(1.2)` |
-| Side cards | inline `scale(0.8)` |
+| Focused (center) card | `scale(1.2)` on image/veil only |
+| Side cards | `scale(0.8)` on image/veil only |
+
+Link layout box stays fixed width × 400px height — centering math uses unscaled layout dimensions.
 
 **Not accepted — interaction zoom:**
 
@@ -65,7 +70,7 @@ Daymark’s own motion — **not** a Squarespace clone.
 | Opacity / filter emphasis | 420ms | `cubic-bezier(0.35, 0.95, 0.45, 1)` |
 | “View template” cue | 280ms | `cubic-bezier(0.35, 0.95, 0.45, 1)` |
 
-Desktop emphasis uses **inline** `transform`, `opacity`, and `filter` — not Tailwind scale class swaps.
+Desktop emphasis uses **inline** `transform` and `filter` on the **visual layer** (image + veil), plus link-level `opacity` — not Tailwind scale class swaps on the whole card (keeps label/cue sharp).
 
 ---
 

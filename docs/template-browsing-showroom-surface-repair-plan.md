@@ -1,6 +1,6 @@
 # Template Browsing And Showroom Surface Repair Plan
 
-**Status:** **Steps 1–4 complete** (PO accepted). **Step 5 — full journey QA** in progress (2026-06-24). Phase E blocked until step 5 PO acceptance.
+**Status:** **Steps 1–5 complete** (PO accepted 2026-06-24). Phase E unblocked for planning.
 
 **Locked handoff:** [`Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-browsing-direction.html`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-browsing-direction.html)
 
@@ -281,6 +281,8 @@ Build in Daymark; **do not** force AtlasFront `TemplateShowcaseSection` into thi
 ## Recommended Milestone Sequence
 
 **Phase E remains blocked until step 5 completes.**
+
+**Update (2026-06-24):** Step 5 PO accepted (carousel belt + full journey). Phase E planning may proceed.
 
 | Order | Milestone | contributor | Goal |
 | --- | --- | --- | --- |

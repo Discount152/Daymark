@@ -6,6 +6,9 @@ import {
   clampCarouselIndex,
   getCarouselTranslateX,
   getDefaultCarouselFocusIndex,
+  getDesktopCarouselCardWidth,
+  getDesktopCarouselVisualBorderRadius,
+  getDesktopCarouselTextInsets,
   getHorizontalSwipeDelta,
   getMobileCarouselTranslateX,
   isCarouselCardTabReachable,
@@ -64,6 +67,30 @@ describe("template carousel utils", () => {
     expect(isCarouselCardTabReachable(2, 2)).toBe(true);
     expect(isCarouselCardTabReachable(0, 2)).toBe(false);
     expect(isCarouselCardTabReachable(5, 2)).toBe(false);
+  });
+
+  it("sizes desktop cards to three layout slots in the belt viewport", () => {
+    expect(getDesktopCarouselCardWidth(960)).toBe(300);
+    expect(getDesktopCarouselCardWidth(1200)).toBe(380);
+    expect(getDesktopCarouselCardWidth(100)).toBe(232);
+  });
+
+  it("compensates visual border radius so scaled cards keep 22px corners", () => {
+    expect(getDesktopCarouselVisualBorderRadius(1.2)).toBeCloseTo(18.333, 2);
+    expect(getDesktopCarouselVisualBorderRadius(0.8)).toBeCloseTo(27.5, 2);
+    expect(getDesktopCarouselVisualBorderRadius(1.2) * 1.2).toBeCloseTo(22, 5);
+    expect(getDesktopCarouselVisualBorderRadius(0.8) * 0.8).toBeCloseTo(22, 5);
+  });
+
+  it("insets side-card labels to match scaled visual bounds", () => {
+    expect(
+      getDesktopCarouselTextInsets(300, 400, 0.8),
+    ).toEqual({ left: 30, right: 30, bottom: 40 });
+    expect(getDesktopCarouselTextInsets(300, 400, 1.2)).toEqual({
+      left: 0,
+      right: 0,
+      bottom: 0,
+    });
   });
 
   it("centers the active desktop card within the viewport", () => {

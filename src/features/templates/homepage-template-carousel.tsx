@@ -13,10 +13,13 @@ import {
   applyCarouselTrackTranslate,
   CAROUSEL_DESKTOP_BREAKPOINT_PX,
   CAROUSEL_DESKTOP_BELT_MOTION_CLASS,
+  CAROUSEL_DESKTOP_CARD_MIN_WIDTH_PX,
   CAROUSEL_MOBILE_BELT_MOTION_CLASS,
   clampCarouselIndex,
   getCarouselTranslateX,
   getDefaultCarouselFocusIndex,
+  getDesktopCarouselCardOffsetLeft,
+  getDesktopCarouselCardWidth,
   getMobileCarouselTranslateX,
   isCarouselCardTabReachable,
   isHorizontalSwipeIntent,
@@ -167,20 +170,27 @@ function DesktopCarouselBelt({
   const baseXRef = useRef(0);
   const viewportWidthRef = useRef(0);
   const [isTrackReady, setIsTrackReady] = useState(false);
+  const [cardWidth, setCardWidth] = useState(CAROUSEL_DESKTOP_CARD_MIN_WIDTH_PX);
 
   const centerTrack = useCallback(
     (animate: boolean) => {
       const viewport = viewportRef.current;
       const track = trackRef.current;
-      const activeCard = cardRefs.current[focusIndex];
-      if (!viewport || !track || !activeCard) {
+      if (!viewport || !track) {
         return;
       }
 
+      const nextCardWidth = getDesktopCarouselCardWidth(viewport.clientWidth);
+      setCardWidth(nextCardWidth);
+
+      const offsetLeft = getDesktopCarouselCardOffsetLeft(
+        focusIndex,
+        nextCardWidth,
+      );
       const nextX = getCarouselTranslateX(
         viewport.clientWidth,
-        activeCard.offsetLeft,
-        activeCard.offsetWidth,
+        offsetLeft,
+        nextCardWidth,
       );
 
       baseXRef.current = nextX;
@@ -393,6 +403,7 @@ function DesktopCarouselBelt({
                 onRecenter={() => goToIndex(index)}
                 prefersReducedMotion={prefersReducedMotion}
                 layout="desktop"
+                desktopCardWidth={cardWidth}
               />
             ))}
           </div>
@@ -735,10 +746,7 @@ export function HomepageTemplateCarousel({
         </p>
       </Container>
 
-      <div
-        className="mx-auto mt-8 w-[min(1180px,calc(100%-2rem))]"
-        data-carousel-stage-root
-      >
+      <div className="mt-8 w-full" data-carousel-stage-root>
         {isMobile ? (
           <MobileCarouselBelt
             items={items}

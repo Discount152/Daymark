@@ -1,6 +1,16 @@
 # Template Browsing Journey — Accepted Behavior (Canonical Baseline)
 
-**Status:** Awaiting product-owner acceptance (journey QA milestone 2026-06-24).
+**Status:** Product-owner accepted (journey QA 2026-06-24).
+
+**Product-owner checklist:**
+
+| # | Result |
+| --- | --- |
+| 1 | Confirmed | Full-bleed belt, width-only cards (400px height), 3 visible, aligned labels |
+| 2 | Confirmed — side card recenters first |
+| 3 | Confirmed — gallery → showroom |
+| 4 | Confirmed with caveat — **Use this template** URL may change in future; current contract is registry `useTemplatePath` |
+| 5 | Confirmed — honest copy / responsive journey |
 
 This document defines the **end-to-end customer journey** across all three template discovery surfaces. Future contributors must preserve this journey unless the product owner explicitly approves a change.
 
@@ -55,7 +65,9 @@ This document defines the **end-to-end customer journey** across all three templ
 
 ## Phase E gate
 
-Phase E (wizard/starter differentiation) remains **blocked** until this journey baseline is product-owner accepted.
+Phase E (wizard/starter differentiation) is **unblocked for planning** after journey QA PO acceptance (2026-06-24).
+
+**Future URL note:** Showroom **Use this template** currently uses registry `useTemplatePath` (`/app/sites/new?template={archetypeId}`). Product owner noted this URL may change — update registry paths and this doc when it does.
 
 ---
 

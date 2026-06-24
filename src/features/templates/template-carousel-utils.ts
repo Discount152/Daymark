@@ -48,6 +48,60 @@ export const CAROUSEL_CUE_MOTION_CLASS =
 
 export const CAROUSEL_DESKTOP_FOCUSED_SCALE = 1.2;
 export const CAROUSEL_DESKTOP_SIDE_SCALE = 0.8;
+/** Desktop card layout — fixed height (original 320×4/5 max); width widens for full-bleed belt. */
+export const CAROUSEL_DESKTOP_CARD_GAP_PX = 30;
+export const CAROUSEL_DESKTOP_VISIBLE_CARD_COUNT = 3;
+export const CAROUSEL_DESKTOP_CARD_HEIGHT_PX = 400;
+export const CAROUSEL_DESKTOP_CARD_MIN_WIDTH_PX = 232;
+export const CAROUSEL_DESKTOP_CARD_RADIUS_PX = 22;
+
+/** Three layout slots across the belt viewport; width only (height stays fixed). */
+export function getDesktopCarouselCardWidth(viewportWidth: number): number {
+  if (viewportWidth <= 0) {
+    return CAROUSEL_DESKTOP_CARD_MIN_WIDTH_PX;
+  }
+
+  const gapTotal =
+    CAROUSEL_DESKTOP_CARD_GAP_PX * (CAROUSEL_DESKTOP_VISIBLE_CARD_COUNT - 1);
+
+  return Math.max(
+    CAROUSEL_DESKTOP_CARD_MIN_WIDTH_PX,
+    Math.floor((viewportWidth - gapTotal) / CAROUSEL_DESKTOP_VISIBLE_CARD_COUNT),
+  );
+}
+
+export function getDesktopCarouselCardOffsetLeft(
+  cardIndex: number,
+  cardWidth: number,
+  gap = CAROUSEL_DESKTOP_CARD_GAP_PX,
+): number {
+  return cardIndex * (cardWidth + gap);
+}
+
+/** Keep 22px visible corners after transform scale on the visual layer. */
+export function getDesktopCarouselVisualBorderRadius(scale: number): number {
+  return CAROUSEL_DESKTOP_CARD_RADIUS_PX / scale;
+}
+
+/** Align unscaled label/cue with the scaled visual layer (origin-center). */
+export function getDesktopCarouselTextInsets(
+  cardWidth: number,
+  cardHeight: number,
+  scale: number,
+): { left: number; right: number; bottom: number } {
+  if (scale >= 1) {
+    return { left: 0, right: 0, bottom: 0 };
+  }
+
+  const insetX = Math.round((cardWidth * (1 - scale)) / 2);
+  const insetBottom = Math.round((cardHeight * (1 - scale)) / 2);
+
+  return {
+    left: insetX,
+    right: insetX,
+    bottom: insetBottom,
+  };
+}
 export const CAROUSEL_DESKTOP_SIDE_OPACITY = 0.46;
 export const CAROUSEL_DESKTOP_SIDE_SATURATE = 0.82;
 export const CAROUSEL_DESKTOP_FOCUSED_SHADOW =
