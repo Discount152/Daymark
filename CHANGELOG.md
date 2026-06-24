@@ -6,6 +6,9 @@ Format is loosely [Keep a Changelog](https://keepachangelog.com/); versions foll
 
 ## [Unreleased]
 
+### Added
+- **Daymark + AtlasFront Milestone Protocol V2** — project-wide operating protocol for all future product, framework, coordinated, and ad-hoc contributor milestones ([`docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md`](docs/workflow/daymark-atlasfront-contributor-loop-protocol-v2.md)).
+
 ### Changed
 - Homepage template carousel — stage centered on page (`f43a7f1`); motion and focus emphasis coordinated during slide (`5f64dd2`); carousel-state scale only, no hover/focus zoom (`c43aaea`). Canonical baseline: [`docs/homepage-template-carousel-accepted-behavior.md`](docs/homepage-template-carousel-accepted-behavior.md).
 
