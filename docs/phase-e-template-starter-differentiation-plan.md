@@ -168,7 +168,7 @@ Phase E is **multiple implementation milestones**, not one commit. Order balance
 
 **Product-owner sequencing rule (2026-06-24):** E1 may be bundled only as an explicitly scoped **`E0 + E1`** milestone. E1 must not proceed without draft profile infrastructure.
 
-### Phase E1 — Portfolio / studio (`foundation-ready`, AtlasFront 2A landed) — **implemented; in review**
+### Phase E1 — Portfolio / studio (`foundation-ready`, AtlasFront 2A landed) — **complete (PO accepted 2026-06-24)**
 
 **Goal:** First **visible, template-specific** implementation. **Requires E0 complete** ✅.
 
@@ -179,7 +179,7 @@ Phase E is **multiple implementation milestones**, not one commit. Order balance
 | Render registry + parsers for new section types | Daymark | ✅ |
 | Tests — portfolio vs E0 non-regression | Daymark | ✅ |
 
-**Summary:** [`docs/runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md). Stop: `AWAITING_INDEPENDENT_INTERNAL_REVIEW`.
+**Summary:** [`docs/runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md). Stop: `MILESTONE_COMPLETE: Phase E1 portfolio studio starter differentiation`.
 
 ### Phase E2 — Local service + local storefront (AtlasFront 2B)
 
@@ -329,8 +329,8 @@ For each template when its phase lands:
 **Mandatory order:**
 
 1. **E0 — Draft profile infrastructure** ✅ (PO accepted 2026-06-23)
-2. **E1 — Portfolio starter differentiation** ✅ implemented — **in independent review** (AtlasFront 2A via existing exports)
-3. **E2** — local-service + local-storefront (`ActionInfoBand`, 2B)
+2. **E1 — Portfolio starter differentiation** ✅ (PO accepted 2026-06-24; AtlasFront 2A via existing exports)
+3. **E2** — local-service + local-storefront (`ActionInfoBand`, 2B) — **next authorized implementation milestone**
 4. **E3** — product-showcase (`MediaDetailStage`, 2C)
 5. **E4** — personal-brand (`ProfileIntroSection`, 2D)
 6. **E5** — single-offer (`OfferDecisionStack`, 2E)
@@ -338,7 +338,7 @@ For each template when its phase lands:
 
 **Bundling rule:** E1 may ship in the same milestone as E0 **only** when the packet is explicitly scoped **`E0 + E1`**. E1 must not proceed without draft profile infrastructure.
 
-**Next authorized implementation milestone:** **E2 — local-service + local-storefront** after E1 PO acceptance. E1 summary: [`docs/runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md).
+**Next authorized implementation milestone:** **E2 — local-service + local-storefront** (`ActionInfoBand`, AtlasFront 2B). E1 closeout: [`docs/runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md).
 
 ---
 

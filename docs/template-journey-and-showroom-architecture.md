@@ -1,6 +1,6 @@
 # Template journey and showroom architecture
 
-**Status:** Template browsing repair **complete**. Phase E **E0 complete**; **E1 portfolio-studio differentiation implemented — in review**; E2+ pending.
+**Status:** Template browsing repair **complete**. Phase E **E0 complete**; **E1 portfolio-studio differentiation complete** (PO accepted 2026-06-24); **E2 next**; E3–E6 pending.
 
 **Showroom routes:** [`src/app/(daymark)/templates/[templateSlug]/page.tsx`](../src/app/(daymark)/templates/[templateSlug]/page.tsx) — public guided-demo showrooms powered by the registry (JPEG heroes, honest placeholder sections).
 
@@ -37,11 +37,11 @@ This document answers routing, click behavior, metadata, wizard mapping, and imp
 | **Homepage carousel** | `/` focus carousel — registry JPEGs, focus-first side cards, focused card → showroom; PO baseline `c43aaea` chain |
 | **Template showrooms** | `/templates/[slug]` guided demos — registry JPEG hero, honest placeholders, keyboard scroll region; PO baseline `13acc2b` chain |
 | **Wizard** | `/app/sites/new?template=` preserves chosen archetype; showroom **Use this template** → same path |
-| **Generated draft** | Archetype draft profiles + `build-onboarding-draft.ts` (E0 baseline skeleton; per-template matrix layouts E1+) |
+| **Generated draft** | Archetype draft profiles + `build-onboarding-draft.ts` — E0 skeleton for five archetypes; **`studio-portfolio` differentiated (E1)**; remaining templates E2+ |
 | **Owner preview** | `/sites/[siteSlug]` — owner snapshot preview (not template showroom) |
 | **Template registry** | `src/platform/templates/` — slugs, archetype ids, JPEG `runtimeSrc`, showroom/use-template paths |
 
-**Known gap:** Wizard branch personalization exists, but all archetypes still seed from the same **registered editor section types** (`hero`, `page-hero`, `marketing-cta`, etc.). Starter sites are distinguishable in copy/sections order, not yet full recipe-level layouts (see [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md)).
+**Known gap:** Five archetypes still use the E0 hero → FAQ → CTA skeleton. **`studio-portfolio` now has portfolio/work rhythm (E1 complete).** Remaining templates await E2–E5 per [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md).
 
 ---
 
@@ -281,13 +281,15 @@ Each page:
 
 ---
 
-## Phase E — remaining scope (E0 complete; E1–E6 pending)
+## Phase E — remaining scope (E0–E1 complete; E2–E6 pending)
 
 Planning **complete** — [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) (PO accepted 2026-06-24).
 
 **E0 draft profile infrastructure complete** (PO accepted 2026-06-23) — `ArchetypeDraftProfile`, generator consumes `blueprint.type`, review summary hero → FAQ → CTA → optional proof. Closeout: [`docs/runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md`](runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md).
 
-Still out of scope until **E1–E6** land:
+**E1 portfolio/studio starter differentiation complete** (PO accepted 2026-06-24) — `studio-portfolio` media/work rhythm via AtlasFront 2A exports; other five archetypes unchanged. Closeout: [`docs/runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md).
+
+Still out of scope until **E2–E6** land:
 
 - Full per-template matrix layouts (recipe-level section rhythms)
 - Filter URL query state
@@ -330,8 +332,8 @@ Still out of scope until **E1–E6** land:
 **Planning artifact:** [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) (PO accepted 2026-06-24).
 
 11. **E0 ✅** Draft profile infrastructure (PO accepted 2026-06-23).
-12. **E1 🔄** Portfolio/studio starter differentiation — `studio-portfolio` media/work rhythm (`AWAITING_INDEPENDENT_INTERNAL_REVIEW`).
-13. **E2:** Local service + storefront (`ActionInfoBand`, AtlasFront 2B).
+12. **E1 ✅** Portfolio/studio starter differentiation — `studio-portfolio` media/work rhythm (PO accepted 2026-06-24).
+13. **E2:** Local service + storefront (`ActionInfoBand`, AtlasFront 2B) — **next**.
 14. Optional future: recipe-embed or live preview in showroom (evaluate performance and honesty boundaries first).
 
 **Do not start Phase 2B AtlasFront component work inside this documentation sprint.**

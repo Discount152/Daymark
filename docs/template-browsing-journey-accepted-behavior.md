@@ -71,7 +71,9 @@ Phase E planning **complete** (PO accepted 2026-06-24). Implementation plan: [`p
 
 **E0 — Draft profile infrastructure:** **complete** (PO accepted 2026-06-23). `ArchetypeDraftProfile` + `build-onboarding-draft.ts` consume per-archetype profiles; review screen order hero → FAQ → CTA → optional proof; proof gating preserved; no new wizard questions. Summary: [`runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md`](runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md).
 
-**Next milestone:** **E1 — Portfolio / studio starter differentiation** (first visible template-specific implementation; requires E0 — satisfied).
+**E1 — Portfolio / studio starter differentiation:** **complete** (PO accepted 2026-06-24). `studio-portfolio` uses media/work rhythm (media hero → editorial work → specialties → studio intro → CTA → optional proof); other five archetypes retain E0 skeleton; browsing journey unchanged. Summary: [`runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md).
+
+**Next milestone:** **E2 — Local service + local storefront** (`ActionInfoBand`, AtlasFront 2B).
 
 **Future URL note:** Showroom **Use this template** currently uses registry `useTemplatePath` (`/app/sites/new?template={archetypeId}`). Product owner noted this URL may change — update registry paths and this doc when it does.
 
