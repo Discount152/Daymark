@@ -68,6 +68,40 @@ describe("archetype-draft-profiles", () => {
     expect(isE0SkeletonArchetype("studio-portfolio")).toBe(false);
   });
 
+  it("uses E2 local-service rhythm for service-business profile", () => {
+    const profile = getArchetypeDraftProfile("service-business");
+    expect(profile.sections.map((section) => section.type)).toEqual([
+      "hero",
+      "action-info-band",
+      "services-preview",
+      "process-preview",
+      "marketing-cta",
+      "testimonials-preview",
+    ]);
+    expect(profile.sections.at(-1)?.requiresProof).toBe(true);
+    expect(isE0SkeletonArchetype("service-business")).toBe(false);
+  });
+
+  it("uses E2 local-storefront rhythm for local-business profile", () => {
+    const profile = getArchetypeDraftProfile("local-business");
+    expect(profile.sections.map((section) => section.type)).toEqual([
+      "hero",
+      "action-info-band",
+      "offerings-preview",
+      "visit-guidance",
+      "marketing-cta",
+      "testimonials-preview",
+    ]);
+    expect(profile.sections.at(-1)?.requiresProof).toBe(true);
+    expect(isE0SkeletonArchetype("local-business")).toBe(false);
+  });
+
+  it("keeps only product-brand, landing-page, personal-brand on the E0 skeleton", () => {
+    expect([...E0_SKELETON_ARCHETYPE_IDS].sort()).toEqual(
+      ["landing-page", "personal-brand", "product-brand"].sort(),
+    );
+  });
+
   it("derives pageSummary from blueprint summaryLabel order", () => {
     for (const id of SITE_ARCHETYPE_IDS) {
       const profile = getArchetypeDraftProfile(id);

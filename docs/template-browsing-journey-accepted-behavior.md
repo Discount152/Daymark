@@ -73,7 +73,9 @@ Phase E planning **complete** (PO accepted 2026-06-24). Implementation plan: [`p
 
 **E1 — Portfolio / studio starter differentiation:** **complete** (PO accepted 2026-06-24). `studio-portfolio` uses media/work rhythm (media hero → editorial work → specialties → studio intro → CTA → optional proof); other five archetypes retain E0 skeleton; browsing journey unchanged. Summary: [`runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md).
 
-**Next milestone:** **E2 — Local service + local storefront** (`ActionInfoBand`, AtlasFront 2B).
+**E2 — Local service + local storefront starter differentiation:** **implemented; in independent review** (Daymark-composed, `E2_READY_DAYMARK_ONLY` — no AtlasFront `ActionInfoBand`/release cut). `service-business` uses a trust/action band → services → process rhythm; `local-business` uses a place-led hero → visit-info band → offerings → visit guidance rhythm; other four archetypes unchanged; proof gating preserved; browsing journey unchanged. Summary: [`runs/2026-06-25-phase-e2-local-service-storefront-starter-differentiation-summary.md`](runs/2026-06-25-phase-e2-local-service-storefront-starter-differentiation-summary.md).
+
+**Next milestone:** **E3 — Product showcase** (`MediaDetailStage`, AtlasFront 2C).
 
 **Future URL note:** Showroom **Use this template** currently uses registry `useTemplatePath` (`/app/sites/new?template={archetypeId}`). Product owner noted this URL may change — update registry paths and this doc when it does.
 

@@ -395,3 +395,189 @@ export function parseStudioIntroSectionProps(
       ctaHref && ctaLabel ? ctaLabel : undefined,
   };
 }
+
+export type ActionInfoBandItem = {
+  label: string;
+  value: string;
+  note?: string;
+};
+
+export type ActionInfoBandCta = {
+  label: string;
+  href: string;
+};
+
+export type ActionInfoBandSectionProps = {
+  title: string;
+  description?: string;
+  items: readonly ActionInfoBandItem[];
+  primaryCta?: ActionInfoBandCta;
+};
+
+export type CardGridItem = {
+  title: string;
+  description: string;
+  href: string;
+};
+
+export type CardGridSectionProps = {
+  title: string;
+  description?: string;
+  items: readonly CardGridItem[];
+};
+
+export type StepsItem = {
+  title: string;
+  body: string;
+};
+
+export type StepsSectionProps = {
+  title: string;
+  description?: string;
+  steps: readonly StepsItem[];
+};
+
+export type VisitGuidanceSectionProps = {
+  title: string;
+  body: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+};
+
+/** E2: trust/service band (local-service) and visit/info band (local-storefront). */
+export function parseActionInfoBandSectionProps(
+  props: Record<string, unknown>,
+): ActionInfoBandSectionProps | null {
+  if (!isNonEmptyString(props.title)) {
+    return null;
+  }
+
+  const rawItems = parseRecordArray(props.items);
+  if (!rawItems) {
+    return null;
+  }
+
+  const items: ActionInfoBandItem[] = [];
+  for (const entry of rawItems) {
+    if (!isNonEmptyString(entry.label) || !isNonEmptyString(entry.value)) {
+      return null;
+    }
+    items.push({
+      label: entry.label.trim(),
+      value: entry.value.trim(),
+      note: optionalString(entry.note),
+    });
+  }
+
+  let primaryCta: ActionInfoBandCta | undefined;
+  const ctaRaw = props.primaryCta;
+  if (ctaRaw !== undefined) {
+    if (typeof ctaRaw !== "object" || ctaRaw === null || Array.isArray(ctaRaw)) {
+      return null;
+    }
+    const ctaRecord = ctaRaw as Record<string, unknown>;
+    if (
+      !isNonEmptyString(ctaRecord.label) ||
+      !isNonEmptyString(ctaRecord.href)
+    ) {
+      return null;
+    }
+    primaryCta = {
+      label: ctaRecord.label.trim(),
+      href: ctaRecord.href.trim(),
+    };
+  }
+
+  return {
+    title: props.title.trim(),
+    description: optionalString(props.description),
+    items,
+    primaryCta,
+  };
+}
+
+/** E2: shared card grid for services-preview and offerings-preview. */
+export function parseCardGridSectionProps(
+  props: Record<string, unknown>,
+): CardGridSectionProps | null {
+  if (!isNonEmptyString(props.title)) {
+    return null;
+  }
+
+  const rawItems = parseRecordArray(props.items);
+  if (!rawItems) {
+    return null;
+  }
+
+  const items: CardGridItem[] = [];
+  for (const entry of rawItems) {
+    if (
+      !isNonEmptyString(entry.title) ||
+      !isNonEmptyString(entry.description) ||
+      !isNonEmptyString(entry.href)
+    ) {
+      return null;
+    }
+    items.push({
+      title: entry.title.trim(),
+      description: entry.description.trim(),
+      href: entry.href.trim(),
+    });
+  }
+
+  return {
+    title: props.title.trim(),
+    description: optionalString(props.description),
+    items,
+  };
+}
+
+/** E2: ordered steps for process-preview (how it works). */
+export function parseStepsSectionProps(
+  props: Record<string, unknown>,
+): StepsSectionProps | null {
+  if (!isNonEmptyString(props.title)) {
+    return null;
+  }
+
+  const rawSteps = parseRecordArray(props.steps);
+  if (!rawSteps) {
+    return null;
+  }
+
+  const steps: StepsItem[] = [];
+  for (const entry of rawSteps) {
+    if (!isNonEmptyString(entry.title) || !isNonEmptyString(entry.body)) {
+      return null;
+    }
+    steps.push({
+      title: entry.title.trim(),
+      body: entry.body.trim(),
+    });
+  }
+
+  return {
+    title: props.title.trim(),
+    description: optionalString(props.description),
+    steps,
+  };
+}
+
+/** E2: prose + optional CTA for visit-guidance (store context / plan your visit). */
+export function parseVisitGuidanceSectionProps(
+  props: Record<string, unknown>,
+): VisitGuidanceSectionProps | null {
+  if (!isNonEmptyString(props.title) || !isNonEmptyString(props.body)) {
+    return null;
+  }
+
+  const ctaHref = optionalString(props.ctaHref);
+  const ctaLabel = optionalString(props.ctaLabel);
+
+  return {
+    title: props.title.trim(),
+    body: props.body.trim(),
+    ctaHref,
+    ctaLabel: ctaHref && ctaLabel ? ctaLabel : undefined,
+  };
+}

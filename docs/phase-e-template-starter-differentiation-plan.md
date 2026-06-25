@@ -1,6 +1,6 @@
 # Phase E — Template and Starter Differentiation Plan
 
-**Status:** **Product-owner accepted (2026-06-24)** — planning complete; **E0 complete (2026-06-23)**; E1+ require separate milestone packets with `IMPLEMENTATION_OWNER`.  
+**Status:** **Product-owner accepted (2026-06-24)** — planning complete; **E0 complete (2026-06-23)**; **E1 complete (2026-06-24)**; **E2 implemented — in independent review (Daymark-composed, `E2_READY_DAYMARK_ONLY`)**; E3+ require separate milestone packets with `IMPLEMENTATION_OWNER`.  
 **Project:** Coordinated Daymark + AtlasFront (E0 Daymark-first; reclassify if audit finds AtlasFront required)  
 **Gate:** Template browsing journey QA PO accepted 2026-06-24 — Phase E planning unblocked  
 **Related:** [`template-journey-and-showroom-architecture.md`](template-journey-and-showroom-architecture.md) · [`template-browsing-journey-accepted-behavior.md`](template-browsing-journey-accepted-behavior.md) · Open Design [`template-visual-matrix.md`](../Open_Design/131b079b-c8fd-4b36-9aec-689ef97014f5/template-visual-matrix.md)
@@ -111,7 +111,7 @@ Source: `Open_Design/.../template-visual-matrix.md`, AtlasFront `0.12.0-alpha.0`
 
 | Primitive | Templates needing it | Matrix phase |
 | --- | --- | --- |
-| `ActionInfoBand` (service + visit variants) | local-service, local-storefront | 2B |
+| `ActionInfoBand` (service + visit variants) | local-service, local-storefront | 2B — **deferred**: E2 shipped Daymark-composed from existing exports (PO `E2_READY_DAYMARK_ONLY`); promote to AtlasFront later only if a second consumer needs it |
 | `MediaDetailStage` | product-showcase | 2C (deferred in matrix) |
 | `ProfileIntroSection` | personal-brand | 2D (deferred) |
 | `OfferDecisionStack` | single-offer | 2E (deferred) |
@@ -181,17 +181,20 @@ Phase E is **multiple implementation milestones**, not one commit. Order balance
 
 **Summary:** [`docs/runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md). Stop: `MILESTONE_COMPLETE: Phase E1 portfolio studio starter differentiation`.
 
-### Phase E2 — Local service + local storefront (AtlasFront 2B)
+### Phase E2 — Local service + local storefront (Daymark-composed) — **implemented; in review**
 
-**Goal:** Shared `ActionInfoBand` primitive; two distinct draft profiles.
+**Routing decision (PO):** readiness audit returned `E2_READY_DAYMARK_ONLY`. No shared AtlasFront `ActionInfoBand` primitive and **no AtlasFront release cut** in this milestone. Daymark composes section renderers from existing `@atlasfront/core` exports, following the accepted E1 precedent. A reusable `ActionInfoBand` may be promoted into AtlasFront later as a separate framework milestone if a second consumer needs it.
 
-| Work | Owner | Notes |
+| Work | Owner | Status |
 | --- | --- | --- |
-| Implement `ActionInfoBand` — service variant + visit variant | AtlasFront | Per matrix; single primitive, two content modes |
-| AtlasFront release cut + Daymark compatibility row | Coordinated | |
-| Daymark section types: `action-info-band`, `services-preview`, `process-preview`, `offerings-preview`, `visit-guidance` | Daymark | Compose from ServicesList, Card, FaqList as needed |
-| Draft profiles for `service-business` and `local-business` | Daymark | |
-| Branch answer wiring (service area, hours prompts → band copy) | Daymark | Uses **existing** branch fields only |
+| Daymark section types: `action-info-band`, `services-preview`, `process-preview`, `offerings-preview`, `visit-guidance` | Daymark | ✅ (composed from `Section`, `Container`, `Card`, `Button`) |
+| Parsers + render registry for the new section types | Daymark | ✅ |
+| Draft profile for `service-business` (hero → trust/action band → services → process → CTA → proof?) | Daymark | ✅ |
+| Draft profile for `local-business` (place hero → visit-info band → offerings → visit guidance → CTA → proof?) | Daymark | ✅ |
+| Branch answer wiring (trust signals, service area, location, hours, visit mode, visit notes → band/grid copy) | Daymark | ✅ (existing branch fields only) |
+| Tests — both differ from E0 and each other; other four templates unchanged; proof gating preserved | Daymark | ✅ |
+
+**Summary:** [`docs/runs/2026-06-25-phase-e2-local-service-storefront-starter-differentiation-summary.md`](runs/2026-06-25-phase-e2-local-service-storefront-starter-differentiation-summary.md). Stop: `AWAITING_INDEPENDENT_INTERNAL_REVIEW: Phase E2 local service and storefront starter differentiation`.
 
 ### Phase E3 — Product showcase (AtlasFront 2C)
 
@@ -330,15 +333,15 @@ For each template when its phase lands:
 
 1. **E0 — Draft profile infrastructure** ✅ (PO accepted 2026-06-23)
 2. **E1 — Portfolio starter differentiation** ✅ (PO accepted 2026-06-24; AtlasFront 2A via existing exports)
-3. **E2** — local-service + local-storefront (`ActionInfoBand`, 2B) — **next authorized implementation milestone**
-4. **E3** — product-showcase (`MediaDetailStage`, 2C)
+3. **E2** — local-service + local-storefront (Daymark-composed; `E2_READY_DAYMARK_ONLY`) — **implemented; in independent review**
+4. **E3** — product-showcase (`MediaDetailStage`, 2C) — **next authorized implementation milestone**
 5. **E4** — personal-brand (`ProfileIntroSection`, 2D)
 6. **E5** — single-offer (`OfferDecisionStack`, 2E)
 7. **E6** — Cross-cutting polish + journey regression
 
 **Bundling rule:** E1 may ship in the same milestone as E0 **only** when the packet is explicitly scoped **`E0 + E1`**. E1 must not proceed without draft profile infrastructure.
 
-**Next authorized implementation milestone:** **E2 — local-service + local-storefront** (`ActionInfoBand`, AtlasFront 2B). E1 closeout: [`docs/runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md).
+**Next authorized implementation milestone:** **E3 — product-showcase** (`MediaDetailStage`, AtlasFront 2C). E2 closeout pending independent review + PO acceptance: [`docs/runs/2026-06-25-phase-e2-local-service-storefront-starter-differentiation-summary.md`](runs/2026-06-25-phase-e2-local-service-storefront-starter-differentiation-summary.md).
 
 ---
 

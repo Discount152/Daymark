@@ -13,6 +13,8 @@ import { RecipeFaqPreviewSection } from "@atlasfront/core/components/recipes/hom
 import { RecipeTestimonialsPreviewSection } from "@atlasfront/core/components/recipes/homepage/recipe-testimonials-preview-section";
 import type { PageSectionSchema } from "@/platform/schema/page-schema";
 import {
+  parseActionInfoBandSectionProps,
+  parseCardGridSectionProps,
   parseEditorialWorkSectionProps,
   parseFaqPreviewSectionProps,
   parseHeroSectionProps,
@@ -20,8 +22,10 @@ import {
   parseMediaHeroSectionProps,
   parsePageHeroSectionProps,
   parseSpecialtiesPreviewSectionProps,
+  parseStepsSectionProps,
   parseStudioIntroSectionProps,
   parseTestimonialsPreviewSectionProps,
+  parseVisitGuidanceSectionProps,
 } from "@/platform/registry/parse-section-props";
 
 export type RenderModuleDefinition = {
@@ -253,6 +257,224 @@ const studioIntroModule: RenderModuleDefinition = {
   },
 };
 
+const actionInfoBandModule: RenderModuleDefinition = {
+  type: "action-info-band",
+  displayName: "Action info band",
+  category: "Sections",
+  description:
+    "Trust/service promise (local-service) or visit/directions info (local-storefront) band with optional CTA.",
+  render(section) {
+    const props = parseActionInfoBandSectionProps(section.props);
+    if (!props) {
+      return invalidPropsMessage(section.type, section.id);
+    }
+    return (
+      <Section spacing="lg" tone="muted">
+        <Container className="space-y-8">
+          <div className="max-w-2xl space-y-3">
+            <h2 className="text-3xl font-semibold tracking-tight text-foreground">
+              {props.title}
+            </h2>
+            {props.description ? (
+              <p className="text-base text-muted-foreground">
+                {props.description}
+              </p>
+            ) : null}
+          </div>
+          <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {props.items.map((item) => (
+              <div key={item.label} className="space-y-1">
+                <dt className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                  {item.label}
+                </dt>
+                <dd className="text-base text-foreground">{item.value}</dd>
+                {item.note ? (
+                  <p className="text-sm text-muted-foreground">{item.note}</p>
+                ) : null}
+              </div>
+            ))}
+          </dl>
+          {props.primaryCta ? (
+            <Button href={props.primaryCta.href}>
+              {props.primaryCta.label}
+            </Button>
+          ) : null}
+        </Container>
+      </Section>
+    );
+  },
+};
+
+const servicesPreviewModule: RenderModuleDefinition = {
+  type: "services-preview",
+  displayName: "Services preview",
+  category: "Features",
+  description: "Service offerings card grid for local-service starters.",
+  render(section) {
+    const props = parseCardGridSectionProps(section.props);
+    if (!props) {
+      return invalidPropsMessage(section.type, section.id);
+    }
+    return (
+      <Section spacing="lg" tone="default">
+        <Container className="space-y-10">
+          <div className="max-w-2xl space-y-3">
+            <h2 className="text-3xl font-semibold tracking-tight text-foreground">
+              {props.title}
+            </h2>
+            {props.description ? (
+              <p className="text-base text-muted-foreground">
+                {props.description}
+              </p>
+            ) : null}
+          </div>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {props.items.map((item) => (
+              <li key={item.title}>
+                <Card className="flex h-full flex-col justify-between gap-4">
+                  <div className="space-y-2">
+                    <h3 className="text-lg font-semibold text-foreground">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {item.description}
+                    </p>
+                  </div>
+                  <Button href={item.href} variant="outline">
+                    Learn more
+                  </Button>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Section>
+    );
+  },
+};
+
+const processPreviewModule: RenderModuleDefinition = {
+  type: "process-preview",
+  displayName: "Process preview",
+  category: "Features",
+  description: "How-it-works ordered steps for local-service starters.",
+  render(section) {
+    const props = parseStepsSectionProps(section.props);
+    if (!props) {
+      return invalidPropsMessage(section.type, section.id);
+    }
+    return (
+      <Section spacing="lg" tone="muted">
+        <Container className="space-y-10">
+          <div className="max-w-2xl space-y-3">
+            <h2 className="text-3xl font-semibold tracking-tight text-foreground">
+              {props.title}
+            </h2>
+            {props.description ? (
+              <p className="text-base text-muted-foreground">
+                {props.description}
+              </p>
+            ) : null}
+          </div>
+          <ol className="grid gap-6 sm:grid-cols-3">
+            {props.steps.map((step, index) => (
+              <li key={step.title} className="space-y-2">
+                <span className="text-sm font-semibold text-muted-foreground">
+                  Step {index + 1}
+                </span>
+                <h3 className="text-lg font-semibold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {step.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </Section>
+    );
+  },
+};
+
+const offeringsPreviewModule: RenderModuleDefinition = {
+  type: "offerings-preview",
+  displayName: "Offerings preview",
+  category: "Features",
+  description: "Storefront offerings/categories card grid for local-storefront starters.",
+  render(section) {
+    const props = parseCardGridSectionProps(section.props);
+    if (!props) {
+      return invalidPropsMessage(section.type, section.id);
+    }
+    return (
+      <Section spacing="lg" tone="default">
+        <Container className="space-y-10">
+          <div className="max-w-2xl space-y-3">
+            <h2 className="text-3xl font-semibold tracking-tight text-foreground">
+              {props.title}
+            </h2>
+            {props.description ? (
+              <p className="text-base text-muted-foreground">
+                {props.description}
+              </p>
+            ) : null}
+          </div>
+          <ul className="grid gap-6 sm:grid-cols-2">
+            {props.items.map((item) => (
+              <li key={item.title}>
+                <Card className="flex h-full flex-col gap-2">
+                  <h3 className="text-lg font-semibold text-foreground">
+                    <Link
+                      href={item.href}
+                      className="text-foreground underline-offset-4 hover:underline"
+                    >
+                      {item.title}
+                    </Link>
+                  </h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Section>
+    );
+  },
+};
+
+const visitGuidanceModule: RenderModuleDefinition = {
+  type: "visit-guidance",
+  displayName: "Visit guidance",
+  category: "Sections",
+  description: "Store context / plan-your-visit band for local-storefront starters.",
+  render(section) {
+    const props = parseVisitGuidanceSectionProps(section.props);
+    if (!props) {
+      return invalidPropsMessage(section.type, section.id);
+    }
+    return (
+      <Section spacing="lg" tone="muted">
+        <Container size="narrow" className="space-y-6">
+          <h2 className="text-3xl font-semibold tracking-tight text-foreground">
+            {props.title}
+          </h2>
+          <p className="text-base leading-relaxed text-muted-foreground">
+            {props.body}
+          </p>
+          {props.ctaHref && props.ctaLabel ? (
+            <Button href={props.ctaHref} variant="outline">
+              {props.ctaLabel}
+            </Button>
+          ) : null}
+        </Container>
+      </Section>
+    );
+  },
+};
+
 const RENDER_MODULES: readonly RenderModuleDefinition[] = [
   heroModule,
   pageHeroModule,
@@ -263,6 +485,11 @@ const RENDER_MODULES: readonly RenderModuleDefinition[] = [
   editorialWorkModule,
   specialtiesPreviewModule,
   studioIntroModule,
+  actionInfoBandModule,
+  servicesPreviewModule,
+  processPreviewModule,
+  offeringsPreviewModule,
+  visitGuidanceModule,
 ];
 
 const registryByType = new Map(

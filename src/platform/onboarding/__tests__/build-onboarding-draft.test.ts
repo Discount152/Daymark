@@ -13,14 +13,18 @@ import type {
 import { EMPTY_BRANCH_FIELDS } from "@/platform/onboarding/sanitize-onboarding-branch";
 import { getRenderModule } from "@/platform/registry/render-registry";
 import {
+  parseActionInfoBandSectionProps,
+  parseCardGridSectionProps,
   parseEditorialWorkSectionProps,
   parseFaqPreviewSectionProps,
   parseHeroSectionProps,
   parseMarketingCtaSectionProps,
   parseMediaHeroSectionProps,
   parseSpecialtiesPreviewSectionProps,
+  parseStepsSectionProps,
   parseStudioIntroSectionProps,
   parseTestimonialsPreviewSectionProps,
+  parseVisitGuidanceSectionProps,
 } from "@/platform/registry/parse-section-props";
 
 function answersFor(
@@ -102,7 +106,7 @@ describe("buildOnboardingDraft", () => {
     expect(page.sections[0].id).toBe(ONBOARDING_FIRST_SECTION_ID);
   });
 
-  it("uses offerings in the hero and first FAQ for offering-led archetypes", () => {
+  it("uses offerings in the hero and services preview for offering-led service starters", () => {
     const { pages } = buildOnboardingDraft(
       answersFor("service-business", {
         offerings: ["Kitchen remodels", "Bathroom remodels"],
@@ -114,10 +118,25 @@ describe("buildOnboardingDraft", () => {
       "We offer Kitchen remodels and Bathroom remodels.",
     );
 
-    const faq = sections.find((s) => s.type === "faq-preview");
-    const firstItem = (faq?.props.items as { question: string; answer: string }[])[0];
-    expect(firstItem.question).toBe("What do you offer?");
-    expect(firstItem.answer).toContain("Kitchen remodels");
+    const services = sections.find((s) => s.type === "services-preview");
+    const items = services?.props.items as { title: string }[];
+    expect(items.map((item) => item.title)).toEqual([
+      "Kitchen remodels",
+      "Bathroom remodels",
+    ]);
+  });
+
+  it("uses offerings in the storefront offerings preview", () => {
+    const { pages } = buildOnboardingDraft(
+      answersFor("local-business", {
+        offerings: ["Fresh bread", "Pastries"],
+      }),
+    );
+    const offerings = pages[0].sections.find(
+      (s) => s.type === "offerings-preview",
+    );
+    const items = offerings?.props.items as { title: string }[];
+    expect(items.map((item) => item.title)).toEqual(["Fresh bread", "Pastries"]);
   });
 
   it("ignores offerings for archetypes that do not support them", () => {
@@ -161,6 +180,59 @@ describe("buildOnboardingDraft", () => {
     expect(cta?.props.ctaLabel).toBe("Get directions");
   });
 
+  it("builds a service trust band from trust signals and service area", () => {
+    const { pages } = buildOnboardingDraft(
+      answersFor("service-business", {
+        trustSignals: ["licensed", "insured"],
+        serviceArea: "Portland metro",
+        contactMethod: "quote",
+      }),
+    );
+    const band = pages[0].sections.find((s) => s.type === "action-info-band");
+    const parsed = parseActionInfoBandSectionProps(band?.props ?? {});
+    expect(parsed).not.toBeNull();
+    const labels = parsed?.items.map((item) => item.label) ?? [];
+    expect(labels).toContain("Licensed");
+    expect(labels).toContain("Insured");
+    expect(labels).toContain("Service area");
+    expect(parsed?.primaryCta?.label).toBe("Request a quote");
+  });
+
+  it("builds a storefront visit info band from location, hours, and visit mode", () => {
+    const { pages } = buildOnboardingDraft(
+      answersFor("local-business", {
+        location: "123 Main St",
+        hours: "Mon–Fri 9–5",
+        visitMode: "in-person",
+        localVisitorAction: "directions",
+      }),
+    );
+    const band = pages[0].sections.find((s) => s.type === "action-info-band");
+    const parsed = parseActionInfoBandSectionProps(band?.props ?? {});
+    expect(parsed).not.toBeNull();
+    const values = parsed?.items.map((item) => item.value) ?? [];
+    expect(values).toContain("123 Main St");
+    expect(values).toContain("Mon–Fri 9–5");
+    expect(parsed?.primaryCta?.label).toBe("Get directions");
+
+    const guidance = pages[0].sections.find((s) => s.type === "visit-guidance");
+    expect(parseVisitGuidanceSectionProps(guidance?.props ?? {})).not.toBeNull();
+  });
+
+  it("gates E2 testimonials on real proof for local starters", () => {
+    for (const id of ["service-business", "local-business"] as const) {
+      const omitted = buildOnboardingDraft(answersFor(id, { proof: "later" }));
+      expect(
+        omitted.pages[0].sections.some((s) => s.type === "testimonials-preview"),
+      ).toBe(false);
+
+      const included = buildOnboardingDraft(answersFor(id, { proof: "yes" }));
+      expect(
+        included.pages[0].sections.some((s) => s.type === "testimonials-preview"),
+      ).toBe(true);
+    }
+  });
+
   it("personalizes studio-portfolio draft from branch answers", () => {
     const { pages } = buildOnboardingDraft(
       answersFor("studio-portfolio", {
@@ -189,26 +261,53 @@ describe("buildOnboardingDraft", () => {
     expect(sections.some((s) => s.type === "faq-preview")).toBe(false);
   });
 
-  it("differentiates studio-portfolio structure from E0 skeleton archetypes", () => {
+  it("differentiates portfolio, service, and storefront starters from the E0 skeleton", () => {
     const portfolio = buildOnboardingDraft(
       answersFor("studio-portfolio", { proof: "later" }),
     );
     const service = buildOnboardingDraft(
       answersFor("service-business", { proof: "later" }),
     );
+    const storefront = buildOnboardingDraft(
+      answersFor("local-business", { proof: "later" }),
+    );
+    const skeleton = buildOnboardingDraft(
+      answersFor("product-brand", { proof: "later" }),
+    );
 
-    expect(portfolio.pages[0].sections.map((s) => s.type)).toEqual([
+    const portfolioTypes = portfolio.pages[0].sections.map((s) => s.type);
+    const serviceTypes = service.pages[0].sections.map((s) => s.type);
+    const storefrontTypes = storefront.pages[0].sections.map((s) => s.type);
+
+    expect(portfolioTypes).toEqual([
       "media-hero",
       "editorial-work",
       "specialties-preview",
       "studio-intro",
       "marketing-cta",
     ]);
-    expect(service.pages[0].sections.map((s) => s.type)).toEqual([
+    expect(serviceTypes).toEqual([
+      "hero",
+      "action-info-band",
+      "services-preview",
+      "process-preview",
+      "marketing-cta",
+    ]);
+    expect(storefrontTypes).toEqual([
+      "hero",
+      "action-info-band",
+      "offerings-preview",
+      "visit-guidance",
+      "marketing-cta",
+    ]);
+    // Undifferentiated archetypes still use the shared E0 skeleton.
+    expect(skeleton.pages[0].sections.map((s) => s.type)).toEqual([
       "hero",
       "faq-preview",
       "marketing-cta",
     ]);
+    // E2 local-service and local-storefront are structurally distinct from each other.
+    expect(serviceTypes).not.toEqual(storefrontTypes);
   });
 
   it("generates only registered section types with valid props for every archetype", () => {
@@ -234,6 +333,23 @@ describe("buildOnboardingDraft", () => {
             break;
           case "studio-intro":
             expect(parseStudioIntroSectionProps(section.props)).not.toBeNull();
+            break;
+          case "action-info-band":
+            expect(
+              parseActionInfoBandSectionProps(section.props),
+            ).not.toBeNull();
+            break;
+          case "services-preview":
+          case "offerings-preview":
+            expect(parseCardGridSectionProps(section.props)).not.toBeNull();
+            break;
+          case "process-preview":
+            expect(parseStepsSectionProps(section.props)).not.toBeNull();
+            break;
+          case "visit-guidance":
+            expect(
+              parseVisitGuidanceSectionProps(section.props),
+            ).not.toBeNull();
             break;
           case "faq-preview":
             expect(parseFaqPreviewSectionProps(section.props)).not.toBeNull();

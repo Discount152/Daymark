@@ -1,6 +1,6 @@
 # Template journey and showroom architecture
 
-**Status:** Template browsing repair **complete**. Phase E **E0 complete**; **E1 portfolio-studio differentiation complete** (PO accepted 2026-06-24); **E2 next**; E3–E6 pending.
+**Status:** Template browsing repair **complete**. Phase E **E0 complete**; **E1 portfolio-studio differentiation complete** (PO accepted 2026-06-24); **E2 local service + storefront differentiation implemented — in independent review** (Daymark-composed, `E2_READY_DAYMARK_ONLY`); **E3 next**; E4–E6 pending.
 
 **Showroom routes:** [`src/app/(daymark)/templates/[templateSlug]/page.tsx`](../src/app/(daymark)/templates/[templateSlug]/page.tsx) — public guided-demo showrooms powered by the registry (JPEG heroes, honest placeholder sections).
 
@@ -333,8 +333,9 @@ Still out of scope until **E2–E6** land:
 
 11. **E0 ✅** Draft profile infrastructure (PO accepted 2026-06-23).
 12. **E1 ✅** Portfolio/studio starter differentiation — `studio-portfolio` media/work rhythm (PO accepted 2026-06-24).
-13. **E2:** Local service + storefront (`ActionInfoBand`, AtlasFront 2B) — **next**.
-14. Optional future: recipe-embed or live preview in showroom (evaluate performance and honesty boundaries first).
+13. **E2 🔄** Local service + storefront starter differentiation — Daymark-composed (`E2_READY_DAYMARK_ONLY`; no AtlasFront `ActionInfoBand`/release cut); `service-business` trust/action + services/process rhythm, `local-business` place/visit-info + offerings/visit-guidance rhythm — **implemented; in independent review**.
+14. **E3:** Product showcase (`MediaDetailStage`, AtlasFront 2C) — **next**.
+15. Optional future: recipe-embed or live preview in showroom (evaluate performance and honesty boundaries first).
 
 **Do not start Phase 2B AtlasFront component work inside this documentation sprint.**
 

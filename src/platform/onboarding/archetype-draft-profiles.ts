@@ -1,13 +1,18 @@
 import type { SiteArchetypeId } from "@/platform/onboarding/onboarding-types";
 import { SITE_ARCHETYPE_IDS } from "@/platform/onboarding/onboarding-types";
 
-/** Section types the onboarding generator may emit (E0 baseline; E1+ may extend). */
+/** Section types the onboarding generator may emit (E0 baseline; E1+/E2 extend). */
 export type OnboardingSectionType =
   | "hero"
   | "media-hero"
   | "editorial-work"
   | "specialties-preview"
   | "studio-intro"
+  | "action-info-band"
+  | "services-preview"
+  | "process-preview"
+  | "offerings-preview"
+  | "visit-guidance"
   | "faq-preview"
   | "marketing-cta"
   | "testimonials-preview";
@@ -18,6 +23,11 @@ export type DraftSectionRole =
   | "featured-work"
   | "specialties"
   | "studio-intro"
+  | "action-info"
+  | "services"
+  | "process"
+  | "offerings"
+  | "visit-guidance"
   | "faq"
   | "cta"
   | "testimonials";
@@ -147,19 +157,103 @@ function studioPortfolioProfile(): ArchetypeDraftProfile {
   };
 }
 
+/** E2: local-service starter — trust/action band, services, process; distinct from E0 and storefront. */
+function serviceBusinessProfile(): ArchetypeDraftProfile {
+  return {
+    archetypeId: "service-business",
+    sections: [
+      {
+        role: "hero",
+        id: DRAFT_HERO_SECTION_ID,
+        type: "hero",
+        summaryLabel: "Service-focused hero",
+      },
+      {
+        role: "action-info",
+        id: "service-trust-band",
+        type: "action-info-band",
+        summaryLabel: "Trust & service promise",
+      },
+      {
+        role: "services",
+        id: "services-overview",
+        type: "services-preview",
+        summaryLabel: "Services overview",
+      },
+      {
+        role: "process",
+        id: "service-process",
+        type: "process-preview",
+        summaryLabel: "How it works",
+      },
+      {
+        role: "cta",
+        id: "cta-primary",
+        type: "marketing-cta",
+        summaryLabel: "Contact call to action",
+        variant: "row",
+      },
+      {
+        role: "testimonials",
+        id: "proof-testimonials",
+        type: "testimonials-preview",
+        summaryLabel: "Customer feedback (optional)",
+        requiresProof: true,
+      },
+    ],
+  };
+}
+
+/** E2: local-storefront starter — place-led, visit info, offerings, visit guidance; distinct from local-service. */
+function localBusinessProfile(): ArchetypeDraftProfile {
+  return {
+    archetypeId: "local-business",
+    sections: [
+      {
+        role: "hero",
+        id: DRAFT_HERO_SECTION_ID,
+        type: "hero",
+        summaryLabel: "Place-led hero",
+      },
+      {
+        role: "action-info",
+        id: "visit-info-band",
+        type: "action-info-band",
+        summaryLabel: "Visit info & directions",
+      },
+      {
+        role: "offerings",
+        id: "storefront-offerings",
+        type: "offerings-preview",
+        summaryLabel: "What we offer",
+      },
+      {
+        role: "visit-guidance",
+        id: "visit-guidance",
+        type: "visit-guidance",
+        summaryLabel: "Plan your visit",
+      },
+      {
+        role: "cta",
+        id: "cta-primary",
+        type: "marketing-cta",
+        summaryLabel: "Get directions / contact",
+        variant: "row",
+      },
+      {
+        role: "testimonials",
+        id: "proof-testimonials",
+        type: "testimonials-preview",
+        summaryLabel: "Reviews (optional)",
+        requiresProof: true,
+      },
+    ],
+  };
+}
+
 const ARCHETYPE_DRAFT_PROFILES: Record<SiteArchetypeId, ArchetypeDraftProfile> = {
-  "service-business": e0Profile("service-business", [
-    "Service-focused hero",
-    "Common questions",
-    "Contact call to action",
-    "Customer feedback (optional)",
-  ]),
-  "local-business": e0Profile("local-business", [
-    "Location-forward hero",
-    "Visit and hours questions",
-    "Get directions / contact call to action",
-    "Reviews (optional)",
-  ]),
+  "service-business": serviceBusinessProfile(),
+  "local-business": localBusinessProfile(),
   "studio-portfolio": studioPortfolioProfile(),
   "product-brand": e0Profile("product-brand", [
     "Product-forward hero",
@@ -185,13 +279,20 @@ const ARCHETYPE_DRAFT_PROFILES: Record<SiteArchetypeId, ArchetypeDraftProfile> =
   ]),
 };
 
+/** Archetypes with a differentiated (non-E0) draft profile: E1 portfolio, E2 local service/storefront. */
+const DIFFERENTIATED_ARCHETYPE_IDS: ReadonlySet<SiteArchetypeId> = new Set([
+  "studio-portfolio",
+  "service-business",
+  "local-business",
+]);
+
 /** Archetypes still on the shared E0 hero → faq → cta → proof skeleton. */
 export const E0_SKELETON_ARCHETYPE_IDS = SITE_ARCHETYPE_IDS.filter(
-  (id) => id !== "studio-portfolio",
+  (id) => !DIFFERENTIATED_ARCHETYPE_IDS.has(id),
 );
 
 export function isE0SkeletonArchetype(id: SiteArchetypeId): boolean {
-  return id !== "studio-portfolio";
+  return !DIFFERENTIATED_ARCHETYPE_IDS.has(id);
 }
 
 export function getArchetypeDraftProfile(

@@ -7,6 +7,8 @@ import {
   archetypeSupportsOfferings,
   type OnboardingAnswers,
   type SiteArchetypeId,
+  type TrustSignalId,
+  type VisitMode,
 } from "@/platform/onboarding/onboarding-types";
 import { personalizeFromBranchAnswers } from "@/platform/onboarding/apply-branch-personalization";
 import { createSectionDefault } from "@/platform/schema/defaults/create-section-defaults";
@@ -269,6 +271,196 @@ function buildStudioIntroBody(answers: OnboardingAnswers): string {
   return parts.join(" ");
 }
 
+/** E2: short, honest trust-promise cards derived from user-selected trust signals. */
+const TRUST_SIGNAL_CARDS: Record<
+  TrustSignalId,
+  { label: string; value: string }
+> = {
+  licensed: { label: "Licensed", value: "Fully licensed for the work we do." },
+  insured: { label: "Insured", value: "Insured for your peace of mind." },
+  "years-open": {
+    label: "Experienced",
+    value: "Years of hands-on experience.",
+  },
+  "fast-response": {
+    label: "Responsive",
+    value: "Known for fast response times.",
+  },
+  "family-owned": {
+    label: "Family-owned",
+    value: "Locally owned and operated.",
+  },
+};
+
+/** E2: visit-mode summary used in the storefront visit info band. */
+const VISIT_MODE_VALUE: Record<VisitMode, string> = {
+  "in-person": "Walk-ins welcome.",
+  "appointment-only": "Visits by appointment.",
+  remote: "Mobile and remote service.",
+};
+
+type ActionInfoBandItem = { label: string; value: string; note?: string };
+type CardGridItem = { title: string; description: string; href: string };
+type StepItem = { title: string; body: string };
+
+/** E2 local-service: trust/service promise band built from trust signals + service area. */
+function buildServiceTrustBand(
+  answers: OnboardingAnswers,
+  ctaLabel: string,
+): {
+  title: string;
+  description: string;
+  items: ActionInfoBandItem[];
+  primaryCta: { label: string; href: string };
+} {
+  const items: ActionInfoBandItem[] = answers.trustSignals.map(
+    (id) => TRUST_SIGNAL_CARDS[id],
+  );
+  if (answers.serviceArea) {
+    items.push({ label: "Service area", value: `Serving ${answers.serviceArea}.` });
+  }
+  if (items.length === 0) {
+    items.push({
+      label: "Why choose us",
+      value:
+        "Add your licenses, insurance, experience, or service area to build trust.",
+    });
+  }
+  return {
+    title: "Why work with us",
+    description:
+      "Share the credentials and promises that make customers comfortable hiring you.",
+    items,
+    primaryCta: { label: ctaLabel, href: "/contact" },
+  };
+}
+
+/** E2 local-service: services card grid from offerings, with honest placeholders otherwise. */
+function buildServiceItems(answers: OnboardingAnswers): CardGridItem[] {
+  if (answers.offerings.length > 0) {
+    return answers.offerings.map((offering) => ({
+      title: offering,
+      description: `Describe your ${offering.toLowerCase()} service and who it helps.`,
+      href: "/contact",
+    }));
+  }
+  return [
+    {
+      title: "Service one",
+      description: "Add your first service and the problem it solves.",
+      href: "/contact",
+    },
+    {
+      title: "Service two",
+      description: "Add another service line you offer.",
+      href: "/contact",
+    },
+    {
+      title: "Service three",
+      description: "Replace these placeholders with your real services.",
+      href: "/contact",
+    },
+  ];
+}
+
+/** E2 local-service: generic, honest "how it works" steps (no fabricated specifics). */
+function buildServiceProcessSteps(): StepItem[] {
+  return [
+    {
+      title: "Reach out",
+      body: "Tell us what you need. Replace this with how customers actually contact you.",
+    },
+    {
+      title: "Get a plan",
+      body: "We talk through scope and next steps. Describe your real intake or quoting process.",
+    },
+    {
+      title: "Get it done",
+      body: "We deliver the work. Explain what customers can expect from start to finish.",
+    },
+  ];
+}
+
+/** E2 local-storefront: visit/directions info band from location, hours, and visit mode. */
+function buildVisitInfoBand(
+  answers: OnboardingAnswers,
+  ctaLabel: string,
+): {
+  title: string;
+  description: string;
+  items: ActionInfoBandItem[];
+  primaryCta: { label: string; href: string };
+} {
+  const items: ActionInfoBandItem[] = [];
+  if (answers.location) {
+    items.push({ label: "Find us", value: answers.location });
+  }
+  if (answers.hours) {
+    items.push({ label: "Hours", value: answers.hours });
+  }
+  if (answers.visitMode) {
+    items.push({ label: "Visiting", value: VISIT_MODE_VALUE[answers.visitMode] });
+  }
+  if (items.length === 0) {
+    items.push({
+      label: "Visit us",
+      value:
+        "Add your address, hours, and how visitors should plan their visit.",
+    });
+  }
+  return {
+    title: "Visit us",
+    description:
+      "Help visitors find you and know what to expect before they arrive.",
+    items,
+    primaryCta: { label: ctaLabel, href: "/contact" },
+  };
+}
+
+/** E2 local-storefront: offerings/categories card grid from offerings, with honest placeholders. */
+function buildOfferingItems(answers: OnboardingAnswers): CardGridItem[] {
+  if (answers.offerings.length > 0) {
+    return answers.offerings.map((offering) => ({
+      title: offering,
+      description: `Describe ${offering.toLowerCase()} and what makes it worth a visit.`,
+      href: "/contact",
+    }));
+  }
+  return [
+    {
+      title: "Offering one",
+      description: "Add a product, menu item, or category visitors can expect.",
+      href: "/contact",
+    },
+    {
+      title: "Offering two",
+      description: "Add another category or highlight from your storefront.",
+      href: "/contact",
+    },
+  ];
+}
+
+/** E2 local-storefront: plan-your-visit body from visit notes and visit mode. */
+function buildVisitGuidanceBody(answers: OnboardingAnswers): string {
+  const parts: string[] = [];
+  if (answers.visitNotes) {
+    parts.push(answers.visitNotes);
+  }
+  if (answers.visitMode === "appointment-only") {
+    parts.push("Visits are by appointment — share how to book a time.");
+  } else if (answers.visitMode === "in-person") {
+    parts.push("Walk-ins are welcome — mention parking or accessibility if helpful.");
+  } else if (answers.visitMode === "remote") {
+    parts.push("Mobile and remote service is available — explain the area you cover.");
+  }
+  if (parts.length === 0) {
+    parts.push(
+      "Tell visitors what to expect when they arrive — parking, accessibility, busy times, or anything that helps a first visit go smoothly.",
+    );
+  }
+  return parts.join(" ");
+}
+
 function buildSectionFromBlueprint(
   blueprint: DraftSectionBlueprint,
   answers: OnboardingAnswers,
@@ -346,6 +538,64 @@ function buildSectionFromBlueprint(
           body: buildStudioIntroBody(answers),
           ctaHref: "/contact",
           ctaLabel: "Learn how we work",
+        },
+      });
+    case "action-info-band":
+      return createSectionDefault({
+        id: blueprint.id,
+        type: blueprint.type,
+        presentation: { spacing: "normal", tone: "muted" },
+        props:
+          answers.archetypeId === "local-business"
+            ? buildVisitInfoBand(answers, ctaLabel)
+            : buildServiceTrustBand(answers, ctaLabel),
+      });
+    case "services-preview":
+      return createSectionDefault({
+        id: blueprint.id,
+        type: blueprint.type,
+        presentation: { spacing: "normal", tone: "default" },
+        props: {
+          title: "Services",
+          description:
+            "List the services you offer. Replace starter labels with your real services.",
+          items: buildServiceItems(answers),
+        },
+      });
+    case "process-preview":
+      return createSectionDefault({
+        id: blueprint.id,
+        type: blueprint.type,
+        presentation: { spacing: "normal", tone: "muted" },
+        props: {
+          title: "How it works",
+          description:
+            "Walk customers through what working with you looks like.",
+          steps: buildServiceProcessSteps(),
+        },
+      });
+    case "offerings-preview":
+      return createSectionDefault({
+        id: blueprint.id,
+        type: blueprint.type,
+        presentation: { spacing: "normal", tone: "default" },
+        props: {
+          title: "What we offer",
+          description:
+            "Show the products, menu, or categories visitors can expect.",
+          items: buildOfferingItems(answers),
+        },
+      });
+    case "visit-guidance":
+      return createSectionDefault({
+        id: blueprint.id,
+        type: blueprint.type,
+        presentation: { spacing: "normal", tone: "muted" },
+        props: {
+          title: "Plan your visit",
+          body: buildVisitGuidanceBody(answers),
+          ctaHref: "/contact",
+          ctaLabel,
         },
       });
     case "hero":
