@@ -162,7 +162,7 @@ Phase E is **multiple implementation milestones**, not one commit. Order balance
 | Unit tests per archetype section count, order, types | Daymark | ✅ |
 | Document draft profiles in architecture doc | Daymark | ✅ |
 
-**Closeout:** [`docs/runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md`](runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md). Commits through `633e892`; repair `30156b7`.
+**Closeout:** Commits through `633e892`; repair `30156b7`.
 
 **E0 alone is not “Phase E complete.”** E0 delivers infrastructure; visible matrix-level distinction begins at E1.
 
@@ -179,7 +179,7 @@ Phase E is **multiple implementation milestones**, not one commit. Order balance
 | Render registry + parsers for new section types | Daymark | ✅ |
 | Tests — portfolio vs E0 non-regression | Daymark | ✅ |
 
-**Summary:** [`docs/runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md). Stop: `MILESTONE_COMPLETE: Phase E1 portfolio studio starter differentiation`.
+**Stop:** `MILESTONE_COMPLETE: Phase E1 portfolio studio starter differentiation`.
 
 ### Phase E2 — Local service + local storefront (Daymark-composed) — **implemented; in review**
 
@@ -194,7 +194,7 @@ Phase E is **multiple implementation milestones**, not one commit. Order balance
 | Branch answer wiring (trust signals, service area, location, hours, visit mode, visit notes → band/grid copy) | Daymark | ✅ (existing branch fields only) |
 | Tests — both differ from E0 and each other; other four templates unchanged; proof gating preserved | Daymark | ✅ |
 
-**Summary:** [`docs/runs/2026-06-25-phase-e2-local-service-storefront-starter-differentiation-summary.md`](runs/2026-06-25-phase-e2-local-service-storefront-starter-differentiation-summary.md). Stop: `AWAITING_INDEPENDENT_INTERNAL_REVIEW: Phase E2 local service and storefront starter differentiation`.
+**Stop:** `AWAITING_INDEPENDENT_INTERNAL_REVIEW: Phase E2 local service and storefront starter differentiation`.
 
 ### Phase E3 — Product showcase (AtlasFront 2C)
 
@@ -341,7 +341,7 @@ For each template when its phase lands:
 
 **Bundling rule:** E1 may ship in the same milestone as E0 **only** when the packet is explicitly scoped **`E0 + E1`**. E1 must not proceed without draft profile infrastructure.
 
-**Next authorized implementation milestone:** **E3 — product-showcase** (`MediaDetailStage`, AtlasFront 2C). E2 closeout pending independent review + PO acceptance: [`docs/runs/2026-06-25-phase-e2-local-service-storefront-starter-differentiation-summary.md`](runs/2026-06-25-phase-e2-local-service-storefront-starter-differentiation-summary.md).
+**Next authorized implementation milestone:** **E3 — product-showcase** (`MediaDetailStage`, AtlasFront 2C). E2 closeout pending independent review + PO acceptance.
 
 ---
 

@@ -46,17 +46,11 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | [`dependency-compatibility.md`](dependency-compatibility.md) | **Compatibility matrix** — Daymark ↔ AtlasFront (`@atlasfront/core`) |
 | [`future-motion-media-system.md`](future-motion-media-system.md) | **Future capability** — optional customer-site motion media (not authorized; static templates first) |
 | [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) | **Phase E plan (PO accepted)** — template/starter differentiation E0–E6; E0 required before E1 |
-| [`milestones/phase-e0-draft-profile-infrastructure-packet.md`](milestones/phase-e0-draft-profile-infrastructure-packet.md) | **Phase E0 milestone packet (complete)** — draft profile infrastructure PO accepted 2026-06-23 |
-| [`runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md`](runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md) | **Phase E0 milestone summary (complete)** — graph audit, implementation, PO acceptance |
-| [`runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md) | **Phase E1 milestone summary (complete)** — portfolio-studio starter differentiation PO accepted 2026-06-24 |
-| [`runs/2026-06-25-phase-e2-local-service-storefront-starter-differentiation-summary.md`](runs/2026-06-25-phase-e2-local-service-storefront-starter-differentiation-summary.md) | **Phase E2 milestone summary (in review)** — local-service + local-storefront starter differentiation; Daymark-composed (`E2_READY_DAYMARK_ONLY`); next: E3 |
 | [`template-journey-and-showroom-architecture.md`](template-journey-and-showroom-architecture.md) | Template journey phases A–E; registry, showrooms, gallery, carousel, Phase E pointer |
 | [`homepage-template-carousel-accepted-behavior.md`](homepage-template-carousel-accepted-behavior.md) | **Accepted baseline** — homepage carousel layout, motion, scale, interaction (PO sign-off `c43aaea`) |
 | [`templates-showroom-accepted-behavior.md`](templates-showroom-accepted-behavior.md) | **Accepted baseline** — `/templates/[slug]` guided demo showroom (PO sign-off `13acc2b`) |
 | [`template-browsing-journey-accepted-behavior.md`](template-browsing-journey-accepted-behavior.md) | **Journey baseline** — full `/` → gallery → showroom → wizard path (PO pending) |
 | [`template-browsing-showroom-surface-repair-plan.md`](template-browsing-showroom-surface-repair-plan.md) | **Direction locked** — template browsing/showroom repair plan (carousel, gallery, showroom) |
-| [`runs/2026-06-22-external-template-browsing-direction-feasibility-review.md`](runs/2026-06-22-external-template-browsing-direction-feasibility-review.md) | external feasibility review for locked browsing repair direction |
-| [`runs/2026-06-22-template-browsing-repair-direction-locked-summary.md`](runs/2026-06-22-template-browsing-repair-direction-locked-summary.md) | Milestone closeout — browsing repair direction locked |
 | [`solutions/marketing-header-nav-reference.md`](solutions/marketing-header-nav-reference.md) | Marketing header/nav behavior, wiring, Open Design roles, QA (`0.13.1` baseline) |
 | [`solutions/onboarding-wizard.md`](solutions/onboarding-wizard.md) | Get-started wizard architecture and branch steps |
 | [`solutions/site-manager.md`](solutions/site-manager.md) | Delete, duplicate, folders |
@@ -73,11 +67,6 @@ AtlasFront has many focused docs. This map groups them by purpose and labels **a
 | Doc | Role |
 | --- | ---- |
 | [`sprint-decision-checklist.md`](sprint-decision-checklist.md) | Before every sprint |
-| [`workflow/universal-milestone-contributor-loop-protocol.md`](workflow/universal-milestone-contributor-loop-protocol.md) | **contributor milestone loop (V1)** — project-agnostic long-workflow foundation |
-| [`workflow/daymark-atlasfront-contributor-loop-protocol-v2.md`](workflow/daymark-atlasfront-contributor-loop-protocol-v2.md) | **contributor loop V2 + V2.1–V2.5 (canonical)** — §15 Full Milestone Bundle; §16 Reference Document Sync Gate; §17 Graph-First Navigation (Graphify); §18 Independent engineering Review Gate |
-| [`workflow/milestone-packet-template.md`](workflow/milestone-packet-template.md) | Milestone packet template — start every milestone |
-| [`workflow/contributor-milestone-state-template.md`](workflow/contributor-milestone-state-template.md) | `CONTRIBUTOR_MILESTONE_STATE.md` template — persistent loop state |
-| [`workflow/milestone-summary-template.md`](workflow/milestone-summary-template.md) | Final milestone summary template — required completion artifact |
 | [`daymark-sprint-report-template.md`](daymark-sprint-report-template.md) | After every Daymark sprint — report section formats |
 | [`implementation-rules.md`](implementation-rules.md) | Implementation boundaries |
 | [`framework-backlog.md`](framework-backlog.md) | Backlog status |
@@ -418,7 +407,6 @@ Ephemeral sprint reports in client forks do not require map updates unless promo
 
 | Doc | Role |
 | --- | ---- |
-| [`engineering-workflow.md`](engineering-workflow.md) | engineering/contributor workflow |
 | [`business-workflow.md`](business-workflow.md) | Business context |
 | [`phase-1-exit-review.md`](phase-1-exit-review.md) | Phase 1 exit |
 | [`starter-readiness-checklist.md`](starter-readiness-checklist.md) | Starter readiness |

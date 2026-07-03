@@ -285,9 +285,9 @@ Each page:
 
 Planning **complete** — [`phase-e-template-starter-differentiation-plan.md`](phase-e-template-starter-differentiation-plan.md) (PO accepted 2026-06-24).
 
-**E0 draft profile infrastructure complete** (PO accepted 2026-06-23) — `ArchetypeDraftProfile`, generator consumes `blueprint.type`, review summary hero → FAQ → CTA → optional proof. Closeout: [`docs/runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md`](runs/2026-06-24-phase-e0-draft-profile-infrastructure-summary.md).
+**E0 draft profile infrastructure complete** (PO accepted 2026-06-23) — `ArchetypeDraftProfile`, generator consumes `blueprint.type`, review summary hero → FAQ → CTA → optional proof.
 
-**E1 portfolio/studio starter differentiation complete** (PO accepted 2026-06-24) — `studio-portfolio` media/work rhythm via AtlasFront 2A exports; other five archetypes unchanged. Closeout: [`docs/runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md`](runs/2026-06-23-phase-e1-portfolio-studio-starter-differentiation-summary.md).
+**E1 portfolio/studio starter differentiation complete** (PO accepted 2026-06-24) — `studio-portfolio` media/work rhythm via AtlasFront 2A exports; other five archetypes unchanged.
 
 Still out of scope until **E2–E6** land:
 
