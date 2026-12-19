@@ -116,5 +116,5 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 
 
 ## Development Workflow
-Built and maintained by **Bronson Murray** ([Granite Works](https://github.com)) using AI-accelerated engineering workflows (**Cursor, Claude, ChatGPT, Codex, Gemini**) paired with human-led system architecture, automated testing (Vitest), and release management.
+Built and maintained by **Bronson Murray** ([Bronson Murray](https://github.com/Discount152)) using AI-accelerated engineering workflows (**Cursor, Claude, ChatGPT, Codex, Gemini**) paired with human-led system architecture, automated testing (Vitest), and release management.
 
