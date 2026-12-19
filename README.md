@@ -113,3 +113,8 @@ Then open **http://localhost:3001/sign-in** and continue with Google. After sign
 **Product marketing (shipped):** Homepage PM visual system (`0.10.0`), mega-menu nav IA (`0.11.0`), Warm tint detached popovers (`0.12.0`).
 
 **Next (authorized):** **Move 2 — Editable generated sections** continues with `faq-preview`, then `testimonials-preview` (`marketing-cta` shipped in `0.9.0-alpha.0`). See [`docs/completion-loop-reality-audit.md`](docs/completion-loop-reality-audit.md) for the editability matrix and slice order.
+
+
+## Development Workflow
+Built and maintained by **Bronson Murray** ([Granite Works](https://github.com)) using AI-accelerated engineering workflows (**Cursor, Claude, ChatGPT, Codex, Gemini**) paired with human-led system architecture, automated testing (Vitest), and release management.
+
